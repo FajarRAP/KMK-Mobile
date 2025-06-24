@@ -5,6 +5,7 @@ class CustomFormField extends StatelessWidget {
   final double? width;
   final double? height;
   final String title;
+  final String hintText;
   final TextEditingController? controller;
   final bool obscureText;
   final Widget? suffixIcon;
@@ -15,6 +16,7 @@ class CustomFormField extends StatelessWidget {
     this.width,
     this.height,
     required this.title,
+    required this.hintText,
     this.controller,
     this.obscureText = false,
     this.suffixIcon,
@@ -51,6 +53,12 @@ class CustomFormField extends StatelessWidget {
               ),
               contentPadding: const EdgeInsets.only(left: 16),
               suffixIcon: suffixIcon,
+              hintText: hintText,
+              hintStyle: const TextStyle(
+                color: AppColors.hintTextColor,
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+              ),
             ),
             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
             cursorColor: AppColors.primaryPurple,

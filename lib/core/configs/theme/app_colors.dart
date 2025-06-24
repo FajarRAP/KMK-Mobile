@@ -12,4 +12,5 @@ class AppColors {
   static const disabledColor = Color(0xffAAAAAA);
   static const enabledCheckboxColor = Color(0xff202020);
   static const blackColor = Color(0xff202020);
+  static const hintTextColor = Color(0xffAAAAAA);
 }
