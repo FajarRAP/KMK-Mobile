@@ -10,7 +10,11 @@ class EmailFieldWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14),
-      child: CustomFormField(controller: emailController, title: 'User ID'),
+      child: CustomFormField(
+        controller: emailController,
+        title: 'User ID',
+        hintText: 'Enter your email',
+      ),
     );
   }
 }

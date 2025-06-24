@@ -18,6 +18,7 @@ class PasswordFieldWidget extends StatelessWidget {
           return CustomFormField(
             controller: passwordController,
             title: 'Password',
+            hintText: 'Enter your password',
             obscureText: obscureText,
             suffixIcon: IconButton(
               onPressed: () {
