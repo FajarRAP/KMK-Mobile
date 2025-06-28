@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 
-class CustomFormField extends StatelessWidget {
+class CustomFormFieldWidget extends StatelessWidget {
   final double? width;
   final double? height;
   final String title;
@@ -11,7 +11,7 @@ class CustomFormField extends StatelessWidget {
   final Widget? suffixIcon;
   final void Function(String)? onChanged;
 
-  const CustomFormField({
+  const CustomFormFieldWidget({
     super.key,
     this.width,
     this.height,

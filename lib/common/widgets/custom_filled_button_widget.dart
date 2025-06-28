@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 
-class CustomFilledButton extends StatelessWidget {
+class CustomFilledButtonWidget extends StatelessWidget {
   final double width;
   final double height;
   final String title;
   final VoidCallback onTap;
   final bool enabled;
 
-  const CustomFilledButton({
+  const CustomFilledButtonWidget({
     super.key,
     this.width = double.infinity,
     this.height = 48,

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kmk/common/bloc/bottom_nav_cubit.dart';
+import 'package:kmk/common/bloc/theme_mode_switch_cubit.dart';
 import 'package:kmk/core/configs/theme/app_theme.dart';
 import 'package:kmk/features/auth/presentation/bloc/login_button/login_button_cubit.dart';
 import 'package:kmk/features/auth/presentation/bloc/remember_me/remember_me_cubit.dart';
@@ -18,6 +20,8 @@ class App extends StatelessWidget {
         BlocProvider(create: (context) => ShowPasswordButtonCubit()),
         BlocProvider(create: (context) => RememberMeCubit()),
         BlocProvider(create: (context) => LoginButtonCubit()),
+        BlocProvider(create: (context) => BottomNavCubit()),
+        BlocProvider(create: (context) => ThemeModeSwitchCubit()),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,

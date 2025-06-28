@@ -5,6 +5,7 @@ class AppTheme {
   static final lightTheme = ThemeData(
     primaryColor: AppColors.primaryPurple,
     scaffoldBackgroundColor: AppColors.lightBackground,
+    appBarTheme: _appBarTheme,
     fontFamily: 'Inter',
     brightness: Brightness.light,
     listTileTheme: const ListTileThemeData(horizontalTitleGap: 0),
@@ -16,5 +17,16 @@ class AppTheme {
     fontFamily: 'Inter',
     brightness: Brightness.dark,
     listTileTheme: const ListTileThemeData(horizontalTitleGap: 0),
+  );
+
+  static const _appBarTheme = AppBarTheme(
+    actionsPadding: EdgeInsets.only(right: 10),
+    centerTitle: true,
+    titleTextStyle: TextStyle(
+      fontFamily: 'Plus Jakarta Sans',
+      fontSize: 22,
+      fontWeight: FontWeight.w800,
+      letterSpacing: -0.02,
+    ),
   );
 }
