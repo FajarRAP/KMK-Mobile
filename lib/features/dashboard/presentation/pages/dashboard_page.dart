@@ -58,9 +58,9 @@ class _DashboardPageState extends State<DashboardPage>
             controller: tabController,
             physics: const NeverScrollableScrollPhysics(),
             children: [
-              SingleChildScrollView(child: buildManufacturingSection()),
-              SingleChildScrollView(child: buildCustomerPromiseSection()),
-              SingleChildScrollView(child: buildHealthAndSafetySection()),
+              buildManufacturingSection(),
+              buildCustomerPromiseSection(),
+              buildHealthAndSafetySection(),
             ],
           ),
         ),
@@ -68,10 +68,10 @@ class _DashboardPageState extends State<DashboardPage>
     );
   }
 
-  Container buildSectionTabBar(TabController tabController) {
+  Widget buildSectionTabBar(TabController tabController) {
     return Container(
       height: 40,
-      // margin: const EdgeInsets.symmetric(horizontal: 30),
+      margin: const EdgeInsets.symmetric(horizontal: 15),
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -91,6 +91,7 @@ class _DashboardPageState extends State<DashboardPage>
           fontSize: 12,
           fontWeight: FontWeight.w600,
         ),
+        physics: const ClampingScrollPhysics(),
         isScrollable: true,
         tabAlignment: TabAlignment.start,
         dividerHeight: 0,
@@ -113,58 +114,64 @@ class _DashboardPageState extends State<DashboardPage>
     );
   }
 
-  Container buildManufacturingSection() {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 79),
-      padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
-      color: Colors.white,
-      child: const Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 15,
-        children: [
-          Column(
-            spacing: 10,
-            children: [
-              ProductionCardWidget(),
-              SettingRatioCardWidget(),
-              CostVsBudgetCardWidget(),
-            ],
-          ),
-        ],
+  Widget buildManufacturingSection() {
+    return SingleChildScrollView(
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 79),
+        padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
+        color: Colors.white,
+        child: const Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 15,
+          children: [
+            Column(
+              spacing: 10,
+              children: [
+                ProductionCardWidget(),
+                SettingRatioCardWidget(),
+                CostVsBudgetCardWidget(),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  Container buildCustomerPromiseSection() {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 79),
-      padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
-      color: Colors.white,
-      child: const Column(
-        spacing: 10,
-        children: [
-          FirstTimeThroughCardWidget(),
-          OnTimeProductionCardWidget(),
-          CostOfDefectReworkCardWidget(),
-          SustainabilityCardWidget(),
-          CostingMiScoreCardWidget(),
-        ],
+  Widget buildCustomerPromiseSection() {
+    return SingleChildScrollView(
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 79),
+        padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
+        color: Colors.white,
+        child: const Column(
+          spacing: 10,
+          children: [
+            FirstTimeThroughCardWidget(),
+            OnTimeProductionCardWidget(),
+            CostOfDefectReworkCardWidget(),
+            SustainabilityCardWidget(),
+            CostingMiScoreCardWidget(),
+          ],
+        ),
       ),
     );
   }
 
-  Container buildHealthAndSafetySection() {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 79),
-      padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
-      color: Colors.white,
-      child: const Column(
-        spacing: 10,
-        children: [
-          AccidentsCardWidget(),
-          CritialNearMissCardWidget(),
-          AuditComplianceCardWidget(),
-        ],
+  Widget buildHealthAndSafetySection() {
+    return SingleChildScrollView(
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 79),
+        padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
+        color: Colors.white,
+        child: const Column(
+          spacing: 10,
+          children: [
+            AccidentsCardWidget(),
+            CritialNearMissCardWidget(),
+            AuditComplianceCardWidget(),
+          ],
+        ),
       ),
     );
   }
