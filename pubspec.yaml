@@ -43,6 +43,8 @@ dependencies:
   json_annotation: ^4.9.0
   hive_ce: ^2.11.3
   logger: ^2.5.0
+  bottom_navbar_with_indicator: ^0.0.9
+  flutter_rating_bar: ^4.0.1
   flutter_launcher_icons: ^0.14.4
 
 dev_dependencies:
@@ -114,6 +116,10 @@ flutter:
           weight: 700
         - asset: assets/fonts/PlusJakartaSans-ExtraBold.ttf
           weight: 800
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Medium.ttf
+          weight: 500
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
