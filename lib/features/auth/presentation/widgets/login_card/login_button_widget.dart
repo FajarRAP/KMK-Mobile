@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kmk/common/widgets/custom_filled_button.dart';
+import 'package:kmk/common/widgets/custom_filled_button_widget.dart';
+import 'package:kmk/common/widgets/main_wrapper_widget.dart';
 import 'package:kmk/features/auth/presentation/bloc/login_button/login_button_cubit.dart';
 import 'package:kmk/features/auth/presentation/bloc/login_button/login_button_state.dart';
 
@@ -18,9 +19,19 @@ class LoginButtonWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14),
-      child: BlocBuilder<LoginButtonCubit, LoginButtonState>(
+      child: BlocConsumer<LoginButtonCubit, LoginButtonState>(
+        listener: (context, state) {
+          if (state is LoginValidationSuccess) {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const MainWrapperWidget(),
+              ),
+            );
+          }
+        },
         builder: (context, state) {
-          return CustomFilledButton(
+          return CustomFilledButtonWidget(
             enabled: state is ButtonEnabled ? true : false,
             title: 'Login',
             onTap: () {
