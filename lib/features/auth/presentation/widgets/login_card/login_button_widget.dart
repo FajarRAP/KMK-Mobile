@@ -6,12 +6,12 @@ import 'package:kmk/features/auth/presentation/bloc/login_button/login_button_cu
 import 'package:kmk/features/auth/presentation/bloc/login_button/login_button_state.dart';
 
 class LoginButtonWidget extends StatelessWidget {
-  final TextEditingController emailController;
+  final TextEditingController userIdController;
   final TextEditingController passwordController;
 
   const LoginButtonWidget({
     super.key,
-    required this.emailController,
+    required this.userIdController,
     required this.passwordController,
   });
 
@@ -36,7 +36,7 @@ class LoginButtonWidget extends StatelessWidget {
             title: 'Login',
             onTap: () {
               context.read<LoginButtonCubit>().validate(
-                emailController.text,
+                userIdController.text,
                 passwordController.text,
               );
               if (state is LoginValidationSuccess) {
