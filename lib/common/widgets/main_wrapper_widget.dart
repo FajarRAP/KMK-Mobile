@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:kmk/common/bloc/bottom_nav_cubit.dart';
-import 'package:kmk/common/bloc/theme_mode_switch_cubit.dart';
+import 'package:kmk/common/widgets/app_bar_widget.dart';
 import 'package:kmk/core/configs/assets/app_vectors.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 import 'package:kmk/features/dashboard/presentation/pages/dashboard_page.dart';
@@ -28,10 +28,6 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
     context.read<BottomNavCubit>().changeSelectedIndex(index);
   }
 
-  void onSwitchChanged(bool value) {
-    context.read<ThemeModeSwitchCubit>().changeSwitchValue(value);
-  }
-
   void onNavbarItemTapped(int index) {
     context.read<BottomNavCubit>().changeSelectedIndex(index);
   }
@@ -39,7 +35,10 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: buildAppBar(),
+      appBar: const PreferredSize(
+        preferredSize: Size.fromHeight(140),
+        child: AppBarWidget(title: 'Dashboard'),
+      ),
       bottomNavigationBar: buildNavBar(),
       body: buildBody(),
     );
@@ -218,180 +217,11 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
     );
   }
 
-  AppBar buildAppBar() {
-    return AppBar(
-      title: const Text('Dashboard'),
-      backgroundColor: Colors.black,
-      flexibleSpace: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [AppColors.primaryPurple, AppColors.primaryBlue],
-          ),
-        ),
-      ),
-      actions: [
-        BlocBuilder<ThemeModeSwitchCubit, bool>(
-          builder: (context, value) {
-            return Switch(
-              value: value,
-              onChanged: (value) => onSwitchChanged(value),
-              thumbIcon: const WidgetStateProperty<Icon>.fromMap(
-                <WidgetStatesConstraint, Icon>{
-                  WidgetState.selected: Icon(
-                    Icons.light_mode,
-                    color: Colors.white,
-                  ),
-                  WidgetState.any: Icon(Icons.dark_mode, color: Colors.white),
-                },
-              ),
-              activeTrackColor: AppColors.activeTrackColor,
-              activeColor: AppColors.activeThumbColor,
-              inactiveTrackColor: AppColors.inActiveTrackColor,
-              inactiveThumbColor: AppColors.inActiveThumbColor,
-              trackOutlineColor: const WidgetStatePropertyAll(
-                Colors.transparent,
-              ),
-            );
-          },
-        ),
-      ],
-      bottom: PreferredSize(
-        preferredSize: const Size.fromHeight(80),
-        child: buildDataFilter(),
-      ),
-    );
-  }
-
   PageView buildBody() {
     return PageView(
       onPageChanged: (index) => onPageChanged(index),
       controller: pageController,
       children: mainPages,
-    );
-  }
-
-  Container buildDataFilter() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.07),
-            blurRadius: 40,
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 10,
-        children: [
-          const Text(
-            'Data displayed for april 29, 2025 - April 29, 2025',
-            style: TextStyle(
-              fontSize: 10,
-              color: AppColors.softGreyColor,
-              fontWeight: FontWeight.w400,
-              letterSpacing: -0.02,
-            ),
-          ),
-          Row(
-            spacing: 10,
-            children: [
-              Expanded(
-                child: Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(color: AppColors.softGreyColor),
-                    borderRadius: BorderRadius.circular(5),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.15),
-                        offset: const Offset(2, 2),
-                        blurRadius: 5,
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text(
-                        'Weekly',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                      SvgPicture.asset(AppVectors.calendarIcon),
-                    ],
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(color: AppColors.softGreyColor),
-                    borderRadius: BorderRadius.circular(5),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.15),
-                        offset: const Offset(2, 2),
-                        blurRadius: 5,
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text(
-                        'Monthly',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                      SvgPicture.asset(AppVectors.calendarIcon),
-                    ],
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(color: AppColors.softGreyColor),
-                    borderRadius: BorderRadius.circular(5),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.15),
-                        offset: const Offset(2, 2),
-                        blurRadius: 5,
-                      ),
-                    ],
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Text(
-                        'Custom',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                        ),
-                      ),
-                      SvgPicture.asset(AppVectors.calendarIcon),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
     );
   }
 }
