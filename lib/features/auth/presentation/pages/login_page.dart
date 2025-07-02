@@ -13,26 +13,26 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final emailController = TextEditingController(text: '');
+  final userIdController = TextEditingController(text: '');
   final passwordController = TextEditingController(text: '');
 
   @override
   void initState() {
     super.initState();
-    emailController.addListener(onFieldChanged);
+    userIdController.addListener(onFieldChanged);
     passwordController.addListener(onFieldChanged);
   }
 
   @override
   void dispose() {
-    emailController.dispose();
+    userIdController.dispose();
     passwordController.dispose();
     super.dispose();
   }
 
   void onFieldChanged() {
     context.read<LoginButtonCubit>().checkFields(
-      emailController.text,
+      userIdController.text,
       passwordController.text,
     );
   }
@@ -48,7 +48,7 @@ class _LoginPageState extends State<LoginPage> {
           const LoginLogoAndTitleWidget(),
           const SizedBox(height: 32),
           LoginCardWidget(
-            emailController: emailController,
+            userIdController: userIdController,
             passwordController: passwordController,
           ),
         ],
