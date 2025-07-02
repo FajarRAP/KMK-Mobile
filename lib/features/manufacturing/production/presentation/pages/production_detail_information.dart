@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:kmk/common/widgets/app_bar_widget.dart';
+import 'package:kmk/common/widgets/line_id_card_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/features/manufacturing/production/presentation/widgets/line_id_card_widget.dart';
 
 class ProductionDetailInformation extends StatelessWidget {
   final String organizationId;
   final String buildingId;
-  final Color colorBucket;
+  final Color? colorBucket;
 
   const ProductionDetailInformation({
     super.key,
     required this.organizationId,
     required this.buildingId,
-    required this.colorBucket,
+    this.colorBucket,
   });
 
   @override
@@ -50,7 +50,7 @@ class ProductionDetailInformation extends StatelessWidget {
                   height: 35,
                   padding: const EdgeInsets.only(left: 12),
                   decoration: BoxDecoration(
-                    color: colorBucket,
+                    color: colorBucket ?? AppColors.greyKMK,
                     borderRadius: const BorderRadius.only(
                       topLeft: Radius.circular(8),
                       topRight: Radius.circular(8),
@@ -70,10 +70,11 @@ class ProductionDetailInformation extends StatelessWidget {
                   ),
                 ),
                 ...List.generate(
-                  3,
+                  8,
                   (index) => const LineIdCardWidget(
                     lineId: 'D1 Line F1 A',
                     colorBucket: AppColors.greenKMK,
+                    rate: '100%',
                   ),
                 ),
               ],

@@ -1,15 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:kmk/common/widgets/data_result_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/features/manufacturing/production/presentation/widgets/data_result_widget.dart';
 
 class LineIdCardWidget extends StatelessWidget {
   final String lineId;
-  final Color colorBucket;
+  final Color? colorBucket;
+  final String? rate;
+  final String? result;
+  final String? total;
 
   const LineIdCardWidget({
     super.key,
     required this.lineId,
     required this.colorBucket,
+    this.rate,
+    this.result,
+    this.total,
   });
 
   @override
@@ -58,11 +64,11 @@ class LineIdCardWidget extends StatelessWidget {
           ),
           DataResultWidget(
             padding: const EdgeInsetsGeometry.fromLTRB(14, 25, 20, 17),
-            rate: '100%',
+            rate: rate,
             isInsideOrganizationCard: false,
             colorBucket: colorBucket,
-            result: '100',
-            total: '100',
+            result: result,
+            total: total,
           ),
         ],
       ),

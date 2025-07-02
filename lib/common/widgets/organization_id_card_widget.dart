@@ -1,31 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:kmk/common/widgets/data_result_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/features/manufacturing/production/presentation/widgets/data_result_widget.dart';
 
 class OrganizationIdCardWidget extends StatelessWidget {
   final String organizationId;
   final Color colorBucket;
-  final String rate;
-  final bool isInsideOrganizationCard;
-  final String result;
-  final String total;
+  final String? rate;
+  final String? result;
+  final String? total;
   final List<Widget> buildings;
 
   const OrganizationIdCardWidget({
     super.key,
     required this.organizationId,
     required this.colorBucket,
-    required this.rate,
-    required this.isInsideOrganizationCard,
-    required this.result,
-    required this.total,
+    this.rate,
+    this.result,
+    this.total,
     required this.buildings,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.fromLTRB(10, 10, 10, 0),
+      margin: const EdgeInsets.all(10),
       padding: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
         color: Colors.white,

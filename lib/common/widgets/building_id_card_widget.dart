@@ -1,24 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:kmk/common/widgets/data_result_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/features/manufacturing/production/presentation/pages/production_detail_information.dart';
-import 'package:kmk/features/manufacturing/production/presentation/widgets/data_result_widget.dart';
 
 class BuildingIdCardWidget extends StatefulWidget {
   final String organizationId;
   final String buildingId;
-  final Color colorBucket;
-  final String rate;
-  final String result;
-  final String total;
+  final Color? colorBucket;
+  final String? rate;
+  final String? result;
+  final String? total;
+  final VoidCallback? onTap;
 
   const BuildingIdCardWidget({
     super.key,
     required this.organizationId,
     required this.buildingId,
-    required this.colorBucket,
-    required this.rate,
-    required this.result,
-    required this.total,
+    this.colorBucket,
+    this.rate,
+    this.result,
+    this.total,
+    this.onTap,
   });
 
   @override
@@ -58,16 +59,7 @@ class _BuildingIdCardWidgetState extends State<BuildingIdCardWidget> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () => Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (context) => ProductionDetailInformation(
-            organizationId: widget.organizationId,
-            buildingId: widget.buildingId,
-            colorBucket: widget.colorBucket,
-          ),
-        ),
-      ),
+      onTap: widget.onTap,
       child: Container(
         margin: const EdgeInsets.only(left: 10, top: 10, right: 10),
         decoration: BoxDecoration(

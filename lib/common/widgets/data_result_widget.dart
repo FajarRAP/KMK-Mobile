@@ -3,20 +3,20 @@ import 'package:kmk/core/configs/theme/app_colors.dart';
 
 class DataResultWidget extends StatelessWidget {
   final EdgeInsetsGeometry padding;
-  final String rate;
   final bool isInsideOrganizationCard;
-  final Color colorBucket;
-  final String result;
-  final String total;
+  final Color? colorBucket;
+  final String? rate;
+  final String? result;
+  final String? total;
 
   const DataResultWidget({
     super.key,
     required this.padding,
-    required this.rate,
     required this.isInsideOrganizationCard,
-    required this.colorBucket,
-    required this.result,
-    required this.total,
+    this.colorBucket,
+    this.rate,
+    this.result,
+    this.total,
   });
 
   @override
@@ -29,13 +29,22 @@ class DataResultWidget extends StatelessWidget {
           Expanded(
             flex: 2,
             child: Text(
-              rate,
+              rate == null && !isInsideOrganizationCard
+                  ? '-'
+                  : rate == null && !isInsideOrganizationCard
+                  ? ''
+                  : rate ?? '',
               style: TextStyle(
-                color: colorBucket,
+                color: rate == null && !isInsideOrganizationCard
+                    ? AppColors.blackKMK
+                    : colorBucket,
                 fontSize: 30,
                 fontWeight: FontWeight.w600,
                 letterSpacing: -0.03,
               ),
+              textAlign: rate == null && !isInsideOrganizationCard
+                  ? TextAlign.center
+                  : null,
             ),
           ),
           Expanded(
@@ -47,7 +56,7 @@ class DataResultWidget extends StatelessWidget {
                   TextSpan(
                     children: [
                       TextSpan(
-                        text: result,
+                        text: result ?? '0',
                         style: TextStyle(
                           fontWeight: isInsideOrganizationCard
                               ? FontWeight.w500
@@ -58,7 +67,7 @@ class DataResultWidget extends StatelessWidget {
                         ),
                       ),
                       TextSpan(
-                        text: ' / $total',
+                        text: ' / ${total ?? '0'}',
                         style: const TextStyle(
                           fontWeight: FontWeight.w400,
                           color: AppColors.softGreyColor,
@@ -75,8 +84,10 @@ class DataResultWidget extends StatelessWidget {
                   backgroundColor: AppColors.linearProgressBgColor,
                   minHeight: 14,
                   borderRadius: BorderRadius.circular(20),
-                  value: 0.80,
-                  valueColor: AlwaysStoppedAnimation<Color>(colorBucket),
+                  value: rate != null ? 0.80 : 0,
+                  valueColor: rate != null || colorBucket != null
+                      ? AlwaysStoppedAnimation<Color>(colorBucket!)
+                      : null,
                 ),
               ],
             ),
