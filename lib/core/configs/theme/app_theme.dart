@@ -24,7 +24,7 @@ class AppTheme {
     centerTitle: true,
     titleTextStyle: TextStyle(
       fontFamily: 'Plus Jakarta Sans',
-      fontSize: 22,
+      fontSize: 20,
       fontWeight: FontWeight.w800,
       letterSpacing: -0.02,
     ),
