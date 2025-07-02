@@ -1,0 +1,40 @@
+import 'package:flutter/material.dart';
+
+class AppColors {
+  static const primaryBlue = Color(0xff00AED6);
+  static const primaryPurple = Color(0xff224EF1);
+  static const lightBackground = Color(0xffF2F5F6);
+  static const darkBackground = Color(0xff1A1D21);
+  static const loginBackground = Color(0xffFFFFFF);
+  static const shadowColor = Color(0xff000000);
+  static const enabledColor = Color(0xff888888);
+  static const focusedColor = Color(0xff2548FA);
+  static const disabledColor = Color(0xffAAAAAA);
+  static const enabledCheckboxColor = Color(0xff202020);
+  static const blackColor = Color(0xff202020);
+  static const activeTrackColor = Color(0xffFFEDD3);
+  static const activeThumbColor = Color(0xffED9C28);
+  static const inActiveTrackColor = Color(0xffDBE3FF);
+  static const inActiveThumbColor = Color(0xff061C70);
+  static const badgeColor = Color(0xffF21821);
+  static const softGreyColor = Color(0xff9292A3);
+  static const hintTextColor = Color(0xffAAAAAA);
+  static const indicatorTabtColor = Color(0xff4AACD2);
+  static const softGreenColor = Color(0xffE9F3EB);
+  static const darkGreenColor = Color(0xff47A447);
+  static const linearProgressBgColor = Color(0xffD9D9D9);
+  static const borderColor = Color(0xffDDDDDD);
+  static const greenBgCardColor = Color(0xffEDF6ED);
+  static const greenKMK = Color(0xff47A447);
+  static const redKMK = Color(0xffD2322D);
+  static const greyKMK = Color(0xff495057);
+  static const yellowKMK = Color(0xffED9C28);
+  static const blackKMK = Color(0xff202020);
+  static const whiteGradientColor = Color(0xffF6F6F0);
+  static const blackShadowColor = Color(0xff333333);
+  static const greyShadow1Color = Color(0xffB3B3C0);
+  static const greyShadow2Color = Color(0xff444444);
+  static const greyShadow3Color = Color(0xffB3B3C0);
+  static const redShadowColor = Color(0xff9A5450);
+  static const greyBorderColor = Color(0xffDDE1E4);
+}
