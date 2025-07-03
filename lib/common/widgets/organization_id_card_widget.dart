@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kmk/common/widgets/data_result_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
+import 'package:kmk/core/domain/enums/metrics.dart';
 
 class OrganizationIdCardWidget extends StatelessWidget {
   final String organizationId;
@@ -9,6 +10,7 @@ class OrganizationIdCardWidget extends StatelessWidget {
   final String? result;
   final String? total;
   final List<Widget> buildings;
+  final Metrics metrics;
 
   const OrganizationIdCardWidget({
     super.key,
@@ -18,6 +20,7 @@ class OrganizationIdCardWidget extends StatelessWidget {
     this.result,
     this.total,
     required this.buildings,
+    required this.metrics,
   });
 
   @override
@@ -61,15 +64,17 @@ class OrganizationIdCardWidget extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 18),
-          DataResultWidget(
-            padding: const EdgeInsetsGeometry.all(10),
-            colorBucket: colorBucket,
-            isInsideOrganizationCard: true,
-            rate: rate,
-            result: result,
-            total: total,
-          ),
+          if (metrics != Metrics.costVsBudget) ...[
+            const SizedBox(height: 18),
+            DataResultWidget(
+              padding: const EdgeInsetsGeometry.all(10),
+              colorBucket: colorBucket,
+              isInsideOrganizationCard: true,
+              rate: rate,
+              result: result,
+              total: total,
+            ),
+          ],
           ...buildings,
         ],
       ),
