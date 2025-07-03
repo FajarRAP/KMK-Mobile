@@ -1,1 +1,6 @@
-enum Metrics { production, assemblySettingRatio, costVsBudget }
+enum Metrics {
+  production,
+  assemblySettingRatio,
+  costVsBudget,
+  firstTimeThrough,
+}
