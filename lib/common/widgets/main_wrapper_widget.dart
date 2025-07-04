@@ -32,6 +32,30 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
     context.read<BottomNavCubit>().changeSelectedIndex(index);
   }
 
+  // void onWeeklyDateFilterTapped() {
+  //   final currentDateTime = DateTime.now();
+  //   showDateRangePicker(
+  //     context: context,
+  //     firstDate: DateTime(currentDateTime.year - 5),
+  //     lastDate: DateTime(currentDateTime.year + 5),
+  //     initialDateRange: DateTimeRange(
+  //       end: currentDateTime.add(const Duration(days: 6)),
+  //       start: currentDateTime,
+  //     ),
+  //     builder: (context, child) {
+  //       return Column(
+  //         mainAxisAlignment: MainAxisAlignment.center,
+  //         children: [
+  //           ClipRRect(
+  //             borderRadius: BorderRadiusGeometry.circular(30),
+  //             child: SizedBox(width: 300, height: 600, child: child),
+  //           ),
+  //         ],
+  //       );
+  //     },
+  //   );
+  // }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
