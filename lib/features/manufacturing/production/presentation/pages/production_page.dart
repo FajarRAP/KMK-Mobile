@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:kmk/common/widgets/app_bar_widget.dart';
 import 'package:kmk/common/widgets/building_id_card_widget.dart';
+import 'package:kmk/common/widgets/footer_widget.dart';
 import 'package:kmk/common/widgets/organization_id_card_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
+import 'package:kmk/core/domain/enums/metrics.dart';
 import 'package:kmk/features/manufacturing/production/presentation/pages/production_detail_information.dart';
 
 class ProductionPage extends StatelessWidget {
@@ -24,6 +26,7 @@ class ProductionPage extends StatelessWidget {
         children: [
           OrganizationIdCardWidget(
             organizationId: 'K1',
+            metrics: Metrics.production,
             colorBucket: AppColors.redKMK,
             rate: '89.9%',
             result: '35,624',
@@ -79,6 +82,7 @@ class ProductionPage extends StatelessWidget {
           ),
           OrganizationIdCardWidget(
             organizationId: 'K6',
+            metrics: Metrics.production,
             colorBucket: AppColors.greenKMK,
             rate: '101.3%',
             result: '77,015',
@@ -139,38 +143,7 @@ class ProductionPage extends StatelessWidget {
             //   ),
             // ],
           ),
-          Container(
-            height: 44,
-            margin: const EdgeInsets.only(top: 10),
-            color: Colors.white,
-            child: const Center(
-              child: Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(
-                      text: 'INFORMATION | ',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.softGreyColor,
-                        fontSize: 10,
-                        letterSpacing: -0.02,
-                      ),
-                    ),
-                    TextSpan(
-                      text:
-                          'Finishing production result by building or factory',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.softGreyColor,
-                        fontSize: 10,
-                        letterSpacing: -0.02,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
+          const FooterWidget(),
         ],
       ),
     );

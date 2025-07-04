@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kmk/common/bloc/theme_mode_switch_cubit.dart';
-import 'package:kmk/common/widgets/data_filter_widget.dart';
+import 'package:kmk/common/widgets/date_filter_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 
 class AppBarWidget extends StatefulWidget {
@@ -72,7 +72,7 @@ class _AppBarWidgetState extends State<AppBarWidget> {
           : null,
       bottom: const PreferredSize(
         preferredSize: Size.zero,
-        child: DataFilterWidget(),
+        child: DateFilterWidget(),
       ),
       leading: widget.hasBackButton
           ? IconButton(
