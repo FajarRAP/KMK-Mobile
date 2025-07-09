@@ -10,7 +10,7 @@ class BuildingIdCardWidget extends StatefulWidget {
   final String? rate;
   final String? result;
   final String? total;
-  final VoidCallback? onTap;
+  final VoidCallback onTap;
   final Metrics metrics;
 
   const BuildingIdCardWidget({
@@ -18,10 +18,10 @@ class BuildingIdCardWidget extends StatefulWidget {
     required this.organizationId,
     required this.buildingId,
     this.colorBucket,
-    this.rate,
+    required this.rate,
     this.result,
     this.total,
-    this.onTap,
+    required this.onTap,
     this.metrics = Metrics.production,
   });
 

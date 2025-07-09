@@ -33,9 +33,7 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                 color: Colors.white,
                 fontSize: 14,
               ),
-              onSelectionChanged: (dateRangePickerSelectionChangedArgs) {
-                print('${dateRangePickerSelectionChangedArgs.value}');
-              },
+              onSelectionChanged: (dateRangePickerSelectionChangedArgs) {},
               showActionButtons: true,
               showNavigationArrow: true,
               headerStyle: const DateRangePickerHeaderStyle(
@@ -87,7 +85,7 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                 todayCellDecoration: BoxDecoration(shape: BoxShape.rectangle),
                 textStyle: TextStyle(color: Colors.black),
               ),
-              onSubmit: (p0) => print('submit'),
+              onSubmit: (p0) {},
               onCancel: () => Navigator.pop(context),
             ),
           ),
@@ -120,9 +118,7 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                 color: Colors.black,
                 fontSize: 14,
               ),
-              onSelectionChanged: (dateRangePickerSelectionChangedArgs) {
-                print('${dateRangePickerSelectionChangedArgs.value}');
-              },
+              onSelectionChanged: (dateRangePickerSelectionChangedArgs) {},
               showNavigationArrow: true,
               headerStyle: const DateRangePickerHeaderStyle(
                 textAlign: TextAlign.center,
@@ -146,7 +142,7 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                 ),
                 textStyle: const TextStyle(color: Colors.black, fontSize: 14),
               ),
-              onSubmit: (p0) => print('submit'),
+              onSubmit: (p0) {},
               onCancel: () => Navigator.pop(context),
             ),
           ),
@@ -182,9 +178,7 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
               ),
               showActionButtons: true,
               selectionShape: DateRangePickerSelectionShape.rectangle,
-              onSelectionChanged: (dateRangePickerSelectionChangedArgs) {
-                print('${dateRangePickerSelectionChangedArgs.value}');
-              },
+              onSelectionChanged: (dateRangePickerSelectionChangedArgs) {},
               showNavigationArrow: true,
               headerStyle: const DateRangePickerHeaderStyle(
                 backgroundColor: AppColors.primaryPurple,
@@ -233,7 +227,7 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                 todayCellDecoration: BoxDecoration(shape: BoxShape.rectangle),
                 textStyle: TextStyle(color: Colors.black),
               ),
-              onSubmit: (p0) => print('submit'),
+              onSubmit: (p0) {},
               onCancel: () => Navigator.pop(context),
             ),
           ),

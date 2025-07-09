@@ -22,7 +22,7 @@ class FirstTimeThroughPage extends StatelessWidget {
         ),
       ),
       body: ListView(
-        children: const [
+        children: [
           OrganizationIdCardWidget(
             organizationId: 'K1',
             colorBucket: AppColors.yellowKMK,
@@ -37,6 +37,7 @@ class FirstTimeThroughPage extends StatelessWidget {
                 colorBucket: AppColors.yellowKMK,
                 result: '6,552',
                 total: '6,650',
+                onTap: () {},
               ),
               BuildingIdCardWidget(
                 organizationId: 'K1',
@@ -45,6 +46,7 @@ class FirstTimeThroughPage extends StatelessWidget {
                 colorBucket: AppColors.redKMK,
                 result: '73',
                 total: '6,650',
+                onTap: () {},
               ),
               BuildingIdCardWidget(
                 organizationId: 'K1',
@@ -53,6 +55,7 @@ class FirstTimeThroughPage extends StatelessWidget {
                 colorBucket: AppColors.redKMK,
                 result: '25',
                 total: '6,650',
+                onTap: () {},
               ),
               BuildingIdCardWidget(
                 organizationId: 'K1',
@@ -61,6 +64,7 @@ class FirstTimeThroughPage extends StatelessWidget {
                 colorBucket: AppColors.redKMK,
                 result: '747',
                 total: '2,378.5',
+                onTap: () {},
               ),
               BuildingIdCardWidget(
                 organizationId: 'K1',
@@ -69,11 +73,14 @@ class FirstTimeThroughPage extends StatelessWidget {
                 colorBucket: AppColors.redKMK,
                 result: '1,631.5',
                 total: '2,378.5',
+                onTap: () {},
               ),
               BuildingIdCardWidget(
                 organizationId: 'K1',
                 buildingId: 'Sewing Rework',
                 colorBucket: AppColors.redKMK,
+                rate: null,
+                onTap: () {},
               ),
             ],
             metrics: Metrics.firstTimeThrough,
@@ -90,6 +97,7 @@ class FirstTimeThroughPage extends StatelessWidget {
                 buildingId: 'FG Rework',
                 rate: '98.5%',
                 colorBucket: AppColors.yellowKMK,
+                onTap: () {},
               ),
               BuildingIdCardWidget(
                 organizationId: 'K1',
@@ -98,6 +106,7 @@ class FirstTimeThroughPage extends StatelessWidget {
                 colorBucket: AppColors.redKMK,
                 result: '73',
                 total: '6,650',
+                onTap: () {},
               ),
               BuildingIdCardWidget(
                 organizationId: 'K1',
@@ -106,6 +115,7 @@ class FirstTimeThroughPage extends StatelessWidget {
                 colorBucket: AppColors.redKMK,
                 result: '25',
                 total: '6,650',
+                onTap: () {},
               ),
               BuildingIdCardWidget(
                 organizationId: 'K1',
@@ -114,6 +124,7 @@ class FirstTimeThroughPage extends StatelessWidget {
                 colorBucket: AppColors.redKMK,
                 result: '747',
                 total: '2,378.5',
+                onTap: () {},
               ),
               BuildingIdCardWidget(
                 organizationId: 'K1',
@@ -122,16 +133,21 @@ class FirstTimeThroughPage extends StatelessWidget {
                 colorBucket: AppColors.redKMK,
                 result: '1,631.5',
                 total: '2,378.5',
+                onTap: () {},
               ),
               BuildingIdCardWidget(
                 organizationId: 'K1',
                 buildingId: 'Sewing Rework',
                 colorBucket: AppColors.redKMK,
+                rate: null,
+                onTap: () {},
               ),
             ],
             metrics: Metrics.firstTimeThrough,
           ),
-          FooterWidget(),
+          const FooterWidget(
+            text: 'Finishing production result by building or factory',
+          ),
         ],
       ),
     );

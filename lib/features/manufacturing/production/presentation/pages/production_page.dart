@@ -43,7 +43,7 @@ class ProductionPage extends StatelessWidget {
                 onTap: () => Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => ProductionDetailInformation(
+                    builder: (context) => const ProductionDetailInformation(
                       organizationId: 'K1',
                       buildingId: 'D1',
                       colorBucket: AppColors.greenKMK,
@@ -143,7 +143,9 @@ class ProductionPage extends StatelessWidget {
             //   ),
             // ],
           ),
-          const FooterWidget(),
+          const FooterWidget(
+            text: 'Finishing production result by building or factory',
+          ),
         ],
       ),
     );
