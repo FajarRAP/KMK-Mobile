@@ -637,7 +637,7 @@ class CriticalNearMissPage extends StatelessWidget {
           ),
           const SizedBox(height: 51),
           // Footer,
-          const FooterWidget(),
+          const FooterWidget(text: 'KPI Master Plan Footer Information'),
         ],
       ),
     );
