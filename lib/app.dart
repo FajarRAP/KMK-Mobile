@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kmk/common/bloc/bottom_nav_cubit.dart';
 import 'package:kmk/common/bloc/theme_mode_switch_cubit.dart';
 import 'package:kmk/core/configs/theme/app_theme.dart';
@@ -23,10 +24,16 @@ class App extends StatelessWidget {
         BlocProvider(create: (context) => BottomNavCubit()),
         BlocProvider(create: (context) => ThemeModeSwitchCubit()),
       ],
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.lightTheme,
-        home: const SplashPage(),
+      child: ScreenUtilInit(
+        designSize: const Size(402, 875),
+        minTextAdapt: true,
+        splitScreenMode: true,
+        builder: (context, child) => MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.lightTheme,
+          home: child,
+        ),
+        child: const SplashPage(),
       ),
     );
   }

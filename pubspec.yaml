@@ -46,6 +46,7 @@ dependencies:
   flutter_rating_bar: ^4.0.1
   flutter_launcher_icons: ^0.14.4
   syncfusion_flutter_datepicker: ^30.1.38
+  flutter_screenutil: ^5.9.3
 
 dev_dependencies:
   flutter_test:

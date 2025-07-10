@@ -38,4 +38,5 @@ class AppColors {
   static const redShadowColor = Color(0xff9A5450);
   static const greyBorderColor = Color(0xffDDE1E4);
   static const datePickerBackgroundColor = Color(0xffF8F8F8);
+  static const cellBgColor = Color(0xffF7F7F7);
 }
