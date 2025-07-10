@@ -4,7 +4,16 @@ import 'package:kmk/core/configs/assets/app_vectors.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 
 class SeverityStatusWidget extends StatelessWidget {
-  const SeverityStatusWidget({super.key});
+  final int medium;
+  final int serious;
+  final int fatality;
+
+  const SeverityStatusWidget({
+    super.key,
+    required this.medium,
+    required this.serious,
+    required this.fatality,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -80,18 +89,20 @@ class SeverityStatusWidget extends StatelessWidget {
                 Expanded(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    spacing: 5,
+                    spacing: 6,
                     children: [
-                      const Text(
-                        '0',
-                        style: TextStyle(
+                      Text(
+                        medium.toString(),
+                        style: const TextStyle(
                           fontSize: 30,
                           fontWeight: FontWeight.w600,
                           color: AppColors.blackKMK,
                         ),
                       ),
                       SvgPicture.asset(
-                        AppVectors.warningIcon,
+                        medium > 0
+                            ? AppVectors.warningIcon
+                            : AppVectors.doneIcon,
                         width: 19.5,
                         height: 19.5,
                       ),
@@ -101,18 +112,20 @@ class SeverityStatusWidget extends StatelessWidget {
                 Expanded(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    spacing: 5,
+                    spacing: 6,
                     children: [
-                      const Text(
-                        '0',
-                        style: TextStyle(
+                      Text(
+                        serious.toString(),
+                        style: const TextStyle(
                           fontSize: 30,
                           fontWeight: FontWeight.w600,
                           color: AppColors.blackKMK,
                         ),
                       ),
                       SvgPicture.asset(
-                        AppVectors.doneIcon,
+                        serious > 0
+                            ? AppVectors.warningIcon
+                            : AppVectors.doneIcon,
                         width: 19.5,
                         height: 19.5,
                       ),
@@ -122,18 +135,20 @@ class SeverityStatusWidget extends StatelessWidget {
                 Expanded(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    spacing: 5,
+                    spacing: 6,
                     children: [
-                      const Text(
-                        '0',
-                        style: TextStyle(
+                      Text(
+                        fatality.toString(),
+                        style: const TextStyle(
                           fontSize: 30,
                           fontWeight: FontWeight.w600,
                           color: AppColors.blackKMK,
                         ),
                       ),
                       SvgPicture.asset(
-                        AppVectors.doneIcon,
+                        fatality > 0
+                            ? AppVectors.warningIcon
+                            : AppVectors.doneIcon,
                         width: 19.5,
                         height: 19.5,
                       ),

@@ -31,8 +31,9 @@ class AccidentsPage extends StatelessWidget {
                   title: 'K1',
                   color: AppColors.greenKMK,
                   children: [
-                    SeverityStatusWidget(),
+                    SeverityStatusWidget(medium: 22, serious: 0, fatality: 1),
                     SeverityTableWidget(
+                      organizationId: 'K1',
                       details: [
                         {
                           "location": "MAIN OFFICE",
@@ -55,11 +56,12 @@ class AccidentsPage extends StatelessWidget {
                   title: 'K6',
                   color: AppColors.redKMK,
                   children: [
-                    SeverityStatusWidget(),
+                    SeverityStatusWidget(medium: 22, serious: 0, fatality: 1),
                     SeverityTableWidget(
+                      organizationId: 'K6',
                       details: [
                         {
-                          "location": "MAIN OFFICE waw",
+                          "location": "MAIN OFFICE",
                           "medium": 1,
                           "serious": 1,
                           "fatality": 0,

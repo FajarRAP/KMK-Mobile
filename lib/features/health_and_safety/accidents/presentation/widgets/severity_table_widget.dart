@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:kmk/common/utils/converter_util.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
+import 'package:kmk/features/health_and_safety/accidents/presentation/pages/accidents_detail_information_page.dart';
 
 class SeverityTableWidget extends StatelessWidget {
+  final String organizationId;
   final List<Map<String, dynamic>> details;
 
-  const SeverityTableWidget({super.key, required this.details});
+  const SeverityTableWidget({
+    super.key,
+    required this.organizationId,
+    required this.details,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -27,14 +33,16 @@ class SeverityTableWidget extends StatelessWidget {
           _buildTableHeader(),
           ListView.builder(
             shrinkWrap: true,
+            padding: EdgeInsets.zero,
             physics: const NeverScrollableScrollPhysics(),
             itemBuilder: (context, index) {
               final detail = details[index];
               return _buildTableRow(
+                context: context,
                 location: detail['location'],
                 medium: detail['medium'],
                 serious: detail['serious'],
-                fatal: detail['fatality'],
+                fatality: detail['fatality'],
               );
             },
             itemCount: details.length,
@@ -99,10 +107,11 @@ class SeverityTableWidget extends StatelessWidget {
   }
 
   Container _buildTableRow({
+    required BuildContext context,
     required String location,
     required int medium,
     required int serious,
-    required int fatal,
+    required int fatality,
   }) {
     return Container(
       decoration: const BoxDecoration(
@@ -129,51 +138,84 @@ class SeverityTableWidget extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: Container(
-              margin: EdgeInsets.zero,
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              color: AppColors.cellBgColor,
-              child: Text(
-                medium.toString(),
-                style: const TextStyle(
-                  fontSize: 14,
-                  color: AppColors.blackKMK,
-                  fontWeight: FontWeight.w400,
-                  letterSpacing: -0.02,
+            child: GestureDetector(
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => AccidentsDetailInformationPage(
+                    organizationId: organizationId,
+                    location: location,
+                  ),
                 ),
-                textAlign: TextAlign.center,
+              ),
+              child: Container(
+                margin: EdgeInsets.zero,
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                color: AppColors.cellBgColor,
+                child: Text(
+                  medium.toString(),
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: medium > 0 ? AppColors.redKMK : AppColors.blackKMK,
+                    fontWeight: FontWeight.w400,
+                    letterSpacing: -0.02,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
               ),
             ),
           ),
           Expanded(
-            child: Container(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              color: AppColors.cellBgColor,
-              child: Text(
-                serious.toString(),
-                style: const TextStyle(
-                  fontSize: 14,
-                  color: AppColors.blackKMK,
-                  fontWeight: FontWeight.w400,
-                  letterSpacing: -0.02,
+            child: GestureDetector(
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => AccidentsDetailInformationPage(
+                    organizationId: organizationId,
+                    location: location,
+                  ),
                 ),
-                textAlign: TextAlign.center,
+              ),
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                color: AppColors.cellBgColor,
+                child: Text(
+                  serious.toString(),
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: serious > 0 ? AppColors.redKMK : AppColors.blackKMK,
+                    fontWeight: FontWeight.w400,
+                    letterSpacing: -0.02,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
               ),
             ),
           ),
           Expanded(
-            child: Container(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              color: AppColors.cellBgColor,
-              child: Text(
-                fatal.toString(),
-                style: const TextStyle(
-                  fontSize: 14,
-                  color: AppColors.blackKMK,
-                  fontWeight: FontWeight.w400,
-                  letterSpacing: -0.02,
+            child: GestureDetector(
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => AccidentsDetailInformationPage(
+                    organizationId: organizationId,
+                    location: location,
+                  ),
                 ),
-                textAlign: TextAlign.center,
+              ),
+              child: Container(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                color: AppColors.cellBgColor,
+                child: Text(
+                  fatality.toString(),
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: fatality > 0 ? AppColors.redKMK : AppColors.blackKMK,
+                    fontWeight: FontWeight.w400,
+                    letterSpacing: -0.02,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
               ),
             ),
           ),
