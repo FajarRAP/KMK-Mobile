@@ -2,19 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 
 class FooterWidget extends StatelessWidget {
-  const FooterWidget({super.key});
+  final String text;
+
+  const FooterWidget({super.key, required this.text});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       height: 44,
-      margin: const EdgeInsets.only(top: 10),
       color: Colors.white,
-      child: const Center(
+      child: Center(
         child: Text.rich(
           TextSpan(
             children: [
-              TextSpan(
+              const TextSpan(
                 text: 'INFORMATION | ',
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
@@ -24,8 +25,8 @@ class FooterWidget extends StatelessWidget {
                 ),
               ),
               TextSpan(
-                text: 'Finishing production result by building or factory',
-                style: TextStyle(
+                text: text,
+                style: const TextStyle(
                   fontWeight: FontWeight.w400,
                   color: AppColors.softGreyColor,
                   fontSize: 10,

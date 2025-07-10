@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:kmk/common/widgets/app_bar_widget.dart';
 import 'package:kmk/common/widgets/building_id_card_widget.dart';
+import 'package:kmk/common/widgets/footer_widget.dart';
 import 'package:kmk/common/widgets/organization_id_card_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 import 'package:kmk/core/domain/enums/metrics.dart';
+import 'package:kmk/features/manufacturing/cost_vs_budget/presentation/pages/cost_vs_budget_detail_information_page.dart';
 
 class CostVsBudgetPage extends StatelessWidget {
   const CostVsBudgetPage({super.key});
@@ -21,7 +23,8 @@ class CostVsBudgetPage extends StatelessWidget {
         ),
       ),
       body: ListView(
-        children: const [
+        children: [
+          // K1
           OrganizationIdCardWidget(
             organizationId: 'K1',
             metrics: Metrics.costVsBudget,
@@ -32,49 +35,139 @@ class CostVsBudgetPage extends StatelessWidget {
                 buildingId: 'Labor',
                 metrics: Metrics.costVsBudget,
                 rate: null,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        const CostVsBudgetDetailInformationPage(
+                          organizationId: 'K1',
+                          costingCategory: 'Labor',
+                          colorBucket: AppColors.greyKMK,
+                          buildingIdRate: null,
+                          categories: [],
+                        ),
+                  ),
+                ),
               ),
               BuildingIdCardWidget(
                 organizationId: 'K1',
                 buildingId: 'Material',
                 metrics: Metrics.costVsBudget,
+                rate: null,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        const CostVsBudgetDetailInformationPage(
+                          organizationId: 'K1',
+                          costingCategory: 'Material',
+                          colorBucket: AppColors.greyKMK,
+                          buildingIdRate: null,
+                          categories: [],
+                        ),
+                  ),
+                ),
               ),
               BuildingIdCardWidget(
                 organizationId: 'K1',
                 buildingId: 'Overhead',
                 metrics: Metrics.costVsBudget,
+                rate: null,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        const CostVsBudgetDetailInformationPage(
+                          organizationId: 'K1',
+                          costingCategory: 'Overhead',
+                          colorBucket: AppColors.greyKMK,
+                          buildingIdRate: null,
+                          categories: [],
+                        ),
+                  ),
+                ),
               ),
             ],
           ),
+          // K6
           OrganizationIdCardWidget(
             organizationId: 'K6',
             metrics: Metrics.costVsBudget,
             colorBucket: AppColors.greyKMK,
             buildings: [
               BuildingIdCardWidget(
-                organizationId: 'K1',
+                organizationId: 'K6',
                 buildingId: 'Labor',
                 metrics: Metrics.costVsBudget,
                 rate: '100%',
                 colorBucket: AppColors.greenKMK,
                 result: '1',
                 total: '1',
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        const CostVsBudgetDetailInformationPage(
+                          organizationId: 'K6',
+                          costingCategory: 'Labor',
+                          colorBucket: AppColors.greyKMK,
+                          buildingIdRate: '100%',
+                          categories: ['Labor'],
+                        ),
+                  ),
+                ),
               ),
               BuildingIdCardWidget(
-                organizationId: 'K1',
+                organizationId: 'K6',
                 buildingId: 'Material',
                 metrics: Metrics.costVsBudget,
                 rate: '100%',
                 colorBucket: AppColors.greenKMK,
                 result: '1',
                 total: '1',
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        const CostVsBudgetDetailInformationPage(
+                          organizationId: 'K6',
+                          costingCategory: 'Material',
+                          colorBucket: AppColors.greyKMK,
+                          buildingIdRate: '100%',
+                          categories: [
+                            'Additional material (upper + bottom)',
+                            'Chemical Loss',
+                            'EMC Reduce',
+                            'Excess material',
+                            'AAA',
+                          ],
+                        ),
+                  ),
+                ),
               ),
               BuildingIdCardWidget(
-                organizationId: 'K1',
+                organizationId: 'K6',
                 buildingId: 'Overhead',
                 metrics: Metrics.costVsBudget,
+                rate: null,
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) =>
+                        const CostVsBudgetDetailInformationPage(
+                          organizationId: 'K6',
+                          costingCategory: 'Overhead',
+                          colorBucket: AppColors.greyKMK,
+                          buildingIdRate: null,
+                          categories: [],
+                        ),
+                  ),
+                ),
               ),
             ],
           ),
+          const SizedBox(height: 20),
+          const FooterWidget(text: '-'),
         ],
       ),
     );
