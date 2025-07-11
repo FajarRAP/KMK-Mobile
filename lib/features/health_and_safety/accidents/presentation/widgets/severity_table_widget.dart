@@ -64,8 +64,9 @@ class SeverityTableWidget extends StatelessWidget {
       ),
       child: const Row(
         children: [
-          Expanded(child: SizedBox()),
+          Expanded(flex: 4, child: SizedBox()),
           Expanded(
+            flex: 3,
             child: Text(
               'Medium',
               style: TextStyle(
@@ -78,6 +79,7 @@ class SeverityTableWidget extends StatelessWidget {
             ),
           ),
           Expanded(
+            flex: 3,
             child: Text(
               'Serious',
               style: TextStyle(
@@ -90,6 +92,7 @@ class SeverityTableWidget extends StatelessWidget {
             ),
           ),
           Expanded(
+            flex: 3,
             child: Text(
               'Fatal',
               style: TextStyle(
@@ -114,6 +117,7 @@ class SeverityTableWidget extends StatelessWidget {
     required int fatality,
   }) {
     return Container(
+      height: 60,
       decoration: const BoxDecoration(
         border: Border(
           top: BorderSide(width: 0.7, color: AppColors.borderColor),
@@ -122,6 +126,7 @@ class SeverityTableWidget extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
+            flex: 4,
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
               child: Text(
@@ -133,11 +138,13 @@ class SeverityTableWidget extends StatelessWidget {
                   letterSpacing: -0.02,
                 ),
                 textAlign: TextAlign.center,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
             ),
           ),
           Expanded(
+            flex: 3,
             child: GestureDetector(
               onTap: () => Navigator.push(
                 context,
@@ -152,6 +159,7 @@ class SeverityTableWidget extends StatelessWidget {
                 margin: EdgeInsets.zero,
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 color: AppColors.cellBgColor,
+                alignment: Alignment.center,
                 child: Text(
                   medium.toString(),
                   style: TextStyle(
@@ -166,6 +174,7 @@ class SeverityTableWidget extends StatelessWidget {
             ),
           ),
           Expanded(
+            flex: 3,
             child: GestureDetector(
               onTap: () => Navigator.push(
                 context,
@@ -179,6 +188,7 @@ class SeverityTableWidget extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 color: AppColors.cellBgColor,
+                alignment: Alignment.center,
                 child: Text(
                   serious.toString(),
                   style: TextStyle(
@@ -193,6 +203,7 @@ class SeverityTableWidget extends StatelessWidget {
             ),
           ),
           Expanded(
+            flex: 3,
             child: GestureDetector(
               onTap: () => Navigator.push(
                 context,
@@ -205,7 +216,13 @@ class SeverityTableWidget extends StatelessWidget {
               ),
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 8),
-                color: AppColors.cellBgColor,
+                decoration: const BoxDecoration(
+                  color: AppColors.cellBgColor,
+                  borderRadius: BorderRadius.only(
+                    bottomRight: Radius.circular(10),
+                  ),
+                ),
+                alignment: Alignment.center,
                 child: Text(
                   fatality.toString(),
                   style: TextStyle(
