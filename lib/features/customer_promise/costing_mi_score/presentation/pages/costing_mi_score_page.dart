@@ -102,7 +102,7 @@ class CostingMiScorePage extends StatelessWidget {
               ),
             ),
           ),
-          const FooterWidget(),
+          const FooterWidget(text: '-'),
         ],
       ),
     );
