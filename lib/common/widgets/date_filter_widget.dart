@@ -19,8 +19,8 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
         return Dialog(
           insetAnimationCurve: Curves.easeIn,
           insetPadding: const EdgeInsets.symmetric(
-            vertical: 230,
-            horizontal: 40,
+            vertical: 200,
+            horizontal: 20,
           ),
           child: ClipRRect(
             borderRadius: BorderRadiusGeometry.circular(10),
@@ -79,7 +79,7 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                 dayFormat: 'EEE',
               ),
               toggleDaySelection: true,
-              confirmText: 'SELECT',
+              confirmText: 'SAVE',
               todayHighlightColor: Colors.black,
               yearCellStyle: const DateRangePickerYearCellStyle(
                 todayCellDecoration: BoxDecoration(shape: BoxShape.rectangle),
@@ -102,7 +102,7 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
           insetAnimationCurve: Curves.easeIn,
           insetPadding: const EdgeInsets.symmetric(
             vertical: 250,
-            horizontal: 40,
+            horizontal: 20,
           ),
           child: ClipRRect(
             borderRadius: BorderRadiusGeometry.circular(10),
@@ -129,7 +129,6 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              confirmText: 'SELECT',
               todayHighlightColor: Colors.black,
               yearCellStyle: DateRangePickerYearCellStyle(
                 todayTextStyle: const TextStyle(color: Colors.black),
@@ -158,8 +157,8 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
         return Dialog(
           insetAnimationCurve: Curves.easeIn,
           insetPadding: const EdgeInsets.symmetric(
-            vertical: 230,
-            horizontal: 40,
+            vertical: 200,
+            horizontal: 20,
           ),
           child: ClipRRect(
             borderRadius: BorderRadiusGeometry.circular(10),
@@ -200,6 +199,10 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                   fontSize: 14,
                   fontWeight: FontWeight.w500,
                 ),
+              ),
+              rangeTextStyle: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w500,
               ),
               monthViewSettings: const DateRangePickerMonthViewSettings(
                 showTrailingAndLeadingDates: true,

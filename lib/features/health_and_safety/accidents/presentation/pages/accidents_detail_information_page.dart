@@ -3,7 +3,7 @@ import 'package:kmk/common/utils/converter_util.dart';
 import 'package:kmk/common/widgets/app_bar_widget.dart';
 import 'package:kmk/common/widgets/footer_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/features/health_and_safety/accidents/presentation/widgets/custom_card_widget.dart';
+import 'package:kmk/common/widgets/custom_card_widget.dart';
 import 'package:kmk/features/health_and_safety/accidents/presentation/widgets/detail_widget.dart';
 
 class AccidentsDetailInformationPage extends StatelessWidget {
