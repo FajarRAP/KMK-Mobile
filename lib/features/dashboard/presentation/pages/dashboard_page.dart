@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:kmk/common/widgets/app_bar_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/customer_promise/cost_of_defect_rework_card_widget.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/customer_promise/costing_mi_score_card_widget.dart';
@@ -39,29 +40,35 @@ class _DashboardPageState extends State<DashboardPage>
   Widget build(BuildContext context) {
     return SafeArea(
       top: false,
-      child: DefaultTabController(
-        initialIndex: 1,
-        length: 3,
-        child: NestedScrollView(
-          headerSliverBuilder: (context, innerBoxIsScrolled) => [
-            SliverToBoxAdapter(
-              child: Column(
-                children: [
-                  const SizedBox(height: 15),
-                  buildSectionTabBar(tabController),
-                  const SizedBox(height: 15),
-                ],
+      child: Scaffold(
+        appBar: const PreferredSize(
+          preferredSize: Size.fromHeight(140),
+          child: AppBarWidget(title: 'Dashboard'),
+        ),
+        body: DefaultTabController(
+          initialIndex: 1,
+          length: 3,
+          child: NestedScrollView(
+            headerSliverBuilder: (context, innerBoxIsScrolled) => [
+              SliverToBoxAdapter(
+                child: Column(
+                  children: [
+                    const SizedBox(height: 15),
+                    buildSectionTabBar(tabController),
+                    const SizedBox(height: 15),
+                  ],
+                ),
               ),
-            ),
-          ],
-          body: TabBarView(
-            controller: tabController,
-            physics: const NeverScrollableScrollPhysics(),
-            children: [
-              buildManufacturingSection(),
-              buildCustomerPromiseSection(),
-              buildHealthAndSafetySection(),
             ],
+            body: TabBarView(
+              controller: tabController,
+              physics: const NeverScrollableScrollPhysics(),
+              children: [
+                buildManufacturingSection(),
+                buildCustomerPromiseSection(),
+                buildHealthAndSafetySection(),
+              ],
+            ),
           ),
         ),
       ),
