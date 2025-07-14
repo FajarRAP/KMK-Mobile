@@ -7,7 +7,7 @@ import 'package:kmk/features/dashboard/presentation/widgets/customer_promise/on_
 import 'package:kmk/features/dashboard/presentation/widgets/customer_promise/sustainability_card_widget.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/health_and_safety/accidents_card_widget.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/health_and_safety/audit_compliance_card_widget.dart';
-import 'package:kmk/features/dashboard/presentation/widgets/health_and_safety/critial_near_miss_card_widget.dart';
+import 'package:kmk/features/dashboard/presentation/widgets/health_and_safety/near_miss_card_widget.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/manufacturing/cost_vs_budget_card_widget.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/manufacturing/production_card_widget.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/manufacturing/setting_ratio_card_widget.dart';
@@ -168,7 +168,7 @@ class _DashboardPageState extends State<DashboardPage>
           spacing: 10,
           children: [
             AccidentsCardWidget(),
-            CritialNearMissCardWidget(),
+            NearMissCardWidget(),
             AuditComplianceCardWidget(),
           ],
         ),
