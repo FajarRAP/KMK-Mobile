@@ -21,10 +21,10 @@ class CustomCardWidget extends StatelessWidget {
         border: Border.all(color: AppColors.borderColor, width: 0.7),
         borderRadius: BorderRadius.circular(10),
         boxShadow: [
+          BoxShadow(blurRadius: 25, color: Colors.black.withValues(alpha: 0.2)),
           BoxShadow(
-            offset: const Offset(0, 4),
-            blurRadius: 50,
-            color: Colors.black.withValues(alpha: 0.07),
+            blurRadius: 10,
+            color: Colors.black.withValues(alpha: 0.05),
           ),
         ],
       ),
@@ -51,7 +51,7 @@ class CustomCardWidget extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.all(10),
-            child: Column(spacing: 10, children: children),
+            child: Column(spacing: 15, children: children),
           ),
         ],
       ),

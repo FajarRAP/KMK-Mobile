@@ -6,8 +6,8 @@ import 'package:kmk/features/dashboard/presentation/widgets/percentage_rate_widg
 import 'package:kmk/features/health_and_safety/critical_near_miss/features/critial_near_miss/presentation/pages/critical_near_miss_page.dart';
 
 /// Bucket without any data found
-class CritialNearMissCardWidget extends StatelessWidget {
-  const CritialNearMissCardWidget({super.key});
+class NearMissCardWidget extends StatelessWidget {
+  const NearMissCardWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +49,7 @@ class CritialNearMissCardWidget extends StatelessWidget {
               child: const Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Critical Near Miss',
+                  'Near Miss',
                   style: TextStyle(
                     fontSize: 14,
                     color: Colors.white,
