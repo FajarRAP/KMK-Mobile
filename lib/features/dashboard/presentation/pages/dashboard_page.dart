@@ -117,7 +117,7 @@ class _DashboardPageState extends State<DashboardPage>
   Widget buildManufacturingSection() {
     return SingleChildScrollView(
       child: Container(
-        margin: const EdgeInsets.only(bottom: 79),
+        margin: const EdgeInsets.only(bottom: 28),
         padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
         color: Colors.white,
         child: const Column(
@@ -141,7 +141,7 @@ class _DashboardPageState extends State<DashboardPage>
   Widget buildCustomerPromiseSection() {
     return SingleChildScrollView(
       child: Container(
-        margin: const EdgeInsets.only(bottom: 79),
+        margin: const EdgeInsets.only(bottom: 28),
         padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
         color: Colors.white,
         child: const Column(
@@ -161,7 +161,7 @@ class _DashboardPageState extends State<DashboardPage>
   Widget buildHealthAndSafetySection() {
     return SingleChildScrollView(
       child: Container(
-        margin: const EdgeInsets.only(bottom: 79),
+        margin: const EdgeInsets.only(bottom: 28),
         padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
         color: Colors.white,
         child: const Column(

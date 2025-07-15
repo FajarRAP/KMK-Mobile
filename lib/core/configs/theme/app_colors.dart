@@ -40,4 +40,6 @@ class AppColors {
   static const greyBorderColor = Color(0xffDDE1E4);
   static const datePickerBackgroundColor = Color(0xffF8F8F8);
   static const cellBgColor = Color(0xffF7F7F7);
+  static const completeStatusColor = Color(0xffE5FFF3);
+  static const inProgressStatusColor = Color(0xffFFEED7);
 }
