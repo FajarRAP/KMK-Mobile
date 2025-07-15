@@ -12,7 +12,7 @@ class CriticalNearMissPage extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(140),
         child: AppBarWidget(
-          title: 'Critical Near Miss',
+          title: 'Near Miss',
           hasSwitch: false,
           hasBackButton: true,
           onBackButtonPressed: () => Navigator.pop(context),
@@ -91,7 +91,7 @@ class CriticalNearMissPage extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
-                              'Critical Near Miss',
+                              'Near Miss',
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
@@ -398,7 +398,7 @@ class CriticalNearMissPage extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Text(
-                              'Critical Near Miss',
+                              'Near Miss',
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
