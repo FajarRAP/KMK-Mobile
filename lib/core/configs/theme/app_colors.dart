@@ -42,4 +42,6 @@ class AppColors {
   static const cellBgColor = Color(0xffF7F7F7);
   static const completeStatusColor = Color(0xffE5FFF3);
   static const inProgressStatusColor = Color(0xffFFEED7);
+  static const neutralKMKColor = Color(0xff5E5E74);
+  static const primaryFutureBlueColor = Color(0xff4AACD2);
 }

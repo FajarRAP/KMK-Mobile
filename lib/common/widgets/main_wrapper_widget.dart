@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:kmk/common/bloc/bottom_nav_cubit.dart';
-import 'package:kmk/common/widgets/app_bar_widget.dart';
 import 'package:kmk/core/configs/assets/app_vectors.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 import 'package:kmk/features/dashboard/presentation/pages/dashboard_page.dart';
+import 'package:kmk/features/profile/presentation/pages/profile_page.dart';
 
 class MainWrapperWidget extends StatefulWidget {
   const MainWrapperWidget({super.key});
@@ -16,7 +16,11 @@ class MainWrapperWidget extends StatefulWidget {
 
 class _MainWrapperWidgetState extends State<MainWrapperWidget> {
   final pageController = PageController();
-  final mainPages = [const DashboardPage()];
+  final mainPages = [
+    const DashboardPage(),
+    const SizedBox(),
+    const ProfilePage(),
+  ];
 
   @override
   void dispose() {
@@ -58,14 +62,7 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const PreferredSize(
-        preferredSize: Size.fromHeight(140),
-        child: AppBarWidget(title: 'Dashboard'),
-      ),
-      bottomNavigationBar: buildNavBar(),
-      body: buildBody(),
-    );
+    return Scaffold(bottomNavigationBar: buildNavBar(), body: buildBody());
   }
 
   Container buildNavBar() {
@@ -81,8 +78,12 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
             height: 87,
             backgroundColor: Colors.white,
             selectedIndex: selectedIndex,
-            onDestinationSelected: (index) => onNavbarItemTapped(index),
+            onDestinationSelected: (index) {
+              onNavbarItemTapped(index);
+              pageController.jumpToPage(index);
+            },
             destinations: [
+              // Label 'Dashboard'
               Stack(
                 children: [
                   NavigationDestination(
@@ -120,6 +121,7 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
                       : const SizedBox(),
                 ],
               ),
+              // Label 'Notification'
               Stack(
                 children: [
                   NavigationDestination(
@@ -179,6 +181,7 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
                       : const SizedBox(),
                 ],
               ),
+              // Label Profile
               Stack(
                 children: [
                   NavigationDestination(
@@ -244,6 +247,7 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
   PageView buildBody() {
     return PageView(
       onPageChanged: (index) => onPageChanged(index),
+      physics: const NeverScrollableScrollPhysics(),
       controller: pageController,
       children: mainPages,
     );
