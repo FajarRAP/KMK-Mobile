@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/features/customer_promise/first_time_through/presentation/pages/first_time_through_page.dart';
+import 'package:kmk/features/customer_promise/ftt/presentation/pages/ftt_page.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/percentage_rate_widget.dart';
 
 /// Any bucket where the majority of KPIs within the Yellow range, and no Red KPI exists.
@@ -12,7 +12,7 @@ class FirstTimeThroughCardWidget extends StatelessWidget {
     return GestureDetector(
       onTap: () => Navigator.push(
         context,
-        MaterialPageRoute(builder: (context) => const FirstTimeThroughPage()),
+        MaterialPageRoute(builder: (context) => const FttPage()),
       ),
       child: Container(
         decoration: BoxDecoration(
