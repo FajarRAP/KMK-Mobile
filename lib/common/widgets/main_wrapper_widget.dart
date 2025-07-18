@@ -5,6 +5,7 @@ import 'package:kmk/common/bloc/bottom_nav_cubit.dart';
 import 'package:kmk/core/configs/assets/app_vectors.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 import 'package:kmk/features/dashboard/presentation/pages/dashboard_page.dart';
+import 'package:kmk/features/notification/presentation/pages/notification_page.dart';
 import 'package:kmk/features/profile/presentation/pages/profile_page.dart';
 
 class MainWrapperWidget extends StatefulWidget {
@@ -18,7 +19,7 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
   final pageController = PageController();
   final mainPages = [
     const DashboardPage(),
-    const SizedBox(),
+    const NotificationPage(),
     const ProfilePage(),
   ];
 
