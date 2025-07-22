@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kmk/common/bloc/theme_mode_switch_cubit.dart';
 import 'package:kmk/common/widgets/date_filter_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 
 class AppBarWidget extends StatefulWidget {
   final String title;
+  final double? fontSize;
   final bool hasSwitch;
   final bool hasBackButton;
   final VoidCallback? onBackButtonPressed;
@@ -13,6 +15,7 @@ class AppBarWidget extends StatefulWidget {
   const AppBarWidget({
     super.key,
     required this.title,
+    this.fontSize,
     this.hasSwitch = true,
     this.hasBackButton = false,
     this.onBackButtonPressed,
@@ -30,7 +33,10 @@ class _AppBarWidgetState extends State<AppBarWidget> {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      title: Text(widget.title),
+      title: Text(
+        widget.title,
+        style: TextStyle(fontSize: widget.fontSize ?? 20.sp),
+      ),
       backgroundColor: Colors.black,
       flexibleSpace: Container(
         decoration: const BoxDecoration(

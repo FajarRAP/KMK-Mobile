@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kmk/common/widgets/app_bar_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/customer_promise/cost_of_defect_rework_card_widget.dart';
@@ -41,9 +42,9 @@ class _DashboardPageState extends State<DashboardPage>
     return SafeArea(
       top: false,
       child: Scaffold(
-        appBar: const PreferredSize(
-          preferredSize: Size.fromHeight(140),
-          child: AppBarWidget(title: 'Dashboard'),
+        appBar: PreferredSize(
+          preferredSize: const Size.fromHeight(140),
+          child: AppBarWidget(title: 'Dashboard', fontSize: 22.sp),
         ),
         body: DefaultTabController(
           initialIndex: 1,
