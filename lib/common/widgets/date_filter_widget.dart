@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:kmk/core/configs/assets/app_vectors.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
@@ -18,75 +19,75 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
       builder: (context) {
         return Dialog(
           insetAnimationCurve: Curves.easeIn,
-          insetPadding: const EdgeInsets.symmetric(
-            vertical: 200,
-            horizontal: 20,
-          ),
+          insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
           child: ClipRRect(
-            borderRadius: BorderRadiusGeometry.circular(10),
-            child: SfDateRangePicker(
-              backgroundColor: Colors.white,
-              selectionMode: DateRangePickerSelectionMode.single,
-              selectionColor: AppColors.primaryPurple,
-              selectionRadius: 20,
-              selectionTextStyle: const TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-              ),
-              onSelectionChanged: (dateRangePickerSelectionChangedArgs) {},
-              showActionButtons: true,
-              showNavigationArrow: true,
-              headerStyle: const DateRangePickerHeaderStyle(
-                backgroundColor: AppColors.primaryPurple,
-                textStyle: TextStyle(
+            borderRadius: BorderRadiusGeometry.circular(10.r),
+            child: SizedBox(
+              height: 400.h,
+              child: SfDateRangePicker(
+                backgroundColor: Colors.white,
+                selectionMode: DateRangePickerSelectionMode.single,
+                selectionColor: AppColors.primaryPurple,
+                selectionRadius: 20.r,
+                selectionTextStyle: TextStyle(
                   color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
+                  fontSize: 14.sp,
                 ),
-                textAlign: TextAlign.center,
-              ),
-              monthCellStyle: const DateRangePickerMonthCellStyle(
-                todayCellDecoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: AppColors.greyShadow3Color,
-                ),
-                textStyle: TextStyle(fontSize: 14, color: Colors.black),
-                todayTextStyle: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              monthViewSettings: const DateRangePickerMonthViewSettings(
-                showWeekNumber: true,
-                showTrailingAndLeadingDates: true,
-                weekNumberStyle: DateRangePickerWeekNumberStyle(
-                  backgroundColor: AppColors.greyBorderColor,
-                  textStyle: TextStyle(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 14,
-                  ),
-                ),
-                viewHeaderStyle: DateRangePickerViewHeaderStyle(
+                onSelectionChanged: (dateRangePickerSelectionChangedArgs) {},
+                showActionButtons: true,
+                showNavigationArrow: true,
+                headerStyle: DateRangePickerHeaderStyle(
                   backgroundColor: AppColors.primaryPurple,
                   textStyle: TextStyle(
                     color: Colors.white,
-                    fontSize: 12,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                monthCellStyle: DateRangePickerMonthCellStyle(
+                  todayCellDecoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.greyShadow3Color,
+                  ),
+                  textStyle: TextStyle(fontSize: 14.sp, color: Colors.black),
+                  todayTextStyle: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14.sp,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                firstDayOfWeek: 1,
-                dayFormat: 'EEE',
+                monthViewSettings: DateRangePickerMonthViewSettings(
+                  showWeekNumber: true,
+                  showTrailingAndLeadingDates: true,
+                  weekNumberStyle: DateRangePickerWeekNumberStyle(
+                    backgroundColor: AppColors.greyBorderColor,
+                    textStyle: TextStyle(
+                      fontWeight: FontWeight.w500,
+                      fontSize: 14.sp,
+                    ),
+                  ),
+                  viewHeaderStyle: DateRangePickerViewHeaderStyle(
+                    backgroundColor: AppColors.primaryPurple,
+                    textStyle: TextStyle(
+                      color: Colors.white,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  firstDayOfWeek: 1,
+                  dayFormat: 'EEE',
+                ),
+                toggleDaySelection: true,
+                confirmText: 'SAVE',
+                todayHighlightColor: Colors.black,
+                yearCellStyle: const DateRangePickerYearCellStyle(
+                  todayCellDecoration: BoxDecoration(shape: BoxShape.rectangle),
+                  textStyle: TextStyle(color: Colors.black),
+                ),
+                onSubmit: (p0) {},
+                onCancel: () => Navigator.pop(context),
               ),
-              toggleDaySelection: true,
-              confirmText: 'SAVE',
-              todayHighlightColor: Colors.black,
-              yearCellStyle: const DateRangePickerYearCellStyle(
-                todayCellDecoration: BoxDecoration(shape: BoxShape.rectangle),
-                textStyle: TextStyle(color: Colors.black),
-              ),
-              onSubmit: (p0) {},
-              onCancel: () => Navigator.pop(context),
             ),
           ),
         );
@@ -100,49 +101,51 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
       builder: (context) {
         return Dialog(
           insetAnimationCurve: Curves.easeIn,
-          insetPadding: const EdgeInsets.symmetric(
-            vertical: 250,
-            horizontal: 20,
-          ),
+          insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
           child: ClipRRect(
-            borderRadius: BorderRadiusGeometry.circular(10),
-            child: SfDateRangePicker(
-              view: DateRangePickerView.year,
-              allowViewNavigation: false,
-              backgroundColor: Colors.white,
-              selectionMode: DateRangePickerSelectionMode.single,
-              selectionColor: AppColors.greyShadow3Color.withValues(alpha: 0.4),
-              selectionRadius: 100,
-              selectionShape: DateRangePickerSelectionShape.rectangle,
-              selectionTextStyle: const TextStyle(
-                color: Colors.black,
-                fontSize: 14,
-              ),
-              onSelectionChanged: (dateRangePickerSelectionChangedArgs) {},
-              showNavigationArrow: true,
-              headerStyle: const DateRangePickerHeaderStyle(
-                textAlign: TextAlign.center,
-                backgroundColor: AppColors.primaryPurple,
-                textStyle: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
+            borderRadius: BorderRadiusGeometry.circular(10.r),
+            child: SizedBox(
+              height: 300.h,
+              child: SfDateRangePicker(
+                view: DateRangePickerView.year,
+                allowViewNavigation: false,
+                backgroundColor: Colors.white,
+                selectionMode: DateRangePickerSelectionMode.single,
+                selectionColor: AppColors.greyShadow3Color.withValues(
+                  alpha: 0.4,
                 ),
-              ),
-              todayHighlightColor: Colors.black,
-              yearCellStyle: DateRangePickerYearCellStyle(
-                todayTextStyle: const TextStyle(color: Colors.black),
-                todayCellDecoration: BoxDecoration(
-                  border: Border.all(
-                    width: 1,
-                    color: AppColors.greyShadow3Color,
+                selectionRadius: 100.r,
+                selectionShape: DateRangePickerSelectionShape.rectangle,
+                selectionTextStyle: TextStyle(
+                  color: Colors.black,
+                  fontSize: 14.sp,
+                ),
+                onSelectionChanged: (dateRangePickerSelectionChangedArgs) {},
+                showNavigationArrow: true,
+                headerStyle: DateRangePickerHeaderStyle(
+                  textAlign: TextAlign.center,
+                  backgroundColor: AppColors.primaryPurple,
+                  textStyle: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
                   ),
-                  borderRadius: BorderRadius.circular(4),
                 ),
-                textStyle: const TextStyle(color: Colors.black, fontSize: 14),
+                todayHighlightColor: Colors.black,
+                yearCellStyle: DateRangePickerYearCellStyle(
+                  todayTextStyle: const TextStyle(color: Colors.black),
+                  todayCellDecoration: BoxDecoration(
+                    border: Border.all(
+                      width: 1.w,
+                      color: AppColors.greyShadow3Color,
+                    ),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  textStyle: TextStyle(color: Colors.black, fontSize: 14.sp),
+                ),
+                onSubmit: (p0) {},
+                onCancel: () => Navigator.pop(context),
               ),
-              onSubmit: (p0) {},
-              onCancel: () => Navigator.pop(context),
             ),
           ),
         );
@@ -156,82 +159,82 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
       builder: (context) {
         return Dialog(
           insetAnimationCurve: Curves.easeIn,
-          insetPadding: const EdgeInsets.symmetric(
-            vertical: 200,
-            horizontal: 20,
-          ),
+          insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
           child: ClipRRect(
-            borderRadius: BorderRadiusGeometry.circular(10),
-            child: SfDateRangePicker(
-              backgroundColor: Colors.white,
-              selectionMode: DateRangePickerSelectionMode.range,
-              selectionColor: AppColors.primaryPurple,
-              selectionTextStyle: const TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-              ),
-              startRangeSelectionColor: AppColors.primaryPurple,
-              endRangeSelectionColor: AppColors.primaryPurple,
-              rangeSelectionColor: AppColors.greyShadow3Color.withValues(
-                alpha: 0.4,
-              ),
-              showActionButtons: true,
-              selectionShape: DateRangePickerSelectionShape.rectangle,
-              onSelectionChanged: (dateRangePickerSelectionChangedArgs) {},
-              showNavigationArrow: true,
-              headerStyle: const DateRangePickerHeaderStyle(
-                backgroundColor: AppColors.primaryPurple,
-                textStyle: TextStyle(
+            borderRadius: BorderRadiusGeometry.circular(10.r),
+            child: SizedBox(
+              height: 400.h,
+              child: SfDateRangePicker(
+                backgroundColor: Colors.white,
+                selectionMode: DateRangePickerSelectionMode.range,
+                selectionColor: AppColors.primaryPurple,
+                selectionTextStyle: TextStyle(
                   color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
+                  fontSize: 14.sp,
                 ),
-                textAlign: TextAlign.center,
-              ),
-              monthCellStyle: const DateRangePickerMonthCellStyle(
-                todayCellDecoration: BoxDecoration(
-                  color: AppColors.greyShadow3Color,
-                  shape: BoxShape.circle,
+                startRangeSelectionColor: AppColors.primaryPurple,
+                endRangeSelectionColor: AppColors.primaryPurple,
+                rangeSelectionColor: AppColors.greyShadow3Color.withValues(
+                  alpha: 0.4,
                 ),
-                textStyle: TextStyle(fontSize: 14, color: Colors.black),
-                todayTextStyle: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              rangeTextStyle: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w500,
-              ),
-              monthViewSettings: const DateRangePickerMonthViewSettings(
-                showTrailingAndLeadingDates: true,
-                weekNumberStyle: DateRangePickerWeekNumberStyle(
-                  backgroundColor: AppColors.greyBorderColor,
-                  textStyle: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 14,
-                  ),
-                ),
-                viewHeaderStyle: DateRangePickerViewHeaderStyle(
+                showActionButtons: true,
+                selectionShape: DateRangePickerSelectionShape.rectangle,
+                onSelectionChanged: (dateRangePickerSelectionChangedArgs) {},
+                showNavigationArrow: true,
+                headerStyle: DateRangePickerHeaderStyle(
                   backgroundColor: AppColors.primaryPurple,
                   textStyle: TextStyle(
                     color: Colors.white,
-                    fontSize: 12,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                monthCellStyle: DateRangePickerMonthCellStyle(
+                  todayCellDecoration: const BoxDecoration(
+                    color: AppColors.greyShadow3Color,
+                    shape: BoxShape.circle,
+                  ),
+                  textStyle: TextStyle(fontSize: 14.sp, color: Colors.black),
+                  todayTextStyle: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14.sp,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                firstDayOfWeek: 1,
-                dayFormat: 'EEE',
+                rangeTextStyle: TextStyle(
+                  fontSize: 14.sp,
+                  fontWeight: FontWeight.w500,
+                ),
+                monthViewSettings: DateRangePickerMonthViewSettings(
+                  showTrailingAndLeadingDates: true,
+                  weekNumberStyle: DateRangePickerWeekNumberStyle(
+                    backgroundColor: AppColors.greyBorderColor,
+                    textStyle: TextStyle(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 14.sp,
+                    ),
+                  ),
+                  viewHeaderStyle: DateRangePickerViewHeaderStyle(
+                    backgroundColor: AppColors.primaryPurple,
+                    textStyle: TextStyle(
+                      color: Colors.white,
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  firstDayOfWeek: 1,
+                  dayFormat: 'EEE',
+                ),
+                confirmText: 'SAVE',
+                todayHighlightColor: Colors.black,
+                yearCellStyle: const DateRangePickerYearCellStyle(
+                  todayCellDecoration: BoxDecoration(shape: BoxShape.rectangle),
+                  textStyle: TextStyle(color: Colors.black),
+                ),
+                onSubmit: (p0) {},
+                onCancel: () => Navigator.pop(context),
               ),
-              confirmText: 'SAVE',
-              todayHighlightColor: Colors.black,
-              yearCellStyle: const DateRangePickerYearCellStyle(
-                todayCellDecoration: BoxDecoration(shape: BoxShape.rectangle),
-                textStyle: TextStyle(color: Colors.black),
-              ),
-              onSubmit: (p0) {},
-              onCancel: () => Navigator.pop(context),
             ),
           ),
         );

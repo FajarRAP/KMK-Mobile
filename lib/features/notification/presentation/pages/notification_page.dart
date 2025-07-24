@@ -10,9 +10,9 @@ class NotificationPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const PreferredSize(
-        preferredSize: Size.fromHeight(140),
-        child: AppBarWidget(title: 'Notification'),
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(140),
+        child: AppBarWidget(title: 'Notification', fontSize: 22.sp),
       ),
       body: ListView(
         padding: EdgeInsets.only(top: 10.h, bottom: 20.h),

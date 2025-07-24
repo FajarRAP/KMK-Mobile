@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kmk/common/widgets/app_bar_widget.dart';
 import 'package:kmk/common/widgets/building_id_card_widget.dart';
 import 'package:kmk/common/widgets/footer_widget.dart';
@@ -17,6 +18,7 @@ class ProductionPage extends StatelessWidget {
         preferredSize: const Size.fromHeight(140),
         child: AppBarWidget(
           title: 'Production',
+          fontSize: 20.sp,
           hasSwitch: false,
           hasBackButton: true,
           onBackButtonPressed: () => Navigator.pop(context),
