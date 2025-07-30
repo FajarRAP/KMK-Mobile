@@ -1,10 +1,9 @@
 part of 'splash_bloc.dart';
 
-sealed class SplashState extends Equatable {
-  const SplashState();
-  
-  @override
-  List<Object> get props => [];
-}
+sealed class SplashState {}
 
 final class SplashInitial extends SplashState {}
+
+final class SplashAccessCredentialsRefreshed extends SplashState {}
+
+final class SplashTokenExpired extends SplashState {}

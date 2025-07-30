@@ -10,6 +10,8 @@ class CustomFormFieldWidget extends StatelessWidget {
   final bool obscureText;
   final Widget? suffixIcon;
   final void Function(String)? onChanged;
+  final String? Function(String?)? validator;
+  final TextInputType? keyboardType;
 
   const CustomFormFieldWidget({
     super.key,
@@ -21,6 +23,8 @@ class CustomFormFieldWidget extends StatelessWidget {
     this.obscureText = false,
     this.suffixIcon,
     this.onChanged,
+    this.validator,
+    this.keyboardType,
   });
 
   @override
@@ -51,6 +55,14 @@ class CustomFormFieldWidget extends StatelessWidget {
                 ),
                 borderRadius: BorderRadius.circular(4),
               ),
+              errorBorder: OutlineInputBorder(
+                borderSide: const BorderSide(color: AppColors.redKMK, width: 2),
+                borderRadius: BorderRadius.circular(4),
+              ),
+              focusedErrorBorder: OutlineInputBorder(
+                borderSide: const BorderSide(color: AppColors.redKMK, width: 2),
+                borderRadius: BorderRadius.circular(4),
+              ),
               contentPadding: const EdgeInsets.only(left: 16),
               suffixIcon: suffixIcon,
               hintText: hintText,
@@ -63,6 +75,8 @@ class CustomFormFieldWidget extends StatelessWidget {
             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
             cursorColor: AppColors.primaryPurple,
             onChanged: onChanged,
+            validator: validator,
+            keyboardType: keyboardType,
           ),
         ],
       ),

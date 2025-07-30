@@ -1,0 +1,93 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:kmk/features/auth/presentation/bloc/login_bloc.dart';
+import 'package:kmk/features/profile/presentation/bloc/profile_bloc.dart';
+import 'package:kmk/features/splash/presentation/bloc/splash_bloc.dart';
+import 'package:kmk/injections.dart';
+
+import '../../../common/widgets/main_wrapper_widget.dart';
+import '../../../features/auth/presentation/pages/login_page.dart';
+import '../../../features/dashboard/presentation/pages/dashboard_page.dart';
+import '../../../features/notification/presentation/pages/notification_page.dart';
+import '../../../features/profile/presentation/pages/profile_page.dart';
+import '../../../features/splash/presentation/pages/splash_page.dart';
+
+class AppRouter {
+  static final router = GoRouter(
+    initialLocation: '/splash',
+    debugLogDiagnostics: true,
+    routes: [
+      GoRoute(
+        path: '/splash',
+        name: 'splash',
+        builder: (context, state) => BlocProvider(
+          create: (context) => injection<SplashBloc>(),
+          child: const SplashPage(),
+        ),
+      ),
+      GoRoute(
+        path: '/login',
+        name: 'login',
+        builder: (context, state) => BlocProvider(
+          create: (context) => injection<LoginBloc>(),
+          child: const LoginPage(),
+        ),
+      ),
+      ShellRoute(
+        builder: (context, state, child) {
+          return MultiBlocProvider(
+            providers: [
+              BlocProvider(create: (context) => injection<ProfileBloc>()),
+            ],
+            child: MainWrapperWidget(child: child),
+          );
+        },
+        routes: [
+          GoRoute(
+            path: '/dashboard',
+            name: 'dashboard',
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: DashboardPage()),
+          ),
+          GoRoute(
+            path: '/notification',
+            name: 'notification',
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: NotificationPage()),
+          ),
+          GoRoute(
+            path: '/profile',
+            name: 'profile',
+            pageBuilder: (context, state) =>
+                const NoTransitionPage(child: ProfilePage()),
+          ),
+        ],
+      ),
+      // GoRoute(
+      //   path: '/main',
+      //   name: 'main',
+      //   builder: (context, state) => BlocProvider(
+      //     create: (context) => BottomNavCubit(),
+      //     child: const MainWrapperWidget(),
+      //   ),
+      //   routes: [
+      //     GoRoute(
+      //       path: '/dashboard',
+      //       name: 'dashboard',
+      //       builder: (context, state) => const DashboardPage(),
+      //     ),
+      //     GoRoute(
+      //       path: '/notification',
+      //       name: 'notification',
+      //       builder: (context, state) => const NotificationPage(),
+      //     ),
+      //     GoRoute(
+      //       path: '/profile',
+      //       name: 'profile',
+      //       builder: (context, state) => const ProfilePage(),
+      //     ),
+      //   ],
+      // ),
+    ],
+  );
+}

@@ -25,7 +25,7 @@ class AuditComplianceDetailInformationPage extends StatelessWidget {
           Expanded(
             child: ListView(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 20),
-              children: [
+              children: const [
                 CustomCardWidget(
                   title: 'K6 - Major Findings',
                   color: AppColors.redKMK,
@@ -38,7 +38,7 @@ class AuditComplianceDetailInformationPage extends StatelessWidget {
               ],
             ),
           ),
-          FooterWidget(text: '-'),
+          const FooterWidget(text: '-'),
         ],
       ),
     );

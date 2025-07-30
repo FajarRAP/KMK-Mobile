@@ -1,0 +1,93 @@
+import 'package:get_it/get_it.dart';
+import 'package:hive_ce/hive.dart';
+import 'package:kmk/features/auth/data/datasources/auth_local_data_source.dart';
+import 'package:kmk/features/auth/domain/usecases/get_access_credentials_usecase.dart';
+
+import 'features/auth/data/datasources/auth_remote_data_source.dart';
+import 'features/auth/data/repository/auth_repository_impl.dart';
+import 'features/auth/domain/repository/auth_repository.dart';
+import 'features/auth/domain/usecases/login_usecase.dart';
+import 'features/auth/domain/usecases/logout_usecase.dart';
+import 'features/auth/presentation/bloc/login_bloc.dart';
+import 'features/profile/data/datasources/profile_local_datasource.dart';
+import 'features/profile/data/repositories/profile_repository_impl.dart';
+import 'features/profile/domain/repositories/profile_repository.dart';
+import 'features/profile/domain/usecases/get_user_data_usecase.dart';
+import 'features/profile/presentation/bloc/profile_bloc.dart';
+import 'features/splash/presentation/bloc/splash_bloc.dart';
+
+final injection = GetIt.instance;
+
+Future<void> initDependencies() async {
+  /// General
+  // Hive
+  injection.registerSingleton<HiveInterface>(Hive);
+
+  /// Feature - Splash
+  injectSplash();
+
+  /// Feature - Authentication
+  injectAuthentication();
+
+  /// Feature - Profile
+  injectProfile();
+}
+
+void injectSplash() {
+  // Bloc
+  injection.registerFactory(
+    () => SplashBloc(getAccessCredentialsUseCase: injection()),
+  );
+}
+
+void injectAuthentication() {
+  // Datasource
+  injection.registerSingleton<AuthLocalDataSource>(
+    AuthLocalDataSourceImpl(hive: injection()),
+  );
+  injection.registerSingleton<AuthRemoteDataSource>(
+    AuthRemoteDataSourceImpl(authLocalDataSource: injection()),
+  );
+  // Repository
+  injection.registerSingleton<AuthRepository>(
+    AuthRepositoryImpl(
+      authRemoteDatasource: injection(),
+      authLocalDataSource: injection(),
+      hive: injection(),
+    ),
+  );
+  // Usecase
+  injection.registerSingleton<LoginUseCase>(
+    LoginUseCase(authRepository: injection()),
+  );
+  injection.registerSingleton<GetAccessCredentialsUseCase>(
+    GetAccessCredentialsUseCase(authRepository: injection()),
+  );
+  injection.registerSingleton<LogoutUseCase>(
+    LogoutUseCase(authRepository: injection()),
+  );
+  // Bloc
+  injection.registerFactory(() => LoginBloc(loginUseCase: injection()));
+}
+
+void injectProfile() {
+  // Datasource
+  injection.registerSingleton<ProfileLocalDatasource>(
+    ProfileLocalDatasourceImpl(hive: injection()),
+  );
+  // Repository
+  injection.registerSingleton<ProfileRepository>(
+    ProfileRepositoryImpl(profileLocalDatasource: injection()),
+  );
+  // Usecase
+  injection.registerSingleton<GetUserDataUseCase>(
+    GetUserDataUseCase(profileRepository: injection()),
+  );
+  // Bloc
+  injection.registerFactory(
+    () => ProfileBloc(
+      getUserDataUseCase: injection(),
+      logoutUsecase: injection(),
+    ),
+  );
+}

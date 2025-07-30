@@ -1,8 +1,7 @@
 part of 'profile_bloc.dart';
 
-abstract class ProfileEvent extends Equatable {
-  const ProfileEvent();
+sealed class ProfileEvent {}
 
-  @override
-  List<Object> get props => [];
-}
+final class ProfileLogoutUser extends ProfileEvent {}
+
+final class ProfileGetUserData extends ProfileEvent {}

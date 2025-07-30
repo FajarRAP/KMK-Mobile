@@ -43,8 +43,10 @@ class AppColors {
   static const completeStatusColor = Color(0xffE5FFF3);
   static const inProgressStatusColor = Color(0xffFFEED7);
   static const neutralKMKColor = Color(0xff5E5E74);
+  static const neutral100KMKColor = Color(0xffE8E8ED);
   static const primaryFutureBlueColor = Color(0xff4AACD2);
   static const dateColor = Color(0xff5D5D65);
   static const outlinedNotifColor = Color(0xffBBC0C0);
   static const notifBgColor = Color(0xffF5F7FF);
+  static const notifErrorColor = Color(0xffD2322D);
 }
