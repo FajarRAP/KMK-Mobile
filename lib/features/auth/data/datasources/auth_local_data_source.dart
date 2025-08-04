@@ -6,9 +6,12 @@ import 'package:kmk/features/auth/data/models/employee_data_model.dart';
 abstract class AuthLocalDataSource {
   Future<void> saveAccessToken(String accessToken);
   Future<void> saveEmployeeData(EmployeeDataModel employeeData);
-  Future<void> saveAcccessList(AccessCredentialsModel accessList);
+  Future<void> saveAcccessList(AccessCredentialsModel accessCredentials);
+  Future<void> saveRememberMe(bool rememberMe);
+  bool? getRememberMe();
   String? getAccessToken();
-  Future<void> logout();
+  AccessCredentialsModel? getAccessCridentials();
+  Future<void> clearAllBoxes();
 }
 
 class AuthLocalDataSourceImpl extends AuthLocalDataSource {
@@ -31,7 +34,7 @@ class AuthLocalDataSourceImpl extends AuthLocalDataSource {
   @override
   Future<void> saveAcccessList(AccessCredentialsModel accessList) async {
     final employeeBox = hive.box(HiveBox.employeeBox);
-    await employeeBox.put(HiveBox.getAccessListKey, accessList);
+    await employeeBox.put(HiveBox.getAccessCredentialsKey, accessList);
   }
 
   @override
@@ -41,7 +44,7 @@ class AuthLocalDataSourceImpl extends AuthLocalDataSource {
   }
 
   @override
-  Future<void> logout() async {
+  Future<void> clearAllBoxes() async {
     // Clear access token box
     final accessTokenBox = hive.box(HiveBox.accessTokenBox);
     await accessTokenBox.clear();
@@ -49,5 +52,23 @@ class AuthLocalDataSourceImpl extends AuthLocalDataSource {
     // Clear employee box
     final employeeBox = hive.box(HiveBox.employeeBox);
     await employeeBox.clear();
+  }
+
+  @override
+  AccessCredentialsModel? getAccessCridentials() {
+    final employeeBox = hive.box(HiveBox.employeeBox);
+    return employeeBox.get(HiveBox.getAccessCredentialsKey);
+  }
+
+  @override
+  Future<void> saveRememberMe(bool rememberMe) {
+    final employeeBox = hive.box(HiveBox.employeeBox);
+    return employeeBox.put(HiveBox.getRememberMeKey, rememberMe);
+  }
+
+  @override
+  bool? getRememberMe() {
+    final employeeBox = hive.box(HiveBox.employeeBox);
+    return employeeBox.get(HiveBox.getRememberMeKey);
   }
 }

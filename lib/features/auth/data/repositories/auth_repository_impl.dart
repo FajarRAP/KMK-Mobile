@@ -3,8 +3,8 @@ import 'dart:developer';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dartz/dartz.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:kmk/features/auth/domain/entities/access_credentials_entity.dart';
 
-import '../../../../core/configs/constants/hive_box.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/params/params.dart';
 import '../../domain/repository/auth_repository.dart';
@@ -32,9 +32,9 @@ class AuthRepositoryImpl extends AuthRepository {
 
       if (connectivityResult.contains(ConnectivityResult.none)) {
         // No available network
+        return const Left(Failure(message: 'No internet connection'));
       } else {
         // Available network
-        // Get data from remote datasource
         final loginResponse = await authRemoteDatasource.login(params);
         log('loginResponse: ${loginResponse.toJson()}');
 
@@ -49,21 +49,18 @@ class AuthRepositoryImpl extends AuthRepository {
 
           if (data is DataModel) {
             if (params.rememberMe) {
-              // Save access token to local storage
-              await authLocalDataSource.saveAccessToken(data.accessToken);
-
-              // Save employee data to local storage
-              await authLocalDataSource.saveEmployeeData(data.employeeData);
-
-              // Save access list to local storage
-              await authLocalDataSource.saveAcccessList(data.accessList);
-            } else {
-              // Save employee data to local storage
-              await authLocalDataSource.saveEmployeeData(data.employeeData);
-
-              // Save access list to local storage
-              await authLocalDataSource.saveAcccessList(data.accessList);
+              // Save remember me to local storage
+              await authLocalDataSource.saveRememberMe(params.rememberMe);
             }
+
+            // Save access token to local storage
+            await authLocalDataSource.saveAccessToken(data.accessToken);
+
+            // Save employee data to local storage
+            await authLocalDataSource.saveEmployeeData(data.employeeData);
+
+            // Save access list to local storage
+            await authLocalDataSource.saveAcccessList(data.accessList);
           } else if (loginResponse.data is String) {
             //
           } else {
@@ -80,7 +77,7 @@ class AuthRepositoryImpl extends AuthRepository {
   @override
   Future<Either<Failure, String>> logout() async {
     try {
-      await authLocalDataSource.logout();
+      await authLocalDataSource.clearAllBoxes();
       return const Right('Logout berhasil');
     } catch (e) {
       return Left(Failure(message: 'getAuthenticationStatus error: $e'));
@@ -88,25 +85,27 @@ class AuthRepositoryImpl extends AuthRepository {
   }
 
   @override
-  Future<Either<Failure, String>> getAccessCredentials() async {
+  Future<Either<Failure, String>> getAccessCredentials(
+    String? accessToken,
+  ) async {
     // Check internet
     final List<ConnectivityResult> connectivityResult = await Connectivity()
         .checkConnectivity();
 
     if (connectivityResult.contains(ConnectivityResult.none)) {
       // No available network
-      return const Left(Failure(message: 'Koneksi terputus'));
+      return const Left(Failure(message: 'No internet connection'));
     } else {
       // Available network
-      // Get data from remote datasource
-      final result = await authRemoteDatasource.getAccessCredentials();
+      final result = await authRemoteDatasource.getAccessCredentials(
+        accessToken,
+      );
 
       return result.fold(
         (failure) async {
-          // Clear employee box
-          final employeeBox = hive.box(HiveBox.employeeBox);
-          await employeeBox.clear();
-          log('employee box cleared');
+          // Clear all boxes
+          authLocalDataSource.clearAllBoxes();
+          log('all boxes cleared');
 
           return Left(Failure(message: failure.message, code: failure.code));
         },
@@ -117,17 +116,36 @@ class AuthRepositoryImpl extends AuthRepository {
               Failure(message: authResponse.message!, code: authResponse.code),
             );
           } else {
-            // Call login box
-            final employeeBox = hive.box(HiveBox.employeeBox);
-
-            // Get user data and store it in hive local storage
             final accessList = authResponse.data!.first;
-            await employeeBox.put(HiveBox.getAccessListKey, accessList);
+
+            // Save access list to local storage
+            await authLocalDataSource.saveAcccessList(accessList);
 
             return const Right('Auth Berhasil');
           }
         },
       );
     }
+  }
+
+  @override
+  String? getAccessToken() {
+    return authLocalDataSource.getAccessToken();
+  }
+
+  @override
+  Either<Failure, AccessCredentialsEntity> getAccessCredentialsFromLocal() {
+    final accessCredentialsModel = authLocalDataSource.getAccessCridentials();
+
+    if (accessCredentialsModel == null) {
+      return const Left(Failure(message: ' acess credentials null'));
+    } else {
+      return Right(accessCredentialsModel.toEntity());
+    }
+  }
+
+  @override
+  bool? getRememberMe() {
+    return authLocalDataSource.getRememberMe();
   }
 }

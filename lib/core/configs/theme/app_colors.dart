@@ -49,4 +49,6 @@ class AppColors {
   static const outlinedNotifColor = Color(0xffBBC0C0);
   static const notifBgColor = Color(0xffF5F7FF);
   static const notifErrorColor = Color(0xffD2322D);
+  static const softRedColor = Color(0xffFEECEC);
+  static const darkRedColor = Color(0xffD32F2F);
 }

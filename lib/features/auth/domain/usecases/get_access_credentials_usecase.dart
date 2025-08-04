@@ -8,7 +8,7 @@ class GetAccessCredentialsUseCase {
 
   GetAccessCredentialsUseCase({required this.authRepository});
 
-  Future<Either<Failure, String>> call() async {
-    return await authRepository.getAccessCredentials();
+  Future<Either<Failure, String>> call(String? accessToken) async {
+    return await authRepository.getAccessCredentials(accessToken);
   }
 }

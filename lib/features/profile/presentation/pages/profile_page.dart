@@ -23,69 +23,130 @@ class _ProfilePageState extends State<ProfilePage> {
   @override
   void initState() {
     super.initState();
-    context.read<ProfileBloc>().add(ProfileGetUserData());
+
+    final state = context.read<ProfileBloc>().state;
+    if (state is! ProfileUserDataLoaded) {
+      context.read<ProfileBloc>().add(ProfileGetUserData());
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final deviceWidth = MediaQuery.sizeOf(context).width;
-    final deviceHeight = MediaQuery.sizeOf(context).height;
-
     return Scaffold(
-      body: SingleChildScrollView(
-        physics: const ClampingScrollPhysics(),
-        child: SizedBox(
-          width: deviceWidth,
-          height: deviceHeight,
-          child: Padding(
-            padding: EdgeInsets.only(bottom: 30.h),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(
-                  height: 500.h,
-                  child: Stack(
-                    children: [
-                      Container(
-                        height: 147.h,
-                        decoration: const BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              AppColors.primaryPurple,
-                              AppColors.primaryBlue,
+      body: SafeArea(
+        top: false,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(minHeight: constraints.maxHeight),
+                child: IntrinsicHeight(
+                  child: Padding(
+                    padding: EdgeInsets.only(bottom: 30.h),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        SizedBox(
+                          height: 500.h,
+                          child: Stack(
+                            children: [
+                              Container(
+                                height: 147.h,
+                                decoration: const BoxDecoration(
+                                  gradient: LinearGradient(
+                                    colors: [
+                                      AppColors.primaryPurple,
+                                      AppColors.primaryBlue,
+                                    ],
+                                  ),
+                                ),
+                                child: Padding(
+                                  padding: EdgeInsets.only(bottom: 8.h),
+                                  child: Center(
+                                    child: Text(
+                                      'Profile',
+                                      style: TextStyle(
+                                        fontFamily: 'Plus Jakarta Sans',
+                                        fontSize: 22.sp,
+                                        fontWeight: FontWeight.w800,
+                                        color: Colors.white,
+                                        letterSpacing: -0.02,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              _buildEmployeeProfile(),
                             ],
                           ),
                         ),
-                        child: Padding(
-                          padding: EdgeInsets.only(bottom: 8.h),
-                          child: Center(
-                            child: Text(
-                              'Profile',
-                              style: TextStyle(
-                                fontFamily: 'Plus Jakarta Sans',
-                                fontSize: 22.sp,
-                                fontWeight: FontWeight.w800,
-                                color: Colors.white,
-                                letterSpacing: -0.02,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      _buildEmployeeProfile(),
-                    ],
+                        const Spacer(),
+                        _buildAppVersion(),
+                        const SizedBox(height: 20),
+                        _buildButtonSignOut(context),
+                      ],
+                    ),
                   ),
                 ),
-                const Spacer(),
-                _buildAppVersion(),
-                SizedBox(height: 30.h),
-                _buildButtonSignOut(context),
-              ],
-            ),
-          ),
+              ),
+            );
+          },
         ),
       ),
     );
+
+    // Scaffold(
+    //   body: SingleChildScrollView(
+    //     child: Padding(
+    //       padding: EdgeInsets.only(bottom: 30.h),
+    //       child: Column(
+    //         crossAxisAlignment: CrossAxisAlignment.stretch,
+    //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    //         children: [
+    //           SizedBox(
+    //             height: 500.h,
+    //             child: Stack(
+    //               children: [
+    //                 Container(
+    //                   height: 147.h,
+    //                   decoration: const BoxDecoration(
+    //                     gradient: LinearGradient(
+    //                       colors: [
+    //                         AppColors.primaryPurple,
+    //                         AppColors.primaryBlue,
+    //                       ],
+    //                     ),
+    //                   ),
+    //                   child: Padding(
+    //                     padding: EdgeInsets.only(bottom: 8.h),
+    //                     child: Center(
+    //                       child: Text(
+    //                         'Profile',
+    //                         style: TextStyle(
+    //                           fontFamily: 'Plus Jakarta Sans',
+    //                           fontSize: 22.sp,
+    //                           fontWeight: FontWeight.w800,
+    //                           color: Colors.white,
+    //                           letterSpacing: -0.02,
+    //                         ),
+    //                       ),
+    //                     ),
+    //                   ),
+    //                 ),
+    //                 _buildEmployeeProfile(),
+    //               ],
+    //             ),
+    //           ),
+    //           // const Spacer(),
+    //           // SizedBox(height: 30.h),
+    //           _buildAppVersion(),
+    //           SizedBox(height: 30.h),
+    //           _buildButtonSignOut(context),
+    //         ],
+    //       ),
+    //     ),
+    //   ),
+    // );
   }
 
   Widget _buildEmployeeProfile() {
@@ -111,6 +172,9 @@ class _ProfilePageState extends State<ProfilePage> {
                   errorWidget: (context, _, _) => const ProfilePictureWidget(
                     image: AssetImage(AppImages.profileIcon),
                   ),
+                  fit: BoxFit.cover,
+                  fadeInDuration: const Duration(milliseconds: 300),
+                  fadeInCurve: Curves.easeIn,
                 ),
                 SizedBox(height: 10.h),
                 // Name

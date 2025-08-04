@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kmk/features/auth/presentation/bloc/login_bloc.dart';
+import 'package:kmk/features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import 'package:kmk/features/profile/presentation/bloc/profile_bloc.dart';
 import 'package:kmk/features/splash/presentation/bloc/splash_bloc.dart';
 import 'package:kmk/injections.dart';
@@ -37,6 +38,7 @@ class AppRouter {
         builder: (context, state, child) {
           return MultiBlocProvider(
             providers: [
+              BlocProvider(create: (context) => injection<DashboardBloc>()),
               BlocProvider(create: (context) => injection<ProfileBloc>()),
             ],
             child: MainWrapperWidget(child: child),

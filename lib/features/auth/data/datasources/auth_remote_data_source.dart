@@ -12,7 +12,9 @@ import 'auth_local_data_source.dart';
 
 abstract class AuthRemoteDataSource {
   Future<LoginResponseModel> login(LoginParams params);
-  Future<Either<Failure, AuthResponseModel>> getAccessCredentials();
+  Future<Either<Failure, AuthResponseModel>> getAccessCredentials(
+    String? accessToken,
+  );
 }
 
 class AuthRemoteDataSourceImpl extends AuthRemoteDataSource {
@@ -37,10 +39,9 @@ class AuthRemoteDataSourceImpl extends AuthRemoteDataSource {
   }
 
   @override
-  Future<Either<Failure, AuthResponseModel>> getAccessCredentials() async {
-    final accessToken = authLocalDataSource.getAccessToken();
-    log('accessToken: $accessToken');
-
+  Future<Either<Failure, AuthResponseModel>> getAccessCredentials(
+    String? accessToken,
+  ) async {
     final url = Uri.parse('https://api.kmk.co.id/api/auth');
     final header = {'Authorization': 'Bearer $accessToken'};
     final response = await http.post(url, headers: header);

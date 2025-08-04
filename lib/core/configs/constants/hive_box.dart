@@ -6,5 +6,6 @@ class HiveBox {
   // Keys
   static const getAccessTokenKey = 'getAccessToken';
   static const getEmployeeDataKey = 'getEmployeeData';
-  static const getAccessListKey = 'getAccessList';
+  static const getAccessCredentialsKey = 'getAccessCredentials';
+  static const getRememberMeKey = 'getRememberMe';
 }

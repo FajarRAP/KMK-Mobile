@@ -1,10 +1,18 @@
 import 'package:get_it/get_it.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:kmk/features/auth/data/datasources/auth_local_data_source.dart';
+import 'package:kmk/features/auth/domain/usecases/get_access_credentials_from_local_usecase.dart';
 import 'package:kmk/features/auth/domain/usecases/get_access_credentials_usecase.dart';
+import 'package:kmk/features/auth/domain/usecases/get_access_token_usecase.dart';
+import 'package:kmk/features/auth/domain/usecases/get_remember_me_usecase.dart';
+import 'package:kmk/features/dashboard/data/datasources/dashboard_remote_data_source.dart';
+import 'package:kmk/features/dashboard/data/repositories/dashboard_repository_impl.dart';
+import 'package:kmk/features/dashboard/domain/repositories/dashboard_repository.dart';
+import 'package:kmk/features/dashboard/domain/usecases/get_summary_dashboard_usecase.dart';
+import 'package:kmk/features/dashboard/presentation/bloc/dashboard_bloc.dart';
 
 import 'features/auth/data/datasources/auth_remote_data_source.dart';
-import 'features/auth/data/repository/auth_repository_impl.dart';
+import 'features/auth/data/repositories/auth_repository_impl.dart';
 import 'features/auth/domain/repository/auth_repository.dart';
 import 'features/auth/domain/usecases/login_usecase.dart';
 import 'features/auth/domain/usecases/logout_usecase.dart';
@@ -29,6 +37,9 @@ Future<void> initDependencies() async {
   /// Feature - Authentication
   injectAuthentication();
 
+  /// Feature - Dashboard
+  injectDashboard();
+
   /// Feature - Profile
   injectProfile();
 }
@@ -36,7 +47,11 @@ Future<void> initDependencies() async {
 void injectSplash() {
   // Bloc
   injection.registerFactory(
-    () => SplashBloc(getAccessCredentialsUseCase: injection()),
+    () => SplashBloc(
+      getAccessCredentialsUseCase: injection(),
+      getAccessTokenUseCase: injection(),
+      getRememberMeUseCase: injection(),
+    ),
   );
 }
 
@@ -63,11 +78,43 @@ void injectAuthentication() {
   injection.registerSingleton<GetAccessCredentialsUseCase>(
     GetAccessCredentialsUseCase(authRepository: injection()),
   );
+  injection.registerSingleton<GetAccessTokenUseCase>(
+    GetAccessTokenUseCase(authRepository: injection()),
+  );
+  injection.registerSingleton<GetAccessCredentialsFromLocalUseCase>(
+    GetAccessCredentialsFromLocalUseCase(authRepository: injection()),
+  );
+  injection.registerSingleton<GetRememberMeUseCase>(
+    GetRememberMeUseCase(authRepository: injection()),
+  );
   injection.registerSingleton<LogoutUseCase>(
     LogoutUseCase(authRepository: injection()),
   );
   // Bloc
   injection.registerFactory(() => LoginBloc(loginUseCase: injection()));
+}
+
+void injectDashboard() {
+  // Datasource
+  injection.registerSingleton<DashboardRemoteDataSource>(
+    DashboardRemoteDataSourceImpl(),
+  );
+  // Repository
+  injection.registerSingleton<DashboardRepository>(
+    DashboardRepositoryImpl(dashboardRemoteDataSource: injection()),
+  );
+  // Usecase
+  injection.registerSingleton<GetSummaryDashboardUseCase>(
+    GetSummaryDashboardUseCase(dashboardRepository: injection()),
+  );
+  // Bloc
+  injection.registerFactory(
+    () => DashboardBloc(
+      getAccessTokenUsecase: injection(),
+      getSummaryDashboardUseCase: injection(),
+      getAccessCredentialsFromLocalUseCase: injection(),
+    ),
+  );
 }
 
 void injectProfile() {

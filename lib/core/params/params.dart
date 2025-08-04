@@ -11,3 +11,15 @@ class LoginParams {
     required this.rememberMe,
   });
 }
+
+class DashboardParams {
+  final String startDate;
+  final String endDate;
+  final String periodCategory;
+
+  DashboardParams({
+    required this.startDate,
+    required this.endDate,
+    required this.periodCategory,
+  });
+}
