@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kmk/common/utils/number_util.dart';
 import 'package:kmk/common/widgets/divider_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
+import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/access_locked_widget.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/percentage_rate_widget.dart';
 import 'package:kmk/features/manufacturing/cost_vs_budget/presentation/pages/cost_vs_budget_page.dart';
 
+import '../../../domain/entities/treshold_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
 
 class CostVsBudgetBucketWidget extends StatelessWidget {
@@ -79,7 +82,10 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
                                     letterSpacing: -0.02,
                                   ),
                                 ),
-                                PercentageRateWidget(percentage: '0%'),
+                                PercentageRateWidget(
+                                  targetName: TargetName.labor,
+                                  percentage: '0%',
+                                ),
                               ],
                             ),
                             Text(
@@ -137,7 +143,10 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
                                     letterSpacing: -0.02,
                                   ),
                                 ),
-                                PercentageRateWidget(percentage: '0%'),
+                                PercentageRateWidget(
+                                  targetName: TargetName.material,
+                                  percentage: '0%',
+                                ),
                               ],
                             ),
                             Text(
@@ -194,7 +203,10 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
                                   letterSpacing: -0.02,
                                 ),
                               ),
-                              PercentageRateWidget(percentage: '0%'),
+                              PercentageRateWidget(
+                                targetName: TargetName.overhead,
+                                percentage: '0%',
+                              ),
                             ],
                           ),
                           Text(
@@ -233,10 +245,14 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
             ),
           );
         } else if (state is DashboardGetSummaryDashboardSuccess) {
-          final canAccessCostBudget = state.accessCredentialsEntity.costBudget;
-          final costLabor = state.summaryDashboardEntity.costLabor;
-          final costMaterial = state.summaryDashboardEntity.costMaterial;
-          final costOverhead = state.summaryDashboardEntity.costOverhead;
+          final canAccessCostBudget = state.accessCredentials.costBudget;
+          final bucketColor = state.calculatedDashboard.costBudgetBucket.color;
+          final costLabor =
+              state.calculatedDashboard.costBudgetBucket.costLabor;
+          final costMaterial =
+              state.calculatedDashboard.costBudgetBucket.costMaterial;
+          final costOverhead =
+              state.calculatedDashboard.costBudgetBucket.costOverhead;
 
           return GestureDetector(
             onTap: () => canAccessCostBudget
@@ -271,12 +287,13 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
                       Container(
                         height: 25,
                         padding: const EdgeInsets.only(left: 12),
-                        decoration: const BoxDecoration(
-                          color: AppColors.redKMK,
-                          borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(8),
-                            topRight: Radius.circular(8),
-                          ),
+                        decoration: BoxDecoration(
+                          color: switch (bucketColor) {
+                            TresholdColor.green => AppColors.greenKMK,
+                            TresholdColor.red => AppColors.redKMK,
+                            TresholdColor.yellow => AppColors.yellowKMK,
+                            _ => AppColors.greyKMK,
+                          },
                         ),
                         child: const Align(
                           alignment: Alignment.centerLeft,
@@ -315,6 +332,7 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
                                         ),
                                       ),
                                       PercentageRateWidget(
+                                        targetName: TargetName.labor,
                                         percentage: costLabor.lastResult,
                                       ),
                                     ],
@@ -322,7 +340,7 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
                                   Text(
                                     '\$${costLabor.result}',
                                     style: const TextStyle(
-                                      color: AppColors.greenKMK,
+                                      color: AppColors.blackKMK,
                                       fontSize: 24,
                                       fontWeight: FontWeight.w700,
                                       letterSpacing: -0.02,
@@ -340,10 +358,25 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
                                 ],
                               ),
                             ),
-                            const Text(
-                              'On Budget',
+                            Text(
+                              NumberUtil.convertStringToDouble(
+                                        costOverhead.result,
+                                      ) >
+                                      NumberUtil.convertStringToDouble(
+                                        costOverhead.target,
+                                      )
+                                  ? 'Over Budget'
+                                  : 'On Budget',
                               style: TextStyle(
-                                color: AppColors.greenKMK,
+                                color:
+                                    NumberUtil.convertStringToDouble(
+                                          costOverhead.result,
+                                        ) >
+                                        NumberUtil.convertStringToDouble(
+                                          costOverhead.target,
+                                        )
+                                    ? AppColors.redKMK
+                                    : AppColors.greenKMK,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
                                 letterSpacing: -0.02,
@@ -378,6 +411,7 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
                                         ),
                                       ),
                                       PercentageRateWidget(
+                                        targetName: TargetName.material,
                                         percentage: costMaterial.lastResult,
                                       ),
                                     ],
@@ -385,7 +419,7 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
                                   Text(
                                     '\$${costMaterial.result}',
                                     style: const TextStyle(
-                                      color: AppColors.redKMK,
+                                      color: AppColors.blackKMK,
                                       fontSize: 24,
                                       fontWeight: FontWeight.w700,
                                       letterSpacing: -0.02,
@@ -403,10 +437,25 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
                                 ],
                               ),
                             ),
-                            const Text(
-                              'Over Budget',
+                            Text(
+                              NumberUtil.convertStringToDouble(
+                                        costOverhead.result,
+                                      ) >
+                                      NumberUtil.convertStringToDouble(
+                                        costOverhead.target,
+                                      )
+                                  ? 'Over Budget'
+                                  : 'On Budget',
                               style: TextStyle(
-                                color: AppColors.redKMK,
+                                color:
+                                    NumberUtil.convertStringToDouble(
+                                          costOverhead.result,
+                                        ) >
+                                        NumberUtil.convertStringToDouble(
+                                          costOverhead.target,
+                                        )
+                                    ? AppColors.redKMK
+                                    : AppColors.greenKMK,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
                                 letterSpacing: -0.02,
@@ -440,6 +489,7 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
                                       ),
                                     ),
                                     PercentageRateWidget(
+                                      targetName: TargetName.overhead,
                                       percentage: costOverhead.lastResult,
                                     ),
                                   ],
@@ -447,7 +497,7 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
                                 Text(
                                   '\$${costOverhead.result}',
                                   style: const TextStyle(
-                                    color: AppColors.greenKMK,
+                                    color: AppColors.blackKMK,
                                     fontSize: 24,
                                     fontWeight: FontWeight.w700,
                                     letterSpacing: -0.02,
@@ -464,10 +514,25 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            const Text(
-                              'On Budget',
+                            Text(
+                              NumberUtil.convertStringToDouble(
+                                        costOverhead.result,
+                                      ) >
+                                      NumberUtil.convertStringToDouble(
+                                        costOverhead.target,
+                                      )
+                                  ? 'Over Budget'
+                                  : 'On Budget',
                               style: TextStyle(
-                                color: AppColors.greenKMK,
+                                color:
+                                    NumberUtil.convertStringToDouble(
+                                          costOverhead.result,
+                                        ) >
+                                        NumberUtil.convertStringToDouble(
+                                          costOverhead.target,
+                                        )
+                                    ? AppColors.redKMK
+                                    : AppColors.greenKMK,
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
                                 letterSpacing: -0.02,

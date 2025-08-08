@@ -1,31 +1,31 @@
 import 'package:json_annotation/json_annotation.dart';
 
 import '../../domain/entities/summary_dashboard_entity.dart';
-import 'bucket_model.dart';
+import 'target_model.dart';
 
 part 'summary_dashboard_model.g.dart';
 
 @JsonSerializable()
 class SummaryDashboardModel {
-  final BucketModel production;
-  final BucketModel settingRatio;
-  final BucketModel spkAccuracy;
-  final BucketModel costLabor;
-  final BucketModel costMaterial;
-  final BucketModel costOverhead;
-  final BucketModel fotp;
-  final BucketModel costOvertime;
-  final BucketModel ftt;
-  final BucketModel concp;
-  final BucketModel sustainability;
-  final BucketModel miScore;
-  final BucketModel mediumAccidents;
-  final BucketModel seriousAccidents;
-  final BucketModel fatalityAccidents;
-  final BucketModel criticalNearMiss;
-  final BucketModel auditCompliance;
-  final BucketModel selfAssesment;
-  final BucketModel majorFinding;
+  final TargetModel production;
+  final TargetModel settingRatio;
+  final TargetModel spkAccuracy;
+  final TargetModel costLabor;
+  final TargetModel costMaterial;
+  final TargetModel costOverhead;
+  final TargetModel fotp;
+  final TargetModel costOvertime;
+  final TargetModel ftt;
+  final TargetModel concp;
+  final TargetModel sustainability;
+  final TargetModel miScore;
+  final TargetModel mediumAccidents;
+  final TargetModel seriousAccidents;
+  final TargetModel fatalityAccidents;
+  final TargetModel criticalNearMiss;
+  final TargetModel auditCompliance;
+  final TargetModel selfAssesment;
+  final TargetModel majorFinding;
 
   SummaryDashboardModel({
     required this.production,

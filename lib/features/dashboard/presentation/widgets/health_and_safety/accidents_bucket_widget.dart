@@ -5,9 +5,11 @@ import 'package:kmk/common/utils/number_util.dart';
 import 'package:kmk/common/widgets/divider_widget.dart';
 import 'package:kmk/core/configs/assets/app_vectors.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
+import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/percentage_rate_widget.dart';
 import 'package:kmk/features/health_and_safety/accidents/presentation/pages/accidents_page.dart';
 
+import '../../../domain/entities/treshold_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 
@@ -78,7 +80,10 @@ class AccidentsBucketWidget extends StatelessWidget {
                               letterSpacing: -0.02,
                             ),
                           ),
-                          PercentageRateWidget(percentage: '0'),
+                          PercentageRateWidget(
+                            targetName: TargetName.accidentsMedium,
+                            percentage: '0',
+                          ),
                         ],
                       ),
                       Text(
@@ -105,7 +110,10 @@ class AccidentsBucketWidget extends StatelessWidget {
                               letterSpacing: -0.02,
                             ),
                           ),
-                          PercentageRateWidget(percentage: '0'),
+                          PercentageRateWidget(
+                            targetName: TargetName.accidentsSerious,
+                            percentage: '0',
+                          ),
                         ],
                       ),
                       Text(
@@ -132,7 +140,10 @@ class AccidentsBucketWidget extends StatelessWidget {
                               letterSpacing: -0.02,
                             ),
                           ),
-                          PercentageRateWidget(percentage: '0'),
+                          PercentageRateWidget(
+                            targetName: TargetName.accidentsFatality,
+                            percentage: '0',
+                          ),
                         ],
                       ),
                       Text(
@@ -151,12 +162,14 @@ class AccidentsBucketWidget extends StatelessWidget {
             ),
           );
         } else if (state is DashboardGetSummaryDashboardSuccess) {
-          final canAccessAccidents = state.accessCredentialsEntity.accidents;
-          final mediumAccidents = state.summaryDashboardEntity.mediumAccidents;
+          final canAccessAccidents = state.accessCredentials.accidents;
+          final bucketColor = state.calculatedDashboard.accidentsBucket.color;
+          final mediumAccidents =
+              state.calculatedDashboard.accidentsBucket.mediumAccidents;
           final seriousAccidents =
-              state.summaryDashboardEntity.seriousAccidents;
+              state.calculatedDashboard.accidentsBucket.seriousAccidents;
           final fatalityAccidents =
-              state.summaryDashboardEntity.fatalityAccidents;
+              state.calculatedDashboard.accidentsBucket.fatalityAccidents;
 
           return GestureDetector(
             onTap: () => canAccessAccidents
@@ -191,9 +204,14 @@ class AccidentsBucketWidget extends StatelessWidget {
                       Container(
                         height: 25,
                         padding: const EdgeInsets.only(left: 12),
-                        decoration: const BoxDecoration(
-                          color: AppColors.redKMK,
-                          borderRadius: BorderRadius.only(
+                        decoration: BoxDecoration(
+                          color: switch (bucketColor) {
+                            TresholdColor.green => AppColors.greenKMK,
+                            TresholdColor.red => AppColors.redKMK,
+                            TresholdColor.yellow => AppColors.yellowKMK,
+                            _ => AppColors.greyKMK,
+                          },
+                          borderRadius: const BorderRadius.only(
                             topLeft: Radius.circular(8),
                             topRight: Radius.circular(8),
                           ),
@@ -231,6 +249,7 @@ class AccidentsBucketWidget extends StatelessWidget {
                                   ),
                                 ),
                                 PercentageRateWidget(
+                                  targetName: TargetName.accidentsMedium,
                                   percentage: mediumAccidents.lastResult,
                                 ),
                               ],
@@ -275,6 +294,7 @@ class AccidentsBucketWidget extends StatelessWidget {
                                   ),
                                 ),
                                 PercentageRateWidget(
+                                  targetName: TargetName.accidentsSerious,
                                   percentage: seriousAccidents.lastResult,
                                 ),
                               ],
@@ -319,6 +339,7 @@ class AccidentsBucketWidget extends StatelessWidget {
                                   ),
                                 ),
                                 PercentageRateWidget(
+                                  targetName: TargetName.accidentsFatality,
                                   percentage: fatalityAccidents.lastResult,
                                 ),
                               ],

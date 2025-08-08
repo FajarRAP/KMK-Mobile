@@ -5,8 +5,9 @@ import 'package:kmk/common/widgets/building_id_card_widget.dart';
 import 'package:kmk/common/widgets/footer_widget.dart';
 import 'package:kmk/common/widgets/organization_id_card_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/core/domain/enums/metrics.dart';
 import 'package:kmk/features/manufacturing/production/presentation/pages/production_detail_information.dart';
+
+import '../../../../../core/enums/enums.dart';
 
 class ProductionPage extends StatelessWidget {
   const ProductionPage({super.key});

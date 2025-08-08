@@ -3,10 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:kmk/core/configs/assets/app_vectors.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
+import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/percentage_rate_widget.dart';
 import 'package:kmk/features/health_and_safety/critical_near_miss/features/critial_near_miss/presentation/pages/critical_near_miss_page.dart';
 
 import '../../../../../common/utils/number_util.dart';
+import '../../../domain/entities/treshold_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 
@@ -78,7 +80,10 @@ class NearMissBucketWidget extends StatelessWidget {
                               letterSpacing: -0.02,
                             ),
                           ),
-                          PercentageRateWidget(percentage: '0'),
+                          PercentageRateWidget(
+                            targetName: TargetName.nearmiss,
+                            percentage: '0',
+                          ),
                         ],
                       ),
                       Text(
@@ -97,9 +102,10 @@ class NearMissBucketWidget extends StatelessWidget {
             ),
           );
         } else if (state is DashboardGetSummaryDashboardSuccess) {
-          final canAccessNearMiss = state.accessCredentialsEntity.nearmiss;
+          final canAccessNearMiss = state.accessCredentials.nearmiss;
+          final bucketColor = state.calculatedDashboard.nearMissBucket.color;
           final criticalNearMiss =
-              state.summaryDashboardEntity.criticalNearMiss;
+              state.calculatedDashboard.nearMissBucket.criticalNearMiss;
 
           return GestureDetector(
             onTap: () => canAccessNearMiss
@@ -135,9 +141,14 @@ class NearMissBucketWidget extends StatelessWidget {
                       Container(
                         height: 25,
                         padding: const EdgeInsets.only(left: 12),
-                        decoration: const BoxDecoration(
-                          color: AppColors.greenKMK,
-                          borderRadius: BorderRadius.only(
+                        decoration: BoxDecoration(
+                          color: switch (bucketColor) {
+                            TresholdColor.green => AppColors.greenKMK,
+                            TresholdColor.red => AppColors.redKMK,
+                            TresholdColor.yellow => AppColors.yellowKMK,
+                            _ => AppColors.greyKMK,
+                          },
+                          borderRadius: const BorderRadius.only(
                             topLeft: Radius.circular(8),
                             topRight: Radius.circular(8),
                           ),
@@ -175,6 +186,7 @@ class NearMissBucketWidget extends StatelessWidget {
                                   ),
                                 ),
                                 PercentageRateWidget(
+                                  targetName: TargetName.nearmiss,
                                   percentage: criticalNearMiss.lastResult,
                                 ),
                               ],

@@ -7,11 +7,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:kmk/core/enums/enums.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../core/configs/assets/app_vectors.dart';
 import '../../../../core/configs/theme/app_colors.dart';
-import '../../../../core/params/params.dart';
 import '../bloc/dashboard_bloc.dart';
 import '../widgets/customer_promise/cost_of_defect_rework_bucket_widget.dart';
 import '../widgets/customer_promise/costing_mi_score_bucket_widget.dart';
@@ -56,14 +56,17 @@ class _DashboardPageState extends State<DashboardPage>
     log('endDateStr: $endDateStr');
 
     final state = context.read<DashboardBloc>().state;
-    if (state is! DashboardGetSummaryDashboardSuccess) {
+    if (state is DashboardInitial) {
       context.read<DashboardBloc>().add(
         DashboardGetDefaultSummaryDashboard(
-          params: DashboardParams(
-            startDate: startDateStr,
-            endDate: endDateStr,
-            periodCategory: 'WEEK',
-          ),
+          // params: DashboardParams(
+          //   startDate: startDateStr,
+          //   endDate: endDateStr,
+          //   periodCategory: 'WEEK',
+          // ),
+          startDate: startDateStr,
+          endDate: endDateStr,
+          periodCategory: 'WEEK',
         ),
       );
     }
@@ -81,27 +84,53 @@ class _DashboardPageState extends State<DashboardPage>
       top: false,
       child: BlocListener<DashboardBloc, DashboardState>(
         listener: (context, state) async {
+          // Close dialog when state changes (if any open)
+          if (Navigator.of(context, rootNavigator: true).canPop()) {
+            Navigator.of(context, rootNavigator: true).pop();
+          }
+
           if (state is DashboardGetSummaryDashboardFailure) {
-            await Flushbar(
-              margin: const EdgeInsets.all(8),
-              borderRadius: BorderRadius.circular(8),
-              flushbarPosition: FlushbarPosition.TOP,
-              icon: SvgPicture.asset(AppVectors.alertIcon),
-              padding: EdgeInsets.fromLTRB(16.w, 14.h, 0, 14.h),
-              backgroundColor: AppColors.notifErrorColor,
-              messageText: Text(
-                'Session Ended',
-                style: TextStyle(
-                  color: AppColors.neutral100KMKColor,
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w500,
-                  letterSpacing: -0.03,
+            if (state.errorType == ErrorType.unauthorized) {
+              await Flushbar(
+                margin: const EdgeInsets.all(8),
+                borderRadius: BorderRadius.circular(8),
+                flushbarPosition: FlushbarPosition.TOP,
+                icon: SvgPicture.asset(AppVectors.alertIcon),
+                padding: EdgeInsets.fromLTRB(16.w, 14.h, 0, 14.h),
+                backgroundColor: AppColors.notifErrorColor,
+                messageText: Text(
+                  'Session Ended',
+                  style: TextStyle(
+                    color: AppColors.neutral100KMKColor,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: -0.03,
+                  ),
                 ),
-              ),
-              duration: const Duration(seconds: 2),
-            ).show(context);
-            if (context.mounted) {
-              context.goNamed('login');
+                duration: const Duration(seconds: 2),
+              ).show(context);
+              if (context.mounted) {
+                context.goNamed('login');
+              }
+            } else if (state.errorType == ErrorType.unexpected) {
+              await Flushbar(
+                margin: const EdgeInsets.all(8),
+                borderRadius: BorderRadius.circular(8),
+                flushbarPosition: FlushbarPosition.TOP,
+                icon: SvgPicture.asset(AppVectors.alertIcon),
+                padding: EdgeInsets.fromLTRB(16.w, 14.h, 0, 14.h),
+                backgroundColor: AppColors.notifErrorColor,
+                messageText: Text(
+                  state.errorMessage,
+                  style: TextStyle(
+                    color: AppColors.neutral100KMKColor,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                    letterSpacing: -0.03,
+                  ),
+                ),
+                duration: const Duration(seconds: 2),
+              ).show(context);
             }
           } else if (state is DashboardGetSummaryDashboardLoading) {
             showDialog(
@@ -115,8 +144,6 @@ class _DashboardPageState extends State<DashboardPage>
                 ),
               ),
             );
-          } else {
-            context.pop();
           }
         },
         child: Scaffold(
@@ -141,11 +168,14 @@ class _DashboardPageState extends State<DashboardPage>
 
                 context.read<DashboardBloc>().add(
                   DashboardGetDefaultSummaryDashboard(
-                    params: DashboardParams(
-                      startDate: startDateStr,
-                      endDate: endDateStr,
-                      periodCategory: 'WEEK',
-                    ),
+                    // params: DashboardParams(
+                    //   startDate: startDateStr,
+                    //   endDate: endDateStr,
+                    //   periodCategory: 'WEEK',
+                    // ),
+                    startDate: startDateStr,
+                    endDate: endDateStr,
+                    periodCategory: 'WEEK',
                   ),
                 );
               },
@@ -163,11 +193,14 @@ class _DashboardPageState extends State<DashboardPage>
 
                 context.read<DashboardBloc>().add(
                   DashboardGetDefaultSummaryDashboard(
-                    params: DashboardParams(
-                      startDate: startDateStr,
-                      endDate: endDateStr,
-                      periodCategory: 'MONTHLY',
-                    ),
+                    // params: DashboardParams(
+                    //   startDate: startDateStr,
+                    //   endDate: endDateStr,
+                    //   periodCategory: 'MONTHLY',
+                    // ),
+                    startDate: startDateStr,
+                    endDate: endDateStr,
+                    periodCategory: 'MONTHLY',
                   ),
                 );
               },
@@ -185,11 +218,14 @@ class _DashboardPageState extends State<DashboardPage>
 
                 context.read<DashboardBloc>().add(
                   DashboardGetDefaultSummaryDashboard(
-                    params: DashboardParams(
-                      startDate: startDateStr,
-                      endDate: endDateStr,
-                      periodCategory: 'DATE',
-                    ),
+                    // params: DashboardParams(
+                    //   startDate: startDateStr,
+                    //   endDate: endDateStr,
+                    //   periodCategory: 'DATE',
+                    // ),
+                    startDate: startDateStr,
+                    endDate: endDateStr,
+                    periodCategory: 'DATE',
                   ),
                 );
               },
@@ -278,11 +314,14 @@ class _DashboardPageState extends State<DashboardPage>
       onRefresh: () async {
         context.read<DashboardBloc>().add(
           DashboardGetDefaultSummaryDashboard(
-            params: DashboardParams(
-              startDate: startDateStr,
-              endDate: endDateStr,
-              periodCategory: 'WEEK',
-            ),
+            // params: DashboardParams(
+            //   startDate: startDateStr,
+            //   endDate: endDateStr,
+            //   periodCategory: 'WEEK',
+            // ),
+            startDate: startDateStr,
+            endDate: endDateStr,
+            periodCategory: 'WEEK',
           ),
         );
         // await Future.delayed(const Duration(seconds: 1));
@@ -318,11 +357,14 @@ class _DashboardPageState extends State<DashboardPage>
       onRefresh: () async {
         context.read<DashboardBloc>().add(
           DashboardGetDefaultSummaryDashboard(
-            params: DashboardParams(
-              startDate: startDateStr,
-              endDate: endDateStr,
-              periodCategory: 'WEEK',
-            ),
+            // params: DashboardParams(
+            //   startDate: startDateStr,
+            //   endDate: endDateStr,
+            //   periodCategory: 'WEEK',
+            // ),
+            startDate: startDateStr,
+            endDate: endDateStr,
+            periodCategory: 'WEEK',
           ),
         );
         // await Future.delayed(const Duration(seconds: 1));
@@ -354,11 +396,14 @@ class _DashboardPageState extends State<DashboardPage>
       onRefresh: () async {
         context.read<DashboardBloc>().add(
           DashboardGetDefaultSummaryDashboard(
-            params: DashboardParams(
-              startDate: startDateStr,
-              endDate: endDateStr,
-              periodCategory: 'WEEK',
-            ),
+            // params: DashboardParams(
+            //   startDate: startDateStr,
+            //   endDate: endDateStr,
+            //   periodCategory: 'WEEK',
+            // ),
+            startDate: startDateStr,
+            endDate: endDateStr,
+            periodCategory: 'WEEK',
           ),
         );
         // await Future.delayed(const Duration(seconds: 1));

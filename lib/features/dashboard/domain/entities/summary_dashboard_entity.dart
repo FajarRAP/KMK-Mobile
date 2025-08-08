@@ -1,25 +1,25 @@
-import 'bucket_entity.dart';
+import 'target_entity.dart';
 
 class SummaryDashboardEntity {
-  final BucketEntity production;
-  final BucketEntity settingRatio;
-  final BucketEntity spkAccuracy;
-  final BucketEntity costLabor;
-  final BucketEntity costMaterial;
-  final BucketEntity costOverhead;
-  final BucketEntity fotp;
-  final BucketEntity costOvertime;
-  final BucketEntity ftt;
-  final BucketEntity concp;
-  final BucketEntity sustainability;
-  final BucketEntity miScore;
-  final BucketEntity mediumAccidents;
-  final BucketEntity seriousAccidents;
-  final BucketEntity fatalityAccidents;
-  final BucketEntity criticalNearMiss;
-  final BucketEntity auditCompliance;
-  final BucketEntity selfAssesment;
-  final BucketEntity majorFinding;
+  final TargetEntity production;
+  final TargetEntity settingRatio;
+  final TargetEntity spkAccuracy;
+  final TargetEntity costLabor;
+  final TargetEntity costMaterial;
+  final TargetEntity costOverhead;
+  final TargetEntity fotp;
+  final TargetEntity costOvertime;
+  final TargetEntity ftt;
+  final TargetEntity concp;
+  final TargetEntity sustainability;
+  final TargetEntity miScore;
+  final TargetEntity mediumAccidents;
+  final TargetEntity seriousAccidents;
+  final TargetEntity fatalityAccidents;
+  final TargetEntity criticalNearMiss;
+  final TargetEntity auditCompliance;
+  final TargetEntity selfAssesment;
+  final TargetEntity majorFinding;
 
   SummaryDashboardEntity({
     required this.production,

@@ -31,4 +31,8 @@ class NumberUtil {
   static int convertStringToInt(String value) {
     return int.tryParse(value) ?? 0;
   }
+
+  static double convertStringToDouble(String value) {
+    return double.tryParse(value) ?? 0;
+  }
 }

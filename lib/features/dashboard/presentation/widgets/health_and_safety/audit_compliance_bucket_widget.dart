@@ -1,16 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:kmk/common/utils/number_util.dart';
 import 'package:kmk/common/widgets/divider_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
+import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/percentage_rate_widget.dart';
 import 'package:kmk/features/health_and_safety/audit_compliance/presentation/pages/audit_compliance_page.dart';
 
+import '../../../domain/entities/treshold_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 
 class AuditComplianceBucketWidget extends StatelessWidget {
   const AuditComplianceBucketWidget({super.key});
+
+  double _calculateRating(String rateStr) {
+    final rateValue = double.tryParse(rateStr.replaceAll('%', '')) ?? 0;
+    final rating = (rateValue / 100) * 5;
+    return rating.floorToDouble();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +92,10 @@ class AuditComplianceBucketWidget extends StatelessWidget {
                                   letterSpacing: -0.02,
                                 ),
                               ),
-                              PercentageRateWidget(percentage: '0%'),
+                              PercentageRateWidget(
+                                targetName: TargetName.auditComply,
+                                percentage: '0%',
+                              ),
                             ],
                           ),
                           Text(
@@ -126,7 +138,10 @@ class AuditComplianceBucketWidget extends StatelessWidget {
                               letterSpacing: -0.02,
                             ),
                           ),
-                          PercentageRateWidget(percentage: '0%'),
+                          PercentageRateWidget(
+                            targetName: TargetName.selfAssesment,
+                            percentage: '0%',
+                          ),
                         ],
                       ),
                       Text(
@@ -159,7 +174,10 @@ class AuditComplianceBucketWidget extends StatelessWidget {
                               letterSpacing: -0.02,
                             ),
                           ),
-                          PercentageRateWidget(percentage: '0%'),
+                          PercentageRateWidget(
+                            targetName: TargetName.majorFindings,
+                            percentage: '0%',
+                          ),
                         ],
                       ),
                       Text.rich(
@@ -194,10 +212,15 @@ class AuditComplianceBucketWidget extends StatelessWidget {
             ),
           );
         } else if (state is DashboardGetSummaryDashboardSuccess) {
-          final canAccessCompliance = state.accessCredentialsEntity.compliance;
-          final auditCompliance = state.summaryDashboardEntity.auditCompliance;
-          final selfAssesment = state.summaryDashboardEntity.selfAssesment;
-          final majorFinding = state.summaryDashboardEntity.majorFinding;
+          final canAccessCompliance = state.accessCredentials.compliance;
+          final bucketColor =
+              state.calculatedDashboard.auditComplianceBucket.color;
+          final auditComply =
+              state.calculatedDashboard.auditComplianceBucket.auditComply;
+          final selfAssesment =
+              state.calculatedDashboard.auditComplianceBucket.selfAssesment;
+          final majorFinding =
+              state.calculatedDashboard.auditComplianceBucket.majorFindings;
 
           return GestureDetector(
             onTap: () => canAccessCompliance
@@ -233,9 +256,14 @@ class AuditComplianceBucketWidget extends StatelessWidget {
                       Container(
                         height: 25,
                         padding: const EdgeInsets.only(left: 12),
-                        decoration: const BoxDecoration(
-                          color: AppColors.greyKMK,
-                          borderRadius: BorderRadius.only(
+                        decoration: BoxDecoration(
+                          color: switch (bucketColor) {
+                            TresholdColor.green => AppColors.greenKMK,
+                            TresholdColor.red => AppColors.redKMK,
+                            TresholdColor.yellow => AppColors.yellowKMK,
+                            _ => AppColors.greyKMK,
+                          },
+                          borderRadius: const BorderRadius.only(
                             topLeft: Radius.circular(8),
                             topRight: Radius.circular(8),
                           ),
@@ -276,12 +304,13 @@ class AuditComplianceBucketWidget extends StatelessWidget {
                                       ),
                                     ),
                                     PercentageRateWidget(
-                                      percentage: auditCompliance.lastResult,
+                                      targetName: TargetName.auditComply,
+                                      percentage: auditComply.lastResult,
                                     ),
                                   ],
                                 ),
                                 Text(
-                                  auditCompliance.rate,
+                                  auditComply.rate,
                                   style: const TextStyle(
                                     color: AppColors.blackKMK,
                                     fontSize: 36,
@@ -292,12 +321,17 @@ class AuditComplianceBucketWidget extends StatelessWidget {
                               ],
                             ),
                             RatingBar.builder(
+                              initialRating: _calculateRating(auditComply.rate),
                               itemCount: 5,
                               itemSize: 30,
+                              minRating: 0,
+                              maxRating: 5,
+                              ignoreGestures: true,
+                              allowHalfRating: false,
                               unratedColor: AppColors.linearProgressBgColor,
                               itemBuilder: (context, index) => const Icon(
                                 Icons.star_rounded,
-                                color: Colors.amber,
+                                color: AppColors.yellowKMK,
                               ),
                               onRatingUpdate: (value) {},
                             ),
@@ -326,6 +360,7 @@ class AuditComplianceBucketWidget extends StatelessWidget {
                                   ),
                                 ),
                                 PercentageRateWidget(
+                                  targetName: TargetName.selfAssesment,
                                   percentage: selfAssesment.lastResult,
                                 ),
                               ],
@@ -364,6 +399,7 @@ class AuditComplianceBucketWidget extends StatelessWidget {
                                   ),
                                 ),
                                 PercentageRateWidget(
+                                  targetName: TargetName.majorFindings,
                                   percentage: majorFinding.lastResult,
                                 ),
                               ],
@@ -373,9 +409,15 @@ class AuditComplianceBucketWidget extends StatelessWidget {
                                 children: [
                                   TextSpan(
                                     text: majorFinding.result,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontWeight: FontWeight.w700,
-                                      color: AppColors.blackKMK,
+                                      color:
+                                          NumberUtil.convertStringToDouble(
+                                                majorFinding.result,
+                                              ) ==
+                                              0
+                                          ? AppColors.greenKMK
+                                          : AppColors.blackKMK,
                                       fontSize: 36,
                                       letterSpacing: -0.03,
                                     ),

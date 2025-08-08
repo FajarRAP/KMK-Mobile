@@ -10,6 +10,7 @@ abstract class AuthLocalDataSource {
   Future<void> saveRememberMe(bool rememberMe);
   bool? getRememberMe();
   String? getAccessToken();
+  String? getOrganizationId();
   AccessCredentialsModel? getAccessCridentials();
   Future<void> clearAllBoxes();
 }
@@ -70,5 +71,14 @@ class AuthLocalDataSourceImpl extends AuthLocalDataSource {
   bool? getRememberMe() {
     final employeeBox = hive.box(HiveBox.employeeBox);
     return employeeBox.get(HiveBox.getRememberMeKey);
+  }
+
+  @override
+  String? getOrganizationId() {
+    final employeeBox = hive.box(HiveBox.employeeBox);
+    final EmployeeDataModel employeeData = employeeBox.get(
+      HiveBox.getEmployeeDataKey,
+    );
+    return employeeData.orgId;
   }
 }

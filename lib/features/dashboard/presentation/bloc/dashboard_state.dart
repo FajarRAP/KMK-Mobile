@@ -12,35 +12,38 @@ final class DashboardInitial extends DashboardState {}
 final class DashboardGetSummaryDashboardLoading extends DashboardState {}
 
 final class DashboardGetSummaryDashboardFailure extends DashboardState {
+  final ErrorType errorType;
   final String errorMessage;
 
-  const DashboardGetSummaryDashboardFailure({required this.errorMessage});
+  const DashboardGetSummaryDashboardFailure({
+    required this.errorType,
+    required this.errorMessage,
+  });
 
   @override
   List<Object> get props => [errorMessage];
 }
 
 final class DashboardGetSummaryDashboardSuccess extends DashboardState {
-  final SummaryDashboardEntity summaryDashboardEntity;
-  final AccessCredentialsEntity accessCredentialsEntity;
+  // final SummaryDashboardEntity summaryDashboardEntity;
+  final CalculatedDashboardEntity calculatedDashboard;
+  final AccessCredentialsEntity accessCredentials;
 
   const DashboardGetSummaryDashboardSuccess({
-    required this.summaryDashboardEntity,
-    required this.accessCredentialsEntity,
+    // required this.summaryDashboardEntity,
+    required this.calculatedDashboard,
+    required this.accessCredentials,
   });
 
   @override
-  List<Object> get props => [summaryDashboardEntity, accessCredentialsEntity];
+  List<Object> get props => [
+    /* summaryDashboardEntity, accessCredentialsEntity */ calculatedDashboard,
+    accessCredentials,
+  ];
 }
 
 final class DashboardGetAccessCredentialsFailure extends DashboardState {
   final String errorMessage;
 
   const DashboardGetAccessCredentialsFailure({required this.errorMessage});
-}
-
-final class DashboardGetAccessCredentialsSuccess extends DashboardState {
-  final AccessCredentialsEntity data;
-
-  const DashboardGetAccessCredentialsSuccess({required this.data});
 }

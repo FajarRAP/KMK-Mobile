@@ -10,4 +10,5 @@ abstract class AuthRepository {
   Either<Failure, AccessCredentialsEntity> getAccessCredentialsFromLocal();
   bool? getRememberMe();
   String? getAccessToken();
+  String? getOrganizationIdFromLocal();
 }

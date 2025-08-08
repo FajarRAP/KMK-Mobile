@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 import 'package:kmk/features/customer_promise/ftt/presentation/pages/ftt_page.dart';
+import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/percentage_rate_widget.dart';
 
 import '../../../../../common/utils/number_util.dart';
+import '../../../domain/entities/treshold_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 
@@ -78,7 +80,10 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
                                     letterSpacing: -0.02,
                                   ),
                                 ),
-                                PercentageRateWidget(percentage: '0%'),
+                                PercentageRateWidget(
+                                  targetName: TargetName.ftt,
+                                  percentage: '0%',
+                                ),
                               ],
                             ),
                             Text(
@@ -153,8 +158,9 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
             ),
           );
         } else if (state is DashboardGetSummaryDashboardSuccess) {
-          final canAccessFtt = state.accessCredentialsEntity.ftt;
-          final ftt = state.summaryDashboardEntity.ftt;
+          final canAccessFtt = state.accessCredentials.ftt;
+          final bucketColor = state.calculatedDashboard.fttBucket.color;
+          final ftt = state.calculatedDashboard.fttBucket.ftt;
 
           return GestureDetector(
             onTap: () => canAccessFtt
@@ -183,9 +189,14 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
                       Container(
                         height: 25,
                         padding: const EdgeInsets.only(left: 12),
-                        decoration: const BoxDecoration(
-                          color: AppColors.activeThumbColor,
-                          borderRadius: BorderRadius.only(
+                        decoration: BoxDecoration(
+                          color: switch (bucketColor) {
+                            TresholdColor.green => AppColors.greenKMK,
+                            TresholdColor.red => AppColors.redKMK,
+                            TresholdColor.yellow => AppColors.yellowKMK,
+                            _ => AppColors.greyKMK,
+                          },
+                          borderRadius: const BorderRadius.only(
                             topLeft: Radius.circular(8),
                             topRight: Radius.circular(8),
                           ),
@@ -227,6 +238,7 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
                                         ),
                                       ),
                                       PercentageRateWidget(
+                                        targetName: TargetName.ftt,
                                         percentage: ftt.lastResult,
                                       ),
                                     ],
@@ -234,7 +246,7 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
                                   Text(
                                     ftt.rate,
                                     style: const TextStyle(
-                                      color: AppColors.yellowKMK,
+                                      color: AppColors.blackKMK,
                                       fontSize: 36,
                                       fontWeight: FontWeight.w700,
                                       letterSpacing: -0.02,
@@ -301,10 +313,24 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
                                               20,
                                             ),
                                             value: value,
-                                            valueColor:
+                                            valueColor: switch (bucketColor) {
+                                              TresholdColor.green =>
+                                                const AlwaysStoppedAnimation<
+                                                  Color
+                                                >(AppColors.greenKMK),
+                                              TresholdColor.red =>
+                                                const AlwaysStoppedAnimation<
+                                                  Color
+                                                >(AppColors.redKMK),
+                                              TresholdColor.yellow =>
                                                 const AlwaysStoppedAnimation<
                                                   Color
                                                 >(AppColors.yellowKMK),
+                                              _ =>
+                                                const AlwaysStoppedAnimation<
+                                                  Color
+                                                >(AppColors.greyKMK),
+                                            },
                                           );
                                         },
                                       ),

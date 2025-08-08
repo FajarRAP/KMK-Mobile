@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kmk/features/dashboard/presentation/widgets/access_locked_widget.dart';
+import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
 
 import '../../../../../common/utils/number_util.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../manufacturing/production/presentation/pages/production_page.dart';
+import '../../../domain/entities/treshold_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
+import '../access_locked_widget.dart';
 import '../percentage_rate_widget.dart';
 
 class ProductionBucketWidget extends StatelessWidget {
@@ -78,7 +80,10 @@ class ProductionBucketWidget extends StatelessWidget {
                                     letterSpacing: -0.02,
                                   ),
                                 ),
-                                PercentageRateWidget(percentage: '0%'),
+                                PercentageRateWidget(
+                                  targetName: TargetName.production,
+                                  percentage: '0%',
+                                ),
                               ],
                             ),
                             Text(
@@ -153,8 +158,10 @@ class ProductionBucketWidget extends StatelessWidget {
             ),
           );
         } else if (state is DashboardGetSummaryDashboardSuccess) {
-          final canAccessProduction = state.accessCredentialsEntity.production;
-          final production = state.summaryDashboardEntity.production;
+          final canAccessProduction = state.accessCredentials.production;
+          final bucketColor = state.calculatedDashboard.productionBucket.color;
+          final production =
+              state.calculatedDashboard.productionBucket.production;
 
           return GestureDetector(
             onTap: () => canAccessProduction
@@ -185,9 +192,14 @@ class ProductionBucketWidget extends StatelessWidget {
                       Container(
                         height: 25,
                         padding: const EdgeInsets.only(left: 12),
-                        decoration: const BoxDecoration(
-                          color: AppColors.yellowKMK,
-                          borderRadius: BorderRadius.only(
+                        decoration: BoxDecoration(
+                          color: switch (bucketColor) {
+                            TresholdColor.green => AppColors.greenKMK,
+                            TresholdColor.red => AppColors.redKMK,
+                            TresholdColor.yellow => AppColors.yellowKMK,
+                            _ => AppColors.greyKMK,
+                          },
+                          borderRadius: const BorderRadius.only(
                             topLeft: Radius.circular(8),
                             topRight: Radius.circular(8),
                           ),
@@ -229,6 +241,7 @@ class ProductionBucketWidget extends StatelessWidget {
                                         ),
                                       ),
                                       PercentageRateWidget(
+                                        targetName: TargetName.production,
                                         percentage: production.lastResult,
                                       ),
                                     ],
@@ -236,7 +249,7 @@ class ProductionBucketWidget extends StatelessWidget {
                                   Text(
                                     production.rate,
                                     style: const TextStyle(
-                                      color: AppColors.yellowKMK,
+                                      color: AppColors.blackKMK,
                                       fontSize: 36,
                                       fontWeight: FontWeight.w700,
                                       letterSpacing: -0.02,
@@ -303,10 +316,24 @@ class ProductionBucketWidget extends StatelessWidget {
                                               20,
                                             ),
                                             value: value,
-                                            valueColor:
+                                            valueColor: switch (bucketColor) {
+                                              TresholdColor.green =>
+                                                const AlwaysStoppedAnimation<
+                                                  Color
+                                                >(AppColors.greenKMK),
+                                              TresholdColor.red =>
+                                                const AlwaysStoppedAnimation<
+                                                  Color
+                                                >(AppColors.redKMK),
+                                              TresholdColor.yellow =>
                                                 const AlwaysStoppedAnimation<
                                                   Color
                                                 >(AppColors.yellowKMK),
+                                              _ =>
+                                                const AlwaysStoppedAnimation<
+                                                  Color
+                                                >(AppColors.greyKMK),
+                                            },
                                           );
                                         },
                                       ),

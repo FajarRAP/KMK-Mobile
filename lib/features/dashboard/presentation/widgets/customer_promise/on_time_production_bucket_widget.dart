@@ -3,8 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kmk/common/utils/number_util.dart';
 import 'package:kmk/common/widgets/divider_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
+import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/percentage_rate_widget.dart';
 
+import '../../../domain/entities/treshold_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 
@@ -83,7 +85,10 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
                                     letterSpacing: -0.02,
                                   ),
                                 ),
-                                PercentageRateWidget(percentage: '0%'),
+                                PercentageRateWidget(
+                                  targetName: TargetName.fotp,
+                                  percentage: '0%',
+                                ),
                               ],
                             ),
                             Text(
@@ -176,7 +181,10 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
                                   letterSpacing: -0.02,
                                 ),
                               ),
-                              PercentageRateWidget(percentage: '36%'),
+                              PercentageRateWidget(
+                                targetName: TargetName.costOvertime,
+                                percentage: '0%',
+                              ),
                             ],
                           ),
                           Text(
@@ -207,9 +215,11 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
             ),
           );
         } else if (state is DashboardGetSummaryDashboardSuccess) {
-          final canAccessFotp = state.accessCredentialsEntity.fotp;
-          final fotp = state.summaryDashboardEntity.fotp;
-          final costOvertime = state.summaryDashboardEntity.costOvertime;
+          final canAccessFotp = state.accessCredentials.fotp;
+          final bucketColor = state.calculatedDashboard.fotpBucket.color;
+          final fotp = state.calculatedDashboard.fotpBucket.fotp;
+          final costOvertime =
+              state.calculatedDashboard.fotpBucket.costOvertime;
 
           return Container(
             decoration: BoxDecoration(
@@ -236,9 +246,14 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
                     Container(
                       height: 25,
                       padding: const EdgeInsets.only(left: 12),
-                      decoration: const BoxDecoration(
-                        color: AppColors.greenKMK,
-                        borderRadius: BorderRadius.only(
+                      decoration: BoxDecoration(
+                        color: switch (bucketColor) {
+                          TresholdColor.green => AppColors.greenKMK,
+                          TresholdColor.red => AppColors.redKMK,
+                          TresholdColor.yellow => AppColors.yellowKMK,
+                          _ => AppColors.greyKMK,
+                        },
+                        borderRadius: const BorderRadius.only(
                           topLeft: Radius.circular(8),
                           topRight: Radius.circular(8),
                         ),
@@ -280,6 +295,7 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
                                       ),
                                     ),
                                     PercentageRateWidget(
+                                      targetName: TargetName.fotp,
                                       percentage: fotp.lastResult,
                                     ),
                                   ],
@@ -287,7 +303,7 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
                                 Text(
                                   fotp.rate,
                                   style: const TextStyle(
-                                    color: AppColors.greenKMK,
+                                    color: AppColors.blackKMK,
                                     fontSize: 36,
                                     fontWeight: FontWeight.w700,
                                     letterSpacing: -0.02,
@@ -354,10 +370,24 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
                                             20,
                                           ),
                                           value: value,
-                                          valueColor:
+                                          valueColor: switch (bucketColor) {
+                                            TresholdColor.green =>
                                               const AlwaysStoppedAnimation<
                                                 Color
                                               >(AppColors.greenKMK),
+                                            TresholdColor.red =>
+                                              const AlwaysStoppedAnimation<
+                                                Color
+                                              >(AppColors.redKMK),
+                                            TresholdColor.yellow =>
+                                              const AlwaysStoppedAnimation<
+                                                Color
+                                              >(AppColors.yellowKMK),
+                                            _ =>
+                                              const AlwaysStoppedAnimation<
+                                                Color
+                                              >(AppColors.greyKMK),
+                                          },
                                         );
                                       },
                                     ),
@@ -406,6 +436,7 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
                                     ),
                                   ),
                                   PercentageRateWidget(
+                                    targetName: TargetName.costOvertime,
                                     percentage: costOvertime.lastResult,
                                   ),
                                 ],
@@ -421,10 +452,25 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
                               ),
                             ],
                           ),
-                          const Text(
-                            'On Budget',
+                          Text(
+                            NumberUtil.convertStringToDouble(
+                                      costOvertime.result,
+                                    ) >
+                                    NumberUtil.convertStringToDouble(
+                                      costOvertime.target,
+                                    )
+                                ? 'Over Budget'
+                                : 'On Budget',
                             style: TextStyle(
-                              color: AppColors.greenKMK,
+                              color:
+                                  NumberUtil.convertStringToDouble(
+                                        costOvertime.result,
+                                      ) >
+                                      NumberUtil.convertStringToDouble(
+                                        costOvertime.target,
+                                      )
+                                  ? AppColors.redKMK
+                                  : AppColors.greenKMK,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                               letterSpacing: -0.02,

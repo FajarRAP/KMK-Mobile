@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kmk/common/utils/number_util.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
+import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/percentage_rate_widget.dart';
 
+import '../../../domain/entities/treshold_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 
@@ -73,7 +76,10 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
                                   letterSpacing: -0.02,
                                 ),
                               ),
-                              PercentageRateWidget(percentage: '0%'),
+                              PercentageRateWidget(
+                                targetName: TargetName.concp,
+                                percentage: '0%',
+                              ),
                             ],
                           ),
                           Text(
@@ -128,8 +134,9 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
             ),
           );
         } else if (state is DashboardGetSummaryDashboardSuccess) {
-          final canAcessConcp = state.accessCredentialsEntity.concp;
-          final concp = state.summaryDashboardEntity.concp;
+          final canAcessConcp = state.accessCredentials.concp;
+          final bucketColor = state.calculatedDashboard.concpBucket.color;
+          final concp = state.calculatedDashboard.concpBucket.concp;
 
           return Container(
             decoration: BoxDecoration(
@@ -152,9 +159,14 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
                     Container(
                       height: 25,
                       padding: const EdgeInsets.only(left: 12),
-                      decoration: const BoxDecoration(
-                        color: AppColors.greenKMK,
-                        borderRadius: BorderRadius.only(
+                      decoration: BoxDecoration(
+                        color: switch (bucketColor) {
+                          TresholdColor.green => AppColors.greenKMK,
+                          TresholdColor.red => AppColors.redKMK,
+                          TresholdColor.yellow => AppColors.yellowKMK,
+                          _ => AppColors.greyKMK,
+                        },
+                        borderRadius: const BorderRadius.only(
                           topLeft: Radius.circular(8),
                           topRight: Radius.circular(8),
                         ),
@@ -195,6 +207,7 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
                                     ),
                                   ),
                                   PercentageRateWidget(
+                                    targetName: TargetName.concp,
                                     percentage: concp.lastResult,
                                   ),
                                 ],
@@ -237,10 +250,23 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
                               textAlign: TextAlign.center,
                             ),
                           ),
-                          const Text(
-                            'On Budget',
+                          Text(
+                            NumberUtil.convertStringToDouble(concp.result) >
+                                    NumberUtil.convertStringToDouble(
+                                      concp.target,
+                                    )
+                                ? 'Over Budget'
+                                : 'On Budget',
                             style: TextStyle(
-                              color: AppColors.greenKMK,
+                              color:
+                                  NumberUtil.convertStringToDouble(
+                                        concp.result,
+                                      ) >
+                                      NumberUtil.convertStringToDouble(
+                                        concp.target,
+                                      )
+                                  ? AppColors.redKMK
+                                  : AppColors.greenKMK,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                               letterSpacing: -0.02,

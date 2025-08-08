@@ -5,10 +5,11 @@ import 'package:kmk/features/auth/domain/usecases/get_access_credentials_from_lo
 import 'package:kmk/features/auth/domain/usecases/get_access_credentials_usecase.dart';
 import 'package:kmk/features/auth/domain/usecases/get_access_token_usecase.dart';
 import 'package:kmk/features/auth/domain/usecases/get_remember_me_usecase.dart';
+import 'package:kmk/features/auth/domain/usecases/get_user_org_id.dart';
 import 'package:kmk/features/dashboard/data/datasources/dashboard_remote_data_source.dart';
 import 'package:kmk/features/dashboard/data/repositories/dashboard_repository_impl.dart';
 import 'package:kmk/features/dashboard/domain/repositories/dashboard_repository.dart';
-import 'package:kmk/features/dashboard/domain/usecases/get_summary_dashboard_usecase.dart';
+import 'package:kmk/features/dashboard/domain/usecases/get_calculated_dashboard.dart';
 import 'package:kmk/features/dashboard/presentation/bloc/dashboard_bloc.dart';
 
 import 'features/auth/data/datasources/auth_remote_data_source.dart';
@@ -90,6 +91,9 @@ void injectAuthentication() {
   injection.registerSingleton<LogoutUseCase>(
     LogoutUseCase(authRepository: injection()),
   );
+  injection.registerSingleton<GetUserOrgId>(
+    GetUserOrgId(authRepository: injection()),
+  );
   // Bloc
   injection.registerFactory(() => LoginBloc(loginUseCase: injection()));
 }
@@ -104,15 +108,16 @@ void injectDashboard() {
     DashboardRepositoryImpl(dashboardRemoteDataSource: injection()),
   );
   // Usecase
-  injection.registerSingleton<GetSummaryDashboardUseCase>(
-    GetSummaryDashboardUseCase(dashboardRepository: injection()),
+  injection.registerSingleton<GetCalculatedDashboard>(
+    GetCalculatedDashboard(dashboardRepository: injection()),
   );
   // Bloc
   injection.registerFactory(
     () => DashboardBloc(
-      getAccessTokenUsecase: injection(),
-      getSummaryDashboardUseCase: injection(),
       getAccessCredentialsFromLocalUseCase: injection(),
+      getAccessTokenUseCase: injection(),
+      getUserOrgId: injection(),
+      getCalculatedDashboard: injection(),
     ),
   );
 }

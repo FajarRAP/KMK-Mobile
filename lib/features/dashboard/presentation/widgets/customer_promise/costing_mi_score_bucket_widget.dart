@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kmk/common/utils/number_util.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 import 'package:kmk/features/customer_promise/costing_mi_score/presentation/pages/costing_mi_score_page.dart';
 
+import '../../../domain/entities/treshold_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 
@@ -88,8 +90,9 @@ class CostingMiScoreCardWidget extends StatelessWidget {
               ),
             );
           } else if (state is DashboardGetSummaryDashboardSuccess) {
-            final canAccessMiScore = state.accessCredentialsEntity.miScore;
-            final miScore = state.summaryDashboardEntity.miScore;
+            final canAccessMiScore = state.accessCredentials.miScore;
+            final bucketColor = state.calculatedDashboard.miScoreBucket.color;
+            final miScore = state.calculatedDashboard.miScoreBucket.miScore;
 
             return Container(
               decoration: BoxDecoration(
@@ -112,9 +115,14 @@ class CostingMiScoreCardWidget extends StatelessWidget {
                       Container(
                         height: 25,
                         padding: const EdgeInsets.only(left: 12),
-                        decoration: const BoxDecoration(
-                          color: AppColors.greyKMK,
-                          borderRadius: BorderRadius.only(
+                        decoration: BoxDecoration(
+                          color: switch (bucketColor) {
+                            TresholdColor.green => AppColors.greenKMK,
+                            TresholdColor.red => AppColors.redKMK,
+                            TresholdColor.yellow => AppColors.yellowKMK,
+                            _ => AppColors.greyKMK,
+                          },
+                          borderRadius: const BorderRadius.only(
                             topLeft: Radius.circular(8),
                             topRight: Radius.circular(8),
                           ),
@@ -139,17 +147,93 @@ class CostingMiScoreCardWidget extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
-                              'Bronze <80',
-                              style: TextStyle(
-                                color: AppColors.softGreyColor,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w400,
-                                letterSpacing: -0.02,
+                            if (NumberUtil.convertStringToDouble(
+                                      miScore.result,
+                                    ) >=
+                                    0 &&
+                                NumberUtil.convertStringToDouble(
+                                      miScore.result,
+                                    ) <=
+                                    59)
+                              const Text(
+                                'Red 0 ~ 59',
+                                style: TextStyle(
+                                  color: AppColors.softGreyColor,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w400,
+                                  letterSpacing: -0.02,
+                                ),
+                              )
+                            else if (NumberUtil.convertStringToDouble(
+                                      miScore.result,
+                                    ) >=
+                                    60 &&
+                                NumberUtil.convertStringToDouble(
+                                      miScore.result,
+                                    ) <=
+                                    69)
+                              const Text(
+                                'Yellow 60 ~ 69',
+                                style: TextStyle(
+                                  color: AppColors.softGreyColor,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w400,
+                                  letterSpacing: -0.02,
+                                ),
+                              )
+                            else if (NumberUtil.convertStringToDouble(
+                                      miScore.result,
+                                    ) >=
+                                    70 &&
+                                NumberUtil.convertStringToDouble(
+                                      miScore.result,
+                                    ) <=
+                                    84)
+                              const Text(
+                                'Bronze 70 ~ 84',
+                                style: TextStyle(
+                                  color: AppColors.softGreyColor,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w400,
+                                  letterSpacing: -0.02,
+                                ),
+                              )
+                            else if (NumberUtil.convertStringToDouble(
+                                      miScore.result,
+                                    ) >=
+                                    85 &&
+                                NumberUtil.convertStringToDouble(
+                                      miScore.result,
+                                    ) <=
+                                    94)
+                              const Text(
+                                'Silver 85 ~ 94',
+                                style: TextStyle(
+                                  color: AppColors.softGreyColor,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w400,
+                                  letterSpacing: -0.02,
+                                ),
+                              )
+                            else if (NumberUtil.convertStringToDouble(
+                                      miScore.result,
+                                    ) >=
+                                    95 &&
+                                NumberUtil.convertStringToDouble(
+                                      miScore.result,
+                                    ) <=
+                                    100)
+                              const Text(
+                                'Gold 95 ~ 100',
+                                style: TextStyle(
+                                  color: AppColors.softGreyColor,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w400,
+                                  letterSpacing: -0.02,
+                                ),
                               ),
-                            ),
                             Text(
-                              miScore.rate,
+                              miScore.result,
                               style: const TextStyle(
                                 color: AppColors.blackKMK,
                                 fontSize: 36,

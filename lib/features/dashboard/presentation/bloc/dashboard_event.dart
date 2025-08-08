@@ -8,10 +8,16 @@ sealed class DashboardEvent extends Equatable {
 }
 
 final class DashboardGetDefaultSummaryDashboard extends DashboardEvent {
-  final DashboardParams params;
+  final String startDate;
+  final String endDate;
+  final String periodCategory;
 
-  const DashboardGetDefaultSummaryDashboard({required this.params});
+  const DashboardGetDefaultSummaryDashboard({
+    required this.startDate,
+    required this.endDate,
+    required this.periodCategory,
+  });
 
   @override
-  List<Object> get props => [params];
+  List<Object> get props => [startDate, endDate, periodCategory];
 }

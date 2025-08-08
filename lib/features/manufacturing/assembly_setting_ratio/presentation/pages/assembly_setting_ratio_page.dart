@@ -3,8 +3,9 @@ import 'package:kmk/common/widgets/app_bar_widget.dart';
 import 'package:kmk/common/widgets/building_id_card_widget.dart';
 import 'package:kmk/common/widgets/organization_id_card_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/core/domain/enums/metrics.dart';
 import 'package:kmk/features/manufacturing/assembly_setting_ratio/presentation/pages/assembly_setting_ratio_detail_information_page.dart';
+
+import '../../../../../core/enums/enums.dart';
 
 class AssemblySettingRatioPage extends StatelessWidget {
   const AssemblySettingRatioPage({super.key});

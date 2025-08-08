@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/access_locked_widget.dart';
 
 import '../../../../../common/utils/number_util.dart';
 import '../../../../../common/widgets/divider_widget.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../manufacturing/assembly_setting_ratio/presentation/pages/assembly_setting_ratio_page.dart';
+import '../../../domain/entities/treshold_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../percentage_rate_widget.dart';
 
@@ -84,7 +86,10 @@ class SettingRatioBucketWidget extends StatelessWidget {
                                     letterSpacing: -0.02,
                                   ),
                                 ),
-                                PercentageRateWidget(percentage: '0%'),
+                                PercentageRateWidget(
+                                  targetName: TargetName.settingRatio,
+                                  percentage: '0%',
+                                ),
                               ],
                             ),
                             Text(
@@ -175,7 +180,10 @@ class SettingRatioBucketWidget extends StatelessWidget {
                               letterSpacing: -0.02,
                             ),
                           ),
-                          PercentageRateWidget(percentage: '0%'),
+                          PercentageRateWidget(
+                            targetName: TargetName.settingRatio,
+                            percentage: '0%',
+                          ),
                         ],
                       ),
                       Text(
@@ -195,10 +203,13 @@ class SettingRatioBucketWidget extends StatelessWidget {
             ),
           );
         } else if (state is DashboardGetSummaryDashboardSuccess) {
-          final canAccessSettingRatio =
-              state.accessCredentialsEntity.settingRatio;
-          final settingRatio = state.summaryDashboardEntity.settingRatio;
-          final spkAccuracy = state.summaryDashboardEntity.spkAccuracy;
+          final canAccessSettingRatio = state.accessCredentials.settingRatio;
+          final bucketColor =
+              state.calculatedDashboard.settingRatioBucket.color;
+          final settingRatio =
+              state.calculatedDashboard.settingRatioBucket.settingRatio;
+          final spkAccuracy =
+              state.calculatedDashboard.settingRatioBucket.spkAccuracy;
 
           return GestureDetector(
             onTap: () => canAccessSettingRatio
@@ -234,9 +245,14 @@ class SettingRatioBucketWidget extends StatelessWidget {
                       Container(
                         height: 25,
                         padding: const EdgeInsets.only(left: 12),
-                        decoration: const BoxDecoration(
-                          color: AppColors.greyKMK,
-                          borderRadius: BorderRadius.only(
+                        decoration: BoxDecoration(
+                          color: switch (bucketColor) {
+                            TresholdColor.green => AppColors.greenKMK,
+                            TresholdColor.red => AppColors.redKMK,
+                            TresholdColor.yellow => AppColors.yellowKMK,
+                            _ => AppColors.greyKMK,
+                          },
+                          borderRadius: const BorderRadius.only(
                             topLeft: Radius.circular(8),
                             topRight: Radius.circular(8),
                           ),
@@ -278,12 +294,15 @@ class SettingRatioBucketWidget extends StatelessWidget {
                                         ),
                                       ),
                                       PercentageRateWidget(
+                                        targetName: TargetName.settingRatio,
                                         percentage: settingRatio.lastResult,
                                       ),
                                     ],
                                   ),
                                   Text(
-                                    settingRatio.rate,
+                                    settingRatio.rate == '0.00%'
+                                        ? 'N/A'
+                                        : settingRatio.rate,
                                     style: const TextStyle(
                                       color: AppColors.blackKMK,
                                       fontSize: 36,
@@ -352,10 +371,24 @@ class SettingRatioBucketWidget extends StatelessWidget {
                                               20,
                                             ),
                                             value: value,
-                                            valueColor:
+                                            valueColor: switch (bucketColor) {
+                                              TresholdColor.green =>
+                                                const AlwaysStoppedAnimation<
+                                                  Color
+                                                >(AppColors.greenKMK),
+                                              TresholdColor.red =>
+                                                const AlwaysStoppedAnimation<
+                                                  Color
+                                                >(AppColors.redKMK),
+                                              TresholdColor.yellow =>
+                                                const AlwaysStoppedAnimation<
+                                                  Color
+                                                >(AppColors.yellowKMK),
+                                              _ =>
                                                 const AlwaysStoppedAnimation<
                                                   Color
                                                 >(AppColors.greyKMK),
+                                            },
                                           );
                                         },
                                       ),
@@ -399,14 +432,17 @@ class SettingRatioBucketWidget extends StatelessWidget {
                                   ),
                                 ),
                                 PercentageRateWidget(
+                                  targetName: TargetName.spkAccuracy,
                                   percentage: spkAccuracy.lastResult,
                                 ),
                               ],
                             ),
                             Text(
-                              spkAccuracy.rate,
+                              spkAccuracy.rate == '0.00%'
+                                  ? 'N/A'
+                                  : spkAccuracy.rate,
                               style: const TextStyle(
-                                color: AppColors.yellowKMK,
+                                color: AppColors.blackKMK,
                                 fontSize: 36,
                                 fontWeight: FontWeight.w700,
                                 letterSpacing: -0.02,

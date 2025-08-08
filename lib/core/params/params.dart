@@ -23,3 +23,10 @@ class DashboardParams {
     required this.periodCategory,
   });
 }
+
+class ThresholdParams {
+  final String startDate;
+  final String endDate;
+
+  ThresholdParams({required this.startDate, required this.endDate});
+}

@@ -1,43 +1,132 @@
 import 'package:flutter/material.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 
-class PercentageRateWidget extends StatelessWidget {
-  final String percentage;
+import '../../domain/entities/target_entity.dart';
 
-  const PercentageRateWidget({super.key, required this.percentage});
+class PercentageRateWidget extends StatelessWidget {
+  final TargetName targetName;
+  final String percentage;
+  final IndexRate indexRate;
+
+  const PercentageRateWidget({
+    super.key,
+    this.targetName = TargetName.undefined,
+    required this.percentage,
+    this.indexRate = IndexRate.over,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      // padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
       padding: const EdgeInsets.only(right: 6),
       decoration: BoxDecoration(
-        color: percentage.trim().startsWith('-')
-            ? AppColors.softRedColor
-            : AppColors.softGreenColor,
+        color: switch (targetName) {
+          TargetName.labor ||
+          TargetName.material ||
+          TargetName.overhead ||
+          TargetName.concp ||
+          TargetName.costOvertime ||
+          TargetName.accidentsMedium ||
+          TargetName.accidentsSerious ||
+          TargetName.accidentsFatality ||
+          TargetName.nearmiss ||
+          TargetName.auditComply ||
+          TargetName.selfAssesment ||
+          TargetName.majorFindings =>
+            percentage.trim().startsWith('-') ||
+                    percentage.trim().startsWith('0')
+                ? AppColors.softGreenColor
+                : AppColors.softRedColor,
+          TargetName.production ||
+          TargetName.settingRatio ||
+          TargetName.spkAccuracy ||
+          TargetName.ftt ||
+          TargetName.fotp ||
+          TargetName.sustainability =>
+            percentage.trim().startsWith('-')
+                ? AppColors.softRedColor
+                : AppColors.softGreenColor,
+          _ => AppColors.blackKMK,
+        },
         borderRadius: BorderRadius.circular(14),
       ),
       child: Row(
-        // spacing: 2,
         children: [
-          // SvgPicture.asset(AppVectors.increasedRateIcon),
-          percentage.trim().startsWith('-')
-              ? const Icon(
-                  Icons.arrow_drop_down_rounded,
-                  color: AppColors.darkRedColor,
-                  size: 21,
-                )
-              : const Icon(
-                  Icons.arrow_drop_up_rounded,
-                  color: AppColors.darkGreenColor,
-                  size: 21,
-                ),
+          switch (targetName) {
+            TargetName.labor ||
+            TargetName.material ||
+            TargetName.overhead ||
+            TargetName.concp ||
+            TargetName.costOvertime ||
+            TargetName.accidentsMedium ||
+            TargetName.accidentsSerious ||
+            TargetName.accidentsFatality ||
+            TargetName.nearmiss ||
+            TargetName.auditComply ||
+            TargetName.selfAssesment ||
+            TargetName.majorFindings =>
+              percentage.trim().startsWith('-') ||
+                      percentage.trim().startsWith('0')
+                  ? const Icon(
+                      Icons.arrow_drop_down_rounded,
+                      color: AppColors.darkGreenColor,
+                      size: 21,
+                    )
+                  : const Icon(
+                      Icons.arrow_drop_up_rounded,
+                      color: AppColors.darkRedColor,
+                      size: 21,
+                    ),
+            TargetName.production ||
+            TargetName.settingRatio ||
+            TargetName.spkAccuracy ||
+            TargetName.ftt ||
+            TargetName.fotp ||
+            TargetName.sustainability =>
+              percentage.trim().startsWith('-')
+                  ? const Icon(
+                      Icons.arrow_drop_down_rounded,
+                      color: AppColors.darkRedColor,
+                      size: 21,
+                    )
+                  : const Icon(
+                      Icons.arrow_drop_up_rounded,
+                      color: AppColors.darkGreenColor,
+                      size: 21,
+                    ),
+            _ => const SizedBox(),
+          },
           Text(
             percentage.replaceAll('-', '').trim(),
             style: TextStyle(
-              color: percentage.trim().startsWith('-')
-                  ? AppColors.darkRedColor
-                  : AppColors.darkGreenColor,
+              color: switch (targetName) {
+                TargetName.labor ||
+                TargetName.material ||
+                TargetName.overhead ||
+                TargetName.concp ||
+                TargetName.costOvertime ||
+                TargetName.accidentsMedium ||
+                TargetName.accidentsSerious ||
+                TargetName.accidentsFatality ||
+                TargetName.nearmiss ||
+                TargetName.auditComply ||
+                TargetName.selfAssesment ||
+                TargetName.majorFindings =>
+                  percentage.trim().startsWith('-') ||
+                          percentage.trim().startsWith('0')
+                      ? AppColors.darkGreenColor
+                      : AppColors.darkRedColor,
+                TargetName.production ||
+                TargetName.settingRatio ||
+                TargetName.spkAccuracy ||
+                TargetName.ftt ||
+                TargetName.fotp ||
+                TargetName.sustainability =>
+                  percentage.trim().startsWith('-')
+                      ? AppColors.darkRedColor
+                      : AppColors.darkGreenColor,
+                _ => AppColors.blackKMK,
+              },
               fontSize: 12,
               fontWeight: FontWeight.w600,
               letterSpacing: -0.02,

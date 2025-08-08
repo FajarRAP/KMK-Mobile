@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
+import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/percentage_rate_widget.dart';
 
+import '../../../domain/entities/treshold_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 
@@ -70,7 +72,10 @@ class SustainabilityBucketWidget extends StatelessWidget {
                               letterSpacing: -0.02,
                             ),
                           ),
-                          PercentageRateWidget(percentage: '0%'),
+                          PercentageRateWidget(
+                            targetName: TargetName.sustainability,
+                            percentage: '0%',
+                          ),
                         ],
                       ),
                       Text(
@@ -90,8 +95,11 @@ class SustainabilityBucketWidget extends StatelessWidget {
           );
         } else if (state is DashboardGetSummaryDashboardSuccess) {
           final canAccessSustainability =
-              state.accessCredentialsEntity.sustainability;
-          final sustainability = state.summaryDashboardEntity.sustainability;
+              state.accessCredentials.sustainability;
+          final bucketColor =
+              state.calculatedDashboard.sustainabilityBucket.color;
+          final sustainability =
+              state.calculatedDashboard.sustainabilityBucket.sustainability;
 
           return Container(
             decoration: BoxDecoration(
@@ -114,9 +122,14 @@ class SustainabilityBucketWidget extends StatelessWidget {
                     Container(
                       height: 25,
                       padding: const EdgeInsets.only(left: 12),
-                      decoration: const BoxDecoration(
-                        color: AppColors.greyKMK,
-                        borderRadius: BorderRadius.only(
+                      decoration: BoxDecoration(
+                        color: switch (bucketColor) {
+                          TresholdColor.green => AppColors.greenKMK,
+                          TresholdColor.red => AppColors.redKMK,
+                          TresholdColor.yellow => AppColors.yellowKMK,
+                          _ => AppColors.greyKMK,
+                        },
+                        borderRadius: const BorderRadius.only(
                           topLeft: Radius.circular(8),
                           topRight: Radius.circular(8),
                         ),
@@ -154,6 +167,7 @@ class SustainabilityBucketWidget extends StatelessWidget {
                                 ),
                               ),
                               PercentageRateWidget(
+                                targetName: TargetName.sustainability,
                                 percentage: sustainability.lastResult,
                               ),
                             ],

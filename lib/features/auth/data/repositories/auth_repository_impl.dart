@@ -148,4 +148,9 @@ class AuthRepositoryImpl extends AuthRepository {
   bool? getRememberMe() {
     return authLocalDataSource.getRememberMe();
   }
+
+  @override
+  String? getOrganizationIdFromLocal() {
+    return authLocalDataSource.getOrganizationId();
+  }
 }
