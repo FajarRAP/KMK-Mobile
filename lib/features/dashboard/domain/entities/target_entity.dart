@@ -27,7 +27,6 @@ class TargetEntity {
   final String result;
   final String target;
   final String lastResult;
-  // final TresholdColor? color;
   final IndexRate? indexRate;
 
   TargetEntity({
@@ -44,7 +43,6 @@ class TargetEntity {
     String? result,
     String? target,
     String? lastResult,
-    // TresholdColor? color,
     IndexRate? indexRate,
   }) {
     return TargetEntity(
@@ -52,7 +50,6 @@ class TargetEntity {
       result: result ?? this.result,
       target: target ?? this.target,
       lastResult: lastResult ?? this.lastResult,
-      // color: color ?? this.color,
       indexRate: indexRate ?? this.indexRate,
     );
   }

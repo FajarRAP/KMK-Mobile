@@ -9,7 +9,7 @@ import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/percentage_rate_widget.dart';
 import 'package:kmk/features/health_and_safety/accidents/presentation/pages/accidents_page.dart';
 
-import '../../../domain/entities/treshold_entity.dart';
+import '../../../../../core/enums/enums.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 
@@ -206,9 +206,9 @@ class AccidentsBucketWidget extends StatelessWidget {
                         padding: const EdgeInsets.only(left: 12),
                         decoration: BoxDecoration(
                           color: switch (bucketColor) {
-                            TresholdColor.green => AppColors.greenKMK,
-                            TresholdColor.red => AppColors.redKMK,
-                            TresholdColor.yellow => AppColors.yellowKMK,
+                            ThresholdColor.green => AppColors.greenKMK,
+                            ThresholdColor.red => AppColors.redKMK,
+                            ThresholdColor.yellow => AppColors.yellowKMK,
                             _ => AppColors.greyKMK,
                           },
                           borderRadius: const BorderRadius.only(

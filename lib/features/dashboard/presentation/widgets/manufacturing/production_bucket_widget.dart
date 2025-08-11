@@ -1,17 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
 
 import '../../../../../common/utils/number_util.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
-import '../../../../manufacturing/production/presentation/pages/production_page.dart';
-import '../../../domain/entities/treshold_entity.dart';
+import '../../../../../core/enums/enums.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 import '../percentage_rate_widget.dart';
 
 class ProductionBucketWidget extends StatelessWidget {
-  const ProductionBucketWidget({super.key});
+  final String startDate;
+  final String endDate;
+
+  const ProductionBucketWidget({
+    super.key,
+    required this.startDate,
+    required this.endDate,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -165,11 +172,12 @@ class ProductionBucketWidget extends StatelessWidget {
 
           return GestureDetector(
             onTap: () => canAccessProduction
-                ? Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const ProductionPage(),
-                    ),
+                ? context.pushNamed(
+                    'production',
+                    queryParameters: {
+                      'startDate': startDate,
+                      'endDate': endDate,
+                    },
                   )
                 : null,
             child: Container(
@@ -194,9 +202,9 @@ class ProductionBucketWidget extends StatelessWidget {
                         padding: const EdgeInsets.only(left: 12),
                         decoration: BoxDecoration(
                           color: switch (bucketColor) {
-                            TresholdColor.green => AppColors.greenKMK,
-                            TresholdColor.red => AppColors.redKMK,
-                            TresholdColor.yellow => AppColors.yellowKMK,
+                            ThresholdColor.green => AppColors.greenKMK,
+                            ThresholdColor.red => AppColors.redKMK,
+                            ThresholdColor.yellow => AppColors.yellowKMK,
                             _ => AppColors.greyKMK,
                           },
                           borderRadius: const BorderRadius.only(
@@ -317,15 +325,15 @@ class ProductionBucketWidget extends StatelessWidget {
                                             ),
                                             value: value,
                                             valueColor: switch (bucketColor) {
-                                              TresholdColor.green =>
+                                              ThresholdColor.green =>
                                                 const AlwaysStoppedAnimation<
                                                   Color
                                                 >(AppColors.greenKMK),
-                                              TresholdColor.red =>
+                                              ThresholdColor.red =>
                                                 const AlwaysStoppedAnimation<
                                                   Color
                                                 >(AppColors.redKMK),
-                                              TresholdColor.yellow =>
+                                              ThresholdColor.yellow =>
                                                 const AlwaysStoppedAnimation<
                                                   Color
                                                 >(AppColors.yellowKMK),

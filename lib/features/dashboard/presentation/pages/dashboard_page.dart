@@ -1,16 +1,14 @@
 import 'dart:developer';
 
-import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:kmk/core/enums/enums.dart';
+import 'package:kmk/core/shared/shared_methods.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
-import '../../../../core/configs/assets/app_vectors.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../bloc/dashboard_bloc.dart';
 import '../widgets/customer_promise/cost_of_defect_rework_bucket_widget.dart';
@@ -59,11 +57,6 @@ class _DashboardPageState extends State<DashboardPage>
     if (state is DashboardInitial) {
       context.read<DashboardBloc>().add(
         DashboardGetDefaultSummaryDashboard(
-          // params: DashboardParams(
-          //   startDate: startDateStr,
-          //   endDate: endDateStr,
-          //   periodCategory: 'WEEK',
-          // ),
           startDate: startDateStr,
           endDate: endDateStr,
           periodCategory: 'WEEK',
@@ -84,53 +77,18 @@ class _DashboardPageState extends State<DashboardPage>
       top: false,
       child: BlocListener<DashboardBloc, DashboardState>(
         listener: (context, state) async {
-          // Close dialog when state changes (if any open)
           if (Navigator.of(context, rootNavigator: true).canPop()) {
             Navigator.of(context, rootNavigator: true).pop();
           }
 
           if (state is DashboardGetSummaryDashboardFailure) {
             if (state.errorType == ErrorType.unauthorized) {
-              await Flushbar(
-                margin: const EdgeInsets.all(8),
-                borderRadius: BorderRadius.circular(8),
-                flushbarPosition: FlushbarPosition.TOP,
-                icon: SvgPicture.asset(AppVectors.alertIcon),
-                padding: EdgeInsets.fromLTRB(16.w, 14.h, 0, 14.h),
-                backgroundColor: AppColors.notifErrorColor,
-                messageText: Text(
-                  'Session Ended',
-                  style: TextStyle(
-                    color: AppColors.neutral100KMKColor,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w500,
-                    letterSpacing: -0.03,
-                  ),
-                ),
-                duration: const Duration(seconds: 2),
-              ).show(context);
+              await showCustomSnackbar(context, 'Session Ended');
               if (context.mounted) {
                 context.goNamed('login');
               }
             } else if (state.errorType == ErrorType.unexpected) {
-              await Flushbar(
-                margin: const EdgeInsets.all(8),
-                borderRadius: BorderRadius.circular(8),
-                flushbarPosition: FlushbarPosition.TOP,
-                icon: SvgPicture.asset(AppVectors.alertIcon),
-                padding: EdgeInsets.fromLTRB(16.w, 14.h, 0, 14.h),
-                backgroundColor: AppColors.notifErrorColor,
-                messageText: Text(
-                  state.errorMessage,
-                  style: TextStyle(
-                    color: AppColors.neutral100KMKColor,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w500,
-                    letterSpacing: -0.03,
-                  ),
-                ),
-                duration: const Duration(seconds: 2),
-              ).show(context);
+              showCustomSnackbar(context, state.errorMessage);
             }
           } else if (state is DashboardGetSummaryDashboardLoading) {
             showDialog(
@@ -168,11 +126,6 @@ class _DashboardPageState extends State<DashboardPage>
 
                 context.read<DashboardBloc>().add(
                   DashboardGetDefaultSummaryDashboard(
-                    // params: DashboardParams(
-                    //   startDate: startDateStr,
-                    //   endDate: endDateStr,
-                    //   periodCategory: 'WEEK',
-                    // ),
                     startDate: startDateStr,
                     endDate: endDateStr,
                     periodCategory: 'WEEK',
@@ -193,11 +146,6 @@ class _DashboardPageState extends State<DashboardPage>
 
                 context.read<DashboardBloc>().add(
                   DashboardGetDefaultSummaryDashboard(
-                    // params: DashboardParams(
-                    //   startDate: startDateStr,
-                    //   endDate: endDateStr,
-                    //   periodCategory: 'MONTHLY',
-                    // ),
                     startDate: startDateStr,
                     endDate: endDateStr,
                     periodCategory: 'MONTHLY',
@@ -218,11 +166,6 @@ class _DashboardPageState extends State<DashboardPage>
 
                 context.read<DashboardBloc>().add(
                   DashboardGetDefaultSummaryDashboard(
-                    // params: DashboardParams(
-                    //   startDate: startDateStr,
-                    //   endDate: endDateStr,
-                    //   periodCategory: 'DATE',
-                    // ),
                     startDate: startDateStr,
                     endDate: endDateStr,
                     periodCategory: 'DATE',
@@ -314,17 +257,11 @@ class _DashboardPageState extends State<DashboardPage>
       onRefresh: () async {
         context.read<DashboardBloc>().add(
           DashboardGetDefaultSummaryDashboard(
-            // params: DashboardParams(
-            //   startDate: startDateStr,
-            //   endDate: endDateStr,
-            //   periodCategory: 'WEEK',
-            // ),
             startDate: startDateStr,
             endDate: endDateStr,
             periodCategory: 'WEEK',
           ),
         );
-        // await Future.delayed(const Duration(seconds: 1));
       },
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -332,16 +269,19 @@ class _DashboardPageState extends State<DashboardPage>
           margin: const EdgeInsets.only(bottom: 28),
           padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
           color: Colors.white,
-          child: const Column(
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 15,
             children: [
               Column(
                 spacing: 10,
                 children: [
-                  ProductionBucketWidget(),
-                  SettingRatioBucketWidget(),
-                  CostVsBudgetBucketWidget(),
+                  ProductionBucketWidget(
+                    startDate: startDateStr,
+                    endDate: endDateStr,
+                  ),
+                  const SettingRatioBucketWidget(),
+                  const CostVsBudgetBucketWidget(),
                 ],
               ),
             ],
@@ -357,17 +297,11 @@ class _DashboardPageState extends State<DashboardPage>
       onRefresh: () async {
         context.read<DashboardBloc>().add(
           DashboardGetDefaultSummaryDashboard(
-            // params: DashboardParams(
-            //   startDate: startDateStr,
-            //   endDate: endDateStr,
-            //   periodCategory: 'WEEK',
-            // ),
             startDate: startDateStr,
             endDate: endDateStr,
             periodCategory: 'WEEK',
           ),
         );
-        // await Future.delayed(const Duration(seconds: 1));
       },
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),
@@ -396,17 +330,11 @@ class _DashboardPageState extends State<DashboardPage>
       onRefresh: () async {
         context.read<DashboardBloc>().add(
           DashboardGetDefaultSummaryDashboard(
-            // params: DashboardParams(
-            //   startDate: startDateStr,
-            //   endDate: endDateStr,
-            //   periodCategory: 'WEEK',
-            // ),
             startDate: startDateStr,
             endDate: endDateStr,
             periodCategory: 'WEEK',
           ),
         );
-        // await Future.delayed(const Duration(seconds: 1));
       },
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(),

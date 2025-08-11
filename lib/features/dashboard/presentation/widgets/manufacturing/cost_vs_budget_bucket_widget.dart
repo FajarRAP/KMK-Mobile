@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kmk/common/utils/number_util.dart';
 import 'package:kmk/common/widgets/divider_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/access_locked_widget.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/percentage_rate_widget.dart';
-import 'package:kmk/features/manufacturing/cost_vs_budget/presentation/pages/cost_vs_budget_page.dart';
 
-import '../../../domain/entities/treshold_entity.dart';
+import '../../../../../core/enums/enums.dart';
 import '../../bloc/dashboard_bloc.dart';
 
 class CostVsBudgetBucketWidget extends StatelessWidget {
@@ -255,14 +255,8 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
               state.calculatedDashboard.costBudgetBucket.costOverhead;
 
           return GestureDetector(
-            onTap: () => canAccessCostBudget
-                ? Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const CostVsBudgetPage(),
-                    ),
-                  )
-                : null,
+            onTap: () =>
+                canAccessCostBudget ? context.pushNamed('cost-budget') : null,
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,
@@ -288,10 +282,14 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
                         height: 25,
                         padding: const EdgeInsets.only(left: 12),
                         decoration: BoxDecoration(
+                          borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(8),
+                            topRight: Radius.circular(8),
+                          ),
                           color: switch (bucketColor) {
-                            TresholdColor.green => AppColors.greenKMK,
-                            TresholdColor.red => AppColors.redKMK,
-                            TresholdColor.yellow => AppColors.yellowKMK,
+                            ThresholdColor.green => AppColors.greenKMK,
+                            ThresholdColor.red => AppColors.redKMK,
+                            ThresholdColor.yellow => AppColors.yellowKMK,
                             _ => AppColors.greyKMK,
                           },
                         ),

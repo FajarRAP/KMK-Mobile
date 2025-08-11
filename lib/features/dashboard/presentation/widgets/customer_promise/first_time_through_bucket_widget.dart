@@ -6,7 +6,7 @@ import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/percentage_rate_widget.dart';
 
 import '../../../../../common/utils/number_util.dart';
-import '../../../domain/entities/treshold_entity.dart';
+import '../../../../../core/enums/enums.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 
@@ -191,9 +191,9 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
                         padding: const EdgeInsets.only(left: 12),
                         decoration: BoxDecoration(
                           color: switch (bucketColor) {
-                            TresholdColor.green => AppColors.greenKMK,
-                            TresholdColor.red => AppColors.redKMK,
-                            TresholdColor.yellow => AppColors.yellowKMK,
+                            ThresholdColor.green => AppColors.greenKMK,
+                            ThresholdColor.red => AppColors.redKMK,
+                            ThresholdColor.yellow => AppColors.yellowKMK,
                             _ => AppColors.greyKMK,
                           },
                           borderRadius: const BorderRadius.only(
@@ -314,15 +314,15 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
                                             ),
                                             value: value,
                                             valueColor: switch (bucketColor) {
-                                              TresholdColor.green =>
+                                              ThresholdColor.green =>
                                                 const AlwaysStoppedAnimation<
                                                   Color
                                                 >(AppColors.greenKMK),
-                                              TresholdColor.red =>
+                                              ThresholdColor.red =>
                                                 const AlwaysStoppedAnimation<
                                                   Color
                                                 >(AppColors.redKMK),
-                                              TresholdColor.yellow =>
+                                              ThresholdColor.yellow =>
                                                 const AlwaysStoppedAnimation<
                                                   Color
                                                 >(AppColors.yellowKMK),

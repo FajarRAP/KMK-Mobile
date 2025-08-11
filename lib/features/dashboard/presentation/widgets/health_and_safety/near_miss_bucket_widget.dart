@@ -8,7 +8,7 @@ import 'package:kmk/features/dashboard/presentation/widgets/percentage_rate_widg
 import 'package:kmk/features/health_and_safety/critical_near_miss/features/critial_near_miss/presentation/pages/critical_near_miss_page.dart';
 
 import '../../../../../common/utils/number_util.dart';
-import '../../../domain/entities/treshold_entity.dart';
+import '../../../../../core/enums/enums.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 
@@ -143,9 +143,9 @@ class NearMissBucketWidget extends StatelessWidget {
                         padding: const EdgeInsets.only(left: 12),
                         decoration: BoxDecoration(
                           color: switch (bucketColor) {
-                            TresholdColor.green => AppColors.greenKMK,
-                            TresholdColor.red => AppColors.redKMK,
-                            TresholdColor.yellow => AppColors.yellowKMK,
+                            ThresholdColor.green => AppColors.greenKMK,
+                            ThresholdColor.red => AppColors.redKMK,
+                            ThresholdColor.yellow => AppColors.yellowKMK,
                             _ => AppColors.greyKMK,
                           },
                           borderRadius: const BorderRadius.only(

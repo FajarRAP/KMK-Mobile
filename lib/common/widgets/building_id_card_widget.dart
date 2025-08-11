@@ -5,7 +5,6 @@ import 'package:kmk/core/configs/theme/app_colors.dart';
 import '../../core/enums/enums.dart';
 
 class BuildingIdCardWidget extends StatefulWidget {
-  final String organizationId;
   final String buildingId;
   final Color? colorBucket;
   final String? rate;
@@ -16,7 +15,6 @@ class BuildingIdCardWidget extends StatefulWidget {
 
   const BuildingIdCardWidget({
     super.key,
-    required this.organizationId,
     required this.buildingId,
     this.colorBucket,
     required this.rate,

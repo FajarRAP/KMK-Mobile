@@ -27,12 +27,12 @@ class CostVsBudgetPage extends StatelessWidget {
         children: [
           // K1
           OrganizationIdCardWidget(
-            organizationId: 'K1',
+            organization: 'K1',
             metrics: Metrics.costVsBudget,
             colorBucket: AppColors.greyKMK,
             buildings: [
               BuildingIdCardWidget(
-                organizationId: 'K1',
+                // organizationId: 'K1',
                 buildingId: 'Labor',
                 metrics: Metrics.costVsBudget,
                 rate: null,
@@ -51,7 +51,7 @@ class CostVsBudgetPage extends StatelessWidget {
                 ),
               ),
               BuildingIdCardWidget(
-                organizationId: 'K1',
+                // organizationId: 'K1',
                 buildingId: 'Material',
                 metrics: Metrics.costVsBudget,
                 rate: null,
@@ -70,7 +70,7 @@ class CostVsBudgetPage extends StatelessWidget {
                 ),
               ),
               BuildingIdCardWidget(
-                organizationId: 'K1',
+                // organizationId: 'K1',
                 buildingId: 'Overhead',
                 metrics: Metrics.costVsBudget,
                 rate: null,
@@ -92,12 +92,12 @@ class CostVsBudgetPage extends StatelessWidget {
           ),
           // K6
           OrganizationIdCardWidget(
-            organizationId: 'K6',
+            organization: 'K6',
             metrics: Metrics.costVsBudget,
             colorBucket: AppColors.greyKMK,
             buildings: [
               BuildingIdCardWidget(
-                organizationId: 'K6',
+                // organizationId: 'K6',
                 buildingId: 'Labor',
                 metrics: Metrics.costVsBudget,
                 rate: '100%',
@@ -119,7 +119,7 @@ class CostVsBudgetPage extends StatelessWidget {
                 ),
               ),
               BuildingIdCardWidget(
-                organizationId: 'K6',
+                // organizationId: 'K6',
                 buildingId: 'Material',
                 metrics: Metrics.costVsBudget,
                 rate: '100%',
@@ -147,7 +147,7 @@ class CostVsBudgetPage extends StatelessWidget {
                 ),
               ),
               BuildingIdCardWidget(
-                organizationId: 'K6',
+                // organizationId: 'K6',
                 buildingId: 'Overhead',
                 metrics: Metrics.costVsBudget,
                 rate: null,

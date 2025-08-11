@@ -11,6 +11,12 @@ import 'package:kmk/features/dashboard/data/repositories/dashboard_repository_im
 import 'package:kmk/features/dashboard/domain/repositories/dashboard_repository.dart';
 import 'package:kmk/features/dashboard/domain/usecases/get_calculated_dashboard.dart';
 import 'package:kmk/features/dashboard/presentation/bloc/dashboard_bloc.dart';
+import 'package:kmk/features/manufacturing/production/data/datasources/production_remote_data_source.dart';
+import 'package:kmk/features/manufacturing/production/data/repositories/production_repository_impl.dart';
+import 'package:kmk/features/manufacturing/production/domain/repositories/production_repository.dart';
+import 'package:kmk/features/manufacturing/production/domain/usecases/get_production_by_building_usecase.dart';
+import 'package:kmk/features/manufacturing/production/domain/usecases/get_production_by_organization_usecase.dart';
+import 'package:kmk/features/manufacturing/production/presentation/bloc/production_bloc.dart';
 
 import 'features/auth/data/datasources/auth_remote_data_source.dart';
 import 'features/auth/data/repositories/auth_repository_impl.dart';
@@ -43,6 +49,9 @@ Future<void> initDependencies() async {
 
   /// Feature - Profile
   injectProfile();
+
+  /// Feature - Profile
+  injectProduction();
 }
 
 void injectSplash() {
@@ -140,6 +149,33 @@ void injectProfile() {
     () => ProfileBloc(
       getUserDataUseCase: injection(),
       logoutUsecase: injection(),
+    ),
+  );
+}
+
+void injectProduction() {
+  // Datasource
+  injection.registerSingleton<ProductionRemoteDataSource>(
+    ProductionRemoteDataSourceImpl(),
+  );
+  // Repository
+  injection.registerSingleton<ProductionRepository>(
+    ProductionRepositoryImpl(productionRemoteDataSource: injection()),
+  );
+  // Usecase
+  injection.registerSingleton<GetProductionByOrganizationUseCase>(
+    GetProductionByOrganizationUseCase(productionRepository: injection()),
+  );
+  injection.registerSingleton<GetProductionByBuildingUseCase>(
+    GetProductionByBuildingUseCase(productionRepository: injection()),
+  );
+  // Bloc
+  injection.registerFactory(
+    () => ProductionBloc(
+      getProductionByOrganizationUseCase: injection(),
+      getProductionByBuildingUseCase: injection(),
+      getAccessTokenUseCase: injection(),
+      getUserOrgId: injection(),
     ),
   );
 }

@@ -26,16 +26,13 @@ class AssemblySettingRatioPage extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: 10),
         children: [
           OrganizationIdCardWidget(
-            organizationId: 'K1',
+            organization: 'K1',
             metrics: Metrics.assemblySettingRatio,
             colorBucket: AppColors.greyKMK,
-            rate: null,
-            result: null,
-            total: null,
             buildings: List.generate(
               6,
               (index) => BuildingIdCardWidget(
-                organizationId: 'K1',
+                // organizationId: 'K1',
                 buildingId: 'D1',
                 colorBucket: AppColors.greyKMK,
                 rate: null,

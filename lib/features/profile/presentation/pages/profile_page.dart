@@ -94,59 +94,6 @@ class _ProfilePageState extends State<ProfilePage> {
         ),
       ),
     );
-
-    // Scaffold(
-    //   body: SingleChildScrollView(
-    //     child: Padding(
-    //       padding: EdgeInsets.only(bottom: 30.h),
-    //       child: Column(
-    //         crossAxisAlignment: CrossAxisAlignment.stretch,
-    //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    //         children: [
-    //           SizedBox(
-    //             height: 500.h,
-    //             child: Stack(
-    //               children: [
-    //                 Container(
-    //                   height: 147.h,
-    //                   decoration: const BoxDecoration(
-    //                     gradient: LinearGradient(
-    //                       colors: [
-    //                         AppColors.primaryPurple,
-    //                         AppColors.primaryBlue,
-    //                       ],
-    //                     ),
-    //                   ),
-    //                   child: Padding(
-    //                     padding: EdgeInsets.only(bottom: 8.h),
-    //                     child: Center(
-    //                       child: Text(
-    //                         'Profile',
-    //                         style: TextStyle(
-    //                           fontFamily: 'Plus Jakarta Sans',
-    //                           fontSize: 22.sp,
-    //                           fontWeight: FontWeight.w800,
-    //                           color: Colors.white,
-    //                           letterSpacing: -0.02,
-    //                         ),
-    //                       ),
-    //                     ),
-    //                   ),
-    //                 ),
-    //                 _buildEmployeeProfile(),
-    //               ],
-    //             ),
-    //           ),
-    //           // const Spacer(),
-    //           // SizedBox(height: 30.h),
-    //           _buildAppVersion(),
-    //           SizedBox(height: 30.h),
-    //           _buildButtonSignOut(context),
-    //         ],
-    //       ),
-    //     ),
-    //   ),
-    // );
   }
 
   Widget _buildEmployeeProfile() {

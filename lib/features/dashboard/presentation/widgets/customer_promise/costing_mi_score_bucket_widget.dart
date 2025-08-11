@@ -4,7 +4,7 @@ import 'package:kmk/common/utils/number_util.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 import 'package:kmk/features/customer_promise/costing_mi_score/presentation/pages/costing_mi_score_page.dart';
 
-import '../../../domain/entities/treshold_entity.dart';
+import '../../../../../core/enums/enums.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 
@@ -117,9 +117,9 @@ class CostingMiScoreCardWidget extends StatelessWidget {
                         padding: const EdgeInsets.only(left: 12),
                         decoration: BoxDecoration(
                           color: switch (bucketColor) {
-                            TresholdColor.green => AppColors.greenKMK,
-                            TresholdColor.red => AppColors.redKMK,
-                            TresholdColor.yellow => AppColors.yellowKMK,
+                            ThresholdColor.green => AppColors.greenKMK,
+                            ThresholdColor.red => AppColors.redKMK,
+                            ThresholdColor.yellow => AppColors.yellowKMK,
                             _ => AppColors.greyKMK,
                           },
                           borderRadius: const BorderRadius.only(

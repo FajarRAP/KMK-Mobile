@@ -1,5 +1,3 @@
-enum TresholdColor { red, yellow, green, grey }
-
 class TresholdEntity {
   final String orgId;
   final String periodMonth;

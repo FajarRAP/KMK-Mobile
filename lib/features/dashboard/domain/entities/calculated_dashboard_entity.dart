@@ -1,5 +1,4 @@
-import 'package:kmk/features/dashboard/domain/entities/treshold_entity.dart';
-
+import '../../../../core/enums/enums.dart';
 import 'target_entity.dart';
 
 class CalculatedDashboardEntity {
@@ -31,14 +30,14 @@ class CalculatedDashboardEntity {
 }
 
 class ProductionBucketEntity {
-  final TresholdColor color;
+  final ThresholdColor color;
   final TargetEntity production;
 
   ProductionBucketEntity(this.color, this.production);
 }
 
 class SettingRatioBucketEntity {
-  final TresholdColor color;
+  final ThresholdColor color;
   final TargetEntity settingRatio;
   final TargetEntity spkAccuracy;
 
@@ -46,7 +45,7 @@ class SettingRatioBucketEntity {
 }
 
 class CostBudgetBucketEntity {
-  final TresholdColor color;
+  final ThresholdColor color;
   final TargetEntity costLabor;
   final TargetEntity costMaterial;
   final TargetEntity costOverhead;
@@ -60,14 +59,14 @@ class CostBudgetBucketEntity {
 }
 
 class FttBucketEntity {
-  final TresholdColor color;
+  final ThresholdColor color;
   final TargetEntity ftt;
 
   FttBucketEntity(this.color, this.ftt);
 }
 
 class FotpBucketEntity {
-  final TresholdColor color;
+  final ThresholdColor color;
   final TargetEntity fotp;
   final TargetEntity costOvertime;
 
@@ -75,28 +74,28 @@ class FotpBucketEntity {
 }
 
 class ConcpBucketEntity {
-  final TresholdColor color;
+  final ThresholdColor color;
   final TargetEntity concp;
 
   ConcpBucketEntity(this.color, this.concp);
 }
 
 class SustainabilityBucketEntity {
-  final TresholdColor color;
+  final ThresholdColor color;
   final TargetEntity sustainability;
 
   SustainabilityBucketEntity(this.color, this.sustainability);
 }
 
 class MiScoreBucketEntity {
-  final TresholdColor color;
+  final ThresholdColor color;
   final TargetEntity miScore;
 
   MiScoreBucketEntity(this.color, this.miScore);
 }
 
 class AccidentsBucketEntity {
-  final TresholdColor color;
+  final ThresholdColor color;
   final TargetEntity mediumAccidents;
   final TargetEntity seriousAccidents;
   final TargetEntity fatalityAccidents;
@@ -110,14 +109,14 @@ class AccidentsBucketEntity {
 }
 
 class NearMissBucketEntity {
-  final TresholdColor color;
+  final ThresholdColor color;
   final TargetEntity criticalNearMiss;
 
   NearMissBucketEntity(this.color, this.criticalNearMiss);
 }
 
 class AuditComplianceBucketEntity {
-  final TresholdColor color;
+  final ThresholdColor color;
   final TargetEntity auditComply;
   final TargetEntity selfAssesment;
   final TargetEntity majorFindings;

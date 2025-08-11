@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 
 class FooterWidget extends StatelessWidget {
@@ -9,7 +10,7 @@ class FooterWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 44,
+      height: 44.h,
       color: Colors.white,
       child: Center(
         child: Text.rich(

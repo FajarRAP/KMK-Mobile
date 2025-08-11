@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:dartz/dartz.dart';
 
+import '../../../../core/enums/enums.dart';
 import '../../../../core/error/failure.dart';
 import '../entities/calculated_dashboard_entity.dart';
 import '../entities/target_entity.dart';
@@ -250,7 +251,10 @@ class GetCalculatedDashboard {
     });
   }
 
-  TresholdColor _determineTresholdColor(String rate, TresholdEntity treshold) {
+  ThresholdColor _determineThresholdColor(
+    String rate,
+    TresholdEntity treshold,
+  ) {
     final rateDouble = double.tryParse(rate.replaceAll('%', '')) ?? 0;
     log(
       'rateDouble: $rateDouble, max: ${treshold.max}, mid: ${treshold.mid}, min: ${treshold.min}',
@@ -259,60 +263,44 @@ class GetCalculatedDashboard {
     switch (treshold.thresholdType) {
       case 'Under':
         if (rateDouble > treshold.max) {
-          return TresholdColor.red;
+          return ThresholdColor.red;
         } else if (rateDouble > treshold.mid && rateDouble <= treshold.max) {
-          return TresholdColor.yellow;
+          return ThresholdColor.yellow;
         } else if (rateDouble > treshold.min && rateDouble <= treshold.mid) {
-          return TresholdColor.green;
+          return ThresholdColor.green;
         } else {
-          return TresholdColor.grey;
+          return ThresholdColor.grey;
         }
 
       case 'Over':
         if (rateDouble > treshold.max) {
-          return TresholdColor.green;
+          return ThresholdColor.green;
         } else if (rateDouble > treshold.mid && rateDouble <= treshold.max) {
-          return TresholdColor.yellow;
+          return ThresholdColor.yellow;
         } else if (rateDouble > treshold.min && rateDouble <= treshold.mid) {
-          return TresholdColor.red;
+          return ThresholdColor.red;
         } else {
-          return TresholdColor.grey;
+          return ThresholdColor.grey;
         }
 
       case 'Exact':
         return rateDouble != treshold.max
-            ? TresholdColor.red
-            : TresholdColor.green;
+            ? ThresholdColor.red
+            : ThresholdColor.green;
 
       default:
-        return TresholdColor.grey;
+        return ThresholdColor.grey;
     }
   }
-
-  // IndexRate _determineIndexRate(TresholdEntity indexRateTreshold) {
-  //   if (indexRateTreshold.thresholdType == 'Over') {
-  //     return IndexRate.over;
-  //   } else {
-  //     return IndexRate.under;
-  //   }
-  // }
 
   ProductionBucketEntity _calculateProductionBucket(
     TargetEntity production,
     TresholdEntity productionColorTreshold,
-    // TresholdEntity productionIndexRateTreshold,
   ) {
-    final productionColor = _determineTresholdColor(
+    final productionColor = _determineThresholdColor(
       production.rate,
       productionColorTreshold,
     );
-
-    // final productionIndexRate = _determineIndexRate(
-    //   productionIndexRateTreshold,
-    // );
-    // final productionWithIndexRate = production.copyWith(
-    //   indexRate: productionIndexRate,
-    // );
 
     return ProductionBucketEntity(productionColor, production);
   }
@@ -321,26 +309,11 @@ class GetCalculatedDashboard {
     TargetEntity settingRatio,
     TargetEntity spkAccuracy,
     TresholdEntity settingRatioColorTreshold,
-    // TresholdEntity settingRatioIndexRateTreshold,
-    // TresholdEntity spkAccuracyIndexRateTreshold,
   ) {
-    final settingRatioColor = _determineTresholdColor(
+    final settingRatioColor = _determineThresholdColor(
       settingRatio.rate,
       settingRatioColorTreshold,
     );
-
-    // final settingRatioIndexRate = _determineIndexRate(
-    //   settingRatioIndexRateTreshold,
-    // );
-    // final spkAccuracyIndexRate = _determineIndexRate(
-    //   spkAccuracyIndexRateTreshold,
-    // );
-    // final settingRatioWithIndexRate = settingRatio.copyWith(
-    //   indexRate: settingRatioIndexRate,
-    // );
-    // final spkAccuracyWithIndexRate = spkAccuracy.copyWith(
-    //   indexRate: spkAccuracyIndexRate,
-    // );
 
     return SettingRatioBucketEntity(
       settingRatioColor,
@@ -354,53 +327,33 @@ class GetCalculatedDashboard {
     TargetEntity costMaterial,
     TargetEntity costOverhead,
     TresholdEntity costBudgetColorTreshold,
-    // TresholdEntity costLaborIndexRateTreshold,
-    // TresholdEntity costMaterialIndexRateTreshold,
-    // TresholdEntity costOverheadIndexRateTreshold,
   ) {
-    final costLaborColor = _determineTresholdColor(
+    final costLaborColor = _determineThresholdColor(
       costLabor.rate,
       costBudgetColorTreshold,
     );
-    final costMaterialColor = _determineTresholdColor(
+    final costMaterialColor = _determineThresholdColor(
       costMaterial.rate,
       costBudgetColorTreshold,
     );
-    final costOverheadColor = _determineTresholdColor(
+    final costOverheadColor = _determineThresholdColor(
       costMaterial.rate,
       costBudgetColorTreshold,
     );
 
     final colors = [costLaborColor, costMaterialColor, costOverheadColor];
 
-    TresholdColor colorBucket;
+    ThresholdColor colorBucket;
 
-    if (colors.contains(TresholdColor.red)) {
-      colorBucket = TresholdColor.red;
-    } else if (colors.contains(TresholdColor.yellow)) {
-      colorBucket = TresholdColor.yellow;
-    } else if (colors.every((color) => color == TresholdColor.green)) {
-      colorBucket = TresholdColor.green;
+    if (colors.contains(ThresholdColor.red)) {
+      colorBucket = ThresholdColor.red;
+    } else if (colors.contains(ThresholdColor.yellow)) {
+      colorBucket = ThresholdColor.yellow;
+    } else if (colors.every((color) => color == ThresholdColor.green)) {
+      colorBucket = ThresholdColor.green;
     } else {
-      colorBucket = TresholdColor.grey;
+      colorBucket = ThresholdColor.grey;
     }
-
-    // final costLaborIndexRate = _determineIndexRate(costLaborIndexRateTreshold);
-    // final costMaterialIndexRate = _determineIndexRate(
-    //   costMaterialIndexRateTreshold,
-    // );
-    // final costOverheadIndexRate = _determineIndexRate(
-    //   costOverheadIndexRateTreshold,
-    // );
-    // final costLaborWithIndexRate = costLabor.copyWith(
-    //   indexRate: costLaborIndexRate,
-    // );
-    // final costMaterialWithIndexRate = costMaterial.copyWith(
-    //   indexRate: costMaterialIndexRate,
-    // );
-    // final costOverheadWithIndexRate = costOverhead.copyWith(
-    //   indexRate: costOverheadIndexRate,
-    // );
 
     return CostBudgetBucketEntity(
       colorBucket,
@@ -413,12 +366,8 @@ class GetCalculatedDashboard {
   FttBucketEntity _calculateFttBucket(
     TargetEntity ftt,
     TresholdEntity fttColorTreshold,
-    // TresholdEntity fttIndexRateTreshold,
   ) {
-    final fttColor = _determineTresholdColor(ftt.rate, fttColorTreshold);
-
-    // final fttIndexRate = _determineIndexRate(fttIndexRateTreshold);
-    // final fttWithIndexRate = ftt.copyWith(indexRate: fttIndexRate);
+    final fttColor = _determineThresholdColor(ftt.rate, fttColorTreshold);
 
     return FttBucketEntity(fttColor, ftt);
   }
@@ -427,19 +376,8 @@ class GetCalculatedDashboard {
     TargetEntity fotp,
     TargetEntity costOvertime,
     TresholdEntity fotpColorTreshold,
-    // TresholdEntity fotpIndexRateTreshold,
-    // TresholdEntity costOvertimeIndexRateTreshold,
   ) {
-    final fotpColor = _determineTresholdColor(fotp.rate, fotpColorTreshold);
-
-    // final fotpIndexRate = _determineIndexRate(fotpIndexRateTreshold);
-    // final costOvertimeIndexRate = _determineIndexRate(
-    //   costOvertimeIndexRateTreshold,
-    // );
-    // final fotpWithIndexRate = fotp.copyWith(indexRate: fotpIndexRate);
-    // final costOvertimeWithIndexRate = costOvertime.copyWith(
-    //   indexRate: costOvertimeIndexRate,
-    // );
+    final fotpColor = _determineThresholdColor(fotp.rate, fotpColorTreshold);
 
     return FotpBucketEntity(fotpColor, fotp, costOvertime);
   }
@@ -447,12 +385,8 @@ class GetCalculatedDashboard {
   ConcpBucketEntity _calculateConcpBucket(
     TargetEntity concp,
     TresholdEntity cocnpColorTreshold,
-    // TresholdEntity cocnpIndexRateTreshold,
   ) {
-    final concpColor = _determineTresholdColor(concp.rate, cocnpColorTreshold);
-
-    // final concpIndexRate = _determineIndexRate(cocnpIndexRateTreshold);
-    // final concpWithIndexRate = concp.copyWith(indexRate: concpIndexRate);
+    final concpColor = _determineThresholdColor(concp.rate, cocnpColorTreshold);
 
     return ConcpBucketEntity(concpColor, concp);
   }
@@ -460,19 +394,11 @@ class GetCalculatedDashboard {
   SustainabilityBucketEntity _calculateSustainabilityBucket(
     TargetEntity sustainability,
     TresholdEntity sustainabilityColorTreshold,
-    // TresholdEntity sustainabilityIndexRateTreshold,
   ) {
-    final sustainabilityColor = _determineTresholdColor(
+    final sustainabilityColor = _determineThresholdColor(
       sustainability.rate,
       sustainabilityColorTreshold,
     );
-
-    // final sustainabilityIndexRate = _determineIndexRate(
-    //   sustainabilityIndexRateTreshold,
-    // );
-    // final sustainabilityWithIndexRate = sustainability.copyWith(
-    //   indexRate: sustainabilityIndexRate,
-    // );
 
     return SustainabilityBucketEntity(sustainabilityColor, sustainability);
   }
@@ -481,7 +407,7 @@ class GetCalculatedDashboard {
     TargetEntity miScore,
     TresholdEntity miScoreColorTreshold,
   ) {
-    final miScoreColor = _determineTresholdColor(
+    final miScoreColor = _determineThresholdColor(
       miScore.result,
       miScoreColorTreshold,
     );
@@ -493,19 +419,16 @@ class GetCalculatedDashboard {
     TargetEntity seriousAccidents,
     TargetEntity fatalityAccidents,
     TresholdEntity accidentsColorTreshold,
-    // TresholdEntity accidentsMediumIndexRateTreshold,
-    // TresholdEntity accidentsSeriousIndexRateTreshold,
-    // TresholdEntity accidentsFatalityIndexRateTreshold,
   ) {
-    final mediumAccidentsColor = _determineTresholdColor(
+    final mediumAccidentsColor = _determineThresholdColor(
       mediumAccidents.rate,
       accidentsColorTreshold,
     );
-    final seriousAccidentsColor = _determineTresholdColor(
+    final seriousAccidentsColor = _determineThresholdColor(
       seriousAccidents.rate,
       accidentsColorTreshold,
     );
-    final fatalityAccidentsColor = _determineTresholdColor(
+    final fatalityAccidentsColor = _determineThresholdColor(
       fatalityAccidents.rate,
       accidentsColorTreshold,
     );
@@ -516,36 +439,17 @@ class GetCalculatedDashboard {
       fatalityAccidentsColor,
     ];
 
-    TresholdColor colorBucket;
+    ThresholdColor colorBucket;
 
-    if (colors.contains(TresholdColor.red)) {
-      colorBucket = TresholdColor.red;
-    } else if (colors.contains(TresholdColor.yellow)) {
-      colorBucket = TresholdColor.yellow;
-    } else if (colors.every((color) => color == TresholdColor.green)) {
-      colorBucket = TresholdColor.green;
+    if (colors.contains(ThresholdColor.red)) {
+      colorBucket = ThresholdColor.red;
+    } else if (colors.contains(ThresholdColor.yellow)) {
+      colorBucket = ThresholdColor.yellow;
+    } else if (colors.every((color) => color == ThresholdColor.green)) {
+      colorBucket = ThresholdColor.green;
     } else {
-      colorBucket = TresholdColor.grey;
+      colorBucket = ThresholdColor.grey;
     }
-
-    // final mediumAccidentsIndexRate = _determineIndexRate(
-    //   accidentsMediumIndexRateTreshold,
-    // );
-    // final seriousAccidentsIndexRate = _determineIndexRate(
-    //   accidentsSeriousIndexRateTreshold,
-    // );
-    // final fatalityccidentsIndexRate = _determineIndexRate(
-    //   accidentsFatalityIndexRateTreshold,
-    // );
-    // final mediumAccidentsWithIndexRate = mediumAccidents.copyWith(
-    //   indexRate: mediumAccidentsIndexRate,
-    // );
-    // final seriousAccidentsWithIndexRate = seriousAccidents.copyWith(
-    //   indexRate: seriousAccidentsIndexRate,
-    // );
-    // final fatalityAccidentsWithIndexRate = fatalityAccidents.copyWith(
-    //   indexRate: fatalityccidentsIndexRate,
-    // );
 
     return AccidentsBucketEntity(
       colorBucket,
@@ -560,13 +464,10 @@ class GetCalculatedDashboard {
     TresholdEntity nearmissColorTreshold,
     // TresholdEntity nearmissIndexRateTreshold,
   ) {
-    final nearmissColor = _determineTresholdColor(
+    final nearmissColor = _determineThresholdColor(
       nearmiss.result,
       nearmissColorTreshold,
     );
-
-    // final nearmissIndexRate = _determineIndexRate(nearmissIndexRateTreshold);
-    // final nearmissWithIndex = nearmiss.copyWith(indexRate: nearmissIndexRate);
 
     return NearMissBucketEntity(nearmissColor, nearmiss);
   }
@@ -576,38 +477,14 @@ class GetCalculatedDashboard {
     TargetEntity selfAssesment,
     TargetEntity majorFinding,
     TresholdEntity auditComplianceColorTreshold,
-    // TresholdEntity auditComplyIndexRateTreshold,
-    // TresholdEntity selfAssesmentIndexRateTreshold,
-    // TresholdEntity majorFindingIndexRateTreshold,
   ) {
-    final auditComplianceColor = _determineTresholdColor(
+    final auditComplianceColor = _determineThresholdColor(
       auditComply.rate,
       auditComplianceColorTreshold,
     );
 
-    // final auditComplyIndexRate = _determineIndexRate(
-    //   auditComplyIndexRateTreshold,
-    // );
-    // final selfAssesmentIndexRate = _determineIndexRate(
-    //   selfAssesmentIndexRateTreshold,
-    // );
-    // final majorFindingIndexRate = _determineIndexRate(
-    //   majorFindingIndexRateTreshold,
-    // );
-    // final auditComplyWithIndexRate = auditComply.copyWith(
-    //   indexRate: auditComplyIndexRate,
-    // );
-    // final selfAssesmentWithIndexRate = selfAssesment.copyWith(
-    //   indexRate: selfAssesmentIndexRate,
-    // );
-    // final majorFindingWithIndexRate = majorFinding.copyWith(
-    //   indexRate: majorFindingIndexRate,
-    // );
-
     return AuditComplianceBucketEntity(
       auditComplianceColor,
-      // auditComplyWithIndexRate,
-      // selfAssesmentWithIndexRate,
       auditComply,
       selfAssesment,
       majorFinding,
