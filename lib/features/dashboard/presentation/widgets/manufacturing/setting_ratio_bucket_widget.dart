@@ -12,7 +12,14 @@ import '../../bloc/dashboard_bloc.dart';
 import '../percentage_rate_widget.dart';
 
 class SettingRatioBucketWidget extends StatelessWidget {
-  const SettingRatioBucketWidget({super.key});
+  final String startDate;
+  final String endDate;
+
+  const SettingRatioBucketWidget({
+    super.key,
+    required this.startDate,
+    required this.endDate,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -213,7 +220,13 @@ class SettingRatioBucketWidget extends StatelessWidget {
 
           return GestureDetector(
             onTap: () => canAccessSettingRatio
-                ? context.pushNamed('setting-ratio')
+                ? context.pushNamed(
+                    'setting-ratio',
+                    queryParameters: {
+                      'startDate': startDate,
+                      'endDate': endDate,
+                    },
+                  )
                 : null,
             child: Container(
               decoration: BoxDecoration(

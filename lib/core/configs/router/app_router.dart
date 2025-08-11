@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kmk/features/auth/presentation/bloc/login_bloc.dart';
 import 'package:kmk/features/dashboard/presentation/bloc/dashboard_bloc.dart';
+import 'package:kmk/features/manufacturing/assembly_setting_ratio/presentation/pages/assembly_setting_ratio_detail_information_page.dart';
 import 'package:kmk/features/manufacturing/assembly_setting_ratio/presentation/pages/assembly_setting_ratio_page.dart';
 import 'package:kmk/features/manufacturing/cost_vs_budget/presentation/pages/cost_vs_budget_page.dart';
 import 'package:kmk/features/manufacturing/production/presentation/pages/production_detail_information.dart';
@@ -101,38 +102,40 @@ class AppRouter {
       GoRoute(
         path: '/setting-ratio',
         name: 'setting-ratio',
-        builder: (context, state) => const AssemblySettingRatioPage(),
+        builder: (context, state) {
+          final startDate = state.uri.queryParameters['startDate'] ?? '';
+          final endDate = state.uri.queryParameters['endDate'] ?? '';
+
+          return AssemblySettingRatioPage(
+            startDate: startDate,
+            endDate: endDate,
+          );
+        },
+        routes: [
+          GoRoute(
+            path: '/setting-ratio-detail',
+            name: 'setting-ratio-detail',
+            builder: (context, state) {
+              final orgId = state.uri.queryParameters['orgId'] ?? '';
+              final building = state.uri.queryParameters['building'] ?? '';
+              final startDate = state.uri.queryParameters['startDate'] ?? '';
+              final endDate = state.uri.queryParameters['endDate'] ?? '';
+
+              return AssemblySettingRatioDetailInformationPage(
+                orgId: orgId,
+                building: building,
+                startDate: startDate,
+                endDate: endDate,
+              );
+            },
+          ),
+        ],
       ),
       GoRoute(
         path: '/cost-budget',
         name: 'cost-budget',
         builder: (context, state) => const CostVsBudgetPage(),
       ),
-      // GoRoute(
-      //   path: '/main',
-      //   name: 'main',
-      //   builder: (context, state) => BlocProvider(
-      //     create: (context) => BottomNavCubit(),
-      //     child: const MainWrapperWidget(),
-      //   ),
-      //   routes: [
-      //     GoRoute(
-      //       path: '/dashboard',
-      //       name: 'dashboard',
-      //       builder: (context, state) => const DashboardPage(),
-      //     ),
-      //     GoRoute(
-      //       path: '/notification',
-      //       name: 'notification',
-      //       builder: (context, state) => const NotificationPage(),
-      //     ),
-      //     GoRoute(
-      //       path: '/profile',
-      //       name: 'profile',
-      //       builder: (context, state) => const ProfilePage(),
-      //     ),
-      //   ],
-      // ),
     ],
   );
 }

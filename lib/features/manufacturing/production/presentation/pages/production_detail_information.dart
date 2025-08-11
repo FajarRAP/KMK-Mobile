@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -10,7 +8,7 @@ import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/enums/enums.dart';
 import '../../../../../injections.dart';
 import '../bloc/production_bloc.dart';
-import '../widgets/line_widget.dart';
+import '../widgets/production_line_widget.dart';
 
 class ProductionDetailInformation extends StatelessWidget {
   final String orgId;
@@ -28,11 +26,6 @@ class ProductionDetailInformation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    log('orgId: $orgId');
-    log('building: $building');
-    log('startDate: $startDate');
-    log('endDate: $endDate');
-
     return BlocProvider(
       create: (context) => injection<ProductionBloc>()
         ..add(
@@ -50,6 +43,8 @@ class ProductionDetailInformation extends StatelessWidget {
             title: 'Detail Information',
             hasSwitch: false,
             hasBackButton: true,
+            startDate: startDate,
+            endDate: endDate,
             onBackButtonPressed: () => context.pop(context),
           ),
         ),
@@ -123,7 +118,7 @@ class ProductionDetailInformation extends StatelessWidget {
                             final line = lines[index];
                             return Padding(
                               padding: EdgeInsets.symmetric(horizontal: 10.w),
-                              child: LineWidget(lines: line),
+                              child: ProductionLineWidget(lines: line),
                             );
                           }),
                         ],

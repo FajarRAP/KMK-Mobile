@@ -95,10 +95,7 @@ class ProductionRepositoryImpl extends ProductionRepository {
         (failure) =>
             Left(Failure(message: failure.message, code: failure.code)),
         (productionByBuildingResponseModel) {
-          log('jalan gk1');
           if (productionByBuildingResponseModel.error) {
-            log('jalan gk2');
-
             return Left(
               Failure(
                 message: productionByBuildingResponseModel.message!,
@@ -106,8 +103,6 @@ class ProductionRepositoryImpl extends ProductionRepository {
               ),
             );
           } else {
-            log('jalan gk3');
-
             final lines = productionByBuildingResponseModel.data!;
 
             return Right(lines.map((line) => line.toEntity()).toList());

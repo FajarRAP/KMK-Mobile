@@ -11,6 +11,12 @@ import 'package:kmk/features/dashboard/data/repositories/dashboard_repository_im
 import 'package:kmk/features/dashboard/domain/repositories/dashboard_repository.dart';
 import 'package:kmk/features/dashboard/domain/usecases/get_calculated_dashboard.dart';
 import 'package:kmk/features/dashboard/presentation/bloc/dashboard_bloc.dart';
+import 'package:kmk/features/manufacturing/assembly_setting_ratio/data/datasources/setting_ratio_remote_data_source.dart';
+import 'package:kmk/features/manufacturing/assembly_setting_ratio/data/repositories/setting_ratio_repository_impl.dart';
+import 'package:kmk/features/manufacturing/assembly_setting_ratio/domain/repositories/setting_ratio_repository.dart';
+import 'package:kmk/features/manufacturing/assembly_setting_ratio/domain/usecases/get_setting_ratio_by_building_usecase.dart';
+import 'package:kmk/features/manufacturing/assembly_setting_ratio/domain/usecases/get_setting_ratio_by_organization_usecase.dart';
+import 'package:kmk/features/manufacturing/assembly_setting_ratio/presentation/bloc/setting_ratio_bloc.dart';
 import 'package:kmk/features/manufacturing/production/data/datasources/production_remote_data_source.dart';
 import 'package:kmk/features/manufacturing/production/data/repositories/production_repository_impl.dart';
 import 'package:kmk/features/manufacturing/production/domain/repositories/production_repository.dart';
@@ -50,8 +56,11 @@ Future<void> initDependencies() async {
   /// Feature - Profile
   injectProfile();
 
-  /// Feature - Profile
+  /// Feature - Production
   injectProduction();
+
+  /// Feature - Setting Ratio
+  injectSettingRatio();
 }
 
 void injectSplash() {
@@ -174,6 +183,33 @@ void injectProduction() {
     () => ProductionBloc(
       getProductionByOrganizationUseCase: injection(),
       getProductionByBuildingUseCase: injection(),
+      getAccessTokenUseCase: injection(),
+      getUserOrgId: injection(),
+    ),
+  );
+}
+
+void injectSettingRatio() {
+  // Datasource
+  injection.registerSingleton<SettingRatioRemoteDataSource>(
+    SettingRatioRemoteDataSourceImpl(),
+  );
+  // Repository
+  injection.registerSingleton<SettingRatioRepository>(
+    SettingRatioRepositoryImpl(settingRatioRemoteDataSource: injection()),
+  );
+  // Usecase
+  injection.registerSingleton<GetSettingRatioByOrganizationUseCase>(
+    GetSettingRatioByOrganizationUseCase(settingRatioRepository: injection()),
+  );
+  injection.registerSingleton<GetSettingRatioByBuildingUseCase>(
+    GetSettingRatioByBuildingUseCase(settingRatioRepository: injection()),
+  );
+  // Bloc
+  injection.registerFactory(
+    () => SettingRatioBloc(
+      getSettingRatioByOrganizationUseCase: injection(),
+      getSettingRatioByBuildingUseCase: injection(),
       getAccessTokenUseCase: injection(),
       getUserOrgId: injection(),
     ),

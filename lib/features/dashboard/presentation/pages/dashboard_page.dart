@@ -280,7 +280,10 @@ class _DashboardPageState extends State<DashboardPage>
                     startDate: startDateStr,
                     endDate: endDateStr,
                   ),
-                  const SettingRatioBucketWidget(),
+                  SettingRatioBucketWidget(
+                    startDate: startDateStr,
+                    endDate: endDateStr,
+                  ),
                   const CostVsBudgetBucketWidget(),
                 ],
               ),

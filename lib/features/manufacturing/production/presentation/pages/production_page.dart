@@ -10,7 +10,7 @@ import '../../../../../core/enums/enums.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../../injections.dart';
 import '../bloc/production_bloc.dart';
-import '../widgets/building_widget.dart';
+import '../widgets/production_building_widget.dart';
 
 class ProductionPage extends StatelessWidget {
   final String startDate;
@@ -132,7 +132,7 @@ class ProductionPage extends StatelessWidget {
                                       padding: EdgeInsets.symmetric(
                                         horizontal: 10.w,
                                       ),
-                                      child: BuildingWidget(
+                                      child: ProductionBuildingWidget(
                                         building: building,
                                         onTap: () => context.pushNamed(
                                           'production-detail',

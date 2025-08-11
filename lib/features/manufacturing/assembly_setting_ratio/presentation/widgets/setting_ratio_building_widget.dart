@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kmk/common/utils/formatter_util.dart';
+import 'package:kmk/features/manufacturing/assembly_setting_ratio/domain/entities/setting_ratio_building_entity.dart';
 
 import '../../../../../common/utils/number_util.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/enums/enums.dart';
-import '../../domain/entities/production_building_entity.dart';
 
-class BuildingWidget extends StatelessWidget {
-  final ProductionBuildingEntity building;
+class SettingRatioBuildingWidget extends StatelessWidget {
+  final SettingRatioBuildingEntity building;
   final void Function() onTap;
 
-  const BuildingWidget({
+  const SettingRatioBuildingWidget({
     super.key,
     required this.building,
     required this.onTap,

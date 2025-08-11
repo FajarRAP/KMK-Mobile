@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kmk/common/utils/formatter_util.dart';
-import 'package:kmk/features/manufacturing/production/domain/entities/production_line_entity.dart';
+import 'package:kmk/features/manufacturing/assembly_setting_ratio/domain/entities/setting_ratio_line_entity.dart';
 
 import '../../../../../common/utils/number_util.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/enums/enums.dart';
 
-class LineWidget extends StatelessWidget {
-  final ProductionLineEntity lines;
+class SettingRatioLineWidget extends StatelessWidget {
+  final SettingRatioLineEntity lines;
 
-  const LineWidget({super.key, required this.lines});
+  const SettingRatioLineWidget({super.key, required this.lines});
 
   @override
   Widget build(BuildContext context) {

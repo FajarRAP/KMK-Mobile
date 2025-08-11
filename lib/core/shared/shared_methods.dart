@@ -11,7 +11,7 @@ Future<void> showCustomSnackbar(BuildContext context, String message) async {
     borderRadius: BorderRadius.circular(8),
     flushbarPosition: FlushbarPosition.TOP,
     icon: SvgPicture.asset(AppVectors.alertIcon),
-    padding: EdgeInsets.fromLTRB(16.w, 14.h, 0, 14.h),
+    padding: EdgeInsets.fromLTRB(16.w, 14.h, 10.w, 14.h),
     backgroundColor: AppColors.notifErrorColor,
     messageText: Text(
       message,
@@ -25,4 +25,3 @@ Future<void> showCustomSnackbar(BuildContext context, String message) async {
     duration: const Duration(seconds: 2),
   ).show(context);
 }
-
