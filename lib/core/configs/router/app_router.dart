@@ -4,6 +4,7 @@ import 'package:kmk/features/auth/presentation/bloc/login_bloc.dart';
 import 'package:kmk/features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import 'package:kmk/features/manufacturing/assembly_setting_ratio/presentation/pages/assembly_setting_ratio_detail_information_page.dart';
 import 'package:kmk/features/manufacturing/assembly_setting_ratio/presentation/pages/assembly_setting_ratio_page.dart';
+import 'package:kmk/features/manufacturing/cost_vs_budget/presentation/pages/cost_vs_budget_detail_information_page.dart';
 import 'package:kmk/features/manufacturing/cost_vs_budget/presentation/pages/cost_vs_budget_page.dart';
 import 'package:kmk/features/manufacturing/production/presentation/pages/production_detail_information.dart';
 import 'package:kmk/features/manufacturing/production/presentation/pages/production_page.dart';
@@ -134,7 +135,31 @@ class AppRouter {
       GoRoute(
         path: '/cost-budget',
         name: 'cost-budget',
-        builder: (context, state) => const CostVsBudgetPage(),
+        builder: (context, state) {
+          final startDate = state.uri.queryParameters['startDate'] ?? '';
+          final endDate = state.uri.queryParameters['endDate'] ?? '';
+
+          return CostVsBudgetPage(startDate: startDate, endDate: endDate);
+        },
+        routes: [
+          GoRoute(
+            path: '/cost-budget-detail',
+            name: 'cost-budget-detail',
+            builder: (context, state) {
+              final orgId = state.uri.queryParameters['orgId'] ?? '';
+              final category = state.uri.queryParameters['category'] ?? '';
+              final startDate = state.uri.queryParameters['startDate'] ?? '';
+              final endDate = state.uri.queryParameters['endDate'] ?? '';
+
+              return CostVsBudgetDetailInformationPage(
+                orgId: orgId,
+                category: category,
+                startDate: startDate,
+                endDate: endDate,
+              );
+            },
+          ),
+        ],
       ),
     ],
   );

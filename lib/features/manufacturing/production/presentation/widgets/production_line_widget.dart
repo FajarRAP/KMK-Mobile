@@ -18,20 +18,26 @@ class ProductionLineWidget extends StatelessWidget {
         ? Container(
             padding: EdgeInsets.symmetric(vertical: 18.h),
             child: Row(
-              spacing: 23.w,
+              spacing: 17.w,
               children: [
-                Text(
-                  lines.rate,
-                  style: TextStyle(
-                    color: switch (lines.color) {
-                      ThresholdColor.green => AppColors.greenKMK,
-                      ThresholdColor.yellow => AppColors.yellowKMK,
-                      ThresholdColor.red => AppColors.redKMK,
-                      _ => AppColors.blackKMK,
-                    },
-                    fontSize: 30.sp,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: -0.02,
+                SizedBox(
+                  width: 120.w,
+                  child: Text(
+                    lines.rate,
+                    style: TextStyle(
+                      color: AppColors.blackKMK,
+                      // lines.rate == 'N/A'
+                      //     ? AppColors.blackKMK
+                      //     : switch (lines.color) {
+                      //         ThresholdColor.green => AppColors.greenKMK,
+                      //         ThresholdColor.yellow => AppColors.yellowKMK,
+                      //         ThresholdColor.red => AppColors.redKMK,
+                      //         _ => AppColors.blackKMK,
+                      //       },
+                      fontSize: 30.sp,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: -0.02,
+                    ),
                   ),
                 ),
                 Expanded(
@@ -157,20 +163,27 @@ class ProductionLineWidget extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.fromLTRB(14.w, 25.h, 20.w, 17.h),
                   child: Row(
-                    spacing: 23.w,
+                    spacing: 14.w,
                     children: [
-                      Text(
-                        lines.rate,
-                        style: TextStyle(
-                          color: switch (lines.color) {
-                            ThresholdColor.green => AppColors.greenKMK,
-                            ThresholdColor.yellow => AppColors.yellowKMK,
-                            ThresholdColor.red => AppColors.redKMK,
-                            _ => AppColors.blackKMK,
-                          },
-                          fontSize: 30.sp,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: -0.02,
+                      SizedBox(
+                        width: 125.w,
+                        child: Text(
+                          lines.rate,
+                          style: TextStyle(
+                            color: AppColors.blackKMK,
+                            //  lines.rate == 'N/A'
+                            //     ? AppColors.blackKMK
+                            //     : switch (lines.color) {
+                            //         ThresholdColor.green => AppColors.greenKMK,
+                            //         ThresholdColor.yellow =>
+                            //           AppColors.yellowKMK,
+                            //         ThresholdColor.red => AppColors.redKMK,
+                            //         _ => AppColors.blackKMK,
+                            //       },
+                            fontSize: 30.sp,
+                            fontWeight: FontWeight.w600,
+                            letterSpacing: -0.02,
+                          ),
                         ),
                       ),
                       Expanded(

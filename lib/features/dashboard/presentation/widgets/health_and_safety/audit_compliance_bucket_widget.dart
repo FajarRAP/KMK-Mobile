@@ -320,20 +320,24 @@ class AuditComplianceBucketWidget extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            RatingBar.builder(
-                              initialRating: _calculateRating(auditComply.rate),
-                              itemCount: 5,
-                              itemSize: 30,
-                              minRating: 0,
-                              maxRating: 5,
-                              ignoreGestures: true,
-                              allowHalfRating: false,
-                              unratedColor: AppColors.linearProgressBgColor,
-                              itemBuilder: (context, index) => const Icon(
-                                Icons.star_rounded,
-                                color: AppColors.yellowKMK,
+                            Flexible(
+                              child: RatingBar.builder(
+                                initialRating: _calculateRating(
+                                  auditComply.rate,
+                                ),
+                                itemCount: 5,
+                                itemSize: 30,
+                                minRating: 0,
+                                maxRating: 5,
+                                ignoreGestures: true,
+                                allowHalfRating: false,
+                                unratedColor: AppColors.linearProgressBgColor,
+                                itemBuilder: (context, index) => const Icon(
+                                  Icons.star_rounded,
+                                  color: AppColors.yellowKMK,
+                                ),
+                                onRatingUpdate: (value) {},
                               ),
-                              onRatingUpdate: (value) {},
                             ),
                           ],
                         ),

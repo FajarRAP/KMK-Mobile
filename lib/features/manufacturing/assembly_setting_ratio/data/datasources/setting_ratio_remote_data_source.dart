@@ -158,6 +158,7 @@ class SettingRatioRemoteDataSourceImpl extends SettingRatioRemoteDataSource {
       'orgId': orgId,
       'startDate': startDate,
       'endDate': endDate,
+      'category': category,
     };
     final response = await http.post(url, body: requestBody, headers: header);
     log(

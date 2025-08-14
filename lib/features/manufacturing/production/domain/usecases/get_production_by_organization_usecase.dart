@@ -19,25 +19,25 @@ class GetProductionByOrganizationUseCase {
 
     switch (threshold.thresholdType) {
       case 'Under':
-        if (rateDouble > threshold.max) {
+        if (rateDouble >= threshold.max) {
           return ThresholdColor.red;
-        } else if (rateDouble > threshold.mid && rateDouble <= threshold.max) {
+        } else if (rateDouble >= threshold.mid && rateDouble < threshold.max) {
           return ThresholdColor.yellow;
-        } else if (rateDouble > threshold.min && rateDouble <= threshold.mid) {
+        } else if (rateDouble >= threshold.min && rateDouble < threshold.mid) {
           return ThresholdColor.green;
         } else {
-          return ThresholdColor.grey;
+          return ThresholdColor.green;
         }
 
       case 'Over':
-        if (rateDouble > threshold.max) {
+        if (rateDouble >= threshold.max) {
           return ThresholdColor.green;
-        } else if (rateDouble > threshold.mid && rateDouble <= threshold.max) {
+        } else if (rateDouble >= threshold.mid && rateDouble < threshold.max) {
           return ThresholdColor.yellow;
-        } else if (rateDouble > threshold.min && rateDouble <= threshold.mid) {
+        } else if (rateDouble >= threshold.min && rateDouble < threshold.mid) {
           return ThresholdColor.red;
         } else {
-          return ThresholdColor.grey;
+          return ThresholdColor.red;
         }
 
       case 'Exact':

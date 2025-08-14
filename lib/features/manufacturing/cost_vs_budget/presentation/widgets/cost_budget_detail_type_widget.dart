@@ -1,19 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:kmk/common/utils/formatter_util.dart';
+import 'package:kmk/common/utils/number_util.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
+import 'package:kmk/core/enums/enums.dart';
+import 'package:kmk/features/manufacturing/cost_vs_budget/domain/entities/cost_budget_type_entity.dart';
 
-class DetailItemWidget extends StatelessWidget {
-  final String organizationId;
-  final String costingCategory;
-  final Color colorBucket;
-  final String category;
+class CostBudgetDetailTypeWidget extends StatelessWidget {
+  final CostBudgetTypeEntity type;
 
-  const DetailItemWidget({
-    super.key,
-    required this.organizationId,
-    required this.costingCategory,
-    required this.colorBucket,
-    required this.category,
-  });
+  const CostBudgetDetailTypeWidget({super.key, required this.type});
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +42,7 @@ class DetailItemWidget extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               child: Text(
-                category,
+                FormatterUtil.capitalizeFirstLetter(type.type),
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
@@ -61,14 +56,14 @@ class DetailItemWidget extends StatelessWidget {
             child: Column(
               spacing: 12,
               children: [
-                const Row(
+                Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: 8,
                       children: [
-                        Text(
+                        const Text(
                           'Actual (\$/Pair)',
                           style: TextStyle(
                             fontWeight: FontWeight.w500,
@@ -80,8 +75,8 @@ class DetailItemWidget extends StatelessWidget {
                           TextSpan(
                             children: [
                               TextSpan(
-                                text: '1.00000',
-                                style: TextStyle(
+                                text: type.result,
+                                style: const TextStyle(
                                   fontWeight: FontWeight.w400,
                                   color: AppColors.blackColor,
                                   fontSize: 20,
@@ -89,8 +84,8 @@ class DetailItemWidget extends StatelessWidget {
                                 ),
                               ),
                               TextSpan(
-                                text: '/ 1.0000',
-                                style: TextStyle(
+                                text: '/ ${type.plan}',
+                                style: const TextStyle(
                                   fontWeight: FontWeight.w400,
                                   color: AppColors.softGreyColor,
                                   fontSize: 12,
@@ -103,10 +98,18 @@ class DetailItemWidget extends StatelessWidget {
                       ],
                     ),
                     Text(
-                      'On Budget',
+                      NumberUtil.convertStringToDouble(type.result) >
+                              NumberUtil.convertStringToDouble(type.plan)
+                          ? 'Over Budget'
+                          : 'On Budget',
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
-                        color: AppColors.greenKMK,
+                        color: switch (type.color) {
+                          ThresholdColor.green => AppColors.greenKMK,
+                          ThresholdColor.yellow => AppColors.yellowKMK,
+                          ThresholdColor.red => AppColors.redKMK,
+                          _ => AppColors.blackKMK,
+                        },
                         fontSize: 14,
                         letterSpacing: -0.03,
                       ),
@@ -116,18 +119,45 @@ class DetailItemWidget extends StatelessWidget {
                 Stack(
                   alignment: Alignment.center,
                   children: [
-                    LinearProgressIndicator(
-                      backgroundColor: AppColors.linearProgressBgColor,
-                      minHeight: 14,
-                      borderRadius: BorderRadius.circular(20),
-                      value: 1,
-                      valueColor: const AlwaysStoppedAnimation<Color>(
-                        AppColors.greenKMK,
+                    TweenAnimationBuilder<double>(
+                      tween: Tween<double>(
+                        begin: 0.0,
+                        end: NumberUtil.calculateDecimalRatio(
+                          type.result.toString(),
+                          type.plan.toString(),
+                        ),
                       ),
+                      duration: const Duration(milliseconds: 800),
+                      curve: Curves.easeOut,
+                      builder: (context, value, child) {
+                        return LinearProgressIndicator(
+                          backgroundColor: AppColors.linearProgressBgColor,
+                          minHeight: 14,
+                          borderRadius: BorderRadius.circular(20),
+                          value: value,
+                          valueColor: switch (type.color) {
+                            ThresholdColor.green =>
+                              const AlwaysStoppedAnimation<Color>(
+                                AppColors.greenKMK,
+                              ),
+                            ThresholdColor.red =>
+                              const AlwaysStoppedAnimation<Color>(
+                                AppColors.redKMK,
+                              ),
+                            ThresholdColor.yellow =>
+                              const AlwaysStoppedAnimation<Color>(
+                                AppColors.yellowKMK,
+                              ),
+                            _ => const AlwaysStoppedAnimation<Color>(
+                              AppColors.greyKMK,
+                            ),
+                          },
+                        );
+                      },
                     ),
-                    const Text(
-                      "100%",
-                      style: TextStyle(
+                    Text(
+                      type.rate,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w500,
                         fontSize: 12,

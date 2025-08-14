@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../common/widgets/app_bar_widget.dart';
+import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/enums/enums.dart';
 import '../../../../../core/shared/shared_methods.dart';
@@ -62,80 +63,102 @@ class AssemblySettingRatioPage extends StatelessWidget {
                   state.settingRatioByOrganization;
               final buildings = state.settingRatioByOrganization.buildings;
 
-              return SingleChildScrollView(
-                child: Container(
-                  margin: EdgeInsets.symmetric(
-                    horizontal: 10.w,
-                    vertical: 20.h,
-                  ),
-                  padding: EdgeInsets.only(bottom: 10.h),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    border: Border.all(
-                      color: AppColors.borderColor,
-                      width: 0.7,
+              return LayoutBuilder(
+                builder: (context, constraints) {
+                  return SingleChildScrollView(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: constraints.maxHeight,
+                      ),
+                      child: IntrinsicHeight(
+                        child: Column(
+                          children: [
+                            Container(
+                              margin: EdgeInsets.symmetric(
+                                horizontal: 10.w,
+                                vertical: 20.h,
+                              ),
+                              padding: EdgeInsets.only(bottom: 10.h),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                border: Border.all(
+                                  color: AppColors.borderColor,
+                                  width: 0.7,
+                                ),
+                                borderRadius: BorderRadius.circular(8),
+                                boxShadow: [
+                                  BoxShadow(
+                                    offset: const Offset(0, 4),
+                                    color: Colors.black.withValues(alpha: 0.07),
+                                    blurRadius: 50,
+                                  ),
+                                ],
+                              ),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Container(
+                                    height: 35,
+                                    padding: const EdgeInsets.only(left: 12),
+                                    decoration: BoxDecoration(
+                                      color: switch (settingRatioByOrganization
+                                          .color) {
+                                        ThresholdColor.green =>
+                                          AppColors.greenKMK,
+                                        ThresholdColor.yellow =>
+                                          AppColors.yellowKMK,
+                                        ThresholdColor.red => AppColors.redKMK,
+                                        _ => AppColors.greyKMK,
+                                      },
+                                      borderRadius: const BorderRadius.only(
+                                        topLeft: Radius.circular(8),
+                                        topRight: Radius.circular(8),
+                                      ),
+                                    ),
+                                    child: Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: Text(
+                                        orgId,
+                                        style: const TextStyle(
+                                          fontSize: 16,
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(height: 10.h),
+                                  ...List.generate(buildings.length, (index) {
+                                    final building = buildings[index];
+                                    return Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 10.w,
+                                      ),
+                                      child: SettingRatioBuildingWidget(
+                                        building: building,
+                                        onTap: () => context.pushNamed(
+                                          'setting-ratio-detail',
+                                          queryParameters: {
+                                            'orgId': orgId,
+                                            'building': building.building,
+                                            'startDate': startDate,
+                                            'endDate': endDate,
+                                          },
+                                        ),
+                                      ),
+                                    );
+                                  }),
+                                ],
+                              ),
+                            ),
+                            const Spacer(),
+                            const FooterWidget(text: '-'),
+                          ],
+                        ),
+                      ),
                     ),
-                    borderRadius: BorderRadius.circular(8),
-                    boxShadow: [
-                      BoxShadow(
-                        offset: const Offset(0, 4),
-                        color: Colors.black.withValues(alpha: 0.07),
-                        blurRadius: 50,
-                      ),
-                    ],
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Container(
-                        height: 35,
-                        padding: const EdgeInsets.only(left: 12),
-                        decoration: BoxDecoration(
-                          color: switch (settingRatioByOrganization.color) {
-                            ThresholdColor.green => AppColors.greenKMK,
-                            ThresholdColor.yellow => AppColors.yellowKMK,
-                            ThresholdColor.red => AppColors.redKMK,
-                            _ => AppColors.greyKMK,
-                          },
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(8),
-                            topRight: Radius.circular(8),
-                          ),
-                        ),
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            orgId,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              color: Colors.white,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                      ),
-                      SizedBox(height: 10.h),
-                      ...List.generate(buildings.length, (index) {
-                        final building = buildings[index];
-                        return Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 10.w),
-                          child: SettingRatioBuildingWidget(
-                            building: building,
-                            onTap: () => context.pushNamed(
-                              'setting-ratio-detail',
-                              queryParameters: {
-                                'orgId': orgId,
-                                'building': building.building,
-                                'startDate': startDate,
-                                'endDate': endDate,
-                              },
-                            ),
-                          ),
-                        );
-                      }),
-                    ],
-                  ),
-                ),
+                  );
+                },
               );
             }
             return const SizedBox();

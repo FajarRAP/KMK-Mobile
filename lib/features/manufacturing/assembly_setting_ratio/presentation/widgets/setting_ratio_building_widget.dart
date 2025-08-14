@@ -23,88 +23,85 @@ class SettingRatioBuildingWidget extends StatelessWidget {
         ? Container(
             padding: EdgeInsets.symmetric(vertical: 18.h),
             child: Row(
-              spacing: 23.w,
+              spacing: 17.w,
               children: [
-                Text(
-                  building.rate,
-                  style: TextStyle(
-                    color: switch (building.color) {
-                      ThresholdColor.green => AppColors.greenKMK,
-                      ThresholdColor.yellow => AppColors.yellowKMK,
-                      ThresholdColor.red => AppColors.redKMK,
-                      _ => AppColors.blackKMK,
-                    },
-                    fontSize: 30.sp,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: -0.02,
+                SizedBox(
+                  width: 112.w,
+                  child: Text(
+                    building.rate,
+                    style: TextStyle(
+                      color: AppColors.blackKMK,
+                      // switch (building.color) {
+                      //   ThresholdColor.green => AppColors.greenKMK,
+                      //   ThresholdColor.yellow => AppColors.yellowKMK,
+                      //   ThresholdColor.red => AppColors.redKMK,
+                      //   _ => AppColors.blackKMK,
+                      // },
+                      fontSize: 28.sp,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: -0.02,
+                    ),
                   ),
                 ),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text.rich(
-                        TextSpan(
-                          children: [
-                            TextSpan(
-                              text:
-                                  '${FormatterUtil.formatNumberToString(building.result)} ',
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w500,
-                                color: AppColors.blackColor,
-                                fontSize: 16,
-                                letterSpacing: -0.02,
-                              ),
-                            ),
-                            TextSpan(
-                              text:
-                                  '/ ${FormatterUtil.formatNumberToString(building.plan)}',
-                              style: const TextStyle(
-                                color: AppColors.softGreyColor,
-                                fontSize: 12,
-                                letterSpacing: -0.02,
-                              ),
-                            ),
-                          ],
-                        ),
-                        textAlign: TextAlign.center,
+                      Text(
+                        'Total Assembling Setting Quantity / Setting Plan',
+                        style: TextStyle(fontSize: 12.sp, letterSpacing: -0.03),
                       ),
-                      const SizedBox(height: 10),
-                      TweenAnimationBuilder<double>(
-                        tween: Tween<double>(
-                          begin: 0.0,
-                          end: NumberUtil.calculateDecimalRatio(
-                            building.result.toString(),
-                            building.plan.toString(),
-                          ),
-                        ),
-                        duration: const Duration(milliseconds: 800),
-                        curve: Curves.easeOut,
-                        builder: (context, value, child) {
-                          return LinearProgressIndicator(
-                            backgroundColor: AppColors.linearProgressBgColor,
-                            minHeight: 14,
-                            borderRadius: BorderRadius.circular(20),
-                            value: value,
-                            valueColor: switch (building.color) {
-                              ThresholdColor.green =>
-                                const AlwaysStoppedAnimation<Color>(
-                                  AppColors.greenKMK,
-                                ),
-                              ThresholdColor.red =>
-                                const AlwaysStoppedAnimation<Color>(
-                                  AppColors.redKMK,
-                                ),
-                              ThresholdColor.yellow =>
-                                const AlwaysStoppedAnimation<Color>(
-                                  AppColors.yellowKMK,
-                                ),
-                              _ => const AlwaysStoppedAnimation<Color>(
-                                AppColors.greyKMK,
+                      SizedBox(height: 6.h),
+                      Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          TweenAnimationBuilder<double>(
+                            tween: Tween<double>(
+                              begin: 0.0,
+                              end: NumberUtil.calculateDecimalRatio(
+                                building.result.toString(),
+                                building.plan.toString(),
                               ),
+                            ),
+                            duration: const Duration(milliseconds: 800),
+                            curve: Curves.easeOut,
+                            builder: (context, value, child) {
+                              return LinearProgressIndicator(
+                                backgroundColor:
+                                    AppColors.linearProgressBgColor,
+                                minHeight: 14,
+                                borderRadius: BorderRadius.circular(20),
+                                value: value,
+                                valueColor: switch (building.color) {
+                                  ThresholdColor.green =>
+                                    const AlwaysStoppedAnimation<Color>(
+                                      AppColors.greenKMK,
+                                    ),
+                                  ThresholdColor.red =>
+                                    const AlwaysStoppedAnimation<Color>(
+                                      AppColors.redKMK,
+                                    ),
+                                  ThresholdColor.yellow =>
+                                    const AlwaysStoppedAnimation<Color>(
+                                      AppColors.yellowKMK,
+                                    ),
+                                  _ => const AlwaysStoppedAnimation<Color>(
+                                    AppColors.greyKMK,
+                                  ),
+                                },
+                              );
                             },
-                          );
-                        },
+                          ),
+                          Text(
+                            '${FormatterUtil.formatNumberToString(building.result)} / ${FormatterUtil.formatNumberToString(building.plan)}',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w500,
+                              fontSize: 12.sp,
+                              letterSpacing: -0.03,
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -164,89 +161,89 @@ class SettingRatioBuildingWidget extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.fromLTRB(14.w, 25.h, 20.w, 17.h),
                     child: Row(
-                      spacing: 23.w,
+                      spacing: 14.w,
                       children: [
-                        Text(
-                          building.rate,
-                          style: TextStyle(
-                            color: switch (building.color) {
-                              ThresholdColor.green => AppColors.greenKMK,
-                              ThresholdColor.yellow => AppColors.yellowKMK,
-                              ThresholdColor.red => AppColors.redKMK,
-                              _ => AppColors.blackKMK,
-                            },
-                            fontSize: 30.sp,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: -0.02,
+                        SizedBox(
+                          width: 125.w,
+                          child: Text(
+                            building.rate,
+                            style: TextStyle(
+                              color: AppColors.blackKMK,
+                              // switch (building.color) {
+                              //   ThresholdColor.green => AppColors.greenKMK,
+                              //   ThresholdColor.yellow => AppColors.yellowKMK,
+                              //   ThresholdColor.red => AppColors.redKMK,
+                              //   _ => AppColors.blackKMK,
+                              // },
+                              fontSize: 28.sp,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: -0.02,
+                            ),
                           ),
                         ),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text.rich(
-                                TextSpan(
-                                  children: [
-                                    TextSpan(
-                                      text:
-                                          '${FormatterUtil.formatNumberToString(building.result)} ',
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.w500,
-                                        color: AppColors.blackColor,
-                                        fontSize: 16,
-                                        letterSpacing: -0.03,
-                                      ),
-                                    ),
-                                    TextSpan(
-                                      text:
-                                          '/ ${FormatterUtil.formatNumberToString(building.plan)}',
-                                      style: const TextStyle(
-                                        color: AppColors.softGreyColor,
-                                        fontSize: 12,
-                                        letterSpacing: -0.03,
-                                      ),
-                                    ),
-                                  ],
+                              Text(
+                                'Assembling Setting / Planning Quantity',
+                                style: TextStyle(
+                                  fontSize: 12.sp,
+                                  letterSpacing: -0.03,
                                 ),
-                                textAlign: TextAlign.center,
                               ),
                               SizedBox(height: 6.h),
-                              TweenAnimationBuilder<double>(
-                                tween: Tween<double>(
-                                  begin: 0.0,
-                                  end: NumberUtil.calculateDecimalRatio(
-                                    building.result.toString(),
-                                    building.plan.toString(),
-                                  ),
-                                ),
-                                duration: const Duration(milliseconds: 800),
-                                curve: Curves.easeOut,
-                                builder: (context, value, child) {
-                                  return LinearProgressIndicator(
-                                    backgroundColor:
-                                        AppColors.linearProgressBgColor,
-                                    minHeight: 14,
-                                    borderRadius: BorderRadius.circular(20),
-                                    value: value,
-                                    valueColor: switch (building.color) {
-                                      ThresholdColor.green =>
-                                        const AlwaysStoppedAnimation<Color>(
-                                          AppColors.greenKMK,
-                                        ),
-                                      ThresholdColor.red =>
-                                        const AlwaysStoppedAnimation<Color>(
-                                          AppColors.redKMK,
-                                        ),
-                                      ThresholdColor.yellow =>
-                                        const AlwaysStoppedAnimation<Color>(
-                                          AppColors.yellowKMK,
-                                        ),
-                                      _ => const AlwaysStoppedAnimation<Color>(
-                                        AppColors.greyKMK,
+                              Stack(
+                                alignment: Alignment.center,
+                                children: [
+                                  TweenAnimationBuilder<double>(
+                                    tween: Tween<double>(
+                                      begin: 0.0,
+                                      end: NumberUtil.calculateDecimalRatio(
+                                        building.result.toString(),
+                                        building.plan.toString(),
                                       ),
+                                    ),
+                                    duration: const Duration(milliseconds: 800),
+                                    curve: Curves.easeOut,
+                                    builder: (context, value, child) {
+                                      return LinearProgressIndicator(
+                                        backgroundColor:
+                                            AppColors.linearProgressBgColor,
+                                        minHeight: 14,
+                                        borderRadius: BorderRadius.circular(20),
+                                        value: value,
+                                        valueColor: switch (building.color) {
+                                          ThresholdColor.green =>
+                                            const AlwaysStoppedAnimation<Color>(
+                                              AppColors.greenKMK,
+                                            ),
+                                          ThresholdColor.red =>
+                                            const AlwaysStoppedAnimation<Color>(
+                                              AppColors.redKMK,
+                                            ),
+                                          ThresholdColor.yellow =>
+                                            const AlwaysStoppedAnimation<Color>(
+                                              AppColors.yellowKMK,
+                                            ),
+                                          _ =>
+                                            const AlwaysStoppedAnimation<Color>(
+                                              AppColors.greyKMK,
+                                            ),
+                                        },
+                                      );
                                     },
-                                  );
-                                },
+                                  ),
+                                  Text(
+                                    '${FormatterUtil.formatNumberToString(building.result)} / ${FormatterUtil.formatNumberToString(building.plan)}',
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 12.sp,
+                                      letterSpacing: -0.03,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ],
                           ),

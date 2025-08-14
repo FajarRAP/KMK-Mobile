@@ -23,20 +23,26 @@ class ProductionBuildingWidget extends StatelessWidget {
         ? Container(
             padding: EdgeInsets.symmetric(vertical: 18.h),
             child: Row(
-              spacing: 23.w,
+              spacing: 14.w,
               children: [
-                Text(
-                  building.rate,
-                  style: TextStyle(
-                    color: switch (building.color) {
-                      ThresholdColor.green => AppColors.greenKMK,
-                      ThresholdColor.yellow => AppColors.yellowKMK,
-                      ThresholdColor.red => AppColors.redKMK,
-                      _ => AppColors.blackKMK,
-                    },
-                    fontSize: 30.sp,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: -0.02,
+                SizedBox(
+                  width: 120.w,
+                  child: Text(
+                    building.rate,
+                    style: TextStyle(
+                      color: AppColors.blackKMK,
+                      // building.rate == 'N/A'
+                      //     ? AppColors.blackKMK
+                      //     : switch (building.color) {
+                      //         ThresholdColor.green => AppColors.greenKMK,
+                      //         ThresholdColor.yellow => AppColors.yellowKMK,
+                      //         ThresholdColor.red => AppColors.redKMK,
+                      //         _ => AppColors.greyKMK,
+                      //       },
+                      fontSize: 30.sp,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: -0.02,
+                    ),
                   ),
                 ),
                 Expanded(
@@ -164,20 +170,28 @@ class ProductionBuildingWidget extends StatelessWidget {
                   Padding(
                     padding: EdgeInsets.fromLTRB(14.w, 25.h, 20.w, 17.h),
                     child: Row(
-                      spacing: 23.w,
+                      spacing: 14.w,
                       children: [
-                        Text(
-                          building.rate,
-                          style: TextStyle(
-                            color: switch (building.color) {
-                              ThresholdColor.green => AppColors.greenKMK,
-                              ThresholdColor.yellow => AppColors.yellowKMK,
-                              ThresholdColor.red => AppColors.redKMK,
-                              _ => AppColors.blackKMK,
-                            },
-                            fontSize: 30.sp,
-                            fontWeight: FontWeight.w600,
-                            letterSpacing: -0.02,
+                        SizedBox(
+                          width: 125.w,
+                          child: Text(
+                            building.rate,
+                            style: TextStyle(
+                              color: AppColors.blackKMK,
+                              //  building.rate == 'N/A'
+                              //     ? AppColors.blackKMK
+                              //     : switch (building.color) {
+                              //         ThresholdColor.green =>
+                              //           AppColors.greenKMK,
+                              //         ThresholdColor.yellow =>
+                              //           AppColors.yellowKMK,
+                              //         ThresholdColor.red => AppColors.redKMK,
+                              //         _ => AppColors.blackKMK,
+                              //       },
+                              fontSize: 30.sp,
+                              fontWeight: FontWeight.w600,
+                              letterSpacing: -0.02,
+                            ),
                           ),
                         ),
                         Expanded(

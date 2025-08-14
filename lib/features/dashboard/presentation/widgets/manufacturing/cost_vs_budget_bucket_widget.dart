@@ -12,7 +12,14 @@ import '../../../../../core/enums/enums.dart';
 import '../../bloc/dashboard_bloc.dart';
 
 class CostVsBudgetBucketWidget extends StatelessWidget {
-  const CostVsBudgetBucketWidget({super.key});
+  final String startDate;
+  final String endDate;
+
+  const CostVsBudgetBucketWidget({
+    super.key,
+    required this.startDate,
+    required this.endDate,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -255,8 +262,15 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
               state.calculatedDashboard.costBudgetBucket.costOverhead;
 
           return GestureDetector(
-            onTap: () =>
-                canAccessCostBudget ? context.pushNamed('cost-budget') : null,
+            onTap: () => canAccessCostBudget
+                ? context.pushNamed(
+                    'cost-budget',
+                    queryParameters: {
+                      'startDate': startDate,
+                      'endDate': endDate,
+                    },
+                  )
+                : null,
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,

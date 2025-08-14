@@ -13,6 +13,7 @@ Future<void> showCustomSnackbar(BuildContext context, String message) async {
     icon: SvgPicture.asset(AppVectors.alertIcon),
     padding: EdgeInsets.fromLTRB(16.w, 14.h, 10.w, 14.h),
     backgroundColor: AppColors.notifErrorColor,
+    dismissDirection: FlushbarDismissDirection.HORIZONTAL,
     messageText: Text(
       message,
       style: TextStyle(

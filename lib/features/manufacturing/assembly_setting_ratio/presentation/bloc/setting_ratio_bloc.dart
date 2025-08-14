@@ -38,7 +38,8 @@ class SettingRatioBloc extends Bloc<SettingRatioEvent, SettingRatioState> {
 
     final accessToken = getAccessTokenUseCase.call();
 
-    final orgId = getUserOrgId.call();
+    // final orgId = getUserOrgId.call();
+    final orgId = 'K1';
 
     final result = await getSettingRatioByOrganizationUseCase.call(
       accessToken!,

@@ -31,77 +31,6 @@ class GetCalculatedDashboard {
       endDate,
     );
 
-    // return tresholdResult.fold((failure) => Left(failure), (tresholdsEntity) {
-    // final indexRateTreshold = tresholdsEntity
-    //     .where(
-    //       (tresholdEntity) => tresholdEntity.thresholdName
-    //           .toLowerCase()
-    //           .contains('Index Rate'.toLowerCase()),
-    //     )
-    //     .toList();
-    // log('indexRateTreshold: ${indexRateTreshold.length}');
-
-    // // Get index rate for each bucket
-    // final productionIndexRateTreshold = indexRateTreshold.firstWhere(
-    //   (e) => e.thresholdName == 'Index Rate - Production',
-    // );
-    // log(
-    //   'productionIndexRateTreshold: ${productionIndexRateTreshold.thresholdName}',
-    // );
-    // final settingRatioIndexRateTreshold = indexRateTreshold.firstWhere(
-    //   (e) => e.thresholdName == 'Index Rate - Setting Ratio',
-    // );
-    // final spkAccuracyIndexRateTreshold = indexRateTreshold.firstWhere(
-    //   (e) => e.thresholdName == 'Index Rate - SPK Accuracy',
-    // );
-    // final costLaborIndexRateTreshold = indexRateTreshold.firstWhere(
-    //   (e) => e.thresholdName == 'Index Rate - Labor Cost',
-    // );
-    // final costMaterialIndexRateTreshold = indexRateTreshold.firstWhere(
-    //   (e) => e.thresholdName == 'Index Rate - Material Cost',
-    // );
-    // final costOverheadIndexRateTreshold = indexRateTreshold.firstWhere(
-    //   (e) => e.thresholdName == 'Index Rate - Overhead',
-    // );
-    // final fttIndexRateTreshold = indexRateTreshold.firstWhere(
-    //   (e) => e.thresholdName == 'Index Rate - FTT',
-    // );
-    // final fotpIndexRateTreshold = indexRateTreshold.firstWhere(
-    //   (e) => e.thresholdName == 'Index Rate - FOTP',
-    // );
-    // final overtimeCostIndexRateTreshold = indexRateTreshold.firstWhere(
-    //   (e) => e.thresholdName == 'Index Rate - Overtime Cost',
-    // );
-    // final concpIndexRateTreshold = indexRateTreshold.firstWhere(
-    //   (e) => e.thresholdName == 'Index Rate - CoNCP',
-    // );
-    // final sustainabilityIndexRateTreshold = indexRateTreshold.firstWhere(
-    //   (e) => e.thresholdName == 'Index Rate - Sustainability',
-    // );
-    // final accidentsMediumIndexRateTreshold = indexRateTreshold.firstWhere(
-    //   (e) => e.thresholdName == 'Index Rate - Accidents Medium',
-    // );
-    // final accidentsSeriousIndexRateTreshold = indexRateTreshold.firstWhere(
-    //   (e) => e.thresholdName == 'Index Rate - Accidents Serious',
-    // );
-    // final accidentsFatalityIndexRateTreshold = indexRateTreshold.firstWhere(
-    //   (e) => e.thresholdName == 'Index Rate - Accidents Fatality',
-    // );
-    // final nearmissIndexRateTreshold = indexRateTreshold.firstWhere(
-    //   (e) => e.thresholdName == 'Index Rate - Nearmiss',
-    // );
-    // final auditMajorIndexRateTreshold = indexRateTreshold.firstWhere(
-    //   (e) => e.thresholdName == 'Index Rate - Audit Major',
-    // );
-    // final selfAssesmentIndexRateTreshold = indexRateTreshold.firstWhere(
-    //   (e) => e.thresholdName == 'Index Rate - Self Assesment',
-    // );
-    // final auditComplyIndexRateTreshold = indexRateTreshold.firstWhere(
-    //   (e) => e.thresholdName == 'Index Rate - Audit Comply',
-    // );
-
-    // });
-
     return summaryDashboardResult.fold((failure) => Left(failure), (
       summaryDashboardEntitiy,
     ) {
@@ -114,6 +43,7 @@ class GetCalculatedDashboard {
                   .contains('Index Rate'.toLowerCase()),
             )
             .toList();
+
         // Get color treshold for each bucket
         final productionColorTreshold = colorTreshold.firstWhere(
           (e) => e.category == 'Production',
@@ -153,14 +83,11 @@ class GetCalculatedDashboard {
         final productionBucket = _calculateProductionBucket(
           summaryDashboardEntitiy.production,
           productionColorTreshold,
-          // productionIndexRateTreshold,
         );
         // Calculate setting ratio bucket
         final settingRatioBucket = _calculateSettingRatioBucket(
           summaryDashboardEntitiy.settingRatio,
           summaryDashboardEntitiy.spkAccuracy,
-          // settingRatioIndexRateTreshold,
-          // spkAccuracyIndexRateTreshold,
           settingRatioColorTreshold,
         );
         // Calculate setting ratio bucket
@@ -168,36 +95,28 @@ class GetCalculatedDashboard {
           summaryDashboardEntitiy.costLabor,
           summaryDashboardEntitiy.costMaterial,
           summaryDashboardEntitiy.costOverhead,
-          // costOverheadIndexRateTreshold,
-          // costLaborIndexRateTreshold,
-          // costMaterialIndexRateTreshold,
           costBudgetColorTreshold,
         );
         // Calculate ftt bucket
         final fttBucket = _calculateFttBucket(
           summaryDashboardEntitiy.ftt,
           fttColorTreshold,
-          // fttIndexRateTreshold,
         );
         // Calculate fotp bucket
         final fotpBucket = _calculateFotpBucket(
           summaryDashboardEntitiy.fotp,
           summaryDashboardEntitiy.costOvertime,
           fotpColorTreshold,
-          // fotpIndexRateTreshold,
-          // overtimeCostIndexRateTreshold,
         );
         // Calculate concp bucket
         final concpBucket = _calculateConcpBucket(
           summaryDashboardEntitiy.concp,
           concpColorTreshold,
-          // concpIndexRateTreshold,
         );
         // Calculate sustainability bucket
         final sustainabilityBucket = _calculateSustainabilityBucket(
           summaryDashboardEntitiy.sustainability,
           sustainabilityColorTreshold,
-          // sustainabilityIndexRateTreshold,
         );
         // Calculate mi score bucket
         final miScoreBucket = _calculateMiScoreBucket(
@@ -210,15 +129,11 @@ class GetCalculatedDashboard {
           summaryDashboardEntitiy.seriousAccidents,
           summaryDashboardEntitiy.fatalityAccidents,
           accidentsColorTreshold,
-          // accidentsMediumIndexRateTreshold,
-          // accidentsSeriousIndexRateTreshold,
-          // accidentsFatalityIndexRateTreshold,
         );
         // Calculate near miss bucket
         final nearMissBucket = _calculateNearMissBucket(
           summaryDashboardEntitiy.criticalNearMiss,
           nearmissColorTreshold,
-          // nearmissIndexRateTreshold,
         );
         // Calculate audit compliance bucket
         final auditComplianceBucket = _calculateAuditComplianceBucket(
@@ -226,9 +141,6 @@ class GetCalculatedDashboard {
           summaryDashboardEntitiy.selfAssesment,
           summaryDashboardEntitiy.majorFinding,
           auditComplianceColorTreshold,
-          // auditComplyIndexRateTreshold,
-          // selfAssesmentIndexRateTreshold,
-          // auditMajorIndexRateTreshold,
         );
 
         // Return calculated dashboard entity
@@ -262,22 +174,22 @@ class GetCalculatedDashboard {
 
     switch (treshold.thresholdType) {
       case 'Under':
-        if (rateDouble > treshold.max) {
+        if (rateDouble >= treshold.max) {
           return ThresholdColor.red;
-        } else if (rateDouble > treshold.mid && rateDouble <= treshold.max) {
+        } else if (rateDouble >= treshold.mid && rateDouble < treshold.max) {
           return ThresholdColor.yellow;
-        } else if (rateDouble > treshold.min && rateDouble <= treshold.mid) {
+        } else if (rateDouble > treshold.min && rateDouble < treshold.mid) {
           return ThresholdColor.green;
         } else {
           return ThresholdColor.grey;
         }
 
       case 'Over':
-        if (rateDouble > treshold.max) {
+        if (rateDouble >= treshold.max) {
           return ThresholdColor.green;
-        } else if (rateDouble > treshold.mid && rateDouble <= treshold.max) {
+        } else if (rateDouble >= treshold.mid && rateDouble < treshold.max) {
           return ThresholdColor.yellow;
-        } else if (rateDouble > treshold.min && rateDouble <= treshold.mid) {
+        } else if (rateDouble > treshold.min && rateDouble < treshold.mid) {
           return ThresholdColor.red;
         } else {
           return ThresholdColor.grey;
@@ -342,12 +254,13 @@ class GetCalculatedDashboard {
     );
 
     final colors = [costLaborColor, costMaterialColor, costOverheadColor];
+    log('colors: $colors');
 
     ThresholdColor colorBucket;
 
-    if (colors.contains(ThresholdColor.red)) {
+    if (colors.any((color) => color == ThresholdColor.red)) {
       colorBucket = ThresholdColor.red;
-    } else if (colors.contains(ThresholdColor.yellow)) {
+    } else if (colors.any((color) => color == ThresholdColor.yellow)) {
       colorBucket = ThresholdColor.yellow;
     } else if (colors.every((color) => color == ThresholdColor.green)) {
       colorBucket = ThresholdColor.green;
@@ -462,7 +375,6 @@ class GetCalculatedDashboard {
   NearMissBucketEntity _calculateNearMissBucket(
     TargetEntity nearmiss,
     TresholdEntity nearmissColorTreshold,
-    // TresholdEntity nearmissIndexRateTreshold,
   ) {
     final nearmissColor = _determineThresholdColor(
       nearmiss.result,

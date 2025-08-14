@@ -308,9 +308,7 @@ class SettingRatioBucketWidget extends StatelessWidget {
                                     ],
                                   ),
                                   Text(
-                                    settingRatio.rate == '0.00%'
-                                        ? 'N/A'
-                                        : settingRatio.rate,
+                                    settingRatio.rate,
                                     style: const TextStyle(
                                       color: AppColors.blackKMK,
                                       fontSize: 36,

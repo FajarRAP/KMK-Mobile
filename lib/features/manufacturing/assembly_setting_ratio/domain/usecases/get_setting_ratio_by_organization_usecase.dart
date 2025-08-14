@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dartz/dartz.dart';
 
 import '../../../../../core/enums/enums.dart';
@@ -16,6 +18,9 @@ class GetSettingRatioByOrganizationUseCase {
     SettingRatioThresholdEntity threshold,
   ) {
     final rateDouble = double.tryParse(rate.replaceAll('%', '')) ?? 0;
+    log(
+      'rateDouble: $rateDouble, max: ${threshold.max}, mid: ${threshold.mid}, min: ${threshold.min}',
+    );
 
     switch (threshold.thresholdType) {
       case 'Under':

@@ -37,8 +37,8 @@ class ProductionBloc extends Bloc<ProductionEvent, ProductionState> {
 
     final accessToken = getAccessTokenUseCase.call();
 
-    final orgId = getUserOrgId.call();
-    // const orgId = 'K1';
+    // final orgId = getUserOrgId.call();
+    const orgId = 'K1';
 
     final result = await getProductionByOrganizationUseCase.call(
       accessToken!,

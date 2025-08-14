@@ -1,10 +1,29 @@
 import 'package:dartz/dartz.dart';
-import 'package:kmk/core/error/failure.dart';
-import 'package:kmk/features/manufacturing/production/domain/entities/production_by_organization_entity.dart';
+
+import '../../../../../core/error/failure.dart';
+import '../entities/cost_budget_threshold_entity.dart';
+import '../entities/cost_budget_type_entity.dart';
 
 abstract class CostBudgetRepository {
-  Future<Either<Failure, ProductionByOrganizationEntity>>
-  getCostBudgetByOrganizationId(String orgId);
-  Future<Either<Failure, ProductionByOrganizationEntity>>
-  getCostBudgetByBuilding(String orgId, String building);
+  Future<Either<Failure, List<CostBudgetTypeEntity>>>
+  getCostBudgetByOrganization(
+    String accessToken,
+    String orgId,
+    String startDate,
+    String endDate,
+  );
+  Future<Either<Failure, List<CostBudgetTypeEntity>>> getCostBudgetByCategory(
+    String accessToken,
+    String orgId,
+    String startDate,
+    String endDate,
+    String category,
+  );
+  Future<Either<Failure, CostBudgetThresholdEntity>> getCostBudgetThreshold(
+    String accessToken,
+    String orgId,
+    String startDate,
+    String endDate,
+    String category,
+  );
 }

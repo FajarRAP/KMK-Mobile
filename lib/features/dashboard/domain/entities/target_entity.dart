@@ -1,3 +1,5 @@
+import 'package:kmk/core/enums/enums.dart';
+
 enum TargetName {
   production,
   settingRatio,
@@ -27,15 +29,14 @@ class TargetEntity {
   final String result;
   final String target;
   final String lastResult;
-  final IndexRate? indexRate;
+  ThresholdColor? color;
 
   TargetEntity({
     required this.rate,
     required this.result,
     required this.target,
     required this.lastResult,
-    // this.color,
-    this.indexRate,
+    this.color,
   });
 
   TargetEntity copyWith({
@@ -43,14 +44,14 @@ class TargetEntity {
     String? result,
     String? target,
     String? lastResult,
-    IndexRate? indexRate,
+    ThresholdColor? color,
   }) {
     return TargetEntity(
       rate: rate ?? this.rate,
       result: result ?? this.result,
       target: target ?? this.target,
       lastResult: lastResult ?? this.lastResult,
-      indexRate: indexRate ?? this.indexRate,
+      color: color ?? this.color,
     );
   }
 }

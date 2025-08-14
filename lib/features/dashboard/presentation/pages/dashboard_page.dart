@@ -284,7 +284,10 @@ class _DashboardPageState extends State<DashboardPage>
                     startDate: startDateStr,
                     endDate: endDateStr,
                   ),
-                  const CostVsBudgetBucketWidget(),
+                  CostVsBudgetBucketWidget(
+                    startDate: startDateStr,
+                    endDate: endDateStr,
+                  ),
                 ],
               ),
             ],
