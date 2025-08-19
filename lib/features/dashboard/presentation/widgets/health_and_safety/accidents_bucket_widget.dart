@@ -1,20 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kmk/common/utils/number_util.dart';
 import 'package:kmk/common/widgets/divider_widget.dart';
 import 'package:kmk/core/configs/assets/app_vectors.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/percentage_rate_widget.dart';
-import 'package:kmk/features/health_and_safety/accidents/presentation/pages/accidents_page.dart';
 
 import '../../../../../core/enums/enums.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 
 class AccidentsBucketWidget extends StatelessWidget {
-  const AccidentsBucketWidget({super.key});
+  final String startDate;
+  final String endDate;
+
+  const AccidentsBucketWidget({
+    super.key,
+    required this.startDate,
+    required this.endDate,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -173,11 +180,12 @@ class AccidentsBucketWidget extends StatelessWidget {
 
           return GestureDetector(
             onTap: () => canAccessAccidents
-                ? Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const AccidentsPage(),
-                    ),
+                ? context.pushNamed(
+                    'accidents',
+                    queryParameters: {
+                      'startDate': startDate,
+                      'endDate': endDate,
+                    },
                   )
                 : null,
             child: Container(

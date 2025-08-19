@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dartz/dartz.dart';
 
 import '../../../../../core/enums/enums.dart';
@@ -19,7 +21,9 @@ class GetSettingRatioByBuildingUseCase {
 
     switch (threshold.thresholdType) {
       case 'Under':
-        if (rateDouble >= threshold.max) {
+        if (rateDouble == 0) {
+          return ThresholdColor.grey;
+        } else if (rateDouble >= threshold.max) {
           return ThresholdColor.red;
         } else if (rateDouble >= threshold.mid && rateDouble < threshold.max) {
           return ThresholdColor.yellow;
@@ -30,7 +34,9 @@ class GetSettingRatioByBuildingUseCase {
         }
 
       case 'Over':
-        if (rateDouble >= threshold.max) {
+        if (rateDouble == 0) {
+          return ThresholdColor.grey;
+        } else if (rateDouble >= threshold.max) {
           return ThresholdColor.green;
         } else if (rateDouble >= threshold.mid && rateDouble < threshold.max) {
           return ThresholdColor.yellow;
@@ -85,6 +91,8 @@ class GetSettingRatioByBuildingUseCase {
 
           final linesWithColor = lines.map((line) {
             final color = _determineThresholdColor(line.rate, threshold);
+            log('color setting ratio: $color');
+
             return line.copyWith(color: color);
           }).toList();
 

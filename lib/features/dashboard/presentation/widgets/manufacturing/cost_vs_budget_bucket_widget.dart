@@ -262,7 +262,7 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
               state.calculatedDashboard.costBudgetBucket.costOverhead;
 
           return GestureDetector(
-            onTap: () => canAccessCostBudget
+            onTap: () => !canAccessCostBudget
                 ? context.pushNamed(
                     'cost-budget',
                     queryParameters: {
@@ -555,7 +555,7 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
                       ),
                     ],
                   ),
-                  !canAccessCostBudget
+                  canAccessCostBudget
                       ? const AccessLockedWidget()
                       : const SizedBox.shrink(),
                 ],

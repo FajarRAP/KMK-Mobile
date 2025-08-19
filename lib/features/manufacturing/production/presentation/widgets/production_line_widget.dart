@@ -166,7 +166,7 @@ class ProductionLineWidget extends StatelessWidget {
                     spacing: 14.w,
                     children: [
                       SizedBox(
-                        width: 125.w,
+                        width: 130.w,
                         child: Text(
                           lines.rate,
                           style: TextStyle(

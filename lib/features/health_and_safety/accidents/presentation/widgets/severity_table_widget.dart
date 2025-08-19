@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:kmk/common/utils/converter_util.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
+import 'package:kmk/features/health_and_safety/accidents/domain/entities/accidents_summary_entity.dart';
 import 'package:kmk/features/health_and_safety/accidents/presentation/pages/accidents_detail_information_page.dart';
 
 class SeverityTableWidget extends StatelessWidget {
-  final String organizationId;
-  final List<Map<String, dynamic>> details;
+  final String orgId;
+  final List<AccidentsSummaryEntity> details;
 
   const SeverityTableWidget({
     super.key,
-    required this.organizationId,
+    required this.orgId,
     required this.details,
   });
 
@@ -39,10 +40,10 @@ class SeverityTableWidget extends StatelessWidget {
               final detail = details[index];
               return _buildTableRow(
                 context: context,
-                location: detail['location'],
-                medium: detail['medium'],
-                serious: detail['serious'],
-                fatality: detail['fatality'],
+                location: detail.location,
+                medium: detail.medium,
+                serious: detail.serious,
+                fatality: detail.fatality,
               );
             },
             itemCount: details.length,
@@ -150,7 +151,7 @@ class SeverityTableWidget extends StatelessWidget {
                 context,
                 MaterialPageRoute(
                   builder: (context) => AccidentsDetailInformationPage(
-                    organizationId: organizationId,
+                    organizationId: orgId,
                     location: location,
                   ),
                 ),
@@ -180,7 +181,7 @@ class SeverityTableWidget extends StatelessWidget {
                 context,
                 MaterialPageRoute(
                   builder: (context) => AccidentsDetailInformationPage(
-                    organizationId: organizationId,
+                    organizationId: orgId,
                     location: location,
                   ),
                 ),
@@ -209,7 +210,7 @@ class SeverityTableWidget extends StatelessWidget {
                 context,
                 MaterialPageRoute(
                   builder: (context) => AccidentsDetailInformationPage(
-                    organizationId: organizationId,
+                    organizationId: orgId,
                     location: location,
                   ),
                 ),

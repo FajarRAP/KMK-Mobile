@@ -174,7 +174,9 @@ class GetCalculatedDashboard {
 
     switch (treshold.thresholdType) {
       case 'Under':
-        if (rateDouble >= treshold.max) {
+        if (rateDouble == 0) {
+          return ThresholdColor.grey;
+        } else if (rateDouble >= treshold.max) {
           return ThresholdColor.red;
         } else if (rateDouble >= treshold.mid && rateDouble < treshold.max) {
           return ThresholdColor.yellow;
@@ -185,7 +187,9 @@ class GetCalculatedDashboard {
         }
 
       case 'Over':
-        if (rateDouble >= treshold.max) {
+        if (rateDouble == 0) {
+          return ThresholdColor.grey;
+        } else if (rateDouble >= treshold.max) {
           return ThresholdColor.green;
         } else if (rateDouble >= treshold.mid && rateDouble < treshold.max) {
           return ThresholdColor.yellow;

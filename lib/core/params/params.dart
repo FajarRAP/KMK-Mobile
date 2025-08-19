@@ -25,8 +25,38 @@ class DashboardParams {
 }
 
 class ThresholdParams {
+  final String accessToken;
+  final String orgId;
+  final String startDate;
+  final String endDate;
+  final String category;
+
+  ThresholdParams({
+    required this.accessToken,
+    required this.orgId,
+    required this.startDate,
+    required this.endDate,
+    required this.category,
+  });
+}
+
+class GetDataByOrganizationParams {
+  final String accessToken;
+  final String orgId;
   final String startDate;
   final String endDate;
 
-  ThresholdParams({required this.startDate, required this.endDate});
+  GetDataByOrganizationParams({
+    required this.accessToken,
+    required this.orgId,
+    required this.startDate,
+    required this.endDate,
+  });
+
+  Map<String, dynamic> toMap() => {
+    'accessToken': accessToken,
+    'orgId': orgId,
+    'startDate': startDate,
+    'endDate': endDate,
+  };
 }

@@ -102,7 +102,7 @@ class SeverityStatusWidget extends StatelessWidget {
                       SvgPicture.asset(
                         medium > 0
                             ? AppVectors.warningIcon
-                            : AppVectors.doneIcon,
+                            : AppVectors.done1Icon,
                         width: 19.5,
                         height: 19.5,
                       ),
@@ -125,7 +125,7 @@ class SeverityStatusWidget extends StatelessWidget {
                       SvgPicture.asset(
                         serious > 0
                             ? AppVectors.warningIcon
-                            : AppVectors.doneIcon,
+                            : AppVectors.done1Icon,
                         width: 19.5,
                         height: 19.5,
                       ),
@@ -148,7 +148,7 @@ class SeverityStatusWidget extends StatelessWidget {
                       SvgPicture.asset(
                         fatality > 0
                             ? AppVectors.warningIcon
-                            : AppVectors.doneIcon,
+                            : AppVectors.done1Icon,
                         width: 19.5,
                         height: 19.5,
                       ),

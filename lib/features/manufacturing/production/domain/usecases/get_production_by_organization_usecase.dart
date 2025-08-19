@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dartz/dartz.dart';
 import 'package:kmk/core/error/failure.dart';
 import 'package:kmk/features/manufacturing/production/domain/entities/production_by_organization_entity.dart';
@@ -78,6 +80,8 @@ class GetProductionByOrganizationUseCase {
 
         final buildingsWithColor = buildings.map((building) {
           final color = _determineThresholdColor(building.rate, threshold);
+          log('color production: $color');
+
           return building.copyWith(color: color);
         }).toList();
 

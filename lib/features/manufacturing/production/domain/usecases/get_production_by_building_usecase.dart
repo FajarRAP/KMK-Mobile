@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dartz/dartz.dart';
 import 'package:kmk/core/error/failure.dart';
 import 'package:kmk/features/manufacturing/production/domain/entities/production_by_building_entity.dart';
@@ -19,7 +21,9 @@ class GetProductionByBuildingUseCase {
 
     switch (threshold.thresholdType) {
       case 'Under':
-        if (rateDouble >= threshold.max) {
+        if (rateDouble == 0) {
+          return ThresholdColor.grey;
+        } else if (rateDouble >= threshold.max) {
           return ThresholdColor.red;
         } else if (rateDouble >= threshold.mid && rateDouble < threshold.max) {
           return ThresholdColor.yellow;
@@ -30,7 +34,9 @@ class GetProductionByBuildingUseCase {
         }
 
       case 'Over':
-        if (rateDouble >= threshold.max) {
+        if (rateDouble == 0) {
+          return ThresholdColor.grey;
+        } else if (rateDouble >= threshold.max) {
           return ThresholdColor.green;
         } else if (rateDouble >= threshold.mid && rateDouble < threshold.max) {
           return ThresholdColor.yellow;
@@ -88,6 +94,7 @@ class GetProductionByBuildingUseCase {
 
             final linesWithColor = lines.map((line) {
               final color = _determineThresholdColor(line.rate, threshold);
+              log('color production: $color');
               return line.copyWith(color: color);
             }).toList();
 

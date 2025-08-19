@@ -348,12 +348,15 @@ class _DashboardPageState extends State<DashboardPage>
           margin: const EdgeInsets.only(bottom: 28),
           padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
           color: Colors.white,
-          child: const Column(
+          child: Column(
             spacing: 10,
             children: [
-              AccidentsBucketWidget(),
-              NearMissBucketWidget(),
-              AuditComplianceBucketWidget(),
+              AccidentsBucketWidget(
+                startDate: startDateStr,
+                endDate: endDateStr,
+              ),
+              const NearMissBucketWidget(),
+              const AuditComplianceBucketWidget(),
             ],
           ),
         ),

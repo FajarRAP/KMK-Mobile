@@ -1,5 +1,10 @@
 import 'package:get_it/get_it.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:kmk/features/health_and_safety/accidents/data/datasources/accidents_remote_data_source.dart';
+import 'package:kmk/features/health_and_safety/accidents/data/repositories/accidents_repository_impl.dart';
+import 'package:kmk/features/health_and_safety/accidents/domain/repositories/accidents_repository.dart';
+import 'package:kmk/features/health_and_safety/accidents/domain/usecases/get_accidents_by_organization_usecase.dart';
+import 'package:kmk/features/health_and_safety/accidents/presentation/bloc/accidents_bloc.dart';
 
 import 'features/auth/data/datasources/auth_local_data_source.dart';
 import 'features/auth/data/datasources/auth_remote_data_source.dart';
@@ -70,6 +75,9 @@ Future<void> initDependencies() async {
 
   /// Feature - Cost and Buget
   injectCostAndBudget();
+
+  /// Feature - Accidents
+  injectAccidents();
 }
 
 void injectSplash() {
@@ -246,6 +254,29 @@ void injectCostAndBudget() {
     () => CostBudgetBloc(
       getCostBudgetByOrganizationUseCase: injection(),
       getCostBudgetByCategoryUseCase: injection(),
+      getAccessTokenUseCase: injection(),
+      getUserOrgId: injection(),
+    ),
+  );
+}
+
+void injectAccidents() {
+  // Datasource
+  injection.registerSingleton<AccidentsRemoteDataSource>(
+    AccidentsRemoteDataSourceImpl(),
+  );
+  // Repository
+  injection.registerSingleton<AccidentsRepository>(
+    AccidentsRepositoryImpl(accidentsRemoteDataSource: injection()),
+  );
+  // Usecase
+  injection.registerSingleton<GetAccidentsByOrganizationUsecase>(
+    GetAccidentsByOrganizationUsecase(accidentsRepository: injection()),
+  );
+  // Bloc
+  injection.registerFactory(
+    () => AccidentsBloc(
+      getAccidentsByOrganizationUsecase: injection(),
       getAccessTokenUseCase: injection(),
       getUserOrgId: injection(),
     ),

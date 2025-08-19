@@ -26,7 +26,7 @@ class ProductionBuildingWidget extends StatelessWidget {
               spacing: 14.w,
               children: [
                 SizedBox(
-                  width: 120.w,
+                  width: 125.w,
                   child: Text(
                     building.rate,
                     style: TextStyle(

@@ -1,8 +1,18 @@
 part of 'accidents_bloc.dart';
 
-abstract class AccidentsEvent extends Equatable {
+sealed class AccidentsEvent extends Equatable {
   const AccidentsEvent();
 
   @override
   List<Object> get props => [];
+}
+
+final class AccidentsByOrganizationFetched extends AccidentsEvent {
+  final String startDate;
+  final String endDate;
+
+  const AccidentsByOrganizationFetched({
+    required this.startDate,
+    required this.endDate,
+  });
 }
