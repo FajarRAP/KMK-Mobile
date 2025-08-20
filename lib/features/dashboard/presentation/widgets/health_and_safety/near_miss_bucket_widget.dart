@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kmk/core/configs/assets/app_vectors.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/percentage_rate_widget.dart';
-import 'package:kmk/features/health_and_safety/critical_near_miss/features/critial_near_miss/presentation/pages/critical_near_miss_page.dart';
 
 import '../../../../../common/utils/number_util.dart';
 import '../../../../../core/enums/enums.dart';
@@ -108,14 +108,8 @@ class NearMissBucketWidget extends StatelessWidget {
               state.calculatedDashboard.nearMissBucket.criticalNearMiss;
 
           return GestureDetector(
-            onTap: () => canAccessNearMiss
-                ? Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const CriticalNearMissPage(),
-                    ),
-                  )
-                : null,
+            onTap: () =>
+                canAccessNearMiss ? context.pushNamed('near-miss') : null,
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,

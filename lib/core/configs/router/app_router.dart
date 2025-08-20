@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:kmk/features/auth/presentation/bloc/login_bloc.dart';
 import 'package:kmk/features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import 'package:kmk/features/health_and_safety/accidents/presentation/pages/accidents_page.dart';
+import 'package:kmk/features/health_and_safety/critical_near_miss/presentation/pages/critical_near_miss_page.dart';
 import 'package:kmk/features/manufacturing/assembly_setting_ratio/presentation/pages/assembly_setting_ratio_detail_information_page.dart';
 import 'package:kmk/features/manufacturing/assembly_setting_ratio/presentation/pages/assembly_setting_ratio_page.dart';
 import 'package:kmk/features/manufacturing/cost_vs_budget/presentation/pages/cost_vs_budget_detail_information_page.dart';
@@ -170,6 +171,35 @@ class AppRouter {
           final endDate = state.uri.queryParameters['endDate'] ?? '';
 
           return AccidentsPage(startDate: startDate, endDate: endDate);
+        },
+        // routes: [
+        //   GoRoute(
+        //     path: '/accidents-detail',
+        //     name: 'accidents-detail',
+        //     builder: (context, state) {
+        //       final orgId = state.uri.queryParameters['orgId'] ?? '';
+        //       final category = state.uri.queryParameters['category'] ?? '';
+        //       final startDate = state.uri.queryParameters['startDate'] ?? '';
+        //       final endDate = state.uri.queryParameters['endDate'] ?? '';
+
+        //       return CostVsBudgetDetailInformationPage(
+        //         orgId: orgId,
+        //         category: category,
+        //         startDate: startDate,
+        //         endDate: endDate,
+        //       );
+        //     },
+        //   ),
+        // ],
+      ),
+      GoRoute(
+        path: '/near-miss',
+        name: 'near-miss',
+        builder: (context, state) {
+          final startDate = state.uri.queryParameters['startDate'] ?? '';
+          final endDate = state.uri.queryParameters['endDate'] ?? '';
+
+          return const CriticalNearMissPage();
         },
         // routes: [
         //   GoRoute(
