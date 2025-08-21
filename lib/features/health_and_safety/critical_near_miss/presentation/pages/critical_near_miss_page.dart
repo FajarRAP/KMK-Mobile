@@ -80,63 +80,6 @@ class CriticalNearMissPage extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   // Critical near miss
-                                  // Container(
-                                  //   padding: const EdgeInsets.only(
-                                  //     top: 8,
-                                  //     bottom: 10,
-                                  //   ),
-                                  //   decoration: BoxDecoration(
-                                  //     color: Colors.white,
-                                  //     border: Border.all(
-                                  //       color: AppColors.borderColor,
-                                  //       width: 0.7,
-                                  //     ),
-                                  //     borderRadius: BorderRadius.circular(10),
-                                  //     boxShadow: [
-                                  //       BoxShadow(
-                                  //         blurRadius: 25,
-                                  //         color: Colors.black.withValues(
-                                  //           alpha: 0.2,
-                                  //         ),
-                                  //       ),
-                                  //       BoxShadow(
-                                  //         blurRadius: 10,
-                                  //         color: Colors.black.withValues(
-                                  //           alpha: 0.05,
-                                  //         ),
-                                  //       ),
-                                  //     ],
-                                  //   ),
-                                  //   child: const Column(
-                                  //     crossAxisAlignment:
-                                  //         CrossAxisAlignment.stretch,
-                                  //     children: [
-                                  //       Text(
-                                  //         'Near Miss',
-                                  //         style: TextStyle(
-                                  //           fontSize: 14,
-                                  //           fontWeight: FontWeight.w600,
-                                  //         ),
-                                  //         textAlign: TextAlign.center,
-                                  //       ),
-                                  //       SizedBox(height: 8),
-                                  //       Divider(
-                                  //         height: 0,
-                                  //         thickness: 0.5,
-                                  //         color: AppColors.borderColor,
-                                  //       ),
-                                  //       SizedBox(height: 10),
-                                  //       Text(
-                                  //         '0',
-                                  //         style: TextStyle(
-                                  //           fontSize: 30,
-                                  //           fontWeight: FontWeight.w600,
-                                  //         ),
-                                  //         textAlign: TextAlign.center,
-                                  //       ),
-                                  //     ],
-                                  //   ),
-                                  // ),
                                   Text(
                                     'Critical Near Miss',
                                     style: TextStyle(

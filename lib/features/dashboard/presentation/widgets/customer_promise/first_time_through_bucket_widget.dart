@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/features/customer_promise/ftt/presentation/pages/ftt_page.dart';
 import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/percentage_rate_widget.dart';
 
@@ -163,12 +163,7 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
           final ftt = state.calculatedDashboard.fttBucket.ftt;
 
           return GestureDetector(
-            onTap: () => canAccessFtt
-                ? Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const FttPage()),
-                  )
-                : null,
+            onTap: () => canAccessFtt ? context.pushNamed('ftt') : null,
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,

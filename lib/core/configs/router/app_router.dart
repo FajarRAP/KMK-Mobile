@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kmk/features/auth/presentation/bloc/login_bloc.dart';
+import 'package:kmk/features/customer_promise/ftt/presentation/pages/ftt_detail_information_page.dart';
+import 'package:kmk/features/customer_promise/ftt/presentation/pages/ftt_page.dart';
 import 'package:kmk/features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import 'package:kmk/features/health_and_safety/accidents/presentation/pages/accidents_page.dart';
 import 'package:kmk/features/health_and_safety/critical_near_miss/presentation/pages/critical_near_miss_page.dart';
@@ -220,6 +222,30 @@ class AppRouter {
         //     },
         //   ),
         // ],
+      ),
+      GoRoute(
+        path: '/ftt',
+        name: 'ftt',
+        builder: (context, state) {
+          final startDate = state.uri.queryParameters['startDate'] ?? '';
+          final endDate = state.uri.queryParameters['endDate'] ?? '';
+
+          return const FttPage();
+        },
+        routes: [
+          GoRoute(
+            path: '/ftt-detail',
+            name: 'ftt-detail',
+            builder: (context, state) {
+              final orgId = state.uri.queryParameters['orgId'] ?? '';
+              final category = state.uri.queryParameters['category'] ?? '';
+              final startDate = state.uri.queryParameters['startDate'] ?? '';
+              final endDate = state.uri.queryParameters['endDate'] ?? '';
+
+              return const FttDetailInformationPage();
+            },
+          ),
+        ],
       ),
     ],
   );
