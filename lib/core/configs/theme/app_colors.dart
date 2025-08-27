@@ -36,6 +36,7 @@ class AppColors {
   static const greyShadow1Color = Color(0xffB3B3C0);
   static const greyShadow2Color = Color(0xff444444);
   static const greyShadow3Color = Color(0xffB3B3C0);
+  static const greyD0D0DB = Color(0xffD0D0DB);
   static const redShadowColor = Color(0xff9A5450);
   static const greyBorderColor = Color(0xffDDE1E4);
   static const datePickerBackgroundColor = Color(0xffF8F8F8);

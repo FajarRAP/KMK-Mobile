@@ -183,9 +183,8 @@ class _LoginPageState extends State<LoginPage> {
         },
         listener: (context, state) {
           log('login status: ${state.status}');
-          context.goNamed('dashboard');
           if (state.status == LoginStatus.success) {
-            // context.goNamed('dashboard');
+            context.goNamed('dashboard');
           } else if (state.status == LoginStatus.failure) {
             Flushbar(
               margin: const EdgeInsets.all(8),

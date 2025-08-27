@@ -1,6 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kmk/features/auth/presentation/bloc/login_bloc.dart';
+import 'package:kmk/features/customer_promise/cost_defect/presentation/pages/cost_defect_detail_page.dart';
+import 'package:kmk/features/customer_promise/cost_defect/presentation/pages/cost_defect_page.dart';
 import 'package:kmk/features/customer_promise/ftt/presentation/pages/ftt_detail_information_page.dart';
 import 'package:kmk/features/customer_promise/ftt/presentation/pages/ftt_page.dart';
 import 'package:kmk/features/customer_promise/on_time_production/presentation/pages/otp_page.dart';
@@ -271,6 +273,30 @@ class AppRouter {
         //     },
         //   ),
         // ],
+      ),
+      GoRoute(
+        path: '/cost-of-defect',
+        name: 'cost-of-defect',
+        builder: (context, state) {
+          final startDate = state.uri.queryParameters['startDate'] ?? '';
+          final endDate = state.uri.queryParameters['endDate'] ?? '';
+
+          return const CostDefectPage();
+        },
+        routes: [
+          GoRoute(
+            path: '/cost-of-defect-detail',
+            name: 'cost-of-defect-detail',
+            builder: (context, state) {
+              final orgId = state.uri.queryParameters['orgId'] ?? '';
+              final typeName = state.uri.queryParameters['typeName'] ?? '';
+              final startDate = state.uri.queryParameters['startDate'] ?? '';
+              final endDate = state.uri.queryParameters['endDate'] ?? '';
+
+              return CostDefectDetailPage(typeName: typeName);
+            },
+          ),
+        ],
       ),
     ],
   );
