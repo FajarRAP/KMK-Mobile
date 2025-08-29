@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kmk/common/widgets/app_bar_widget.dart';
 import 'package:kmk/common/widgets/footer_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
@@ -30,58 +31,68 @@ class CostingMiScorePage extends StatelessWidget {
           onBackButtonPressed: () => Navigator.pop(context),
         ),
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  Container(
-                    margin: const EdgeInsets.all(10),
-                    padding: const EdgeInsets.only(bottom: 10),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      border: Border.all(
-                        color: AppColors.borderColor,
-                        width: 0.7,
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          return SingleChildScrollView(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              child: IntrinsicHeight(
+                child: Column(
+                  children: [
+                    Container(
+                      margin: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 20.h,
                       ),
-                      borderRadius: BorderRadius.circular(10),
-                      boxShadow: [
-                        BoxShadow(
-                          offset: const Offset(0, 4),
-                          color: Colors.black.withValues(alpha: 0.07),
-                          blurRadius: 50,
+                      padding: const EdgeInsets.only(bottom: 10),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        border: Border.all(
+                          color: AppColors.borderColor,
+                          width: 0.7,
                         ),
-                      ],
-                    ),
-                    child: Column(
-                      children: [
-                        Container(
-                          height: 35,
-                          padding: const EdgeInsets.only(left: 12),
-                          decoration: const BoxDecoration(
-                            color: AppColors.redKMK,
-                            borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(8),
-                              topRight: Radius.circular(8),
-                            ),
+                        borderRadius: BorderRadius.circular(10),
+                        boxShadow: [
+                          BoxShadow(
+                            offset: const Offset(0, 4),
+                            color: Colors.black.withValues(alpha: 0.07),
+                            blurRadius: 50,
                           ),
-                          child: const Align(
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                              'Costing',
-                              style: TextStyle(
-                                fontSize: 16,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w600,
+                        ],
+                      ),
+                      child: Column(
+                        children: [
+                          Container(
+                            height: 35,
+                            padding: const EdgeInsets.only(left: 12),
+                            decoration: const BoxDecoration(
+                              color: AppColors.redKMK,
+                              borderRadius: BorderRadius.only(
+                                topLeft: Radius.circular(8),
+                                topRight: Radius.circular(8),
+                              ),
+                            ),
+                            child: const Align(
+                              alignment: Alignment.centerLeft,
+                              child: Text(
+                                'Costing',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        ListView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemBuilder: (context, index) {
+                          // ListView.builder(
+                          //   shrinkWrap: true,
+                          //   physics: const NeverScrollableScrollPhysics(),
+                          //   itemBuilder: (context, index) {
+
+                          //   },
+                          //   itemCount: categories.length,
+                          // ),
+                          ...List.generate(categories.length, (index) {
                             final category = categories[index];
                             return CategoryItemWidget(
                               title: category['type']!,
@@ -92,18 +103,19 @@ class CostingMiScorePage extends StatelessWidget {
                                 _ => AppColors.greyKMK,
                               },
                             );
-                          },
-                          itemCount: categories.length,
-                        ),
-                      ],
+                          }),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                    // SizedBox(height: 20.h),
+                    const Spacer(),
+                    const FooterWidget(text: '-'),
+                  ],
+                ),
               ),
             ),
-          ),
-          const FooterWidget(text: '-'),
-        ],
+          );
+        },
       ),
     );
   }

@@ -1,5 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kmk/features/customer_promise/costing_mi_score/presentation/pages/costing_mi_score_page.dart';
+import 'package:kmk/features/health_and_safety/audit_compliance/presentation/pages/audit_compliance_detail_information_page.dart';
+import 'package:kmk/features/health_and_safety/audit_compliance/presentation/pages/audit_compliance_page.dart';
 
 import '../../../common/widgets/main_wrapper_widget.dart';
 import '../../../features/auth/presentation/bloc/login_bloc.dart';
@@ -307,6 +310,40 @@ class AppRouter {
           final endDate = state.uri.queryParameters['endDate'] ?? '';
 
           return const SustainabilityPage();
+        },
+      ),
+      GoRoute(
+        path: '/audit-compliance',
+        name: 'audit-compliance',
+        builder: (context, state) {
+          final startDate = state.uri.queryParameters['startDate'] ?? '';
+          final endDate = state.uri.queryParameters['endDate'] ?? '';
+
+          return const AuditCompliancePage();
+        },
+        routes: [
+          GoRoute(
+            path: '/audit-compliance-detail',
+            name: 'audit-compliance-detail',
+            builder: (context, state) {
+              final orgId = state.uri.queryParameters['orgId'] ?? '';
+              final typeName = state.uri.queryParameters['typeName'] ?? '';
+              final startDate = state.uri.queryParameters['startDate'] ?? '';
+              final endDate = state.uri.queryParameters['endDate'] ?? '';
+
+              return const AuditComplianceDetailInformationPage();
+            },
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/costing-mi-score',
+        name: 'costing-mi-score',
+        builder: (context, state) {
+          final startDate = state.uri.queryParameters['startDate'] ?? '';
+          final endDate = state.uri.queryParameters['endDate'] ?? '';
+
+          return CostingMiScorePage();
         },
       ),
     ],
