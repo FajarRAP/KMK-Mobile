@@ -91,6 +91,7 @@ class AuthRepositoryImpl extends AuthRepository {
     // Check internet
     final List<ConnectivityResult> connectivityResult = await Connectivity()
         .checkConnectivity();
+    log('connectivityResult: $connectivityResult');
 
     if (connectivityResult.contains(ConnectivityResult.none)) {
       // No available network

@@ -309,7 +309,7 @@ class AppRouter {
           final startDate = state.uri.queryParameters['startDate'] ?? '';
           final endDate = state.uri.queryParameters['endDate'] ?? '';
 
-          return const SustainabilityPage();
+          return SustainabilityPage(startDate: startDate, endDate: endDate);
         },
       ),
       GoRoute(

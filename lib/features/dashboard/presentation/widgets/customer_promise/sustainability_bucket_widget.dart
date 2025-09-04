@@ -10,7 +10,14 @@ import '../access_locked_widget.dart';
 import '../percentage_rate_widget.dart';
 
 class SustainabilityBucketWidget extends StatelessWidget {
-  const SustainabilityBucketWidget({super.key});
+  final String startDate;
+  final String endDate;
+
+  const SustainabilityBucketWidget({
+    super.key,
+    required this.startDate,
+    required this.endDate,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -103,7 +110,10 @@ class SustainabilityBucketWidget extends StatelessWidget {
               state.calculatedDashboard.sustainabilityBucket.sustainability;
 
           return GestureDetector(
-            onTap: () => context.pushNamed('sustainability'),
+            onTap: () => context.pushNamed(
+              'sustainability',
+              queryParameters: {'startDate': startDate, 'endDate': endDate},
+            ),
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,

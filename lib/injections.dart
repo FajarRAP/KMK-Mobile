@@ -1,5 +1,14 @@
 import 'package:get_it/get_it.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:kmk/features/customer_promise/sustainability/data/datasources/remote/sustainability_remote_datasource.dart';
+import 'package:kmk/features/customer_promise/sustainability/data/repositories/sustainability_repository_impl.dart';
+import 'package:kmk/features/customer_promise/sustainability/domain/repositories/sustainability_repository.dart';
+import 'package:kmk/features/customer_promise/sustainability/domain/usecases/assign_color_usecase.dart';
+import 'package:kmk/features/customer_promise/sustainability/domain/usecases/get_sustainability_by_organization_usecase.dart';
+import 'package:kmk/features/customer_promise/sustainability/domain/usecases/get_sustainability_thresholds_usecase.dart';
+import 'package:kmk/features/customer_promise/sustainability/domain/usecases/reorder_buckets_usecase.dart';
+import 'package:kmk/features/customer_promise/sustainability/domain/usecases/reorder_groups_usecase%20.dart';
+import 'package:kmk/features/customer_promise/sustainability/presentation/bloc/sustainability_bloc.dart';
 import 'package:kmk/features/health_and_safety/accidents/data/datasources/accidents_remote_data_source.dart';
 import 'package:kmk/features/health_and_safety/accidents/data/repositories/accidents_repository_impl.dart';
 import 'package:kmk/features/health_and_safety/accidents/domain/repositories/accidents_repository.dart';
@@ -78,6 +87,9 @@ Future<void> initDependencies() async {
 
   /// Feature - Accidents
   injectAccidents();
+
+  /// Feature - Sustainability
+  injectSustainability();
 }
 
 void injectSplash() {
@@ -279,6 +291,41 @@ void injectAccidents() {
       getAccidentsByOrganizationUsecase: injection(),
       getAccessTokenUseCase: injection(),
       getUserOrgId: injection(),
+    ),
+  );
+}
+
+void injectSustainability() {
+  // Datasource
+  injection.registerSingleton<SustainabilityRemoteDataSource>(
+    SustainabilityRemoteDatasourceImpl(),
+  );
+  // Repository
+  injection.registerSingleton<SustainabilityRepository>(
+    SustainabilityRepositoryImpl(sustainabilityRemoteDatasource: injection()),
+  );
+  // Usecase
+  injection.registerSingleton<AssignColorUseCase>(AssignColorUseCase());
+  injection.registerSingleton<ReorderBucketsUseCase>(ReorderBucketsUseCase());
+  injection.registerSingleton<ReorderGroupsUseCase>(ReorderGroupsUseCase());
+  injection.registerSingleton<GetSustainabilityThresholdsUseCase>(
+    GetSustainabilityThresholdsUseCase(sustainabilityRepository: injection()),
+  );
+  injection.registerSingleton<GetSustainabilityByOrganizationUseCase>(
+    GetSustainabilityByOrganizationUseCase(
+      sustainabilityRepository: injection(),
+      assignColorUseCase: injection(),
+      reorderBucketsUseCase: injection(),
+      reorderGroupsUsecase: injection(),
+    ),
+  );
+  // Bloc
+  injection.registerFactory(
+    () => SustainabilityBloc(
+      getAccessTokenUseCase: injection(),
+      getUserOrgId: injection(),
+      getSustainabilityByOrganizationUseCase: injection(),
+      reorderBucketsUsecase: injection(),
     ),
   );
 }

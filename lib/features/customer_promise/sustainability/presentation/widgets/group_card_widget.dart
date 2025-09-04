@@ -1,17 +1,43 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:kmk/common/utils/number_util.dart';
 
 import '../../../../../core/configs/theme/app_colors.dart';
+import '../../domain/entities/by_organization/group_entity.dart';
+import '../../domain/entities/by_organization/injury_illness_detail_entity.dart';
+import '../../domain/entities/by_organization/ltir_detail_entity.dart';
+import '../../domain/entities/by_organization/safe_machine_rate_detail_entity.dart';
+import '../../domain/entities/by_organization/safety_facilitator_rate_detail_entity.dart';
+import 'view_details_button_widget.dart';
 
 class GroupCardWidget extends StatefulWidget {
-  const GroupCardWidget({super.key});
+  final GroupEntity group;
+
+  const GroupCardWidget({super.key, required this.group});
 
   @override
   State<GroupCardWidget> createState() => _GroupCardWidgetState();
 }
 
 class _GroupCardWidgetState extends State<GroupCardWidget> {
-  bool isTableAppeared = false;
+  bool isDetailsAppeared = false;
+
+  String rewordGroupName(String groupName) {
+    switch (groupName) {
+      case 'Injury Illness Rate':
+        return 'Injury / Illness Rate';
+      case 'Safety Facilitator Rate':
+        return 'Workplace Safe Facilitator Rate';
+      case 'COSMA':
+        return 'COSMA Index';
+      case 'Absenteeism Rate':
+        return 'Absenteeism';
+      case 'Gender Equity index':
+        return 'Gender Equity Index';
+      default:
+        return groupName;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -44,113 +70,106 @@ class _GroupCardWidgetState extends State<GroupCardWidget> {
               ),
             ),
             child: Text(
-              'Injury / Illness Rate',
+              rewordGroupName(widget.group.groupName),
               style: TextStyle(fontSize: 14.sp, fontWeight: FontWeight.w600),
             ),
           ),
           Padding(
-            padding: EdgeInsets.fromLTRB(10.w, 15.h, 10.w, 10.h),
+            padding: EdgeInsets.fromLTRB(10.w, 15.h, 10.w, 0.h),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                // Rate, Actual, Target
+                // Achievement, Actual, Target
                 Padding(
-                  padding: EdgeInsets.only(left: 10.w, right: 22.w),
+                  padding: EdgeInsets.only(left: 10.w),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      // Rate
-                      Text(
-                        '100.00%',
-                        style: TextStyle(
-                          fontSize: 30.sp,
-                          fontWeight: FontWeight.w600,
-                          color: AppColors.blackKMK,
+                      // Achievement
+                      SizedBox(
+                        width: 135.w,
+                        child: Text(
+                          widget.group.achievement,
+                          style: TextStyle(
+                            fontSize: 30.sp,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.blackKMK,
+                          ),
                         ),
                       ),
                       // Actual
-                      Column(
-                        spacing: 8.h,
-                        children: [
-                          Text(
-                            'Actual',
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.blackKMK,
+                      Expanded(
+                        child: Column(
+                          spacing: 8.h,
+                          children: [
+                            Text(
+                              'Actual',
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.blackKMK,
+                              ),
                             ),
-                          ),
-                          Text(
-                            '0',
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.greenKMK,
+                            Text(
+                              widget.group.actual,
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w600,
+                                color: switch (widget.group.color) {
+                                  'red' => AppColors.redKMK,
+                                  'yellow' => AppColors.yellowKMK,
+                                  'green' => AppColors.greenKMK,
+                                  _ => AppColors.greyKMK,
+                                },
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                       // Target
-                      Column(
-                        spacing: 8.h,
-                        children: [
-                          Text(
-                            'Target',
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w500,
-                              color: AppColors.blackKMK,
+                      Expanded(
+                        child: Column(
+                          spacing: 8.h,
+                          children: [
+                            Text(
+                              'Target',
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w500,
+                                color: AppColors.blackKMK,
+                              ),
                             ),
-                          ),
-                          Text(
-                            '0.15',
-                            style: TextStyle(
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w600,
-                              color: AppColors.blackKMK,
+                            Text(
+                              widget.group.target,
+                              style: TextStyle(
+                                fontSize: 14.sp,
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.blackKMK,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ],
                   ),
                 ),
                 SizedBox(height: 15.h),
-                if (isTableAppeared) ...[
+                if (isDetailsAppeared) ...[
                   SizedBox(height: 5.h),
-                  _buildDetails(),
+                  _buildDetails(widget.group.detail),
                   SizedBox(height: 20.h),
                 ],
-                // Button view details
-                SizedBox(
-                  height: 32.h,
-                  child: OutlinedButton(
+                if (widget.group.detail is! List) ...[
+                  ViewDetailsButtonWidget(
+                    isButtonPressed: isDetailsAppeared,
                     onPressed: () {
                       setState(() {
-                        isTableAppeared = !isTableAppeared;
+                        isDetailsAppeared = !isDetailsAppeared;
                       });
                     },
-                    style: OutlinedButton.styleFrom(
-                      overlayColor: AppColors.borderColor,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadiusGeometry.circular(8.r),
-                      ),
-                      side: BorderSide(
-                        color: AppColors.primaryIdeasBlue,
-                        width: 0.7.w,
-                      ),
-                    ),
-                    child: Text(
-                      isTableAppeared ? 'Hide' : 'View Details',
-                      style: TextStyle(
-                        color: AppColors.primaryIdeasBlue,
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w500,
-                        letterSpacing: -0.02,
-                      ),
-                    ),
                   ),
-                ),
+                  SizedBox(height: 10.h),
+                ],
               ],
             ),
           ),
@@ -159,46 +178,344 @@ class _GroupCardWidgetState extends State<GroupCardWidget> {
     );
   }
 
-  Widget _buildDetails() {
-    final List<Map<String, dynamic>> details = [
-      {'detail': 'Number of Accidents', 'value': 0},
-      {'detail': 'Minor', 'value': 0},
-      {'detail': 'Medium', 'value': 0},
-      {'detail': 'Serious', 'value': 0},
-      {'detail': 'Number of Employee', 'value': 0},
-    ];
-
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 5.w),
-      child: Column(
-        spacing: 15.h,
-        children: List.generate(5, (index) {
-          final String detail = details[index]['detail'];
-          final int value = details[index]['value'];
-
-          return Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                detail,
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w500,
-                  color: AppColors.blackKMK,
+  Widget _buildDetails(Object? detail) {
+    if (detail is InjuryIllnessDetailEntity) {
+      return Padding(
+        padding: EdgeInsets.symmetric(horizontal: 5.w),
+        child: Column(
+          spacing: 15.h,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Number of Accidents',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.blackKMK,
+                  ),
                 ),
-              ),
-              Text(
-                value.toString(),
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.blackKMK,
+                Text(
+                  detail.total,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.blackKMK,
+                  ),
                 ),
-              ),
-            ],
-          );
-        }),
-      ),
-    );
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Minor',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+                Text(
+                  detail.minor,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Medium',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+                Text(
+                  detail.medium,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Serious',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+                Text(
+                  detail.serious,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Number of Employee',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+                Text(
+                  NumberUtil.formatWithThousandsAndDecimal(
+                    detail.totalEmployee,
+                  ),
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    } else if (detail is LtirDetailEntity) {
+      return Padding(
+        padding: EdgeInsets.symmetric(horizontal: 5.w),
+        child: Column(
+          spacing: 15.h,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Number of Accidents',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+                Text(
+                  detail.total,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Medium',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+                Text(
+                  detail.medium,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Serious',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+                Text(
+                  detail.serious,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Working Hours',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+                Text(
+                  NumberUtil.formatWithThousandsAndDecimal(
+                    detail.totalWorkingHours,
+                  ),
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    } else if (detail is SafeMachineRateDetailEntity) {
+      return Padding(
+        padding: EdgeInsets.symmetric(horizontal: 5.w),
+        child: Column(
+          spacing: 15.h,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'All Machines',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+                Text(
+                  detail.allMachines,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Certified Machines',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+                Text(
+                  detail.certifiedMachines,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Non-Certified Machines',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+                Text(
+                  detail.nonCertifiedMachines,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    } else if (detail is SafetyFacilitatorRateDetailEntity) {
+      return Padding(
+        padding: EdgeInsets.symmetric(horizontal: 5.w),
+        child: Column(
+          spacing: 15.h,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Certified Safety Facilitator',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+                Text(
+                  detail.certifiedSafetyFacilitator,
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Number of Employee',
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+                Text(
+                  NumberUtil.formatWithThousandsAndDecimal(
+                    detail.totalEmployee,
+                  ),
+                  style: TextStyle(
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.blackKMK,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      );
+    }
+    return const SizedBox();
   }
 }
