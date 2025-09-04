@@ -8,7 +8,7 @@ import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/enums/enums.dart';
 import '../../../../../core/shared/shared_methods.dart';
-import '../../../../../injections.dart';
+import '../../../../../core/di/injections.dart';
 import '../bloc/setting_ratio_bloc.dart';
 import '../widgets/setting_ratio_building_widget.dart';
 

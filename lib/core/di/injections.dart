@@ -1,5 +1,7 @@
 import 'package:get_it/get_it.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:kmk/core/services/firebase_messaging_service.dart';
+import 'package:kmk/core/services/local_notification_service.dart';
 import 'package:kmk/features/customer_promise/sustainability/data/datasources/remote/sustainability_remote_datasource.dart';
 import 'package:kmk/features/customer_promise/sustainability/data/repositories/sustainability_repository_impl.dart';
 import 'package:kmk/features/customer_promise/sustainability/domain/repositories/sustainability_repository.dart';
@@ -15,47 +17,47 @@ import 'package:kmk/features/health_and_safety/accidents/domain/repositories/acc
 import 'package:kmk/features/health_and_safety/accidents/domain/usecases/get_accidents_by_organization_usecase.dart';
 import 'package:kmk/features/health_and_safety/accidents/presentation/bloc/accidents_bloc.dart';
 
-import 'features/auth/data/datasources/auth_local_data_source.dart';
-import 'features/auth/data/datasources/auth_remote_data_source.dart';
-import 'features/auth/data/repositories/auth_repository_impl.dart';
-import 'features/auth/domain/repository/auth_repository.dart';
-import 'features/auth/domain/usecases/get_access_credentials_from_local_usecase.dart';
-import 'features/auth/domain/usecases/get_access_credentials_usecase.dart';
-import 'features/auth/domain/usecases/get_access_token_usecase.dart';
-import 'features/auth/domain/usecases/get_remember_me_usecase.dart';
-import 'features/auth/domain/usecases/get_user_org_id.dart';
-import 'features/auth/domain/usecases/login_usecase.dart';
-import 'features/auth/domain/usecases/logout_usecase.dart';
-import 'features/auth/presentation/bloc/login_bloc.dart';
-import 'features/dashboard/data/datasources/dashboard_remote_data_source.dart';
-import 'features/dashboard/data/repositories/dashboard_repository_impl.dart';
-import 'features/dashboard/domain/repositories/dashboard_repository.dart';
-import 'features/dashboard/domain/usecases/get_calculated_dashboard.dart';
-import 'features/dashboard/presentation/bloc/dashboard_bloc.dart';
-import 'features/manufacturing/assembly_setting_ratio/data/datasources/setting_ratio_remote_data_source.dart';
-import 'features/manufacturing/assembly_setting_ratio/data/repositories/setting_ratio_repository_impl.dart';
-import 'features/manufacturing/assembly_setting_ratio/domain/repositories/setting_ratio_repository.dart';
-import 'features/manufacturing/assembly_setting_ratio/domain/usecases/get_setting_ratio_by_building_usecase.dart';
-import 'features/manufacturing/assembly_setting_ratio/domain/usecases/get_setting_ratio_by_organization_usecase.dart';
-import 'features/manufacturing/assembly_setting_ratio/presentation/bloc/setting_ratio_bloc.dart';
-import 'features/manufacturing/cost_vs_budget/data/datasources/cost_budget_remote_data_source.dart';
-import 'features/manufacturing/cost_vs_budget/data/repositories/cost_budget_repository_impl.dart';
-import 'features/manufacturing/cost_vs_budget/domain/repositories/cost_budget_repository.dart';
-import 'features/manufacturing/cost_vs_budget/domain/usecases/get_cost_budget_by_category.dart';
-import 'features/manufacturing/cost_vs_budget/domain/usecases/get_cost_budget_by_organization_usecase.dart';
-import 'features/manufacturing/cost_vs_budget/presentation/bloc/cost_budget_bloc.dart';
-import 'features/manufacturing/production/data/datasources/production_remote_data_source.dart';
-import 'features/manufacturing/production/data/repositories/production_repository_impl.dart';
-import 'features/manufacturing/production/domain/repositories/production_repository.dart';
-import 'features/manufacturing/production/domain/usecases/get_production_by_building_usecase.dart';
-import 'features/manufacturing/production/domain/usecases/get_production_by_organization_usecase.dart';
-import 'features/manufacturing/production/presentation/bloc/production_bloc.dart';
-import 'features/profile/data/datasources/profile_local_datasource.dart';
-import 'features/profile/data/repositories/profile_repository_impl.dart';
-import 'features/profile/domain/repositories/profile_repository.dart';
-import 'features/profile/domain/usecases/get_user_data_usecase.dart';
-import 'features/profile/presentation/bloc/profile_bloc.dart';
-import 'features/splash/presentation/bloc/splash_bloc.dart';
+import '../../features/auth/data/datasources/auth_local_data_source.dart';
+import '../../features/auth/data/datasources/auth_remote_data_source.dart';
+import '../../features/auth/data/repositories/auth_repository_impl.dart';
+import '../../features/auth/domain/repository/auth_repository.dart';
+import '../../features/auth/domain/usecases/get_access_credentials_from_local_usecase.dart';
+import '../../features/auth/domain/usecases/get_access_credentials_usecase.dart';
+import '../../features/auth/domain/usecases/get_access_token_usecase.dart';
+import '../../features/auth/domain/usecases/get_remember_me_usecase.dart';
+import '../../features/auth/domain/usecases/get_user_org_id.dart';
+import '../../features/auth/domain/usecases/login_usecase.dart';
+import '../../features/auth/domain/usecases/logout_usecase.dart';
+import '../../features/auth/presentation/bloc/login_bloc.dart';
+import '../../features/dashboard/data/datasources/dashboard_remote_data_source.dart';
+import '../../features/dashboard/data/repositories/dashboard_repository_impl.dart';
+import '../../features/dashboard/domain/repositories/dashboard_repository.dart';
+import '../../features/dashboard/domain/usecases/get_calculated_dashboard.dart';
+import '../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
+import '../../features/manufacturing/assembly_setting_ratio/data/datasources/setting_ratio_remote_data_source.dart';
+import '../../features/manufacturing/assembly_setting_ratio/data/repositories/setting_ratio_repository_impl.dart';
+import '../../features/manufacturing/assembly_setting_ratio/domain/repositories/setting_ratio_repository.dart';
+import '../../features/manufacturing/assembly_setting_ratio/domain/usecases/get_setting_ratio_by_building_usecase.dart';
+import '../../features/manufacturing/assembly_setting_ratio/domain/usecases/get_setting_ratio_by_organization_usecase.dart';
+import '../../features/manufacturing/assembly_setting_ratio/presentation/bloc/setting_ratio_bloc.dart';
+import '../../features/manufacturing/cost_vs_budget/data/datasources/cost_budget_remote_data_source.dart';
+import '../../features/manufacturing/cost_vs_budget/data/repositories/cost_budget_repository_impl.dart';
+import '../../features/manufacturing/cost_vs_budget/domain/repositories/cost_budget_repository.dart';
+import '../../features/manufacturing/cost_vs_budget/domain/usecases/get_cost_budget_by_category.dart';
+import '../../features/manufacturing/cost_vs_budget/domain/usecases/get_cost_budget_by_organization_usecase.dart';
+import '../../features/manufacturing/cost_vs_budget/presentation/bloc/cost_budget_bloc.dart';
+import '../../features/manufacturing/production/data/datasources/production_remote_data_source.dart';
+import '../../features/manufacturing/production/data/repositories/production_repository_impl.dart';
+import '../../features/manufacturing/production/domain/repositories/production_repository.dart';
+import '../../features/manufacturing/production/domain/usecases/get_production_by_building_usecase.dart';
+import '../../features/manufacturing/production/domain/usecases/get_production_by_organization_usecase.dart';
+import '../../features/manufacturing/production/presentation/bloc/production_bloc.dart';
+import '../../features/profile/data/datasources/profile_local_datasource.dart';
+import '../../features/profile/data/repositories/profile_repository_impl.dart';
+import '../../features/profile/domain/repositories/profile_repository.dart';
+import '../../features/profile/domain/usecases/get_user_data_usecase.dart';
+import '../../features/profile/presentation/bloc/profile_bloc.dart';
+import '../../features/splash/presentation/bloc/splash_bloc.dart';
 
 final injection = GetIt.instance;
 
@@ -63,6 +65,14 @@ Future<void> initDependencies() async {
   /// General
   // Hive
   injection.registerSingleton<HiveInterface>(Hive);
+  // FCM
+  injection.registerLazySingleton<FirebaseMessagingService>(
+    () => FirebaseMessagingService(),
+  );
+  // Local notification
+  injection.registerLazySingleton<LocalNotificationService>(
+    () => LocalNotificationService(),
+  );
 
   /// Feature - Splash
   injectSplash();

@@ -28,7 +28,7 @@ import '../../../features/profile/presentation/bloc/profile_bloc.dart';
 import '../../../features/profile/presentation/pages/profile_page.dart';
 import '../../../features/splash/presentation/bloc/splash_bloc.dart';
 import '../../../features/splash/presentation/pages/splash_page.dart';
-import '../../../injections.dart';
+import '../../di/injections.dart';
 
 class AppRouter {
   static final router = GoRouter(

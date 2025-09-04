@@ -7,7 +7,7 @@ import '../../../../../common/widgets/app_bar_widget.dart';
 import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/enums/enums.dart';
-import '../../../../../injections.dart';
+import '../../../../../core/di/injections.dart';
 import '../bloc/setting_ratio_bloc.dart';
 import '../widgets/setting_ratio_line_widget.dart';
 

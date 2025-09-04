@@ -11,7 +11,7 @@ import 'package:kmk/core/shared/shared_methods.dart';
 import 'package:kmk/features/health_and_safety/accidents/presentation/bloc/accidents_bloc.dart';
 import 'package:kmk/features/health_and_safety/accidents/presentation/widgets/severity_status_widget.dart';
 import 'package:kmk/features/health_and_safety/accidents/presentation/widgets/severity_table_widget.dart';
-import 'package:kmk/injections.dart';
+import 'package:kmk/core/di/injections.dart';
 
 class AccidentsPage extends StatelessWidget {
   final String startDate;
