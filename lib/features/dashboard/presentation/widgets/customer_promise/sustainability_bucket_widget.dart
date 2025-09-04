@@ -110,10 +110,15 @@ class SustainabilityBucketWidget extends StatelessWidget {
               state.calculatedDashboard.sustainabilityBucket.sustainability;
 
           return GestureDetector(
-            onTap: () => context.pushNamed(
-              'sustainability',
-              queryParameters: {'startDate': startDate, 'endDate': endDate},
-            ),
+            onTap: () => canAccessSustainability
+                ? context.pushNamed(
+                    'sustainability',
+                    queryParameters: {
+                      'startDate': startDate,
+                      'endDate': endDate,
+                    },
+                  )
+                : null,
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,

@@ -90,7 +90,8 @@ class CostingMiScoreCardWidget extends StatelessWidget {
           final miScore = state.calculatedDashboard.miScoreBucket.miScore;
 
           return GestureDetector(
-            onTap: () => context.pushNamed('costing-mi-score'),
+            onTap: () =>
+                canAccessMiScore ? context.pushNamed('costing-mi-score') : null,
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,
