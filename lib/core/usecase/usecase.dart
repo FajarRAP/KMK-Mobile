@@ -1,3 +1,6 @@
-abstract class UseCase<Type, Params> {
-  Future<Type> call({Params params});
+import 'package:dartz/dartz.dart';
+import 'package:kmk/core/error/failure.dart';
+
+abstract class UseCase<ReturnType, Params> {
+  Future<Either<Failure, ReturnType>> call(Params params);
 }

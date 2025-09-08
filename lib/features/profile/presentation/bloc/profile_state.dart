@@ -1,9 +1,19 @@
 part of 'profile_bloc.dart';
 
-abstract class ProfileState extends Equatable {
-  const ProfileState();  
+sealed class ProfileState {}
 
-  @override
-  List<Object> get props => [];
+final class ProfileInitial extends ProfileState {}
+
+final class ProfileNavigateToLoginPage extends ProfileState {}
+
+final class ProfileUserDataFailure extends ProfileState {
+  final String errorMessage;
+
+  ProfileUserDataFailure({required this.errorMessage});
 }
-class ProfileInitial extends ProfileState {}
+
+final class ProfileUserDataLoaded extends ProfileState {
+  final EmployeeDataEntity userData;
+
+  ProfileUserDataLoaded({required this.userData});
+}

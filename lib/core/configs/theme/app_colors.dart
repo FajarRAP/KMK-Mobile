@@ -36,6 +36,8 @@ class AppColors {
   static const greyShadow1Color = Color(0xffB3B3C0);
   static const greyShadow2Color = Color(0xff444444);
   static const greyShadow3Color = Color(0xffB3B3C0);
+  static const greyD0D0DB = Color(0xffD0D0DB);
+  static const greyF2F5F6 = Color(0xffF2F5F6);
   static const redShadowColor = Color(0xff9A5450);
   static const greyBorderColor = Color(0xffDDE1E4);
   static const datePickerBackgroundColor = Color(0xffF8F8F8);
@@ -43,8 +45,12 @@ class AppColors {
   static const completeStatusColor = Color(0xffE5FFF3);
   static const inProgressStatusColor = Color(0xffFFEED7);
   static const neutralKMKColor = Color(0xff5E5E74);
+  static const neutral100KMKColor = Color(0xffE8E8ED);
   static const primaryFutureBlueColor = Color(0xff4AACD2);
   static const dateColor = Color(0xff5D5D65);
   static const outlinedNotifColor = Color(0xffBBC0C0);
   static const notifBgColor = Color(0xffF5F7FF);
+  static const notifErrorColor = Color(0xffD2322D);
+  static const softRedColor = Color(0xffFEECEC);
+  static const darkRedColor = Color(0xffD32F2F);
 }

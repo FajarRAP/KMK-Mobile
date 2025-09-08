@@ -3,7 +3,8 @@ import 'package:kmk/core/configs/theme/app_colors.dart';
 
 class AppTheme {
   static final lightTheme = ThemeData(
-    primaryColor: AppColors.primaryPurple,
+    // primaryColor: AppColors.primaryPurple,
+    colorSchemeSeed: AppColors.primaryPurple,
     scaffoldBackgroundColor: AppColors.lightBackground,
     appBarTheme: _appBarTheme,
     fontFamily: 'Inter',

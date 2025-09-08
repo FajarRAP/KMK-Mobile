@@ -1,9 +1,24 @@
 part of 'costing_mi_score_bloc.dart';
 
-abstract class CostingMiScoreState extends Equatable {
-  const CostingMiScoreState();  
+sealed class CostingMiScoreState extends Equatable {
+  const CostingMiScoreState();
 
   @override
   List<Object> get props => [];
 }
-class CostingMiScoreInitial extends CostingMiScoreState {}
+
+final class CostingMiScoreInitial extends CostingMiScoreState {}
+
+final class CostingMiScoreLoading extends CostingMiScoreState {}
+
+final class CostingMiScoreSuccess extends CostingMiScoreState {
+  final List<CostingMiScoreEntity> data;
+
+  const CostingMiScoreSuccess({required this.data});
+}
+
+final class CostingMiScoreFailure extends CostingMiScoreState {
+  final String message;
+
+  const CostingMiScoreFailure({required this.message});
+}

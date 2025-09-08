@@ -1,58 +1,60 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kmk/common/widgets/custom_filled_button_widget.dart';
-import 'package:kmk/common/widgets/main_wrapper_widget.dart';
-import 'package:kmk/features/auth/presentation/bloc/login_button/login_button_cubit.dart';
-import 'package:kmk/features/auth/presentation/bloc/login_button/login_button_state.dart';
+// import 'package:flutter/material.dart';
+// import 'package:flutter_bloc/flutter_bloc.dart';
+// import 'package:go_router/go_router.dart';
 
-class LoginButtonWidget extends StatelessWidget {
-  final TextEditingController userIdController;
-  final TextEditingController passwordController;
+// import '../../../../../common/widgets/custom_filled_button_widget.dart';
+// import '../../../../../core/params/params.dart';
+// import '../../bloc/auth_bloc.dart';
 
-  const LoginButtonWidget({
-    super.key,
-    required this.userIdController,
-    required this.passwordController,
-  });
+// class LoginButtonWidget extends StatelessWidget {
+//   final TextEditingController userIdController;
+//   final TextEditingController passwordController;
+//   final bool rememberMe;
 
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      child: BlocConsumer<LoginButtonCubit, LoginButtonState>(
-        listener: (context, state) {
-          if (state is LoginValidationSuccess) {
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const MainWrapperWidget(),
-              ),
-            );
-          }
-        },
-        builder: (context, state) {
-          return CustomFilledButtonWidget(
-            enabled: state is ButtonEnabled ? true : false,
-            title: 'Login',
-            onTap: () {
-              context.read<LoginButtonCubit>().validate(
-                userIdController.text,
-                passwordController.text,
-              );
-              if (state is LoginValidationSuccess) {
-                // context.read<LoginBloc>().add(
-                //   Login(
-                //     data: LoginParams(
-                //       email: emailController.text,
-                //       password: passwordController.text,
-                //     ),
-                //   ),
-                // );
-              } else {}
-            },
-          );
-        },
-      ),
-    );
-  }
-}
+//   const LoginButtonWidget({
+//     super.key,
+//     required this.userIdController,
+//     required this.passwordController,
+//     required this.rememberMe,
+//   });
+
+//   @override
+//   Widget build(BuildContext context) {
+//     return Padding(
+//       padding: const EdgeInsets.symmetric(horizontal: 14),
+//       child: BlocConsumer<AuthBloc, AuthState>(
+//         listener: (context, state) {
+//           if (state is LoginValidationSuccess) {
+//             context.goNamed('main');
+//           }
+//         },
+//         builder: (context, state) {
+//           return CustomFilledButtonWidget(
+//             enabled: state is LoginButtonEnabled ? true : false,
+//             title: 'Login',
+//             isLoading: state is LoginLoading ? true : false,
+//             onTap: () {
+//               context.read<AuthBloc>().add(
+//                 ValidateFelds(
+//                   userId: userIdController.text,
+//                   password: passwordController.text,
+//                 ),
+//               );
+//               if (state is LoginValidationSuccess) {
+//                 context.read<AuthBloc>().add(
+//                   Login(
+//                     loginParams: LoginParams(
+//                       uId: userIdController.text,
+//                       password: passwordController.text,
+//                       rememberMe: rememberMe,
+//                     ),
+//                   ),
+//                 );
+//               } else {}
+//             },
+//           );
+//         },
+//       ),
+//     );
+//   }
+// }

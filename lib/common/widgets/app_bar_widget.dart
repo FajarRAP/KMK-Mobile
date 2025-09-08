@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:kmk/common/bloc/theme_mode_switch_cubit.dart';
-import 'package:kmk/common/widgets/date_filter_widget.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
+import 'package:syncfusion_flutter_datepicker/datepicker.dart';
+
+import '../../core/configs/theme/app_colors.dart';
+import '../bloc/theme_mode_switch_cubit.dart';
+import 'date_filter_widget.dart';
 
 class AppBarWidget extends StatefulWidget {
   final String title;
@@ -11,6 +13,11 @@ class AppBarWidget extends StatefulWidget {
   final bool hasSwitch;
   final bool hasBackButton;
   final VoidCallback? onBackButtonPressed;
+  final String startDate;
+  final String endDate;
+  final void Function(PickerDateRange)? onWeeklySubmit;
+  final void Function(PickerDateRange)? onMonthlySelectionChanged;
+  final void Function(PickerDateRange)? onCustomSubmit;
 
   const AppBarWidget({
     super.key,
@@ -19,6 +26,11 @@ class AppBarWidget extends StatefulWidget {
     this.hasSwitch = true,
     this.hasBackButton = false,
     this.onBackButtonPressed,
+    this.startDate = '',
+    this.endDate = '',
+    this.onWeeklySubmit,
+    this.onMonthlySelectionChanged,
+    this.onCustomSubmit,
   });
 
   @override
@@ -76,9 +88,15 @@ class _AppBarWidgetState extends State<AppBarWidget> {
               ),
             ]
           : null,
-      bottom: const PreferredSize(
+      bottom: PreferredSize(
         preferredSize: Size.zero,
-        child: DateFilterWidget(),
+        child: DateFilterWidget(
+          startDate: widget.startDate,
+          endDate: widget.endDate,
+          onWeeklySubmit: widget.onWeeklySubmit,
+          onMonthlySelectionChanged: widget.onMonthlySelectionChanged,
+          onCustomSubmit: widget.onCustomSubmit,
+        ),
       ),
       leading: widget.hasBackButton
           ? IconButton(

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:kmk/common/widgets/data_result_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/core/domain/enums/metrics.dart';
+
+import '../../core/enums/enums.dart';
 
 class BuildingIdCardWidget extends StatefulWidget {
-  final String organizationId;
   final String buildingId;
   final Color? colorBucket;
   final String? rate;
@@ -15,7 +15,6 @@ class BuildingIdCardWidget extends StatefulWidget {
 
   const BuildingIdCardWidget({
     super.key,
-    required this.organizationId,
     required this.buildingId,
     this.colorBucket,
     required this.rate,

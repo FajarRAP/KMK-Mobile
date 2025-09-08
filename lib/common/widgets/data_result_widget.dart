@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/core/domain/enums/metrics.dart';
+
+import '../../core/enums/enums.dart';
 
 class DataResultWidget extends StatelessWidget {
   final EdgeInsetsGeometry padding;

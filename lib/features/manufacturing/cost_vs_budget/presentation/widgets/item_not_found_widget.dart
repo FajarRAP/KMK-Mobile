@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 
 class ItemNotFoundWidget extends StatelessWidget {
   final String organizationId;
-  final String buildingId;
+  final String category;
 
   const ItemNotFoundWidget({
     super.key,
     required this.organizationId,
-    required this.buildingId,
+    required this.category,
   });
 
   @override
@@ -17,7 +17,7 @@ class ItemNotFoundWidget extends StatelessWidget {
       margin: const EdgeInsets.only(top: 10),
       child: Center(
         child: Text(
-          'data $organizationId $buildingId not found'.toUpperCase(),
+          'data $organizationId $category not found'.toUpperCase(),
           style: const TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w500,
