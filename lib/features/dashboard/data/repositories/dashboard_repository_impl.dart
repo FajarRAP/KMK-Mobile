@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dartz/dartz.dart';
 
@@ -22,6 +24,7 @@ class DashboardRepositoryImpl extends DashboardRepository {
     // Check internet
     final List<ConnectivityResult> connectivityResult = await Connectivity()
         .checkConnectivity();
+    log('connectivityResult: $connectivityResult');
 
     if (connectivityResult.contains(ConnectivityResult.none)) {
       // No available network

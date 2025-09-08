@@ -223,7 +223,7 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
               state.calculatedDashboard.fotpBucket.costOvertime;
 
           return GestureDetector(
-            onTap: () => context.pushNamed('otp'),
+            onTap: () => canAccessFotp ? context.pushNamed('otp') : null,
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,

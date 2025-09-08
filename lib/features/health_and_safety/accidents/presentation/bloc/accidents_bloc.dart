@@ -32,8 +32,8 @@ class AccidentsBloc extends Bloc<AccidentsEvent, AccidentsState> {
 
     final accessToken = getAccessTokenUseCase.call();
 
-    final orgId = getUserOrgId.call();
-    // final orgId = 'K1';
+    // final orgId = getUserOrgId.call();
+    final orgId = 'K1';
 
     final result = await getAccidentsByOrganizationUsecase.call(
       GetDataByOrganizationParams(

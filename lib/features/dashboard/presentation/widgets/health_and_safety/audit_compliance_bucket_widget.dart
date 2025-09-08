@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:go_router/go_router.dart';
 import 'package:kmk/common/utils/number_util.dart';
 import 'package:kmk/common/widgets/divider_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
 import 'package:kmk/features/dashboard/presentation/widgets/percentage_rate_widget.dart';
-import 'package:kmk/features/health_and_safety/audit_compliance/presentation/pages/audit_compliance_page.dart';
 
 import '../../../../../core/enums/enums.dart';
 import '../../bloc/dashboard_bloc.dart';
@@ -224,12 +224,7 @@ class AuditComplianceBucketWidget extends StatelessWidget {
 
           return GestureDetector(
             onTap: () => canAccessCompliance
-                ? Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => const AuditCompliancePage(),
-                    ),
-                  )
+                ? context.pushNamed('audit-compliance')
                 : null,
             child: Container(
               decoration: BoxDecoration(

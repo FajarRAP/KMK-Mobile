@@ -264,7 +264,9 @@ class _DashboardPageState extends State<DashboardPage>
         );
       },
       child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
+        physics: const AlwaysScrollableScrollPhysics(
+          parent: ClampingScrollPhysics(),
+        ),
         child: Container(
           margin: const EdgeInsets.only(bottom: 28),
           padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
@@ -310,19 +312,27 @@ class _DashboardPageState extends State<DashboardPage>
         );
       },
       child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
+        physics: const AlwaysScrollableScrollPhysics(
+          parent: ClampingScrollPhysics(),
+        ),
         child: Container(
           margin: const EdgeInsets.only(bottom: 28),
           padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
           color: Colors.white,
-          child: const Column(
+          child: Column(
             spacing: 10,
             children: [
-              FirstTimeThroughBucketWidget(),
-              OnTimeProductionBucketWidget(),
-              CostOfDefectReworkBucketWidget(),
-              SustainabilityBucketWidget(),
-              CostingMiScoreCardWidget(),
+              const FirstTimeThroughBucketWidget(),
+              const OnTimeProductionBucketWidget(),
+              const CostOfDefectReworkBucketWidget(),
+              SustainabilityBucketWidget(
+                startDate: startDateStr,
+                endDate: endDateStr,
+              ),
+              CostingMiScoreCardWidget(
+                startDate: startDateStr,
+                endDate: endDateStr,
+              ),
             ],
           ),
         ),
@@ -343,7 +353,9 @@ class _DashboardPageState extends State<DashboardPage>
         );
       },
       child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
+        physics: const AlwaysScrollableScrollPhysics(
+          parent: ClampingScrollPhysics(),
+        ),
         child: Container(
           margin: const EdgeInsets.only(bottom: 28),
           padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
