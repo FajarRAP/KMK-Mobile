@@ -1,8 +1,62 @@
 class NoParams {}
 
 class LoginParams {
-  final String email;
+  final String userId;
   final String password;
+  final bool rememberMe;
 
-  LoginParams({required this.email, required this.password});
+  LoginParams({
+    required this.userId,
+    required this.password,
+    required this.rememberMe,
+  });
+}
+
+class DashboardParams {
+  final String startDate;
+  final String endDate;
+  final String periodCategory;
+
+  DashboardParams({
+    required this.startDate,
+    required this.endDate,
+    required this.periodCategory,
+  });
+}
+
+class ThresholdParams {
+  final String accessToken;
+  final String orgId;
+  final String startDate;
+  final String endDate;
+  final String category;
+
+  ThresholdParams({
+    required this.accessToken,
+    required this.orgId,
+    required this.startDate,
+    required this.endDate,
+    required this.category,
+  });
+}
+
+class GetDataByOrganizationParams {
+  final String accessToken;
+  final String orgId;
+  final String startDate;
+  final String endDate;
+
+  GetDataByOrganizationParams({
+    required this.accessToken,
+    required this.orgId,
+    required this.startDate,
+    required this.endDate,
+  });
+
+  Map<String, dynamic> toMap() => {
+    'accessToken': accessToken,
+    'orgId': orgId,
+    'startDate': startDate,
+    'endDate': endDate,
+  };
 }

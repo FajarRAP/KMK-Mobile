@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 class AppColors {
   static const primaryBlue = Color(0xff00AED6);
   static const primaryPurple = Color(0xff224EF1);
+  static const primaryIdeasBlue = Color(0xff224DF0);
   static const lightBackground = Color(0xffF2F5F6);
   static const darkBackground = Color(0xff1A1D21);
   static const loginBackground = Color(0xffFFFFFF);
@@ -37,4 +38,17 @@ class AppColors {
   static const greyShadow3Color = Color(0xffB3B3C0);
   static const redShadowColor = Color(0xff9A5450);
   static const greyBorderColor = Color(0xffDDE1E4);
+  static const datePickerBackgroundColor = Color(0xffF8F8F8);
+  static const cellBgColor = Color(0xffF7F7F7);
+  static const completeStatusColor = Color(0xffE5FFF3);
+  static const inProgressStatusColor = Color(0xffFFEED7);
+  static const neutralKMKColor = Color(0xff5E5E74);
+  static const neutral100KMKColor = Color(0xffE8E8ED);
+  static const primaryFutureBlueColor = Color(0xff4AACD2);
+  static const dateColor = Color(0xff5D5D65);
+  static const outlinedNotifColor = Color(0xffBBC0C0);
+  static const notifBgColor = Color(0xffF5F7FF);
+  static const notifErrorColor = Color(0xffD2322D);
+  static const softRedColor = Color(0xffFEECEC);
+  static const darkRedColor = Color(0xffD32F2F);
 }

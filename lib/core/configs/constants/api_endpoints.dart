@@ -1,4 +1,4 @@
 class ApiEndpoints {
-  static const baseUrl = 'https://api.kmk.co.id';
-  static const login = '$baseUrl/login';
+  static const _baseUrl = 'https://api.kmk.co.id/api/';
+  static const login = '$_baseUrl/login';
 }

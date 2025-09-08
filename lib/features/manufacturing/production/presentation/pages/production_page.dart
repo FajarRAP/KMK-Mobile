@@ -1,177 +1,171 @@
 import 'package:flutter/material.dart';
-import 'package:kmk/common/widgets/app_bar_widget.dart';
-import 'package:kmk/common/widgets/building_id_card_widget.dart';
-import 'package:kmk/common/widgets/organization_id_card_widget.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/features/manufacturing/production/presentation/pages/production_detail_information.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../../common/widgets/app_bar_widget.dart';
+import '../../../../../common/widgets/footer_widget.dart';
+import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/enums/enums.dart';
+import '../../../../../core/shared/shared_methods.dart';
+import '../../../../../injections.dart';
+import '../bloc/production_bloc.dart';
+import '../widgets/production_building_widget.dart';
 
 class ProductionPage extends StatelessWidget {
-  const ProductionPage({super.key});
+  final String startDate;
+  final String endDate;
+
+  const ProductionPage({
+    super.key,
+    required this.startDate,
+    required this.endDate,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(140),
-        child: AppBarWidget(
-          title: 'Production',
-          hasSwitch: false,
-          hasBackButton: true,
-          onBackButtonPressed: () => Navigator.pop(context),
+    return BlocProvider(
+      create: (context) => injection<ProductionBloc>()
+        ..add(
+          ProductionByOrganizationFetched(
+            startDate: startDate,
+            endDate: endDate,
+          ),
         ),
-      ),
-      body: ListView(
-        children: [
-          OrganizationIdCardWidget(
-            organizationId: 'K1',
-            colorBucket: AppColors.redKMK,
-            rate: '89.9%',
-            result: '35,624',
-            total: '39,608',
-            buildings: List.generate(
-              4,
-              (index) => BuildingIdCardWidget(
-                organizationId: 'K1',
-                buildingId: 'D1',
-                colorBucket: AppColors.yellowKMK,
-                rate: '96.7%',
-                result: '14,892',
-                total: '15,408',
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => ProductionDetailInformation(
-                      organizationId: 'K1',
-                      buildingId: 'D1',
-                      colorBucket: AppColors.greenKMK,
-                    ),
-                  ),
+      child: Scaffold(
+        appBar: PreferredSize(
+          preferredSize: const Size.fromHeight(140),
+          child: AppBarWidget(
+            title: 'Production',
+            fontSize: 20.sp,
+            hasSwitch: false,
+            hasBackButton: true,
+            startDate: startDate,
+            endDate: endDate,
+            onBackButtonPressed: () => Navigator.pop(context),
+          ),
+        ),
+        body: BlocConsumer<ProductionBloc, ProductionState>(
+          listener: (context, state) {
+            if (state is ProductionByOrganizationFailure) {
+              showCustomSnackbar(context, state.errorMessage);
+            }
+          },
+          builder: (context, state) {
+            if (state is ProductionByOrganizationLoading) {
+              return const Center(
+                child: CircularProgressIndicator(
+                  color: AppColors.primaryPurple,
                 ),
-              ),
-            ),
+              );
+            } else if (state is ProductionByOrganizationSuccess) {
+              final orgId = state.orgId;
+              final production = state.production;
+              final buildings = state.production.buildings;
 
-            // [
-            // BuildingIdCardWidget(
-            //   organizationId: 'K1',
-            //   buildingId: 'D1',
-            //   colorBucket: AppColors.yellowKMK,
-            //   rate: '96.7%',
-            //   result: '14,892',
-            //   total: '15,408',
-            // ),
-            //   BuildingIdCardWidget(
-            //     organizationId: 'K1',
-            //     buildingId: 'D2',
-            //     colorBucket: AppColors.redKMK,
-            //     rate: '78%',
-            //     result: '22,560',
-            //     total: '22,560',
-            //   ),
-            //   BuildingIdCardWidget(
-            //     organizationId: 'K1',
-            //     buildingId: 'D3',
-            //     colorBucket: AppColors.greenKMK,
-            //     rate: '100%',
-            //     result: '27,405',
-            //     total: '26,280',
-            //   ),
-            // ],
-          ),
-          OrganizationIdCardWidget(
-            organizationId: 'K6',
-            colorBucket: AppColors.greenKMK,
-            rate: '101.3%',
-            result: '77,015',
-            total: '76,040',
-            buildings: List.generate(
-              4,
-              (index) => BuildingIdCardWidget(
-                organizationId: 'K6',
-                buildingId: 'CVS',
-                colorBucket: AppColors.yellowKMK,
-                rate: '98.4%',
-                result: '12,590',
-                total: '12,800',
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const ProductionDetailInformation(
-                      organizationId: 'K6',
-                      buildingId: 'CVS',
-                      colorBucket: AppColors.greenKMK,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            // [
-            // BuildingIdCardWidget(
-            //   organizationId: 'K6',
-            //   buildingId: 'CVS',
-            //   colorBucket: AppColors.yellowKMK,
-            //   rate: '98.4%',
-            //   result: '12,590',
-            //   total: '12,800',
-            // ),
-            //   BuildingIdCardWidget(
-            //     organizationId: 'K6',
-            //     buildingId: 'IM2',
-            //     colorBucket: AppColors.greenKMK,
-            //     rate: '100%',
-            //     result: '22,560',
-            //     total: '22,560',
-            //   ),
-            //   BuildingIdCardWidget(
-            //     organizationId: 'K6',
-            //     buildingId: 'QM2',
-            //     colorBucket: AppColors.greenKMK,
-            //     rate: '104.3%',
-            //     result: '27,405',
-            //     total: '26,280',
-            //   ),
-            //   BuildingIdCardWidget(
-            //     organizationId: 'K6',
-            //     buildingId: 'XM2',
-            //     colorBucket: AppColors.greenKMK,
-            //     rate: '100.4%',
-            //     result: '14,460',
-            //     total: '14,400',
-            //   ),
-            // ],
-          ),
-          Container(
-            height: 44,
-            margin: const EdgeInsets.only(top: 10),
-            color: Colors.white,
-            child: const Center(
-              child: Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(
-                      text: 'INFORMATION | ',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        color: AppColors.softGreyColor,
-                        fontSize: 10,
-                        letterSpacing: -0.02,
+              return LayoutBuilder(
+                builder: (context, constraints) {
+                  return SingleChildScrollView(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: constraints.maxHeight,
+                      ),
+                      child: IntrinsicHeight(
+                        child: Column(
+                          children: [
+                            Container(
+                              margin: EdgeInsets.symmetric(
+                                horizontal: 10.w,
+                                vertical: 20.h,
+                              ),
+                              padding: EdgeInsets.only(bottom: 10.h),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                border: Border.all(
+                                  color: AppColors.borderColor,
+                                  width: 0.7,
+                                ),
+                                borderRadius: BorderRadius.circular(8),
+                                boxShadow: [
+                                  BoxShadow(
+                                    offset: const Offset(0, 4),
+                                    color: Colors.black.withValues(alpha: 0.07),
+                                    blurRadius: 50,
+                                  ),
+                                ],
+                              ),
+                              child: Column(
+                                children: [
+                                  Container(
+                                    height: 35,
+                                    padding: const EdgeInsets.only(left: 12),
+                                    decoration: BoxDecoration(
+                                      color: switch (production.color) {
+                                        ThresholdColor.green =>
+                                          AppColors.greenKMK,
+                                        ThresholdColor.yellow =>
+                                          AppColors.yellowKMK,
+                                        ThresholdColor.red => AppColors.redKMK,
+                                        _ => AppColors.greyKMK,
+                                      },
+                                      borderRadius: const BorderRadius.only(
+                                        topLeft: Radius.circular(8),
+                                        topRight: Radius.circular(8),
+                                      ),
+                                    ),
+                                    child: Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: Text(
+                                        orgId,
+                                        style: const TextStyle(
+                                          fontSize: 16,
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  SizedBox(height: 10.h),
+                                  ...List.generate(buildings.length, (index) {
+                                    final building = buildings[index];
+                                    return Padding(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 10.w,
+                                      ),
+                                      child: ProductionBuildingWidget(
+                                        building: building,
+                                        onTap: () => context.pushNamed(
+                                          'production-detail',
+                                          queryParameters: {
+                                            'orgId': orgId,
+                                            'building': building.building,
+                                            'startDate': startDate,
+                                            'endDate': endDate,
+                                          },
+                                        ),
+                                      ),
+                                    );
+                                  }),
+                                ],
+                              ),
+                            ),
+                            const Spacer(),
+                            const FooterWidget(
+                              text:
+                                  'Finishing production result by building or factory',
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                    TextSpan(
-                      text:
-                          'Finishing production result by building or factory',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w400,
-                        color: AppColors.softGreyColor,
-                        fontSize: 10,
-                        letterSpacing: -0.02,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
+                  );
+                },
+              );
+            }
+
+            return const SizedBox();
+          },
+        ),
       ),
     );
   }

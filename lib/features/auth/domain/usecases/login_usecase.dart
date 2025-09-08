@@ -1,11 +1,15 @@
 import 'package:dartz/dartz.dart';
-import 'package:kmk/core/params/params.dart';
-import 'package:kmk/core/usecase/usecase.dart';
 
-class LoginUseCase implements UseCase<Either, LoginParams> {
-  @override
-  Future<Either> call({LoginParams? params}) {
-    // TODO: implement call
-    throw UnimplementedError();
+import '../../../../core/error/failure.dart';
+import '../../../../core/params/params.dart';
+import '../repository/auth_repository.dart';
+
+class LoginUseCase {
+  final AuthRepository authRepository;
+
+  const LoginUseCase({required this.authRepository});
+
+  Future<Either<Failure, String>> call(LoginParams params) async {
+    return await authRepository.login(params);
   }
 }

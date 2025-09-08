@@ -3,7 +3,8 @@ import 'package:kmk/core/configs/theme/app_colors.dart';
 
 class AppTheme {
   static final lightTheme = ThemeData(
-    primaryColor: AppColors.primaryPurple,
+    // primaryColor: AppColors.primaryPurple,
+    colorSchemeSeed: AppColors.primaryPurple,
     scaffoldBackgroundColor: AppColors.lightBackground,
     appBarTheme: _appBarTheme,
     fontFamily: 'Inter',
@@ -24,7 +25,6 @@ class AppTheme {
     centerTitle: true,
     titleTextStyle: TextStyle(
       fontFamily: 'Plus Jakarta Sans',
-      fontSize: 20,
       fontWeight: FontWeight.w800,
       letterSpacing: -0.02,
     ),
