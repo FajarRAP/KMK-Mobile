@@ -2,6 +2,11 @@ import 'package:get_it/get_it.dart';
 import 'package:hive_ce/hive.dart';
 import 'package:kmk/core/services/firebase_messaging_service.dart';
 import 'package:kmk/core/services/local_notification_service.dart';
+import 'package:kmk/features/customer_promise/costing_mi_score/data/datasources/remote/costing_mi_score_remote_datasource.dart';
+import 'package:kmk/features/customer_promise/costing_mi_score/data/repositories/costing_mi_score_repository_impl.dart';
+import 'package:kmk/features/customer_promise/costing_mi_score/domain/repositories/costing_mi_score_repository.dart';
+import 'package:kmk/features/customer_promise/costing_mi_score/domain/usecases/get_mi_score_usecase.dart';
+import 'package:kmk/features/customer_promise/costing_mi_score/presentation/bloc/costing_mi_score_bloc.dart';
 import 'package:kmk/features/customer_promise/sustainability/data/datasources/remote/sustainability_remote_datasource.dart';
 import 'package:kmk/features/customer_promise/sustainability/data/repositories/sustainability_repository_impl.dart';
 import 'package:kmk/features/customer_promise/sustainability/domain/repositories/sustainability_repository.dart';
@@ -100,6 +105,24 @@ Future<void> initDependencies() async {
 
   /// Feature - Sustainability
   injectSustainability();
+
+  /// Feature - Costing Mi Score
+  injectCostingMiScore();
+}
+
+void injectCostingMiScore() {
+  // Datasource
+  injection.registerLazySingleton<CostingMiScoreRemoteDataSource>(
+    () => CostingMiScoreRemoteDataSourceImpl(),
+  );
+  // Repository
+  injection.registerLazySingleton<CostingMiScoreRepository>(
+    () => CostingMiScoreRepositoryImpl(),
+  );
+  // Usecase
+  injection.registerLazySingleton<GetMiScoreUseCase>(() => GetMiScoreUseCase());
+  // Bloc
+  injection.registerFactory(() => CostingMiScoreBloc());
 }
 
 void injectSplash() {

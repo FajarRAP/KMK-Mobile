@@ -9,7 +9,14 @@ import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 
 class CostingMiScoreCardWidget extends StatelessWidget {
-  const CostingMiScoreCardWidget({super.key});
+  final String startDate;
+  final String endDate;
+
+  const CostingMiScoreCardWidget({
+    super.key,
+    required this.startDate,
+    required this.endDate,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -90,8 +97,15 @@ class CostingMiScoreCardWidget extends StatelessWidget {
           final miScore = state.calculatedDashboard.miScoreBucket.miScore;
 
           return GestureDetector(
-            onTap: () =>
-                canAccessMiScore ? context.pushNamed('costing-mi-score') : null,
+            onTap: () => canAccessMiScore
+                ? context.pushNamed(
+                    'costing-mi-score',
+                    queryParameters: {
+                      'startDate': startDate,
+                      'endDate': endDate,
+                    },
+                  )
+                : null,
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,

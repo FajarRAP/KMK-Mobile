@@ -329,7 +329,10 @@ class _DashboardPageState extends State<DashboardPage>
                 startDate: startDateStr,
                 endDate: endDateStr,
               ),
-              const CostingMiScoreCardWidget(),
+              CostingMiScoreCardWidget(
+                startDate: startDateStr,
+                endDate: endDateStr,
+              ),
             ],
           ),
         ),

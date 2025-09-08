@@ -343,7 +343,7 @@ class AppRouter {
           final startDate = state.uri.queryParameters['startDate'] ?? '';
           final endDate = state.uri.queryParameters['endDate'] ?? '';
 
-          return CostingMiScorePage();
+          return CostingMiScorePage(startDate: startDate, endDate: endDate);
         },
       ),
     ],

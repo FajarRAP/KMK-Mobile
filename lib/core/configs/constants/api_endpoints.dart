@@ -10,4 +10,8 @@ class ApiEndpoints {
   /// Sustainability
   static const sustainabilityByOrganization =
       '$_baseUrl/sustainability/getDataByOrg';
+
+  /// Costing mi score
+  static const costingMiScoreByOrganization =
+      '$_baseUrl/costing/getDataMIScore';
 }
