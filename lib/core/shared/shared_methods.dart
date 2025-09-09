@@ -1,9 +1,13 @@
 import 'package:another_flushbar/flushbar.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:kmk/core/configs/assets/app_vectors.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
+import 'package:intl/intl.dart';
+
+import '../configs/assets/app_vectors.dart';
+import '../configs/theme/app_colors.dart';
+import '../exceptions/exceptions.dart';
 
 Future<void> showCustomSnackbar(BuildContext context, String message) async {
   await Flushbar(
@@ -25,4 +29,21 @@ Future<void> showCustomSnackbar(BuildContext context, String message) async {
     ),
     duration: const Duration(seconds: 2),
   ).show(context);
+}
+
+ServerException handleDioException(DioException de) {
+  final data = de.response?.data;
+  final isMap = data is Map<String, dynamic>;
+
+  switch (de.response?.statusCode) {
+    default:
+      return ServerException(
+        message: isMap ? data['message'] : null,
+        statusCode: de.response?.statusCode,
+      );
+  }
+}
+
+extension DateTimeFormatting on DateTime {
+  String get toYmdFormat => DateFormat('yyyy-MM-dd').format(this);
 }
