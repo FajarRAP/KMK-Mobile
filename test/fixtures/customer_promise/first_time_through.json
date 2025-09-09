@@ -1,0 +1,25 @@
+{
+    "rate": "N/A",
+    "result": 0,
+    "plan": 0,
+    "detail": [
+        {
+            "name": "REWORK",
+            "rate": "N/A",
+            "result": 0,
+            "plan": 0
+        },
+        {
+            "name": "FG B-GRADE",
+            "rate": "N/A",
+            "result": 0,
+            "plan": 0
+        },
+        {
+            "name": "FG C-GRADE",
+            "rate": "N/A",
+            "result": 0,
+            "plan": 0
+        }
+    ]
+}
