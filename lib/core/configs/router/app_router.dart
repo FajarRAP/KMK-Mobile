@@ -9,8 +9,8 @@ import '../../../features/auth/presentation/bloc/login_bloc.dart';
 import '../../../features/auth/presentation/pages/login_page.dart';
 import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_detail_page.dart';
 import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_page.dart';
-import '../../../features/customer_promise/ftt/presentation/pages/ftt_detail_information_page.dart';
-import '../../../features/customer_promise/ftt/presentation/pages/ftt_page.dart';
+import '../../../features/customer_promise/presentation/pages/ftt_detail_information_page.dart';
+import '../../../features/customer_promise/presentation/pages/first_time_through_page.dart';
 import '../../../features/customer_promise/on_time_production/presentation/pages/otp_page.dart';
 import '../../../features/customer_promise/sustainability/presentation/pages/sustainability_page.dart';
 import '../../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
@@ -29,6 +29,8 @@ import '../../../features/profile/presentation/pages/profile_page.dart';
 import '../../../features/splash/presentation/bloc/splash_bloc.dart';
 import '../../../features/splash/presentation/pages/splash_page.dart';
 import '../../di/injections.dart';
+
+const firstTimeThroughRoute = 'first-time-through';
 
 class AppRouter {
   static final router = GoRouter(
@@ -56,7 +58,6 @@ class AppRouter {
           return MultiBlocProvider(
             providers: [
               BlocProvider(create: (context) => injection<DashboardBloc>()),
-              BlocProvider(create: (context) => injection<ProfileBloc>()),
             ],
             child: MainWrapperWidget(child: child),
           );
@@ -231,13 +232,13 @@ class AppRouter {
         // ],
       ),
       GoRoute(
-        path: '/ftt',
-        name: 'ftt',
+        path: '/first-time-through',
+        name: 'first-time-through',
         builder: (context, state) {
           final startDate = state.uri.queryParameters['startDate'] ?? '';
           final endDate = state.uri.queryParameters['endDate'] ?? '';
 
-          return const FttPage();
+          return const FirstTimeThroughPage();
         },
         routes: [
           GoRoute(
