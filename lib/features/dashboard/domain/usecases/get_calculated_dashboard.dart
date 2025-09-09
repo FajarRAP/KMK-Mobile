@@ -192,8 +192,15 @@ class GetCalculatedDashboard {
         } else if (rateDouble >= treshold.max) {
           return ThresholdColor.green;
         } else if (rateDouble >= treshold.mid && rateDouble < treshold.max) {
+          log('thresholdName: ${treshold.thresholdName}');
+          if (treshold.thresholdName == 'MI Score') {
+            return ThresholdColor.red;
+          }
           return ThresholdColor.yellow;
         } else if (rateDouble > treshold.min && rateDouble < treshold.mid) {
+          if (treshold.thresholdName == 'MI Score') {
+            return ThresholdColor.yellow;
+          }
           return ThresholdColor.red;
         } else {
           return ThresholdColor.grey;

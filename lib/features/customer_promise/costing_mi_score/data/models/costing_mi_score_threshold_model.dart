@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:kmk/features/customer_promise/sustainability/domain/entities/threshold/threshold_entity.dart';
+import '../../domain/entities/costing_mi_score_threshold_entity.dart';
 
-class ThresholdModel {
+class CostingMiScoreThresholdModel {
   final String orgId;
   final String periodMonth;
   final String category;
@@ -12,7 +12,7 @@ class ThresholdModel {
   final int mid;
   final int max;
 
-  ThresholdModel({
+  CostingMiScoreThresholdModel({
     required this.orgId,
     required this.periodMonth,
     required this.category,
@@ -36,8 +36,8 @@ class ThresholdModel {
     };
   }
 
-  factory ThresholdModel.fromMap(Map<String, dynamic> map) {
-    return ThresholdModel(
+  factory CostingMiScoreThresholdModel.fromMap(Map<String, dynamic> map) {
+    return CostingMiScoreThresholdModel(
       orgId: map['orgId'] as String,
       periodMonth: map['periodMonth'] as String,
       category: map['category'] as String,
@@ -51,17 +51,18 @@ class ThresholdModel {
 
   String toJson() => json.encode(toMap());
 
-  factory ThresholdModel.fromJson(String source) =>
-      ThresholdModel.fromMap(json.decode(source) as Map<String, dynamic>);
+  factory CostingMiScoreThresholdModel.fromJson(String source) =>
+      CostingMiScoreThresholdModel.fromMap(
+          json.decode(source) as Map<String, dynamic>);
 
-  ThresholdEntity toEntity() => ThresholdEntity(
-    orgId: orgId,
-    periodMonth: periodMonth,
-    category: category,
-    thresholdName: thresholdName,
-    thresholdType: thresholdType,
-    min: min,
-    mid: mid,
-    max: max,
-  );
+  CostingMiScoreThresholdEntity toEntity() => CostingMiScoreThresholdEntity(
+        orgId: orgId,
+        periodMonth: periodMonth,
+        category: category,
+        thresholdName: thresholdName,
+        thresholdType: thresholdType,
+        min: min,
+        mid: mid,
+        max: max,
+      );
 }

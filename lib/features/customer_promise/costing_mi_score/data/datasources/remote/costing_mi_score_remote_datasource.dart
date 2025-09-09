@@ -1,11 +1,11 @@
 import 'dart:developer';
 
 import 'package:http/http.dart' as http;
-import 'package:kmk/features/customer_promise/costing_mi_score/data/models/costing_mi_score_threshold_response_model.dart';
 
 import '../../../../../../core/configs/constants/api_endpoints.dart';
 import '../../../../../../core/params/params.dart';
 import '../../models/costing_mi_score_response_model.dart';
+import '../../models/costing_mi_score_threshold_response_model.dart';
 
 abstract class CostingMiScoreRemoteDataSource {
   Future<CostingMiScoreResponseModel> getCostingMiScore(
