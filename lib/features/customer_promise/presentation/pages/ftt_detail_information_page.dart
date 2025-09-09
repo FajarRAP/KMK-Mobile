@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kmk/common/widgets/app_bar_widget.dart';
 import 'package:kmk/common/widgets/footer_widget.dart';
-import 'package:kmk/features/customer_promise/ftt/presentation/widgets/ftt_building_card_item_widget.dart';
+import 'package:kmk/features/customer_promise/presentation/widgets/ftt_building_card_item_widget.dart';
 
 class FttDetailInformationPage extends StatelessWidget {
   const FttDetailInformationPage({super.key});

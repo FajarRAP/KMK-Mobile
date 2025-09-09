@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/features/customer_promise/ftt/presentation/widgets/ftt_detail_item_widget.dart';
+import 'package:kmk/features/customer_promise/presentation/widgets/ftt_detail_item_widget.dart';
 
 class FttBuildingCardItemWidget extends StatefulWidget {
   const FttBuildingCardItemWidget({super.key});
