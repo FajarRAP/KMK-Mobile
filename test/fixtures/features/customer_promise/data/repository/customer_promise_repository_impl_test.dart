@@ -1,0 +1,78 @@
+import 'package:dartz/dartz.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kmk/core/error/failure.dart';
+import 'package:kmk/core/exceptions/exceptions.dart';
+import 'package:kmk/features/customer_promise/data/datasources/customer_promise_remote_data_source.dart';
+import 'package:kmk/features/customer_promise/data/repository/customer_promise_repository_impl.dart';
+import 'package:kmk/features/customer_promise/domain/entities/first_time_through_entity.dart';
+import 'package:kmk/features/customer_promise/domain/usecases/fetch_first_time_through_use_case.dart';
+import 'package:mocktail/mocktail.dart';
+
+class MockCustomerPromiseRemoteDataSourceImpl extends Mock
+    implements CustomerPromiseRemoteDataSource {}
+
+void main() {
+  late MockCustomerPromiseRemoteDataSourceImpl mockRemoteDataSource;
+  late CustomerPromiseRepositoryImpl repository;
+
+  const tFirstTimeThroughEntity = FirstTimeThroughEntity(
+    rate: 'rate',
+    result: 0,
+    plan: 0,
+    details: [],
+  );
+  const tListFirstTimeThroughEntity = [tFirstTimeThroughEntity];
+
+  final params = FetchFirstTimeThroughUseCaseParams(
+    organizationId: 'org123',
+    startDate: DateTime.parse('2023-01-01'),
+    endDate: DateTime.parse('2023-01-31'),
+  );
+
+  setUp(() {
+    mockRemoteDataSource = MockCustomerPromiseRemoteDataSourceImpl();
+    repository = CustomerPromiseRepositoryImpl(
+        customerPromiseRemoteDataSource: mockRemoteDataSource);
+  });
+  group('fetch first time through repository', () {
+    test('should return List<FirstTimeThroughEntity> when successful',
+        () async {
+      // Arrange
+      when(() => mockRemoteDataSource.fetchFirstTimeThrough(params))
+          .thenAnswer((_) async => tListFirstTimeThroughEntity);
+
+      // Act
+      final result = await repository.fetchFirstTimeThrough(params);
+
+      // Assert
+      expect(result, const Right(tListFirstTimeThroughEntity));
+    });
+
+    test('should return ServerFailure when a ServerException is thrown',
+        () async {
+      // Arrange
+      when(() => mockRemoteDataSource.fetchFirstTimeThrough(params))
+          .thenThrow(const ServerException());
+
+      // Act
+      final result = await repository.fetchFirstTimeThrough(params);
+
+      // Assert
+      expect(result.isLeft(), isTrue);
+      expect(result.fold((l) => l, (r) => null), isA<ServerFailure>());
+    });
+
+    test('should return Failure when an InternalException is thrown', () async {
+      // Arrange
+      when(() => mockRemoteDataSource.fetchFirstTimeThrough(params))
+          .thenThrow(const InternalException());
+
+      // Act
+      final result = await repository.fetchFirstTimeThrough(params);
+
+      // Assert
+      expect(result.isLeft(), isTrue);
+      expect(result.fold((l) => l, (r) => null), isA<Failure>());
+    });
+  });
+}
