@@ -1,4 +1,7 @@
 import 'package:dio/dio.dart';
+import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:kmk/core/configs/constants/hive_box.dart';
+import 'package:kmk/core/di/injections.dart';
 import 'package:logger/logger.dart';
 
 /// This interceptor is used to show request and response logs
@@ -20,8 +23,10 @@ class LoggerInterceptor extends Interceptor {
   }
 
   @override
-  void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
+  void onRequest(
+      RequestOptions options, RequestInterceptorHandler handler) async {
     final requestPath = '${options.baseUrl}${options.path}';
+
     logger.i('${options.method} request ==> $requestPath'); // info log
     handler.next(options); // continue with the Request
   }
@@ -35,5 +40,24 @@ class LoggerInterceptor extends Interceptor {
       'Data: ${response.data}',
     ); // debug log
     handler.next(response); // continue with the response
+  }
+}
+
+class AuthInterceptor extends Interceptor {
+  final HiveInterface _hive = injection<HiveInterface>();
+
+  @override
+  void onRequest(
+      RequestOptions options, RequestInterceptorHandler handler) async {
+    final accessTokenBox = _hive.box(HiveBox.accessTokenBox);
+    final accessToken = accessTokenBox.get(HiveBox.getAccessTokenKey);
+
+    if (accessToken != null) {
+      options.headers['Authorization'] = 'Bearer $accessToken';
+    }
+
+    options.headers['Accept'] = 'application/json';
+
+    return handler.next(options); //continue
   }
 }
