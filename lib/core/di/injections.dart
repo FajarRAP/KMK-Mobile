@@ -19,6 +19,11 @@ import '../../features/customer_promise/costing_mi_score/data/repositories/costi
 import '../../features/customer_promise/costing_mi_score/domain/repositories/costing_mi_score_repository.dart';
 import '../../features/customer_promise/costing_mi_score/domain/usecases/get_mi_score_usecase.dart';
 import '../../features/customer_promise/costing_mi_score/presentation/bloc/costing_mi_score_bloc.dart';
+import '../../features/customer_promise/data/datasources/customer_promise_remote_data_source.dart';
+import '../../features/customer_promise/data/repository/customer_promise_repository_impl.dart';
+import '../../features/customer_promise/domain/repositories/customer_promise_repository.dart';
+import '../../features/customer_promise/domain/usecases/fetch_first_time_through_use_case.dart';
+import '../../features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
 import '../../features/customer_promise/sustainability/data/datasources/remote/sustainability_remote_datasource.dart';
 import '../../features/customer_promise/sustainability/data/repositories/sustainability_repository_impl.dart';
 import '../../features/customer_promise/sustainability/domain/repositories/sustainability_repository.dart';
@@ -122,6 +127,9 @@ Future<void> initDependencies() async {
 
   /// Feature - Costing Mi Score
   injectCostingMiScore();
+
+  /// Feature - Customer Promise
+  injectCustomerPromise();
 }
 
 void injectCostingMiScore() {
@@ -375,4 +383,16 @@ void injectSustainability() {
       reorderBucketsUsecase: injection(),
     ),
   );
+}
+
+void injectCustomerPromise() {
+  injection
+    ..registerLazySingleton<CustomerPromiseRemoteDataSource>(
+        () => CustomerPromiseRemoteDataSourceImpl(client: injection.get()))
+    ..registerLazySingleton<CustomerPromiseRepository>(() =>
+        CustomerPromiseRepositoryImpl(
+            customerPromiseRemoteDataSource: injection.get()))
+    ..registerLazySingleton<CustomerPromiseBloc>(() => CustomerPromiseBloc(
+        fetchFirstTimeThroughUseCase:
+            FetchFirstTimeThroughUseCase(repository: injection.get())));
 }
