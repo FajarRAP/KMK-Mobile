@@ -15,3 +15,5 @@ class ApiEndpoints {
   static const costingMiScoreByOrganization =
       '$_baseUrl/costing/getDataMIScore';
 }
+
+const apiUrl = String.fromEnvironment('API_URL');

@@ -1,26 +1,6 @@
+import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive_ce/hive.dart';
-import 'package:kmk/core/services/firebase_messaging_service.dart';
-import 'package:kmk/core/services/local_notification_service.dart';
-import 'package:kmk/features/customer_promise/costing_mi_score/data/datasources/remote/costing_mi_score_remote_datasource.dart';
-import 'package:kmk/features/customer_promise/costing_mi_score/data/repositories/costing_mi_score_repository_impl.dart';
-import 'package:kmk/features/customer_promise/costing_mi_score/domain/repositories/costing_mi_score_repository.dart';
-import 'package:kmk/features/customer_promise/costing_mi_score/domain/usecases/get_mi_score_usecase.dart';
-import 'package:kmk/features/customer_promise/costing_mi_score/presentation/bloc/costing_mi_score_bloc.dart';
-import 'package:kmk/features/customer_promise/sustainability/data/datasources/remote/sustainability_remote_datasource.dart';
-import 'package:kmk/features/customer_promise/sustainability/data/repositories/sustainability_repository_impl.dart';
-import 'package:kmk/features/customer_promise/sustainability/domain/repositories/sustainability_repository.dart';
-import 'package:kmk/features/customer_promise/sustainability/domain/usecases/assign_color_usecase.dart';
-import 'package:kmk/features/customer_promise/sustainability/domain/usecases/get_sustainability_by_organization_usecase.dart';
-import 'package:kmk/features/customer_promise/sustainability/domain/usecases/get_sustainability_thresholds_usecase.dart';
-import 'package:kmk/features/customer_promise/sustainability/domain/usecases/reorder_buckets_usecase.dart';
-import 'package:kmk/features/customer_promise/sustainability/domain/usecases/reorder_groups_usecase%20.dart';
-import 'package:kmk/features/customer_promise/sustainability/presentation/bloc/sustainability_bloc.dart';
-import 'package:kmk/features/health_and_safety/accidents/data/datasources/accidents_remote_data_source.dart';
-import 'package:kmk/features/health_and_safety/accidents/data/repositories/accidents_repository_impl.dart';
-import 'package:kmk/features/health_and_safety/accidents/domain/repositories/accidents_repository.dart';
-import 'package:kmk/features/health_and_safety/accidents/domain/usecases/get_accidents_by_organization_usecase.dart';
-import 'package:kmk/features/health_and_safety/accidents/presentation/bloc/accidents_bloc.dart';
 
 import '../../features/auth/data/datasources/auth_local_data_source.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
@@ -34,11 +14,30 @@ import '../../features/auth/domain/usecases/get_user_org_id.dart';
 import '../../features/auth/domain/usecases/login_usecase.dart';
 import '../../features/auth/domain/usecases/logout_usecase.dart';
 import '../../features/auth/presentation/bloc/login_bloc.dart';
+import '../../features/customer_promise/costing_mi_score/data/datasources/remote/costing_mi_score_remote_datasource.dart';
+import '../../features/customer_promise/costing_mi_score/data/repositories/costing_mi_score_repository_impl.dart';
+import '../../features/customer_promise/costing_mi_score/domain/repositories/costing_mi_score_repository.dart';
+import '../../features/customer_promise/costing_mi_score/domain/usecases/get_mi_score_usecase.dart';
+import '../../features/customer_promise/costing_mi_score/presentation/bloc/costing_mi_score_bloc.dart';
+import '../../features/customer_promise/sustainability/data/datasources/remote/sustainability_remote_datasource.dart';
+import '../../features/customer_promise/sustainability/data/repositories/sustainability_repository_impl.dart';
+import '../../features/customer_promise/sustainability/domain/repositories/sustainability_repository.dart';
+import '../../features/customer_promise/sustainability/domain/usecases/assign_color_usecase.dart';
+import '../../features/customer_promise/sustainability/domain/usecases/get_sustainability_by_organization_usecase.dart';
+import '../../features/customer_promise/sustainability/domain/usecases/get_sustainability_thresholds_usecase.dart';
+import '../../features/customer_promise/sustainability/domain/usecases/reorder_buckets_usecase.dart';
+import '../../features/customer_promise/sustainability/domain/usecases/reorder_groups_usecase%20.dart';
+import '../../features/customer_promise/sustainability/presentation/bloc/sustainability_bloc.dart';
 import '../../features/dashboard/data/datasources/dashboard_remote_data_source.dart';
 import '../../features/dashboard/data/repositories/dashboard_repository_impl.dart';
 import '../../features/dashboard/domain/repositories/dashboard_repository.dart';
 import '../../features/dashboard/domain/usecases/get_calculated_dashboard.dart';
 import '../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
+import '../../features/health_and_safety/accidents/data/datasources/accidents_remote_data_source.dart';
+import '../../features/health_and_safety/accidents/data/repositories/accidents_repository_impl.dart';
+import '../../features/health_and_safety/accidents/domain/repositories/accidents_repository.dart';
+import '../../features/health_and_safety/accidents/domain/usecases/get_accidents_by_organization_usecase.dart';
+import '../../features/health_and_safety/accidents/presentation/bloc/accidents_bloc.dart';
 import '../../features/manufacturing/assembly_setting_ratio/data/datasources/setting_ratio_remote_data_source.dart';
 import '../../features/manufacturing/assembly_setting_ratio/data/repositories/setting_ratio_repository_impl.dart';
 import '../../features/manufacturing/assembly_setting_ratio/domain/repositories/setting_ratio_repository.dart';
@@ -63,6 +62,10 @@ import '../../features/profile/domain/repositories/profile_repository.dart';
 import '../../features/profile/domain/usecases/get_user_data_usecase.dart';
 import '../../features/profile/presentation/bloc/profile_bloc.dart';
 import '../../features/splash/presentation/bloc/splash_bloc.dart';
+import '../configs/constants/api_endpoints.dart';
+import '../network/interceptors.dart';
+import '../services/firebase_messaging_service.dart';
+import '../services/local_notification_service.dart';
 
 final injection = GetIt.instance;
 
@@ -70,6 +73,17 @@ Future<void> initDependencies() async {
   /// General
   // Hive
   injection.registerSingleton<HiveInterface>(Hive);
+
+  injection.registerLazySingleton<Dio>(
+    () => Dio(
+      BaseOptions(
+        baseUrl: apiUrl,
+        connectTimeout: const Duration(seconds: 5),
+        receiveTimeout: const Duration(seconds: 3),
+      ),
+    )..interceptors.addAll([LoggerInterceptor(), AuthInterceptor()]),
+  );
+
   // FCM
   injection.registerLazySingleton<FirebaseMessagingService>(
     () => FirebaseMessagingService(),

@@ -116,7 +116,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   placeholder: (context, _) => const ProfilePictureWidget(
                     image: AssetImage(AppImages.profileIcon),
                   ),
-                  errorWidget: (context, _, _) => const ProfilePictureWidget(
+                  errorWidget: (context, _, __) => const ProfilePictureWidget(
                     image: AssetImage(AppImages.profileIcon),
                   ),
                   fit: BoxFit.cover,
