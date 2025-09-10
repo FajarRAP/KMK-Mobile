@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kmk/features/customer_promise/data/models/first_time_through_model.dart';
 import 'package:kmk/features/customer_promise/domain/entities/first_time_through_entity.dart';
 
-import '../../../../fixture_reader.dart';
+import '../../../../fixtures/fixture_reader.dart';
 
 void main() {
   const tFirstTimeThroughModel = FirstTimeThroughModel(

@@ -9,7 +9,7 @@ import 'package:kmk/features/customer_promise/domain/entities/first_time_through
 import 'package:kmk/features/customer_promise/domain/usecases/fetch_first_time_through_use_case.dart';
 import 'package:mocktail/mocktail.dart';
 
-import '../../../../fixture_reader.dart';
+import '../../../../fixtures/fixture_reader.dart';
 
 class MockDio extends Mock implements Dio {}
 
