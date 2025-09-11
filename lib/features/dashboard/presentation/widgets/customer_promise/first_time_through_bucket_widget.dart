@@ -164,7 +164,9 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
           final ftt = state.calculatedDashboard.fttBucket.ftt;
 
           return GestureDetector(
-            onTap: () => canAccessFtt ? context.pushNamed(firstTimeThroughRoute) : null,
+            onTap: () => context.pushNamed(firstTimeThroughRoute),
+            // onTap: () =>
+            //     canAccessFtt ? context.pushNamed(firstTimeThroughRoute) : null,
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,
@@ -259,10 +261,10 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
                                     TextSpan(
                                       children: [
                                         TextSpan(
-                                          text:
-                                              NumberUtil.formatWithThousandsAndDecimal(
-                                                ftt.result,
-                                              ),
+                                          text: NumberUtil
+                                              .formatWithThousandsAndDecimal(
+                                            ftt.result,
+                                          ),
                                           style: const TextStyle(
                                             fontWeight: FontWeight.w600,
                                             color: AppColors.blackColor,
@@ -312,20 +314,15 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
                                             valueColor: switch (bucketColor) {
                                               ThresholdColor.green =>
                                                 const AlwaysStoppedAnimation<
-                                                  Color
-                                                >(AppColors.greenKMK),
+                                                    Color>(AppColors.greenKMK),
                                               ThresholdColor.red =>
                                                 const AlwaysStoppedAnimation<
-                                                  Color
-                                                >(AppColors.redKMK),
+                                                    Color>(AppColors.redKMK),
                                               ThresholdColor.yellow =>
                                                 const AlwaysStoppedAnimation<
-                                                  Color
-                                                >(AppColors.yellowKMK),
-                                              _ =>
-                                                const AlwaysStoppedAnimation<
-                                                  Color
-                                                >(AppColors.greyKMK),
+                                                    Color>(AppColors.yellowKMK),
+                                              _ => const AlwaysStoppedAnimation<
+                                                  Color>(AppColors.greyKMK),
                                             },
                                           );
                                         },
