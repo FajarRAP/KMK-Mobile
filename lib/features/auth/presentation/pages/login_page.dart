@@ -22,8 +22,10 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final userIdController = TextEditingController(text: '');
-  final passwordController = TextEditingController(text: '');
+  final userIdController =
+      TextEditingController(text: const String.fromEnvironment('username'));
+  final passwordController =
+      TextEditingController(text: const String.fromEnvironment('password'));
   final _formKey = GlobalKey<FormState>();
 
   @override
@@ -42,8 +44,9 @@ class _LoginPageState extends State<LoginPage> {
 
   void onFieldChanged() {
     context.read<LoginBloc>().add(
-      LoginCheckLoginFormField(userIdController.text, passwordController.text),
-    );
+          LoginCheckLoginFormField(
+              userIdController.text, passwordController.text),
+        );
   }
 
   @override
@@ -218,8 +221,7 @@ class _LoginPageState extends State<LoginPage> {
           return CustomFilledButtonWidget(
             enabled: state.isButtonEnabled,
             title: 'Login',
-            isLoading:
-                state.status == LoginStatus.loading ||
+            isLoading: state.status == LoginStatus.loading ||
                 state.status == LoginStatus.success,
             onTap: () {
               FocusScope.of(context).unfocus();
