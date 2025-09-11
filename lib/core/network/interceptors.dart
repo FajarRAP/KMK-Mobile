@@ -1,8 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
-import 'package:kmk/core/configs/constants/hive_box.dart';
-import 'package:kmk/core/di/injections.dart';
 import 'package:logger/logger.dart';
+
+import '../../features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
+import '../configs/constants/hive_box.dart';
+import '../di/injections.dart';
 
 /// This interceptor is used to show request and response logs
 class LoggerInterceptor extends Interceptor {
@@ -47,6 +49,20 @@ class AuthInterceptor extends Interceptor {
   final HiveInterface _hive = injection<HiveInterface>();
 
   @override
+  void onError(DioException err, ErrorInterceptorHandler handler) {
+    switch (err.response?.statusCode) {
+      case 401:
+      case 500:
+        final accessTokenBox = _hive.box(HiveBox.accessTokenBox);
+        accessTokenBox.delete(HiveBox.getAccessTokenKey);
+        injection.get<CustomerPromiseBloc>().add(TokenExpiredEvent());
+        break;
+    }
+
+    return handler.next(err);
+  }
+
+  @override
   void onRequest(
       RequestOptions options, RequestInterceptorHandler handler) async {
     final accessTokenBox = _hive.box(HiveBox.accessTokenBox);
@@ -58,6 +74,24 @@ class AuthInterceptor extends Interceptor {
 
     options.headers['Accept'] = 'application/json';
 
-    return handler.next(options); //continue
+    return handler.next(options);
+  }
+}
+
+class CustomErrorInterceptor extends Interceptor {
+  @override
+  void onResponse(Response response, ResponseInterceptorHandler handler) {
+    final data = response.data;
+    final isMap = data is Map<String, dynamic>;
+
+    if (isMap) {
+      if (data.containsKey('error') && data['error'] == true) {
+        return handler.reject(
+          DioException(requestOptions: response.requestOptions),
+        );
+      }
+    }
+
+    return handler.next(response);
   }
 }
