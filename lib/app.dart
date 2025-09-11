@@ -1,6 +1,7 @@
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import 'common/bloc/theme_mode_switch_cubit.dart';
 import 'core/configs/router/app_router.dart';
@@ -20,14 +21,21 @@ class App extends StatelessWidget {
         BlocProvider(create: (context) => injection.get<CustomerPromiseBloc>()),
         BlocProvider(create: (context) => injection.get<ProfileBloc>()),
       ],
-      child: GestureDetector(
-        onTap: () => FocusScope.of(context).unfocus(),
-        child: MaterialApp.router(
-          builder: DevicePreview.appBuilder,
-          debugShowCheckedModeBanner: false,
-          locale: DevicePreview.locale(context),
-          routerConfig: AppRouter.router,
-          theme: AppTheme.lightTheme,
+      child: BlocListener<CustomerPromiseBloc, CustomerPromiseState>(
+        listener: (context, state) {
+          if (state is TokenExpiredCustomerPromiseState) {
+            context.goNamed('login');
+          }
+        },
+        child: GestureDetector(
+          onTap: () => FocusScope.of(context).unfocus(),
+          child: MaterialApp.router(
+            builder: DevicePreview.appBuilder,
+            debugShowCheckedModeBanner: false,
+            locale: DevicePreview.locale(context),
+            routerConfig: AppRouter.router,
+            theme: AppTheme.lightTheme,
+          ),
         ),
       ),
     );
