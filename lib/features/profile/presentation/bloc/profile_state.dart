@@ -17,3 +17,5 @@ final class ProfileUserDataLoaded extends ProfileState {
 
   ProfileUserDataLoaded({required this.userData});
 }
+
+class TokenExpiredState extends ProfileState {}

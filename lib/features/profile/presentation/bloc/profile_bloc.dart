@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -19,6 +20,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   }) : super(ProfileInitial()) {
     on<ProfileGetUserData>(_onGetUserData);
     on<ProfileLogoutUser>(_onLogoutUser);
+    on<TokenExpiredEvent>(_onTokenExpired);
   }
 
   late EmployeeDataEntity userData;
@@ -55,4 +57,10 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       },
     );
   }
+
+  FutureOr<void> _onTokenExpired(
+    TokenExpiredEvent event,
+    Emitter<ProfileState> emit,
+  ) async =>
+      emit(TokenExpiredState());
 }
