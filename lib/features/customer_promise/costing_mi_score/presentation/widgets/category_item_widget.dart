@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:kmk/common/utils/converter_util.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
+
+import '../../../../../common/utils/converter_util.dart';
+import '../../../../../core/configs/theme/app_colors.dart';
 
 class CategoryItemWidget extends StatelessWidget {
   final String title;

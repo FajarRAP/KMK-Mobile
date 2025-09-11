@@ -2,19 +2,19 @@ import 'dart:developer';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dartz/dartz.dart';
-import 'package:kmk/features/customer_promise/sustainability/domain/entities/threshold/threshold_entity.dart';
 
 import '../../../../../core/di/injections.dart';
 import '../../../../../core/error/failure.dart';
 import '../../../../../core/params/params.dart';
 import '../../domain/entities/costing_mi_score_entity.dart';
+import '../../domain/entities/costing_mi_score_threshold_entity.dart';
 import '../../domain/repositories/costing_mi_score_repository.dart';
 import '../datasources/remote/costing_mi_score_remote_datasource.dart';
 import '../models/costing_mi_score_response_model.dart';
 
 class CostingMiScoreRepositoryImpl implements CostingMiScoreRepository {
   @override
-  Future<Either<Failure, List<CostingMiScoreEntity>>> getMiScore(
+  Future<Either<Failure, List<CostingMiScoreEntity>>> getCostingMiScore(
     GetDataByOrganizationParams params,
   ) async {
     final connectivityResult = await Connectivity().checkConnectivity();
@@ -40,7 +40,8 @@ class CostingMiScoreRepositoryImpl implements CostingMiScoreRepository {
   }
 
   @override
-  Future<Either<Failure, List<ThresholdEntity>>> getCostingMiScoreThreshold(
+  Future<Either<Failure, List<CostingMiScoreThresholdEntity>>>
+      getCostingMiScoreThreshold(
     ThresholdParams params,
   ) async {
     final connectivityResult = await Connectivity().checkConnectivity();

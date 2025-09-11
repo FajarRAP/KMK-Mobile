@@ -1,4 +1,4 @@
-class ThresholdEntity {
+class CostingMiScoreThresholdEntity {
   final String orgId;
   final String periodMonth;
   final String category;
@@ -8,7 +8,7 @@ class ThresholdEntity {
   final int mid;
   final int max;
 
-  ThresholdEntity({
+  CostingMiScoreThresholdEntity({
     required this.orgId,
     required this.periodMonth,
     required this.category,
