@@ -18,7 +18,7 @@ class SustainabilityBloc
   final GetAccessTokenUseCase getAccessTokenUseCase;
   final GetUserOrgId getUserOrgId;
   final GetSustainabilityByOrganizationUseCase
-  getSustainabilityByOrganizationUseCase;
+      getSustainabilityByOrganizationUseCase;
   final ReorderBucketsUseCase reorderBucketsUsecase;
 
   SustainabilityBloc({
@@ -39,12 +39,10 @@ class SustainabilityBloc
     emit(SustainabilityLoading());
 
     final accessToken = getAccessTokenUseCase.call();
-    // final organizationId = getUserOrgId.call();
 
-    final result = await getSustainabilityByOrganizationUseCase.call(
+    final resultK1Either = await getSustainabilityByOrganizationUseCase.call(
       GetDataByOrganizationParams(
         accessToken: accessToken!,
-        // orgId: organizationId!,
         orgId: 'K1',
         startDate: event.startDate,
         endDate: event.endDate,
@@ -58,12 +56,35 @@ class SustainabilityBloc
       ),
     );
 
-    result.fold(
+    final resultK6Either = await getSustainabilityByOrganizationUseCase.call(
+      GetDataByOrganizationParams(
+        accessToken: accessToken,
+        orgId: 'K6',
+        startDate: event.startDate,
+        endDate: event.endDate,
+      ),
+      ThresholdParams(
+        accessToken: accessToken,
+        orgId: 'K6',
+        startDate: event.startDate,
+        endDate: event.endDate,
+        category: 'sustainability',
+      ),
+    );
+
+    resultK1Either.fold(
       (failure) {
         emit(SustainabilityFailure(message: failure.message));
       },
-      (data) {
-        emit(SustainabilitySuccess(data: data));
+      (dataK1) {
+        resultK6Either.fold(
+          (failure) {
+            emit(SustainabilityFailure(message: failure.message));
+          },
+          (dataK6) {
+            emit(SustainabilitySuccess(dataK1: dataK1, dataK6: dataK6));
+          },
+        );
       },
     );
   }

@@ -8,8 +8,8 @@ import 'package:go_router/go_router.dart';
 import '../../../../../common/widgets/app_bar_widget.dart';
 import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
-import '../../../../../core/shared/shared_methods.dart';
 import '../../../../../core/di/injections.dart';
+import '../../../../../core/shared/shared_methods.dart';
 import '../bloc/sustainability_bloc.dart';
 import '../widgets/organization_card_widget.dart';
 
@@ -60,8 +60,8 @@ class SustainabilityPage extends StatelessWidget {
                 ),
               );
             } else if (state is SustainabilitySuccess) {
-              final data = state.data;
-              log('data sustain: $data');
+              final dataK1 = state.dataK1;
+              final dataK6 = state.dataK6;
 
               return LayoutBuilder(
                 builder: (context, constraints) {
@@ -75,8 +75,10 @@ class SustainabilityPage extends StatelessWidget {
                         child: Column(
                           children: [
                             SizedBox(height: 20.h),
-                            OrganizationCardWidget(data: data),
-                            SizedBox(height: 19.h),
+                            OrganizationCardWidget(orgId: 'K1', data: dataK1),
+                            SizedBox(height: 20.h),
+                            OrganizationCardWidget(orgId: 'K6', data: dataK6),
+                            SizedBox(height: 51.h),
                             const Spacer(),
                             const FooterWidget(
                               text: 'KPI Master Plan Footer Information',
