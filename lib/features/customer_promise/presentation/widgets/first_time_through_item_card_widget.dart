@@ -3,24 +3,24 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../common/utils/number_util.dart';
 import '../../../../core/configs/theme/app_colors.dart';
-import '../../domain/entities/first_time_through_detail_entity.dart';
+import '../../domain/entities/quality_report_detail_entity.dart';
 
 class FirstTimeThroughItemCardWidget extends StatelessWidget {
   const FirstTimeThroughItemCardWidget({
     super.key,
-    required this.firstTimeThroughDetail,
+    required this.qualityReportDetail,
   });
 
-  final FirstTimeThroughDetailEntity firstTimeThroughDetail;
+  final QualityReportDetailEntity qualityReportDetail;
 
   @override
   Widget build(BuildContext context) {
     final indicatorValue =
-        firstTimeThroughDetail.result / firstTimeThroughDetail.plan;
+        qualityReportDetail.result / qualityReportDetail.plan;
     final formattedResult = NumberUtil.formatWithThousandsAndDecimal(
-        '${firstTimeThroughDetail.result}');
-    final formattedPlan = NumberUtil.formatWithThousandsAndDecimal(
-        '${firstTimeThroughDetail.plan}');
+        '${qualityReportDetail.result}');
+    final formattedPlan =
+        NumberUtil.formatWithThousandsAndDecimal('${qualityReportDetail.plan}');
 
     return GestureDetector(
       // onTap: () => context.pushNamed('ftt-detail'),
@@ -59,7 +59,7 @@ class FirstTimeThroughItemCardWidget extends StatelessWidget {
                 ),
               ),
               child: Text(
-                firstTimeThroughDetail.name,
+                qualityReportDetail.name,
                 style: TextStyle(
                   color: AppColors.blackKMK,
                   fontSize: 14.sp,
@@ -78,7 +78,7 @@ class FirstTimeThroughItemCardWidget extends StatelessWidget {
                         child: Padding(
                           padding: EdgeInsets.only(left: 15.w),
                           child: Text(
-                            firstTimeThroughDetail.rate,
+                            qualityReportDetail.rate,
                             style: TextStyle(
                               fontSize: 30.sp,
                               color: AppColors.redKMK,
@@ -92,7 +92,7 @@ class FirstTimeThroughItemCardWidget extends StatelessWidget {
                         spacing: 5.h,
                         children: [
                           Text(
-                            'Total ${firstTimeThroughDetail.name} / Total Production',
+                            'Total ${qualityReportDetail.name} / Total Production',
                             style: TextStyle(
                               fontSize: 12.sp,
                               color: AppColors.blackKMK,
