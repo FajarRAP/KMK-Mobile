@@ -7,14 +7,14 @@ import '../repositories/customer_promise_repository.dart';
 
 class FetchFirstTimeThroughUseCase
     implements
-        UseCase<List<FirstTimeThroughEntity>,
+        UseCase<FirstTimeThroughEntity,
             FetchFirstTimeThroughUseCaseParams> {
   const FetchFirstTimeThroughUseCase({required this.repository});
 
   final CustomerPromiseRepository repository;
 
   @override
-  Future<Either<Failure, List<FirstTimeThroughEntity>>> call(
+  Future<Either<Failure, FirstTimeThroughEntity>> call(
       FetchFirstTimeThroughUseCaseParams params) async {
     return await repository.fetchFirstTimeThrough(params);
   }

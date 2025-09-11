@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
-class FirstTimeThroughDetailEntity extends Equatable {
-  const FirstTimeThroughDetailEntity({
+class QualityReportDetailEntity extends Equatable {
+  const QualityReportDetailEntity({
     required this.name,
     required this.rate,
     required this.result,

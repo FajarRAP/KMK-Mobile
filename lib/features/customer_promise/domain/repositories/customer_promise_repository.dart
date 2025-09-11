@@ -5,6 +5,6 @@ import '../entities/first_time_through_entity.dart';
 import '../usecases/fetch_first_time_through_use_case.dart';
 
 abstract class CustomerPromiseRepository {
-  Future<Either<Failure, List<FirstTimeThroughEntity>>> fetchFirstTimeThrough(
+  Future<Either<Failure, FirstTimeThroughEntity>> fetchFirstTimeThrough(
       FetchFirstTimeThroughUseCaseParams params);
 }
