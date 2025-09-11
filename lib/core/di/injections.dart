@@ -86,7 +86,11 @@ Future<void> initDependencies() async {
         connectTimeout: const Duration(seconds: 5),
         receiveTimeout: const Duration(seconds: 3),
       ),
-    )..interceptors.addAll([LoggerInterceptor(), AuthInterceptor()]),
+    )..interceptors.addAll([
+        LoggerInterceptor(),
+        AuthInterceptor(),
+        CustomErrorInterceptor(),
+      ]),
   );
 
   // FCM
@@ -388,11 +392,11 @@ void injectSustainability() {
 void injectCustomerPromise() {
   injection
     ..registerLazySingleton<CustomerPromiseRemoteDataSource>(
-        () => CustomerPromiseRemoteDataSourceImpl(client: injection.get()))
+        () => CustomerPromiseRemoteDataSourceImpl(client: injection()))
     ..registerLazySingleton<CustomerPromiseRepository>(() =>
         CustomerPromiseRepositoryImpl(
-            customerPromiseRemoteDataSource: injection.get()))
+            customerPromiseRemoteDataSource: injection()))
     ..registerLazySingleton<CustomerPromiseBloc>(() => CustomerPromiseBloc(
         fetchFirstTimeThroughUseCase:
-            FetchFirstTimeThroughUseCase(repository: injection.get())));
+            FetchFirstTimeThroughUseCase(repository: injection())));
 }
