@@ -1,7 +1,7 @@
-import 'package:kmk/features/customer_promise/sustainability/domain/entities/threshold/threshold_entity.dart';
+import '../entities/costing_mi_score_threshold_entity.dart';
 
-class AssignColorUseCase {
-  String call(ThresholdEntity threshold, String rate) {
+class AssignCostingMiScoreColorUsecase {
+  String call(CostingMiScoreThresholdEntity threshold, String rate) {
     final parsedRate = double.tryParse(rate.replaceAll('%', '')) ?? 0.0;
 
     switch (threshold.thresholdType) {
@@ -23,9 +23,9 @@ class AssignColorUseCase {
         } else if (parsedRate >= threshold.max) {
           return 'green';
         } else if (parsedRate >= threshold.mid && parsedRate < threshold.max) {
-          return 'yellow';
-        } else if (parsedRate > threshold.min && parsedRate < threshold.mid) {
           return 'red';
+        } else if (parsedRate > threshold.min && parsedRate < threshold.mid) {
+          return 'yellow';
         } else {
           return 'grey';
         }

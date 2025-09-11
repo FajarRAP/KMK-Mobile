@@ -7,9 +7,11 @@ import '../../domain/entities/by_organization/sustainability_by_organization_ent
 import 'bucket_card_widget.dart';
 
 class OrganizationCardWidget extends StatefulWidget {
+  final String orgId;
   final SustainabilityByOrganizationEntity data;
 
-  const OrganizationCardWidget({super.key, required this.data});
+  const OrganizationCardWidget(
+      {super.key, required this.orgId, required this.data});
 
   @override
   State<OrganizationCardWidget> createState() => _OrganizationCardWidgetState();
@@ -25,6 +27,16 @@ class _OrganizationCardWidgetState extends State<OrganizationCardWidget> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(10.r),
+        boxShadow: [
+          BoxShadow(
+            blurRadius: 25.r,
+            color: Colors.black.withValues(alpha: 0.2),
+          ),
+          BoxShadow(
+            blurRadius: 10.r,
+            color: Colors.black.withValues(alpha: 0.05),
+          ),
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -45,7 +57,7 @@ class _OrganizationCardWidgetState extends State<OrganizationCardWidget> {
               ),
             ),
             child: Text(
-              'K1',
+              widget.orgId,
               style: TextStyle(
                 fontSize: 14.sp,
                 fontWeight: FontWeight.w600,
@@ -109,17 +121,15 @@ class _OrganizationCardWidgetState extends State<OrganizationCardWidget> {
                     ),
                   ),
                 ],
-                if (!isBucketsAppeared) ...[
-                  SizedBox(height: 10.h),
-                  ViewDetailsButtonWidget(
-                    isButtonPressed: isBucketsAppeared,
-                    onPressed: () {
-                      setState(() {
-                        isBucketsAppeared = !isBucketsAppeared;
-                      });
-                    },
-                  ),
-                ],
+                SizedBox(height: 10.h),
+                ViewDetailsButtonWidget(
+                  isButtonPressed: isBucketsAppeared,
+                  onPressed: () {
+                    setState(() {
+                      isBucketsAppeared = !isBucketsAppeared;
+                    });
+                  },
+                ),
               ],
             ),
           ),
@@ -161,8 +171,7 @@ class _OrganizationCardWidgetState extends State<OrganizationCardWidget> {
               child: TweenAnimationBuilder<double>(
                 tween: Tween<double>(
                   begin: 0.0,
-                  end:
-                      double.parse(
+                  end: double.parse(
                         widget.data.sustainabilityIndex.replaceAll('%', ''),
                       ) /
                       100,

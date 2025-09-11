@@ -17,7 +17,9 @@ import '../../features/auth/presentation/bloc/login_bloc.dart';
 import '../../features/customer_promise/costing_mi_score/data/datasources/remote/costing_mi_score_remote_datasource.dart';
 import '../../features/customer_promise/costing_mi_score/data/repositories/costing_mi_score_repository_impl.dart';
 import '../../features/customer_promise/costing_mi_score/domain/repositories/costing_mi_score_repository.dart';
-import '../../features/customer_promise/costing_mi_score/domain/usecases/get_mi_score_usecase.dart';
+import '../../features/customer_promise/costing_mi_score/domain/usecases/assign_costing_mi_score_color_usecase.dart';
+import '../../features/customer_promise/costing_mi_score/domain/usecases/get_costing_mi_score_bucket_color_usecase.dart';
+import '../../features/customer_promise/costing_mi_score/domain/usecases/get_costing_mi_score_usecase.dart';
 import '../../features/customer_promise/costing_mi_score/presentation/bloc/costing_mi_score_bloc.dart';
 import '../../features/customer_promise/data/datasources/customer_promise_remote_data_source.dart';
 import '../../features/customer_promise/data/repository/customer_promise_repository_impl.dart';
@@ -146,7 +148,12 @@ void injectCostingMiScore() {
     () => CostingMiScoreRepositoryImpl(),
   );
   // Usecase
-  injection.registerLazySingleton<GetMiScoreUseCase>(() => GetMiScoreUseCase());
+  injection.registerLazySingleton<AssignCostingMiScoreColorUsecase>(
+      () => AssignCostingMiScoreColorUsecase());
+  injection.registerLazySingleton<GetCostingMiScoreUseCase>(
+      () => GetCostingMiScoreUseCase());
+  injection.registerLazySingleton<GetCostingMiScoreBucketColorUsecCase>(
+      () => GetCostingMiScoreBucketColorUsecCase());
   // Bloc
   injection.registerFactory(() => CostingMiScoreBloc());
 }

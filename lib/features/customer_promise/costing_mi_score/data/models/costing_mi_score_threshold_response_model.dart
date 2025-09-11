@@ -1,15 +1,14 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:convert';
 
-import 'package:kmk/features/customer_promise/sustainability/data/models/threshold/threshold_model.dart';
-import 'package:kmk/features/customer_promise/sustainability/domain/entities/threshold/threshold_entity.dart';
+import '../../domain/entities/costing_mi_score_threshold_entity.dart';
+import 'costing_mi_score_threshold_model.dart';
 
 class CostingMiScoreThresholdResponseModel {
   final String kind;
   final bool error;
   final String message;
   final int code;
-  final List<ThresholdModel> data;
+  final List<CostingMiScoreThresholdModel> data;
 
   CostingMiScoreThresholdResponseModel({
     required this.kind,
@@ -37,9 +36,10 @@ class CostingMiScoreThresholdResponseModel {
       error: map['error'] as bool,
       message: map['message'] as String,
       code: map['code'] as int,
-      data: List<ThresholdModel>.from(
-        (map['data'] as List<dynamic>).map<ThresholdModel>(
-          (x) => ThresholdModel.fromMap(x as Map<String, dynamic>),
+      data: List<CostingMiScoreThresholdModel>.from(
+        (map['data'] as List<dynamic>).map<CostingMiScoreThresholdModel>(
+          (x) =>
+              CostingMiScoreThresholdModel.fromMap(x as Map<String, dynamic>),
         ),
       ),
     );
@@ -52,5 +52,6 @@ class CostingMiScoreThresholdResponseModel {
         json.decode(source) as Map<String, dynamic>,
       );
 
-  List<ThresholdEntity> toEntity() => data.map((e) => e.toEntity()).toList();
+  List<CostingMiScoreThresholdEntity> toEntity() =>
+      data.map((e) => e.toEntity()).toList();
 }
