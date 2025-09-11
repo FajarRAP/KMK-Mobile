@@ -18,3 +18,5 @@ final class FetchFirstTimeThroughEvent extends CustomerPromiseEvent {
   final DateTime startDate;
   final DateTime endDate;
 }
+
+final class TokenExpiredEvent extends CustomerPromiseEvent {}

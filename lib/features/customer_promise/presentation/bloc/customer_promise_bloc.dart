@@ -15,7 +15,8 @@ class CustomerPromiseBloc
     required FetchFirstTimeThroughUseCase fetchFirstTimeThroughUseCase,
   })  : _fetchFirstTimeThroughUseCase = fetchFirstTimeThroughUseCase,
         super(CustomerPromiseInitial()) {
-    on(_fetchFirstTimeThrough);
+    on<FetchFirstTimeThroughEvent>(_fetchFirstTimeThrough);
+    on<TokenExpiredEvent>((event, emit) => emit(TokenExpiredCustomerPromiseState()));
   }
 
   final FetchFirstTimeThroughUseCase _fetchFirstTimeThroughUseCase;

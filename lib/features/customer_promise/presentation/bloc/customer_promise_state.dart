@@ -11,22 +11,24 @@ final class CustomerPromiseInitial extends CustomerPromiseState {}
 
 class FetchFirstTimeThrough extends CustomerPromiseState {}
 
-class FetchFirstTimeThroughLoading extends CustomerPromiseState {}
+class FetchFirstTimeThroughLoading extends FetchFirstTimeThrough {}
 
-class FetchFirstTimeThroughLoaded extends CustomerPromiseState {
-  const FetchFirstTimeThroughLoaded(this.firstTimeThrough);
+class FetchFirstTimeThroughLoaded extends FetchFirstTimeThrough {
+  FetchFirstTimeThroughLoaded(this.firstTimeThrough);
 
-  final List<FirstTimeThroughEntity> firstTimeThrough;
+  final FirstTimeThroughEntity firstTimeThrough;
 
   @override
   List<Object> get props => [firstTimeThrough];
 }
 
-class FetchFirstTimeThroughError extends CustomerPromiseState {
-  const FetchFirstTimeThroughError(this.message);
+class FetchFirstTimeThroughError extends FetchFirstTimeThrough {
+  FetchFirstTimeThroughError(this.message);
 
   final String message;
 
   @override
   List<Object> get props => [message];
 }
+
+class TokenExpiredCustomerPromiseState extends CustomerPromiseState {}
