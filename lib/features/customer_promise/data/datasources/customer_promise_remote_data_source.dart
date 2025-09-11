@@ -7,7 +7,7 @@ import '../../domain/usecases/fetch_first_time_through_use_case.dart';
 import '../models/first_time_through_model.dart';
 
 abstract class CustomerPromiseRemoteDataSource {
-  Future<List<FirstTimeThroughEntity>> fetchFirstTimeThrough(
+  Future<FirstTimeThroughEntity> fetchFirstTimeThrough(
       FetchFirstTimeThroughUseCaseParams params);
 }
 
@@ -18,7 +18,7 @@ class CustomerPromiseRemoteDataSourceImpl
   final Dio client;
 
   @override
-  Future<List<FirstTimeThroughEntity>> fetchFirstTimeThrough(
+  Future<FirstTimeThroughEntity> fetchFirstTimeThrough(
       FetchFirstTimeThroughUseCaseParams params) async {
     try {
       final response = await client.post(
@@ -30,13 +30,13 @@ class CustomerPromiseRemoteDataSourceImpl
         },
       );
 
-      final contents = Map<String, dynamic>.from(response.data['data']);
+      final content = Map<String, dynamic>.from(response.data['data']);
 
-      return contents.entries
-          .map((e) => FirstTimeThroughModel.fromJson(e.value).toEntity())
-          .toList();
+      return FirstTimeThroughModel.fromJson(content).toEntity();
     } on DioException catch (de) {
       throw handleDioException(de);
+    } on ServerException catch (_) {
+      rethrow;
     } catch (e) {
       throw InternalException(message: '$e');
     }

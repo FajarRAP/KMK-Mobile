@@ -30,7 +30,7 @@ void main() {
 
   group('fetch first time through data source', () {
     test(
-      'should return List<FirstTimeThroughEntity> when request status code is 200',
+      'should return FirstTimeThroughEntity when request status code is 200',
       () async {
         // Arrange
         final jsonString = fixtureReader(
@@ -44,8 +44,8 @@ void main() {
         final result = await dataSource.fetchFirstTimeThrough(params);
 
         // Assert
-        expect(result, isA<List<FirstTimeThroughEntity>>());
-        expect(result, isNot(isA<List<FirstTimeThroughModel>>()));
+        expect(result, isA<FirstTimeThroughEntity>());
+        expect(result, isNot(isA<FirstTimeThroughModel>()));
       },
     );
 
@@ -61,6 +61,23 @@ void main() {
         ),
         requestOptions: RequestOptions(),
       ));
+
+      // Act
+      final result = dataSource.fetchFirstTimeThrough;
+
+      // Assert
+      expect(() => result(params), throwsA(isA<ServerException>()));
+    });
+
+    test('should throw ServerException when response[\'error\'] is true', () {
+      // Arrange
+      final jsonString =
+          fixtureReader('customer_promise/error_get_first_time_through.json');
+      final json = jsonDecode(jsonString);
+
+      when(() => mockDio.post(any(), data: any(named: 'data'))).thenAnswer(
+          (_) async => Response(
+              data: json, requestOptions: RequestOptions(), statusCode: 200));
 
       // Act
       final result = dataSource.fetchFirstTimeThrough;

@@ -5,6 +5,7 @@ import 'package:kmk/core/exceptions/exceptions.dart';
 import 'package:kmk/features/customer_promise/data/datasources/customer_promise_remote_data_source.dart';
 import 'package:kmk/features/customer_promise/data/repository/customer_promise_repository_impl.dart';
 import 'package:kmk/features/customer_promise/domain/entities/first_time_through_entity.dart';
+import 'package:kmk/features/customer_promise/domain/entities/quality_report_entity.dart';
 import 'package:kmk/features/customer_promise/domain/usecases/fetch_first_time_through_use_case.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -14,14 +15,16 @@ class MockCustomerPromiseRemoteDataSourceImpl extends Mock
 void main() {
   late MockCustomerPromiseRemoteDataSourceImpl mockRemoteDataSource;
   late CustomerPromiseRepositoryImpl repository;
-
-  const tFirstTimeThroughEntity = FirstTimeThroughEntity(
+  const tQualityReport = QualityReportEntity(
     rate: 'rate',
     result: 0,
     plan: 0,
     details: [],
   );
-  const tListFirstTimeThroughEntity = [tFirstTimeThroughEntity];
+  const tFirstTimeThroughEntity = FirstTimeThroughEntity(
+    firstTimeThrough: tQualityReport,
+    bottom: tQualityReport,
+  );
 
   final params = FetchFirstTimeThroughUseCaseParams(
     organizationId: 'org123',
@@ -39,13 +42,13 @@ void main() {
         () async {
       // Arrange
       when(() => mockRemoteDataSource.fetchFirstTimeThrough(params))
-          .thenAnswer((_) async => tListFirstTimeThroughEntity);
+          .thenAnswer((_) async => tFirstTimeThroughEntity);
 
       // Act
       final result = await repository.fetchFirstTimeThrough(params);
 
       // Assert
-      expect(result, const Right(tListFirstTimeThroughEntity));
+      expect(result, const Right(tFirstTimeThroughEntity));
     });
 
     test('should return ServerFailure when a ServerException is thrown',

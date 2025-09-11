@@ -23,5 +23,24 @@
                 "plan": 0
             }
         ]
+    },
+    "bottom": {
+        "rate": "95.38%",
+        "result": 30239.5,
+        "plan": 31703,
+        "detail": [
+            {
+                "name": "REWORK",
+                "rate": "0.00%",
+                "result": 0,
+                "plan": 31703
+            },
+            {
+                "name": "C-GRADE",
+                "rate": "4.62%",
+                "result": 1463.5,
+                "plan": 31703
+            }
+        ]
     }
 }

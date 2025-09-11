@@ -14,7 +14,7 @@ class CustomerPromiseRepositoryImpl extends CustomerPromiseRepository {
   final CustomerPromiseRemoteDataSource customerPromiseRemoteDataSource;
 
   @override
-  Future<Either<Failure, List<FirstTimeThroughEntity>>> fetchFirstTimeThrough(
+  Future<Either<Failure, FirstTimeThroughEntity>> fetchFirstTimeThrough(
       FetchFirstTimeThroughUseCaseParams params) async {
     try {
       final result =
