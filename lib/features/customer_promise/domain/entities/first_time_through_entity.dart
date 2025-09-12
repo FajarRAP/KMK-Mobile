@@ -1,0 +1,17 @@
+import 'package:equatable/equatable.dart';
+
+import 'quality_report_entity.dart';
+
+class FirstTimeThroughEntity extends Equatable {
+  const FirstTimeThroughEntity({
+    required this.firstTimeThrough,
+    required this.bottom,
+  });
+
+  final QualityReportEntity firstTimeThrough;
+  final QualityReportEntity bottom;
+  // final QualityReportEntity sewing;
+
+  @override
+  List<Object?> get props => [firstTimeThrough];
+}

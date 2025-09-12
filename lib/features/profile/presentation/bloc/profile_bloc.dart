@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:developer';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,11 +14,16 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   final GetUserDataUseCase getUserDataUseCase;
   final LogoutUseCase logoutUsecase;
 
-  ProfileBloc({required this.getUserDataUseCase, required this.logoutUsecase})
-    : super(ProfileInitial()) {
+  ProfileBloc({
+    required this.getUserDataUseCase,
+    required this.logoutUsecase,
+  }) : super(ProfileInitial()) {
     on<ProfileGetUserData>(_onGetUserData);
     on<ProfileLogoutUser>(_onLogoutUser);
+    on<TokenExpiredEvent>(_onTokenExpired);
   }
+
+  late EmployeeDataEntity userData;
 
   Future<void> _onGetUserData(
     ProfileGetUserData event,
@@ -30,7 +36,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         emit(ProfileUserDataFailure(errorMessage: failure.message));
       },
       (userData) {
-        emit(ProfileUserDataLoaded(userData: userData));
+        emit(ProfileUserDataLoaded(userData: this.userData = userData));
       },
     );
   }
@@ -51,4 +57,10 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       },
     );
   }
+
+  FutureOr<void> _onTokenExpired(
+    TokenExpiredEvent event,
+    Emitter<ProfileState> emit,
+  ) async =>
+      emit(TokenExpiredState());
 }

@@ -1,0 +1,18 @@
+{
+    "kind": "basic#threshold",
+    "error": false,
+    "message": "K6",
+    "code": 200,
+    "data": [
+        {
+            "orgId": "K6",
+            "periodMonth": "2025-08",
+            "category": "Production",
+            "thresholdName": "Production",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 90,
+            "max": 100
+        }
+    ]
+}

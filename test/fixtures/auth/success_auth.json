@@ -1,0 +1,21 @@
+{
+    "kind": "user#auth",
+    "error": false,
+    "message": "",
+    "code": 200,
+    "data": [
+        {
+            "production": false,
+            "settingRatio": false,
+            "fotp": false,
+            "concp": false,
+            "sustainability": false,
+            "miScore": false,
+            "accidents": false,
+            "nearmiss": false,
+            "costBudget": false,
+            "compliance": false,
+            "ftt": false
+        }
+    ]
+}
