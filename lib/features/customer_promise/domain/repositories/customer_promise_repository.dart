@@ -1,10 +1,15 @@
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/error/failure.dart';
+import '../entities/first_time_through_category_entity.dart';
 import '../entities/first_time_through_entity.dart';
+import '../usecases/fetch_first_time_through_categories_use_case.dart';
 import '../usecases/fetch_first_time_through_use_case.dart';
 
 abstract class CustomerPromiseRepository {
   Future<Either<Failure, FirstTimeThroughEntity>> fetchFirstTimeThrough(
       FetchFirstTimeThroughUseCaseParams params);
+  Future<Either<Failure, List<FirstTimeThroughCategoryEntity>>>
+      fetchFirstTimeThroughCategories(
+          FetchFirstTimeThroughCategoriesUseCaseParams params);
 }
