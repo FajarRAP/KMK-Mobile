@@ -9,7 +9,7 @@ import '../../../features/customer_promise/cost_defect/presentation/pages/cost_d
 import '../../../features/customer_promise/costing_mi_score/presentation/pages/costing_mi_score_page.dart';
 import '../../../features/customer_promise/on_time_production/presentation/pages/otp_page.dart';
 import '../../../features/customer_promise/presentation/pages/first_time_through_page.dart';
-import '../../../features/customer_promise/presentation/pages/ftt_detail_information_page.dart';
+import '../../../features/customer_promise/presentation/pages/first_time_through_detail_page.dart';
 import '../../../features/customer_promise/sustainability/presentation/pages/sustainability_page.dart';
 import '../../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import '../../../features/dashboard/presentation/pages/dashboard_page.dart';
@@ -233,23 +233,21 @@ class AppRouter {
       GoRoute(
         path: '/first-time-through',
         name: 'first-time-through',
-        builder: (context, state) {
-          final startDate = state.uri.queryParameters['startDate'] ?? '';
-          final endDate = state.uri.queryParameters['endDate'] ?? '';
-
-          return const FirstTimeThroughPage();
-        },
+        builder: (context, state) => const FirstTimeThroughPage(),
         routes: [
           GoRoute(
             path: '/ftt-detail',
             name: 'ftt-detail',
             builder: (context, state) {
-              final orgId = state.uri.queryParameters['orgId'] ?? '';
-              final category = state.uri.queryParameters['category'] ?? '';
-              final startDate = state.uri.queryParameters['startDate'] ?? '';
-              final endDate = state.uri.queryParameters['endDate'] ?? '';
+              final map = state.extra as Map<String, String>;
+              final organizationId = '${map['organizationId']}';
+              final [category, dataType] = '${map['navigation']}'.split(';');
 
-              return const FttDetailInformationPage();
+              return FirstTimeThroughDetailPage(
+                organizationId: organizationId,
+                category: category,
+                dataType: dataType,
+              );
             },
           ),
         ],
