@@ -14,7 +14,51 @@ final class FetchFirstTimeThroughEvent extends CustomerPromiseEvent {
     required this.endDate,
   });
 
+  FetchFirstTimeThroughEvent copyWith({
+    String? organizationId,
+    DateTime? startDate,
+    DateTime? endDate,
+  }) {
+    return FetchFirstTimeThroughEvent(
+      organizationId: organizationId ?? this.organizationId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+    );
+  }
+
   final String organizationId;
+  final DateTime startDate;
+  final DateTime endDate;
+}
+
+final class FetchFirstTimeThroughCategoryEvent extends CustomerPromiseEvent {
+  const FetchFirstTimeThroughCategoryEvent({
+    required this.organizationId,
+    required this.category,
+    required this.dataType,
+    required this.startDate,
+    required this.endDate,
+  });
+
+  FetchFirstTimeThroughCategoryEvent copyWith({
+    String? organizationId,
+    String? category,
+    String? dataType,
+    DateTime? startDate,
+    DateTime? endDate,
+  }) {
+    return FetchFirstTimeThroughCategoryEvent(
+      organizationId: organizationId ?? this.organizationId,
+      category: category ?? this.category,
+      dataType: dataType ?? this.dataType,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+    );
+  }
+
+  final String organizationId;
+  final String category;
+  final String dataType;
   final DateTime startDate;
   final DateTime endDate;
 }
