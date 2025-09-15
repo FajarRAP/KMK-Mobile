@@ -8,9 +8,11 @@ import '../../domain/entities/quality_report_detail_entity.dart';
 class FirstTimeThroughItemCardWidget extends StatelessWidget {
   const FirstTimeThroughItemCardWidget({
     super.key,
+    this.onTap,
     required this.qualityReportDetail,
   });
 
+final void Function()? onTap;
   final QualityReportDetailEntity qualityReportDetail;
 
   @override
@@ -23,7 +25,7 @@ class FirstTimeThroughItemCardWidget extends StatelessWidget {
         NumberUtil.formatWithThousandsAndDecimal('${qualityReportDetail.plan}');
 
     return GestureDetector(
-      // onTap: () => context.pushNamed('ftt-detail'),
+      onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
           color: Colors.white,
