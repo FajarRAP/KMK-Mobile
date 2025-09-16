@@ -26,6 +26,7 @@ import '../../features/customer_promise/data/repository/customer_promise_reposit
 import '../../features/customer_promise/domain/repositories/customer_promise_repository.dart';
 import '../../features/customer_promise/domain/usecases/fetch_first_time_through_categories_use_case.dart';
 import '../../features/customer_promise/domain/usecases/fetch_first_time_through_use_case.dart';
+import '../../features/customer_promise/domain/usecases/fetch_sustainability_use_case.dart';
 import '../../features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
 import '../../features/customer_promise/sustainability/data/datasources/remote/sustainability_remote_datasource.dart';
 import '../../features/customer_promise/sustainability/data/repositories/sustainability_repository_impl.dart';
@@ -408,5 +409,7 @@ void injectCustomerPromise() {
         fetchFirstTimeThroughUseCase:
             FetchFirstTimeThroughUseCase(repository: injection()),
         fetchFirstTimeThroughCategoriesUseCase:
-            FetchFirstTimeThroughCategoriesUseCase(repository: injection())));
+            FetchFirstTimeThroughCategoriesUseCase(repository: injection()),
+        fetchSustainabilityUseCase:
+            FetchSustainabilityUseCase(repository: injection())));
 }
