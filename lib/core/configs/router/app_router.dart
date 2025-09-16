@@ -10,7 +10,7 @@ import '../../../features/customer_promise/costing_mi_score/presentation/pages/c
 import '../../../features/customer_promise/on_time_production/presentation/pages/otp_page.dart';
 import '../../../features/customer_promise/presentation/pages/first_time_through_page.dart';
 import '../../../features/customer_promise/presentation/pages/first_time_through_detail_page.dart';
-import '../../../features/customer_promise/sustainability/presentation/pages/sustainability_page.dart';
+import '../../../features/customer_promise/presentation/pages/sustainability_page.dart';
 import '../../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import '../../../features/dashboard/presentation/pages/dashboard_page.dart';
 import '../../../features/health_and_safety/accidents/presentation/pages/accidents_page.dart';
@@ -303,12 +303,13 @@ class AppRouter {
       GoRoute(
         path: '/sustainability',
         name: 'sustainability',
-        builder: (context, state) {
-          final startDate = state.uri.queryParameters['startDate'] ?? '';
-          final endDate = state.uri.queryParameters['endDate'] ?? '';
+        builder: (context, state) => const SustainabilityPage(),
+        // builder: (context, state) {
+        // final startDate = state.uri.queryParameters['startDate'] ?? '';
+        // final endDate = state.uri.queryParameters['endDate'] ?? '';
 
-          return SustainabilityPage(startDate: startDate, endDate: endDate);
-        },
+        // return SustainabilityPage(startDate: startDate, endDate: endDate);
+        // },
       ),
       GoRoute(
         path: '/audit-compliance',
