@@ -13,6 +13,8 @@ class FetchFirstTimeThrough extends CustomerPromiseState {}
 
 class FetchFirstTimeThroughCategory extends CustomerPromiseState {}
 
+class FetchSustainability extends CustomerPromiseState {}
+
 class FetchFirstTimeThroughLoading extends FetchFirstTimeThrough {}
 
 class FetchFirstTimeThroughLoaded extends FetchFirstTimeThrough {
@@ -48,6 +50,23 @@ class FetchFirstTimeThroughCategoryLoaded
 
 class FetchFirstTimeThroughCategoryError extends FetchFirstTimeThroughCategory {
   FetchFirstTimeThroughCategoryError(this.message);
+
+  final String message;
+
+  @override
+  List<Object> get props => [message];
+}
+
+class FetchSustainabilityLoading extends FetchSustainability {}
+
+class FetchSustainabilityLoaded extends FetchSustainability {
+  FetchSustainabilityLoaded(this.sustainabilties);
+
+  final List<SustainabilityEntity> sustainabilties;
+}
+
+class FetchSustainabilityError extends FetchSustainability {
+  FetchSustainabilityError(this.message);
 
   final String message;
 

@@ -1,0 +1,7 @@
+{
+    "kind": "sustainability#details",
+    "error": true,
+    "message": "Error occurred: unable to retrieve data from server [{DETAIL}]",
+    "code": 200,
+    "data": null
+}

@@ -1,0 +1,14 @@
+{
+    "groupName": "Injury Illness Rate",
+    "format": "%",
+    "achievement": "100.00%",
+    "actual": "0",
+    "target": "0",
+    "detail": {
+        "total": "0",
+        "minor": "0",
+        "medium": "0",
+        "serious": "0",
+        "totalemployee": ".0000"
+    }
+}
