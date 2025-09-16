@@ -25,4 +25,13 @@ class QualityReportDetailModel extends QualityReportDetailEntity {
       plan: json['plan'],
     );
   }
+
+  factory QualityReportDetailModel.fromLineJson(Map<String, dynamic> json) {
+    return QualityReportDetailModel(
+      name: json['line'],
+      rate: json['rate'],
+      result: json['result'],
+      plan: json['plan'],
+    );
+  }
 }

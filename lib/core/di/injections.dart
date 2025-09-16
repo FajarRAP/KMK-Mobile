@@ -24,6 +24,7 @@ import '../../features/customer_promise/costing_mi_score/presentation/bloc/costi
 import '../../features/customer_promise/data/datasources/customer_promise_remote_data_source.dart';
 import '../../features/customer_promise/data/repository/customer_promise_repository_impl.dart';
 import '../../features/customer_promise/domain/repositories/customer_promise_repository.dart';
+import '../../features/customer_promise/domain/usecases/fetch_first_time_through_categories_use_case.dart';
 import '../../features/customer_promise/domain/usecases/fetch_first_time_through_use_case.dart';
 import '../../features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
 import '../../features/customer_promise/sustainability/data/datasources/remote/sustainability_remote_datasource.dart';
@@ -405,5 +406,7 @@ void injectCustomerPromise() {
             customerPromiseRemoteDataSource: injection()))
     ..registerLazySingleton<CustomerPromiseBloc>(() => CustomerPromiseBloc(
         fetchFirstTimeThroughUseCase:
-            FetchFirstTimeThroughUseCase(repository: injection())));
+            FetchFirstTimeThroughUseCase(repository: injection()),
+        fetchFirstTimeThroughCategoriesUseCase:
+            FetchFirstTimeThroughCategoriesUseCase(repository: injection())));
 }

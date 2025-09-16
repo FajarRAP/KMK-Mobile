@@ -2,40 +2,68 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/footer_widget.dart';
-import '../../../../core/configs/theme/app_colors.dart';
-import '../../../profile/presentation/bloc/profile_bloc.dart' as pb;
+import '../../../../core/shared/shared_methods.dart';
 import '../bloc/customer_promise_bloc.dart';
-import '../widgets/first_time_through_item_card_widget.dart';
-import '../widgets/first_time_through_item_widget.dart';
+import '../widgets/first_time_through_organization_card.dart';
 
-class FirstTimeThroughPage extends StatelessWidget {
+class FirstTimeThroughPage extends StatefulWidget {
   const FirstTimeThroughPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final customerPromiseBloc = context.read<CustomerPromiseBloc>();
-    final profileBloc = context.read<pb.ProfileBloc>();
+  State<FirstTimeThroughPage> createState() => _FirstTimeThroughPageState();
+}
 
+class _FirstTimeThroughPageState extends State<FirstTimeThroughPage> {
+  late final CustomerPromiseBloc _customerPromiseBloc;
+  late final FetchFirstTimeThroughEvent _eventK1;
+  late final FetchFirstTimeThroughEvent _eventK6;
+
+  @override
+  void initState() {
+    super.initState();
+    _customerPromiseBloc = context.read<CustomerPromiseBloc>();
+    _eventK1 = FetchFirstTimeThroughEvent(
+        organizationId: 'K1',
+        startDate: _customerPromiseBloc.startDate,
+        endDate: _customerPromiseBloc.endDate);
+    _eventK6 = FetchFirstTimeThroughEvent(
+        organizationId: 'K6',
+        startDate: _customerPromiseBloc.startDate,
+        endDate: _customerPromiseBloc.endDate);
+    _customerPromiseBloc
+      ..add(_eventK1)
+      ..add(_eventK6);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(140),
         child: AppBarWidget(
+          onBackButtonPressed: context.pop,
+          onWeeklySubmit: onRangePicked,
+          onMonthlySelectionChanged: onRangePicked,
+          onCustomSubmit: onRangePicked,
           title: 'First Time Through',
+          startDate: _customerPromiseBloc.startDate.toYmdFormat,
+          endDate: _customerPromiseBloc.endDate.toYmdFormat,
           hasSwitch: false,
           hasBackButton: true,
-          onBackButtonPressed: context.pop,
         ),
       ),
-      body: BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
-        bloc: customerPromiseBloc
-          ..add(FetchFirstTimeThroughEvent(
-              organizationId: 'K6',
-              startDate: DateTime.now(),
-              endDate: DateTime.now())),
+      body: BlocConsumer<CustomerPromiseBloc, CustomerPromiseState>(
+        bloc: _customerPromiseBloc,
         buildWhen: (previous, current) => current is FetchFirstTimeThrough,
+        listener: (context, state) {
+          if (state is TokenExpiredCustomerPromiseState) {
+            context.goNamed('login');
+          }
+        },
         builder: (context, state) {
           if (state is FetchFirstTimeThroughLoading) {
             return const Center(
@@ -53,105 +81,20 @@ class FirstTimeThroughPage extends StatelessWidget {
           }
 
           if (state is FetchFirstTimeThroughLoaded) {
+            final k1FTT = state.firstTimeThroughs[0];
+            final k6FTT = state.firstTimeThroughs[1];
+
             return ListView(
               children: [
                 SizedBox(height: 16.w),
-                Container(
-                  margin: EdgeInsets.symmetric(horizontal: 10.h),
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: AppColors.borderColor,
-                      width: .7.dg,
-                    ),
-                    borderRadius: BorderRadius.circular(10.r),
-                    boxShadow: [
-                      BoxShadow(
-                        blurRadius: 50.r,
-                        offset: const Offset(0, 4),
-                        color: Colors.black.withValues(alpha: 0.07),
-                      ),
-                    ],
-                    color: Colors.white,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // Header
-                      Container(
-                        decoration: const BoxDecoration(
-                          borderRadius: BorderRadius.vertical(
-                            top: Radius.circular(10),
-                          ),
-                          color: AppColors.yellowKMK,
-                        ),
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 12.w,
-                          vertical: 8.h,
-                        ),
-                        child: Text(
-                          'K1',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.fromLTRB(10.w, 20.h, 10.w, 10.h),
-                        child: Column(
-                          children: [
-                            FirstTimeThroughItemWidget(
-                              qualityReport:
-                                  state.firstTimeThrough.firstTimeThrough,
-                              title: 'First Time Through (FTT)',
-                            ),
-                            SizedBox(height: 26.h),
-                            ListView.separated(
-                              itemBuilder: (context, innerIndex) =>
-                                  FirstTimeThroughItemCardWidget(
-                                      qualityReportDetail: state
-                                          .firstTimeThrough
-                                          .firstTimeThrough
-                                          .details[innerIndex]),
-                              separatorBuilder: (context, index) =>
-                                  SizedBox(height: 10.h),
-                              itemCount: state.firstTimeThrough.firstTimeThrough
-                                  .details.length,
-                              physics: const NeverScrollableScrollPhysics(),
-                              shrinkWrap: true,
-                            ),
-                          ],
-                        ),
-                      ),
-                      Padding(
-                        padding: EdgeInsets.fromLTRB(10.w, 20.h, 10.w, 10.h),
-                        child: Column(
-                          children: [
-                            FirstTimeThroughItemWidget(
-                              qualityReport: state.firstTimeThrough.bottom,
-                              title: 'Bottom',
-                            ),
-                            SizedBox(height: 26.h),
-                            ListView.separated(
-                              itemBuilder: (context, innerIndex) =>
-                                  FirstTimeThroughItemCardWidget(
-                                      qualityReportDetail: state
-                                          .firstTimeThrough
-                                          .bottom
-                                          .details[innerIndex]),
-                              separatorBuilder: (context, index) =>
-                                  SizedBox(height: 10.h),
-                              itemCount:
-                                  state.firstTimeThrough.bottom.details.length,
-                              physics: const NeverScrollableScrollPhysics(),
-                              shrinkWrap: true,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
+                FirstTimeThroughOrganizationCard(
+                  organizationId: 'K1',
+                  firstTimeThrough: k1FTT,
+                ),
+                SizedBox(height: 27.h),
+                FirstTimeThroughOrganizationCard(
+                  organizationId: 'K6',
+                  firstTimeThrough: k6FTT,
                 ),
                 SizedBox(height: 27.h),
                 const FooterWidget(text: 'KPI Master Plan Footer Information'),
@@ -163,5 +106,26 @@ class FirstTimeThroughPage extends StatelessWidget {
         },
       ),
     );
+  }
+
+  void onRangePicked(PickerDateRange range) {
+    if (range.startDate == null || range.endDate == null) {
+      return;
+    }
+
+    setState(() {
+      _customerPromiseBloc.startDate = range.startDate!;
+      _customerPromiseBloc.endDate = range.endDate!;
+    });
+
+    _customerPromiseBloc
+      ..add(_eventK1.copyWith(
+        startDate: _customerPromiseBloc.startDate,
+        endDate: _customerPromiseBloc.endDate,
+      ))
+      ..add(_eventK6.copyWith(
+        startDate: _customerPromiseBloc.startDate,
+        endDate: _customerPromiseBloc.endDate,
+      ));
   }
 }

@@ -11,19 +11,43 @@ final class CustomerPromiseInitial extends CustomerPromiseState {}
 
 class FetchFirstTimeThrough extends CustomerPromiseState {}
 
+class FetchFirstTimeThroughCategory extends CustomerPromiseState {}
+
 class FetchFirstTimeThroughLoading extends FetchFirstTimeThrough {}
 
 class FetchFirstTimeThroughLoaded extends FetchFirstTimeThrough {
-  FetchFirstTimeThroughLoaded(this.firstTimeThrough);
+  FetchFirstTimeThroughLoaded(this.firstTimeThroughs);
 
-  final FirstTimeThroughEntity firstTimeThrough;
+  final List<FirstTimeThroughEntity> firstTimeThroughs;
 
   @override
-  List<Object> get props => [firstTimeThrough];
+  List<Object> get props => [firstTimeThroughs];
 }
 
 class FetchFirstTimeThroughError extends FetchFirstTimeThrough {
   FetchFirstTimeThroughError(this.message);
+
+  final String message;
+
+  @override
+  List<Object> get props => [message];
+}
+
+class FetchFirstTimeThroughCategoryLoading
+    extends FetchFirstTimeThroughCategory {}
+
+class FetchFirstTimeThroughCategoryLoaded
+    extends FetchFirstTimeThroughCategory {
+  FetchFirstTimeThroughCategoryLoaded(this.categories);
+
+  final List<FirstTimeThroughCategoryEntity> categories;
+
+  @override
+  List<Object> get props => [categories];
+}
+
+class FetchFirstTimeThroughCategoryError extends FetchFirstTimeThroughCategory {
+  FetchFirstTimeThroughCategoryError(this.message);
 
   final String message;
 

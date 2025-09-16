@@ -8,10 +8,12 @@ import '../../domain/entities/quality_report_entity.dart';
 class FirstTimeThroughItemWidget extends StatelessWidget {
   const FirstTimeThroughItemWidget({
     super.key,
+    this.onTap,
     required this.qualityReport,
     required this.title,
   });
 
+  final void Function()? onTap;
   final QualityReportEntity qualityReport;
   final String title;
 
@@ -24,6 +26,7 @@ class FirstTimeThroughItemWidget extends StatelessWidget {
         NumberUtil.formatWithThousandsAndDecimal('${qualityReport.plan}');
 
     return GestureDetector(
+      onTap: onTap,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

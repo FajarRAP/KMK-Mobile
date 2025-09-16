@@ -1,23 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/features/customer_promise/presentation/widgets/ftt_detail_item_widget.dart';
 
-class FttBuildingCardItemWidget extends StatefulWidget {
-  const FttBuildingCardItemWidget({super.key});
+import '../../../../core/configs/theme/app_colors.dart';
+import '../../domain/entities/first_time_through_category_entity.dart';
+import '../../domain/entities/quality_report_detail_entity.dart';
+import 'ftt_detail_item_widget.dart';
+
+class FirstTimeThroughDetailCardItemWidget extends StatefulWidget {
+  const FirstTimeThroughDetailCardItemWidget({
+    super.key,
+    required this.firstTimeThroughCategory,
+  });
+
+  final FirstTimeThroughCategoryEntity firstTimeThroughCategory;
 
   @override
-  State<FttBuildingCardItemWidget> createState() =>
-      _FttBuildingCardItemWidgetState();
+  State<FirstTimeThroughDetailCardItemWidget> createState() =>
+      _FirstTimeThroughDetailCardItemWidgetState();
 }
 
-class _FttBuildingCardItemWidgetState extends State<FttBuildingCardItemWidget> {
+class _FirstTimeThroughDetailCardItemWidgetState
+    extends State<FirstTimeThroughDetailCardItemWidget> {
   bool isTableAppeared = false;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 5.h),
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border.all(color: AppColors.borderColor, width: 0.7.dg),
@@ -46,7 +54,7 @@ class _FttBuildingCardItemWidgetState extends State<FttBuildingCardItemWidget> {
               ),
             ),
             child: Text(
-              'D1',
+              widget.firstTimeThroughCategory.report.name,
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 14.sp,
@@ -60,11 +68,11 @@ class _FttBuildingCardItemWidgetState extends State<FttBuildingCardItemWidget> {
               spacing: 20.h,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const FttDetailItemWidget(
+                FttDetailItemWidget(
                   title: 'FTT',
-                  rate: '92.45%',
-                  result: 130608,
-                  plan: 140965,
+                  rate: widget.firstTimeThroughCategory.report.rate,
+                  result: widget.firstTimeThroughCategory.report.result,
+                  plan: widget.firstTimeThroughCategory.report.plan,
                   hasCard: false,
                   isInBuilding: true,
                 ),
@@ -178,77 +186,84 @@ class _FttBuildingCardItemWidgetState extends State<FttBuildingCardItemWidget> {
               ],
             ),
           ),
-          ...List.generate(
-            4,
-            (index) => Container(
-              decoration: const BoxDecoration(
-                border: Border(
-                  top: BorderSide(width: 0.5, color: AppColors.borderColor),
+          ListView.builder(
+            itemBuilder: (context, index) =>
+                _buildRow(widget.firstTimeThroughCategory.details[index]),
+            itemCount: widget.firstTimeThroughCategory.details.length,
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRow(QualityReportDetailEntity row) {
+    return Container(
+      decoration: const BoxDecoration(
+        border: Border(
+          top: BorderSide(width: 0.5, color: AppColors.borderColor),
+        ),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            flex: 4,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Text(
+                row.name,
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  color: AppColors.blackKMK,
+                  fontWeight: FontWeight.w400,
                 ),
+                textAlign: TextAlign.start,
               ),
-              child: Row(
-                children: [
-                  Expanded(
-                    flex: 4,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Text(
-                        'D1 LINE F1 A',
-                        style: TextStyle(
-                          fontSize: 12.sp,
-                          color: AppColors.blackKMK,
-                          fontWeight: FontWeight.w400,
-                        ),
-                        textAlign: TextAlign.start,
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    flex: 3,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Text(
-                        '93.64%',
-                        style: TextStyle(
-                          fontSize: 12.sp,
-                          color: AppColors.blackKMK,
-                          fontWeight: FontWeight.w400,
-                        ),
-                        textAlign: TextAlign.start,
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    flex: 3,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Text(
-                        '1,657',
-                        style: TextStyle(
-                          fontSize: 12.sp,
-                          color: AppColors.blackKMK,
-                          fontWeight: FontWeight.w400,
-                        ),
-                        textAlign: TextAlign.start,
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    flex: 4,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Text(
-                        '24,771',
-                        style: TextStyle(
-                          fontSize: 12.sp,
-                          color: AppColors.blackKMK,
-                          fontWeight: FontWeight.w400,
-                        ),
-                        textAlign: TextAlign.start,
-                      ),
-                    ),
-                  ),
-                ],
+            ),
+          ),
+          Expanded(
+            flex: 3,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Text(
+                row.rate,
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  color: AppColors.blackKMK,
+                  fontWeight: FontWeight.w400,
+                ),
+                textAlign: TextAlign.start,
+              ),
+            ),
+          ),
+          Expanded(
+            flex: 3,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Text(
+                '${row.result}',
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  color: AppColors.blackKMK,
+                  fontWeight: FontWeight.w400,
+                ),
+                textAlign: TextAlign.start,
+              ),
+            ),
+          ),
+          Expanded(
+            flex: 4,
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Text(
+                '${row.plan}',
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  color: AppColors.blackKMK,
+                  fontWeight: FontWeight.w400,
+                ),
+                textAlign: TextAlign.start,
               ),
             ),
           ),

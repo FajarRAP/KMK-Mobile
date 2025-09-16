@@ -5,11 +5,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'package:kmk/core/enums/enums.dart';
-import 'package:kmk/core/shared/shared_methods.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/enums/enums.dart';
+import '../../../../core/shared/shared_methods.dart';
+import '../../../customer_promise/presentation/bloc/customer_promise_bloc.dart';
 import '../bloc/dashboard_bloc.dart';
 import '../widgets/customer_promise/cost_of_defect_rework_bucket_widget.dart';
 import '../widgets/customer_promise/costing_mi_score_bucket_widget.dart';
@@ -50,18 +51,22 @@ class _DashboardPageState extends State<DashboardPage>
     startDateStr = dateFormat.format(startDate);
     endDateStr = dateFormat.format(endDate);
 
+    context.read<CustomerPromiseBloc>()
+      ..startDate = startDate
+      ..endDate = endDate;
+
     log('startDateStr: $startDateStr');
     log('endDateStr: $endDateStr');
 
     final state = context.read<DashboardBloc>().state;
     if (state is DashboardInitial) {
       context.read<DashboardBloc>().add(
-        DashboardGetDefaultSummaryDashboard(
-          startDate: startDateStr,
-          endDate: endDateStr,
-          periodCategory: 'WEEK',
-        ),
-      );
+            DashboardGetDefaultSummaryDashboard(
+              startDate: startDateStr,
+              endDate: endDateStr,
+              periodCategory: 'WEEK',
+            ),
+          );
     }
   }
 
@@ -125,12 +130,12 @@ class _DashboardPageState extends State<DashboardPage>
                 });
 
                 context.read<DashboardBloc>().add(
-                  DashboardGetDefaultSummaryDashboard(
-                    startDate: startDateStr,
-                    endDate: endDateStr,
-                    periodCategory: 'WEEK',
-                  ),
-                );
+                      DashboardGetDefaultSummaryDashboard(
+                        startDate: startDateStr,
+                        endDate: endDateStr,
+                        periodCategory: 'WEEK',
+                      ),
+                    );
               },
               onMonthlySelectionChanged: (selectedDateRange) {
                 log('selectedDateRange: $selectedDateRange');
@@ -145,12 +150,12 @@ class _DashboardPageState extends State<DashboardPage>
                 });
 
                 context.read<DashboardBloc>().add(
-                  DashboardGetDefaultSummaryDashboard(
-                    startDate: startDateStr,
-                    endDate: endDateStr,
-                    periodCategory: 'MONTHLY',
-                  ),
-                );
+                      DashboardGetDefaultSummaryDashboard(
+                        startDate: startDateStr,
+                        endDate: endDateStr,
+                        periodCategory: 'MONTHLY',
+                      ),
+                    );
               },
               onCustomSubmit: (selectedDateRange) {
                 log('selectedDateRange: $selectedDateRange');
@@ -165,12 +170,12 @@ class _DashboardPageState extends State<DashboardPage>
                 });
 
                 context.read<DashboardBloc>().add(
-                  DashboardGetDefaultSummaryDashboard(
-                    startDate: startDateStr,
-                    endDate: endDateStr,
-                    periodCategory: 'DATE',
-                  ),
-                );
+                      DashboardGetDefaultSummaryDashboard(
+                        startDate: startDateStr,
+                        endDate: endDateStr,
+                        periodCategory: 'DATE',
+                      ),
+                    );
               },
             ),
           ),
@@ -256,12 +261,12 @@ class _DashboardPageState extends State<DashboardPage>
       color: AppColors.primaryPurple,
       onRefresh: () async {
         context.read<DashboardBloc>().add(
-          DashboardGetDefaultSummaryDashboard(
-            startDate: startDateStr,
-            endDate: endDateStr,
-            periodCategory: 'WEEK',
-          ),
-        );
+              DashboardGetDefaultSummaryDashboard(
+                startDate: startDateStr,
+                endDate: endDateStr,
+                periodCategory: 'WEEK',
+              ),
+            );
       },
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(
@@ -304,12 +309,12 @@ class _DashboardPageState extends State<DashboardPage>
       color: AppColors.primaryPurple,
       onRefresh: () async {
         context.read<DashboardBloc>().add(
-          DashboardGetDefaultSummaryDashboard(
-            startDate: startDateStr,
-            endDate: endDateStr,
-            periodCategory: 'WEEK',
-          ),
-        );
+              DashboardGetDefaultSummaryDashboard(
+                startDate: startDateStr,
+                endDate: endDateStr,
+                periodCategory: 'WEEK',
+              ),
+            );
       },
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(
@@ -345,12 +350,12 @@ class _DashboardPageState extends State<DashboardPage>
       color: AppColors.primaryPurple,
       onRefresh: () async {
         context.read<DashboardBloc>().add(
-          DashboardGetDefaultSummaryDashboard(
-            startDate: startDateStr,
-            endDate: endDateStr,
-            periodCategory: 'WEEK',
-          ),
-        );
+              DashboardGetDefaultSummaryDashboard(
+                startDate: startDateStr,
+                endDate: endDateStr,
+                periodCategory: 'WEEK',
+              ),
+            );
       },
       child: SingleChildScrollView(
         physics: const AlwaysScrollableScrollPhysics(
