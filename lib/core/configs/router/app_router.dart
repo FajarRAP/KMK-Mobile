@@ -8,8 +8,9 @@ import '../../../features/customer_promise/cost_defect/presentation/pages/cost_d
 import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_page.dart';
 import '../../../features/customer_promise/costing_mi_score/presentation/pages/costing_mi_score_page.dart';
 import '../../../features/customer_promise/on_time_production/presentation/pages/otp_page.dart';
-import '../../../features/customer_promise/presentation/pages/first_time_through_page.dart';
 import '../../../features/customer_promise/presentation/pages/first_time_through_detail_page.dart';
+import '../../../features/customer_promise/presentation/pages/first_time_through_page.dart';
+import '../../../features/customer_promise/presentation/pages/sustainability_detail_page.dart';
 import '../../../features/customer_promise/presentation/pages/sustainability_page.dart';
 import '../../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import '../../../features/dashboard/presentation/pages/dashboard_page.dart';
@@ -301,16 +302,25 @@ class AppRouter {
         ],
       ),
       GoRoute(
-        path: '/sustainability',
-        name: 'sustainability',
-        builder: (context, state) => const SustainabilityPage(),
-        // builder: (context, state) {
-        // final startDate = state.uri.queryParameters['startDate'] ?? '';
-        // final endDate = state.uri.queryParameters['endDate'] ?? '';
+          path: '/sustainability',
+          name: 'sustainability',
+          builder: (context, state) => const SustainabilityPage(),
+          routes: <RouteBase>[
+            GoRoute(
+              path: '/sustainability-detail',
+              name: 'sustainability-detail',
+              builder: (context, state) => SustainabilityDetailPage(
+                groupName: '${state.extra}',
+              ),
+            ),
+          ]
+          // builder: (context, state) {
+          // final startDate = state.uri.queryParameters['startDate'] ?? '';
+          // final endDate = state.uri.queryParameters['endDate'] ?? '';
 
-        // return SustainabilityPage(startDate: startDate, endDate: endDate);
-        // },
-      ),
+          // return SustainabilityPage(startDate: startDate, endDate: endDate);
+          // },
+          ),
       GoRoute(
         path: '/audit-compliance',
         name: 'audit-compliance',
