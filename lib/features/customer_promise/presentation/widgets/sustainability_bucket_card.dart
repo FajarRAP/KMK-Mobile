@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/shared/shared_methods.dart';
@@ -101,8 +102,13 @@ class SustainabilityBucketCard extends StatelessWidget {
           ],
           if (isBucketsAppeared) ...[
             ListView.separated(
-              itemBuilder: (context, index) =>
-                  SustainabilityGroupCard(group: bucket.groups[index]),
+              itemBuilder: (context, index) => SustainabilityGroupCard(
+                onTap: () => context.pushNamed(
+                  'sustainability-detail',
+                  extra: bucket.groups[index].name,
+                ),
+                group: bucket.groups[index],
+              ),
               separatorBuilder: (context, index) => const SizedBox(height: 10),
               itemCount: bucket.groups.length,
               physics: const NeverScrollableScrollPhysics(),
