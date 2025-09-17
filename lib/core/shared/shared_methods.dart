@@ -47,3 +47,12 @@ ServerException handleDioException(DioException de) {
 extension DateTimeFormatting on DateTime {
   String get toYmdFormat => DateFormat('yyyy-MM-dd').format(this);
 }
+
+extension StringExtensions on String {
+  double get removePercentToDouble =>
+      this == '...' ? 0.0 : double.parse(replaceAll('%', ''));
+
+  /// Current is using comma (,) as thousand separator
+  String get toThousandSeparator => NumberFormat("#,##0.###", "en_US")
+      .format(double.tryParse(replaceAll(',', '.')) ?? 0);
+}

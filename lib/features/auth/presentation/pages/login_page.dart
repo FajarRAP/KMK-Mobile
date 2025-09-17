@@ -153,7 +153,9 @@ class _LoginPageState extends State<LoginPage> {
       child: BlocBuilder<LoginBloc, LoginState>(
         builder: (context, state) {
           return CheckboxListTile(
-            value: state.isCheckboxChecked,
+            value: const String.fromEnvironment('username') == ""
+                ? state.isCheckboxChecked
+                : true,
             onChanged: (value) {
               context.read<LoginBloc>().add(LoginToggleCheckBoxValue());
             },

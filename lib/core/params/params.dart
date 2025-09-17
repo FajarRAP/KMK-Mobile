@@ -1,5 +1,17 @@
 class NoParams {}
 
+class BaseParams {
+  const BaseParams({
+    required this.organizationId,
+    required this.startDate,
+    required this.endDate,
+  });
+
+  final String organizationId;
+  final DateTime startDate;
+  final DateTime endDate;
+}
+
 class LoginParams {
   final String userId;
   final String password;
@@ -54,9 +66,9 @@ class GetDataByOrganizationParams {
   });
 
   Map<String, dynamic> toMap() => {
-    'accessToken': accessToken,
-    'orgId': orgId,
-    'startDate': startDate,
-    'endDate': endDate,
-  };
+        'accessToken': accessToken,
+        'orgId': orgId,
+        'startDate': startDate,
+        'endDate': endDate,
+      };
 }

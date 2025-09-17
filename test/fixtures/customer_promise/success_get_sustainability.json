@@ -1,0 +1,175 @@
+{
+    "kind": "sustainability#org",
+    "error": false,
+    "message": "K1",
+    "code": 200,
+    "data": {
+        "sustainabilityIndex": "72.38%",
+        "buckets": [
+            {
+                "bucketName": "Carbon Emission / Pr",
+                "rate": "100.00%",
+                "groups": [
+                    {
+                        "groupName": "Carbon Emission / Pr",
+                        "format": "kg CO2 / Prs",
+                        "achievement": "100.00%",
+                        "actual": "0",
+                        "target": "0",
+                        "detail": []
+                    }
+                ]
+            },
+            {
+                "bucketName": "Energy Usage / Pr",
+                "rate": "100.00%",
+                "groups": [
+                    {
+                        "groupName": "Energy Usage / Pr",
+                        "format": "kWh / Prs",
+                        "achievement": "100.00%",
+                        "actual": "0",
+                        "target": "0",
+                        "detail": []
+                    }
+                ]
+            },
+            {
+                "bucketName": "Health & Safety Improvement",
+                "rate": "40.00%",
+                "groups": [
+                    {
+                        "groupName": "COSMA",
+                        "format": "%",
+                        "achievement": "N/A",
+                        "actual": "0",
+                        "target": "0",
+                        "detail": []
+                    },
+                    {
+                        "groupName": "Injury Illness Rate",
+                        "format": "%",
+                        "achievement": "100.00%",
+                        "actual": "0",
+                        "target": "0",
+                        "detail": {
+                            "total": "0",
+                            "minor": "0",
+                            "medium": "0",
+                            "serious": "0",
+                            "totalemployee": ".0000"
+                        }
+                    },
+                    {
+                        "groupName": "LTIR",
+                        "format": "%",
+                        "achievement": "100.00%",
+                        "actual": "0",
+                        "target": "0",
+                        "detail": {
+                            "total": "0",
+                            "medium": "0",
+                            "serious": "0",
+                            "totalworkinghours": ".0000"
+                        }
+                    },
+                    {
+                        "groupName": "Safe Machine Rate",
+                        "format": "%",
+                        "achievement": "N/A",
+                        "actual": "0",
+                        "target": "0",
+                        "detail": {
+                            "allmachines": "0",
+                            "certifiedmachines": "0",
+                            "noncertifiedmachines": "0"
+                        }
+                    },
+                    {
+                        "groupName": "Safety Facilitator Rate",
+                        "format": "%",
+                        "achievement": "N/A",
+                        "actual": "0",
+                        "target": "0",
+                        "detail": {
+                            "certifiedsafetyfacilitator": "0",
+                            "totalemployee": ".0000"
+                        }
+                    }
+                ]
+            },
+            {
+                "bucketName": "Waste / Pr",
+                "rate": "100.00%",
+                "groups": [
+                    {
+                        "groupName": "Waste / Pr",
+                        "format": "kg / Prs",
+                        "achievement": "100.00%",
+                        "actual": "0",
+                        "target": "0",
+                        "detail": []
+                    }
+                ]
+            },
+            {
+                "bucketName": "Compliance",
+                "rate": "...",
+                "groups": [
+                    {
+                        "groupName": "Compliance",
+                        "format": "%",
+                        "achievement": "N/A",
+                        "actual": "0",
+                        "target": "0",
+                        "detail": []
+                    }
+                ]
+            },
+            {
+                "bucketName": "Energy Recovery",
+                "rate": "100.00%",
+                "groups": [
+                    {
+                        "groupName": "Energy Recovery",
+                        "format": "kWh / Prs",
+                        "achievement": "100.00%",
+                        "actual": "0",
+                        "target": "0",
+                        "detail": []
+                    }
+                ]
+            },
+            {
+                "bucketName": "HRM PERFORMANCE",
+                "rate": "66.67%",
+                "groups": [
+                    {
+                        "groupName": "Absenteeism Rate",
+                        "format": "-",
+                        "achievement": "100.00%",
+                        "actual": "0",
+                        "target": "0",
+                        "detail": []
+                    },
+                    {
+                        "groupName": "Gender Equity index",
+                        "format": "-",
+                        "achievement": "N/A",
+                        "actual": "0",
+                        "target": "0",
+                        "detail": []
+                    },
+                    {
+                        "groupName": "Turnover Rate",
+                        "format": "-",
+                        "achievement": "100.00%",
+                        "actual": "0",
+                        "target": "0",
+                        "detail": []
+                    }
+                ]
+            }
+        ]
+    }
+}

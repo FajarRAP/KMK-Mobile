@@ -5,8 +5,10 @@ import 'package:equatable/equatable.dart';
 
 import '../../domain/entities/first_time_through_category_entity.dart';
 import '../../domain/entities/first_time_through_entity.dart';
+import '../../domain/entities/sustainability_entity.dart';
 import '../../domain/usecases/fetch_first_time_through_categories_use_case.dart';
 import '../../domain/usecases/fetch_first_time_through_use_case.dart';
+import '../../domain/usecases/fetch_sustainability_use_case.dart';
 
 part 'customer_promise_event.dart';
 part 'customer_promise_state.dart';
@@ -17,22 +19,27 @@ class CustomerPromiseBloc
     required FetchFirstTimeThroughUseCase fetchFirstTimeThroughUseCase,
     required FetchFirstTimeThroughCategoriesUseCase
         fetchFirstTimeThroughCategoriesUseCase,
+    required FetchSustainabilityUseCase fetchSustainabilityUseCase,
   })  : _fetchFirstTimeThroughUseCase = fetchFirstTimeThroughUseCase,
         _fetchFirstTimeThroughCategoriesUseCase =
             fetchFirstTimeThroughCategoriesUseCase,
+        _fetchSustainabilityUseCase = fetchSustainabilityUseCase,
         super(CustomerPromiseInitial()) {
     on<FetchFirstTimeThroughEvent>(_fetchFirstTimeThrough);
     on<FetchFirstTimeThroughCategoryEvent>(_fetchFirstTimeThroughCategory);
     on<TokenExpiredEvent>(_tokenExpired);
+    on<FetchSustainabilityEvent>(_fetchSustainability);
   }
 
   final FetchFirstTimeThroughUseCase _fetchFirstTimeThroughUseCase;
   final FetchFirstTimeThroughCategoriesUseCase
       _fetchFirstTimeThroughCategoriesUseCase;
+  final FetchSustainabilityUseCase _fetchSustainabilityUseCase;
 
   var startDate = DateTime.now();
   var endDate = DateTime.now();
   final _firstTimeThroughs = <FirstTimeThroughEntity>[];
+  final _sustainabilities = <SustainabilityEntity>[];
 
   FutureOr<void> _fetchFirstTimeThrough(
     FetchFirstTimeThroughEvent event,
@@ -81,6 +88,34 @@ class CustomerPromiseBloc
     result.fold(
       (failure) => emit(FetchFirstTimeThroughCategoryError(failure.message)),
       (categories) => emit(FetchFirstTimeThroughCategoryLoaded(categories)),
+    );
+  }
+
+  FutureOr<void> _fetchSustainability(FetchSustainabilityEvent event,
+      Emitter<CustomerPromiseState> emit) async {
+    emit(FetchSustainabilityLoading());
+
+    final params = FetchSustainabilityUseCaseParams(
+      organizationId: event.organizationId,
+      startDate: event.startDate,
+      endDate: event.endDate,
+    );
+    final result = await _fetchSustainabilityUseCase(params);
+
+    result.fold(
+      (failure) => emit(FetchSustainabilityError(failure.message)),
+      (sustainability) {
+        if (_sustainabilities.length == 1) {
+          // After got either K1 or K6, fetch the other one
+          emit(FetchSustainabilityLoaded(
+              List.from(_sustainabilities..add(sustainability))));
+        } else {
+          // Fetch first organization, either K1 or K6
+          _sustainabilities
+            ..clear()
+            ..add(sustainability);
+        }
+      },
     );
   }
 
