@@ -11,6 +11,7 @@ import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../../customer_promise/presentation/bloc/customer_promise_bloc.dart';
+import '../../../health_and_safety/presentation/bloc/health_safety_bloc.dart';
 import '../bloc/dashboard_bloc.dart';
 import '../widgets/customer_promise/cost_of_defect_rework_bucket_widget.dart';
 import '../widgets/customer_promise/costing_mi_score_bucket_widget.dart';
@@ -52,6 +53,10 @@ class _DashboardPageState extends State<DashboardPage>
     endDateStr = dateFormat.format(endDate);
 
     context.read<CustomerPromiseBloc>()
+      ..startDate = startDate
+      ..endDate = endDate;
+
+    context.read<HealthSafetyBloc>()
       ..startDate = startDate
       ..endDate = endDate;
 
