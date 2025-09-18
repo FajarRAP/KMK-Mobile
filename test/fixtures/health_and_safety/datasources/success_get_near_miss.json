@@ -1,0 +1,36 @@
+{
+    "kind": "nearmiss#org",
+    "error": false,
+    "message": "K6",
+    "code": 200,
+    "data": [
+        {
+            "summary": {
+                "opened": 0,
+                "closed": 0,
+                "details": [
+                    {
+                        "location": "Main Office",
+                        "opened": 0,
+                        "closed": 0
+                    },
+                    {
+                        "location": "T1",
+                        "opened": 0,
+                        "closed": 0
+                    },
+                    {
+                        "location": "T2",
+                        "opened": 0,
+                        "closed": 0
+                    },
+                    {
+                        "location": "Others",
+                        "opened": 0,
+                        "closed": 0
+                    }
+                ]
+            }
+        }
+    ]
+}
