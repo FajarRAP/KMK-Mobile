@@ -29,10 +29,10 @@ void main() {
         'should return valid model from json',
         () {
           final jsonString =
-              fixtureReader('customer_promise/success_get_sustainability.json');
+              fixtureReader('customer_promise/models/sustainabillity.json');
           final json = jsonDecode(jsonString);
 
-          final result = SustainabilityModel.fromJson(json['data']);
+          final result = SustainabilityModel.fromJson(json);
 
           expect(result, isA<SustainabilityModel>());
         },

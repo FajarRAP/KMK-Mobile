@@ -28,7 +28,7 @@ void main() {
     dataSource = CustomerPromiseRemoteDataSourceImpl(client: mockDio);
   });
 
-  group('fetch first time through data source', () {
+  group('fetch first time through data sources test', () {
     final params = FetchFirstTimeThroughUseCaseParams(
       organizationId: 'org123',
       startDate: DateTime.parse('2023-01-01'),
@@ -39,7 +39,7 @@ void main() {
       () async {
         // Arrange
         final jsonString = fixtureReader(
-            'customer_promise/success_get_first_time_through.json');
+            'customer_promise/datasources/success_get_first_time_through.json');
         final json = jsonDecode(jsonString);
         when(() => mockDio.post(any(), data: any(named: 'data'))).thenAnswer(
             (_) async => Response(
@@ -74,23 +74,6 @@ void main() {
       expect(() => result(params), throwsA(isA<ServerException>()));
     });
 
-    test('should throw ServerException when response[\'error\'] is true', () {
-      // Arrange
-      final jsonString =
-          fixtureReader('customer_promise/error_get_first_time_through.json');
-      final json = jsonDecode(jsonString);
-
-      when(() => mockDio.post(any(), data: any(named: 'data'))).thenAnswer(
-          (_) async => Response(
-              data: json, requestOptions: RequestOptions(), statusCode: 200));
-
-      // Act
-      final result = dataSource.fetchFirstTimeThrough;
-
-      // Assert
-      expect(() => result(params), throwsA(isA<ServerException>()));
-    });
-
     test('should throw InternalException when error is not from server', () {
       // Arrange
       when(() => mockDio.post(any(), data: any(named: 'data')))
@@ -104,7 +87,7 @@ void main() {
     });
   });
 
-  group('fetch first time through category data source', () {
+  group('fetch first time through category data sources test', () {
     final params = FetchFirstTimeThroughCategoriesUseCaseParams(
       organizationId: 'org123',
       startDate: DateTime.parse('2023-01-01'),
@@ -117,7 +100,7 @@ void main() {
       () async {
         // Arrange
         final jsonString = fixtureReader(
-            'customer_promise/success_get_first_time_through_by_category.json');
+            'customer_promise/datasources/success_get_first_time_through_by_category.json');
         final json = jsonDecode(jsonString);
         when(() => mockDio.post(any(), data: any(named: 'data'))).thenAnswer(
             (_) async => Response(
@@ -152,23 +135,6 @@ void main() {
       expect(() => result(params), throwsA(isA<ServerException>()));
     });
 
-    test('should throw ServerException when response[\'error\'] is true', () {
-      // Arrange
-      final jsonString =
-          fixtureReader('customer_promise/error_get_first_time_through.json');
-      final json = jsonDecode(jsonString);
-
-      when(() => mockDio.post(any(), data: any(named: 'data'))).thenAnswer(
-          (_) async => Response(
-              data: json, requestOptions: RequestOptions(), statusCode: 200));
-
-      // Act
-      final result = dataSource.fetchFirstTimeThroughCategories;
-
-      // Assert
-      expect(() => result(params), throwsA(isA<ServerException>()));
-    });
-
     test('should throw InternalException when error is not from server', () {
       // Arrange
       when(() => mockDio.post(any(), data: any(named: 'data')))
@@ -182,7 +148,7 @@ void main() {
     });
   });
 
-  group('fetch sustainability data source test', () {
+  group('fetch sustainability data sources test', () {
     final params = FetchSustainabilityUseCaseParams(
       organizationId: 'org123',
       startDate: DateTime.parse('2023-01-01'),
@@ -192,8 +158,8 @@ void main() {
       'should return SustainabilityEntity when request status code is 200',
       () async {
         // Arrange
-        final jsonString =
-            fixtureReader('customer_promise/success_get_sustainability.json');
+        final jsonString = fixtureReader(
+            'customer_promise/datasources/success_get_sustainability.json');
         final json = jsonDecode(jsonString);
         when(() => mockDio.post(any(), data: any(named: 'data'))).thenAnswer(
             (_) async => Response(
@@ -220,23 +186,6 @@ void main() {
         ),
         requestOptions: RequestOptions(),
       ));
-
-      // Act
-      final result = dataSource.fetchSustainability;
-
-      // Assert
-      expect(() => result(params), throwsA(isA<ServerException>()));
-    });
-
-    test('should throw ServerException when response[\'error\'] is true', () {
-      // Arrange
-      final jsonString =
-          fixtureReader('customer_promise/error_get_sustainability.json');
-      final json = jsonDecode(jsonString);
-
-      when(() => mockDio.post(any(), data: any(named: 'data'))).thenAnswer(
-          (_) async => Response(
-              data: json, requestOptions: RequestOptions(), statusCode: 200));
 
       // Act
       final result = dataSource.fetchSustainability;

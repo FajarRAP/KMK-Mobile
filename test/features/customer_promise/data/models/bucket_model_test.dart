@@ -26,7 +26,7 @@ void main() {
       test(
         'should return a valid model from JSON',
         () {
-          final jsonString = fixtureReader('customer_promise/bucket.json');
+          final jsonString = fixtureReader('customer_promise/models/bucket.json');
           final json = jsonDecode(jsonString);
 
           final result = BucketModel.fromJson(json);

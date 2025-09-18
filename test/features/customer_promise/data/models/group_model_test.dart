@@ -30,7 +30,7 @@ void main() {
       test(
         'should return a valid model from JSON',
         () {
-          final jsonString = fixtureReader('customer_promise/group.json');
+          final jsonString = fixtureReader('customer_promise/models/group.json');
           final json = jsonDecode(jsonString);
 
           final result = GroupModel.fromJson(json);
