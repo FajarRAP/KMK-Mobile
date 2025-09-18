@@ -8,6 +8,7 @@ import 'core/configs/router/app_router.dart';
 import 'core/configs/theme/app_theme.dart';
 import 'core/di/injections.dart';
 import 'features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
+import 'features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
 import 'features/profile/presentation/bloc/profile_bloc.dart';
 
 class App extends StatelessWidget {
@@ -19,14 +20,26 @@ class App extends StatelessWidget {
       providers: [
         BlocProvider(create: (context) => ThemeModeSwitchCubit()),
         BlocProvider(create: (context) => injection.get<CustomerPromiseBloc>()),
+        BlocProvider(create: (context) => injection.get<HealthSafetyBloc>()),
         BlocProvider(create: (context) => injection.get<ProfileBloc>()),
       ],
-      child: BlocListener<CustomerPromiseBloc, CustomerPromiseState>(
-        listener: (context, state) {
-          if (state is TokenExpiredCustomerPromiseState) {
-            context.goNamed('login');
-          }
-        },
+      child: MultiBlocListener(
+        listeners: [
+          BlocListener<CustomerPromiseBloc, CustomerPromiseState>(
+            listener: (context, state) {
+              if (state is TokenExpiredCustomerPromiseState) {
+                context.goNamed('login');
+              }
+            },
+          ),
+          BlocListener<HealthSafetyBloc, HealthSafetyState>(
+            listener: (context, state) {
+              if (state is TokenExpiredHealthSafetyState) {
+                context.goNamed('login');
+              }
+            },
+          ),
+        ],
         child: GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),
           child: MaterialApp.router(
