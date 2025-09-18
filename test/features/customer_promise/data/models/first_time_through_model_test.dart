@@ -34,7 +34,7 @@ void main() {
       () {
         // arrange
         final jsonString =
-            fixtureReader('customer_promise/first_time_through.json');
+            fixtureReader('customer_promise/models/first_time_through.json');
         final json = jsonDecode(jsonString);
 
         // act

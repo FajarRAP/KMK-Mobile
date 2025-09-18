@@ -31,7 +31,7 @@ void main() {
         () {
           // arrange
           final jsonString =
-              fixtureReader('customer_promise/quality_report_detail.json');
+              fixtureReader('customer_promise/models/quality_report_detail.json');
           final json = jsonDecode(jsonString);
 
           // act
