@@ -57,6 +57,11 @@ import '../../features/health_and_safety/accidents/data/repositories/accidents_r
 import '../../features/health_and_safety/accidents/domain/repositories/accidents_repository.dart';
 import '../../features/health_and_safety/accidents/domain/usecases/get_accidents_by_organization_usecase.dart';
 import '../../features/health_and_safety/accidents/presentation/bloc/accidents_bloc.dart';
+import '../../features/health_and_safety/data/datasources/health_safety_remote_data_sources.dart';
+import '../../features/health_and_safety/data/repositories/health_safety_repositories_impl.dart';
+import '../../features/health_and_safety/domain/repositories/health_safety_repositories.dart';
+import '../../features/health_and_safety/domain/usecases/fetch_near_miss_use_case.dart';
+import '../../features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
 import '../../features/manufacturing/assembly_setting_ratio/data/datasources/setting_ratio_remote_data_source.dart';
 import '../../features/manufacturing/assembly_setting_ratio/data/repositories/setting_ratio_repository_impl.dart';
 import '../../features/manufacturing/assembly_setting_ratio/domain/repositories/setting_ratio_repository.dart';
@@ -148,6 +153,9 @@ Future<void> initDependencies() async {
 
   /// Feature - Customer Promise
   injectCustomerPromise();
+
+  /// Feature - Health and Safety
+  injectHealthAndSafety();
 
   /// Feature - Cost Defect
   injectCostDefect();
@@ -456,4 +464,15 @@ void injectCustomerPromise() {
             FetchFirstTimeThroughCategoriesUseCase(repository: injection()),
         fetchSustainabilityUseCase:
             FetchSustainabilityUseCase(repository: injection())));
+}
+
+void injectHealthAndSafety() {
+  injection
+    ..registerLazySingleton<HealthSafetyRemoteDataSources>(
+        () => HealthSafetyRemoteDataSourcesImpl(client: injection()))
+    ..registerLazySingleton<HealthSafetyRepositories>(() =>
+        HealthSafetyRepositoriesImpl(
+            healthSafetyRemoteDataSources: injection()))
+    ..registerLazySingleton<HealthSafetyBloc>(() => HealthSafetyBloc(
+        fetchNearMissUseCase: FetchNearMissUseCase(repositories: injection())));
 }
