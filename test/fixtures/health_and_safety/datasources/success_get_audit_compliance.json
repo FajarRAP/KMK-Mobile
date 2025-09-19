@@ -1,0 +1,89 @@
+{
+    "kind": "compliance#org",
+    "error": false,
+    "message": "K1",
+    "code": 200,
+    "data": [
+        {
+            "daily": [
+                {
+                    "category": "auditEvent",
+                    "target": "9.0000",
+                    "result": "9.0000",
+                    "achievement": "100%"
+                },
+                {
+                    "category": "majorFinding",
+                    "target": "0",
+                    "result": "0",
+                    "achievement": "0%"
+                }
+            ],
+            "monthly": {
+                "MESH": {
+                    "category": "MESH",
+                    "detail": [
+                        {
+                            "name": "MESH JANUARY",
+                            "result": "Comply"
+                        }
+                    ]
+                }
+            },
+            "quarterly": {
+                "COSMA": {
+                    "category": "COSMA",
+                    "detail": [
+                        {
+                            "name": "COSMA 1ST QUARTER",
+                            "result": "Comply"
+                        }
+                    ]
+                }
+            },
+            "yearly": {
+                "Compliance": {
+                    "category": "Compliance",
+                    "detail": [
+                        {
+                            "name": "FEM",
+                            "result": "Comply"
+                        },
+                        {
+                            "name": "ISO 14001",
+                            "result": "Comply"
+                        },
+                        {
+                            "name": "ISO 14064-1",
+                            "result": "Comply"
+                        },
+                        {
+                            "name": "ISO 45001",
+                            "result": "Comply"
+                        },
+                        {
+                            "name": "ISO 50001",
+                            "result": "Not Started"
+                        },
+                        {
+                            "name": "PROPER AUDIT",
+                            "result": "Not Started"
+                        },
+                        {
+                            "name": "SLCP",
+                            "result": "Comply"
+                        },
+                        {
+                            "name": "SMK3",
+                            "result": "Comply"
+                        },
+                        {
+                            "name": "ZDHC",
+                            "result": "Comply"
+                        }
+                    ]
+                }
+            }
+        }
+    ]
+}
