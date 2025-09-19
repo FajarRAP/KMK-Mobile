@@ -1,0 +1,26 @@
+{
+    "opened": 0,
+    "closed": 0,
+    "details": [
+        {
+            "location": "Main Office",
+            "opened": 0,
+            "closed": 0
+        },
+        {
+            "location": "T1",
+            "opened": 0,
+            "closed": 0
+        },
+        {
+            "location": "T2",
+            "opened": 0,
+            "closed": 0
+        },
+        {
+            "location": "Others",
+            "opened": 0,
+            "closed": 0
+        }
+    ]
+}

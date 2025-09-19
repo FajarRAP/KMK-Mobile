@@ -1,0 +1,296 @@
+[
+    {
+        "building": "IM2",
+        "rate": "N/A",
+        "result": 0,
+        "plan": 0,
+        "detail": [
+            {
+                "line": "IM2 GATE 1 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "IM2 GATE 2 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "IM2 GATE 3 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "IM2 GATE 4 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "IM2 GATE 5 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "IM2 GATE 6 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "IM2 GATE 7 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "IM2 GATE 8 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "IM2 GATE 9 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "IM2 GATE 10 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "IM2 GATE 11 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "IM2 GATE 12 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "IM2 GATE 13 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "IM2 GATE 14 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "IM2 GATE 15 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            }
+        ]
+    },
+    {
+        "building": "QM2",
+        "rate": "N/A",
+        "result": 0,
+        "plan": 0,
+        "detail": [
+            {
+                "line": "QM2 GATE 1 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "QM2 GATE 2 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "QM2 GATE 3 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "QM2 GATE 4 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "QM2 GATE 5 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "QM2 GATE 6 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "QM2 GATE 7 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "QM2 GATE 8 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "QM2 GATE 9 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "QM2 GATE 10 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "QM2 GATE 11 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "QM2 GATE 12 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "QM2 GATE 13 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "QM2 GATE 14 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "QM2 GATE 15 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            }
+        ]
+    },
+    {
+        "building": "XM2",
+        "rate": "95.38%",
+        "result": 30239.5,
+        "plan": 31703,
+        "detail": [
+            {
+                "line": "XM2 GATE 1 A",
+                "result": 8877,
+                "plan": 9309,
+                "rate": "95.36%"
+            },
+            {
+                "line": "XM2 GATE 2 A",
+                "result": 8142.5,
+                "plan": 8515.5,
+                "rate": "95.62%"
+            },
+            {
+                "line": "XM2 GATE 3 A",
+                "result": 3927,
+                "plan": 4117.5,
+                "rate": "95.37%"
+            },
+            {
+                "line": "XM2 GATE 4 A",
+                "result": 4527.5,
+                "plan": 4787.5,
+                "rate": "94.57%"
+            },
+            {
+                "line": "XM2 GATE 5 A",
+                "result": 4765.5,
+                "plan": 4973.5,
+                "rate": "95.82%"
+            },
+            {
+                "line": "XM2 GATE 6 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "XM2 GATE 7 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "XM2 GATE 8 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "XM2 GATE 9 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "XM2 GATE 10 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "XM2 GATE 11 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "XM2 GATE 12 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "XM2 GATE 13 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "XM2 GATE 14 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            },
+            {
+                "line": "XM2 GATE 15 A",
+                "result": 0,
+                "plan": 0,
+                "rate": "N/A"
+            }
+        ]
+    }
+]

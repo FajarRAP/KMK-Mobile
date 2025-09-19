@@ -32,10 +32,9 @@ void main() {
 
       test('should create a valid model from JSON', () {
         final jsonString = fixtureReader(
-            'customer_promise/success_get_first_time_through_by_category.json');
+            'customer_promise/models/first_time_through_category.json');
         final json = jsonDecode(jsonString);
-        final contents = List<Map<String, dynamic>>.from(json['data']);
-
+        final contents = List<Map<String, dynamic>>.from(json);
         final model =
             contents.map(FirstTimeThroughCategoryModel.fromJson).toList();
 

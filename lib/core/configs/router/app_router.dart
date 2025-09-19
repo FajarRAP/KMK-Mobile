@@ -17,7 +17,7 @@ import '../../../features/dashboard/presentation/pages/dashboard_page.dart';
 import '../../../features/health_and_safety/accidents/presentation/pages/accidents_page.dart';
 import '../../../features/health_and_safety/audit_compliance/presentation/pages/audit_compliance_detail_information_page.dart';
 import '../../../features/health_and_safety/audit_compliance/presentation/pages/audit_compliance_page.dart';
-import '../../../features/health_and_safety/critical_near_miss/presentation/pages/critical_near_miss_page.dart';
+import '../../../features/health_and_safety/presentation/pages/critical_near_miss_page.dart';
 import '../../../features/manufacturing/assembly_setting_ratio/presentation/pages/assembly_setting_ratio_detail_information_page.dart';
 import '../../../features/manufacturing/assembly_setting_ratio/presentation/pages/assembly_setting_ratio_page.dart';
 import '../../../features/manufacturing/cost_vs_budget/presentation/pages/cost_vs_budget_detail_information_page.dart';
@@ -205,12 +205,7 @@ class AppRouter {
       GoRoute(
         path: '/near-miss',
         name: 'near-miss',
-        builder: (context, state) {
-          final startDate = state.uri.queryParameters['startDate'] ?? '';
-          final endDate = state.uri.queryParameters['endDate'] ?? '';
-
-          return const CriticalNearMissPage();
-        },
+        builder: (context, state) => const CriticalNearMissPage(),
         // routes: [
         //   GoRoute(
         //     path: '/accidents-detail',
