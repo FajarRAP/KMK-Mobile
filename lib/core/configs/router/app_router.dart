@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:kmk/features/customer_promise/cost_defect/presentation/bloc/cost_defect_bloc.dart';
 
 import '../../../common/widgets/main_wrapper_widget.dart';
 import '../../../features/auth/presentation/bloc/login_bloc.dart';
@@ -284,7 +285,17 @@ class AppRouter {
           final startDate = state.uri.queryParameters['startDate'] ?? '';
           final endDate = state.uri.queryParameters['endDate'] ?? '';
 
-          return const CostDefectPage();
+          return BlocProvider(
+            create: (context) => injection<CostDefectBloc>()
+              ..add(GetConcpByOrg(
+                startDate: startDate,
+                endDate: endDate,
+              )),
+            child: CostDefectPage(
+              startDate: startDate,
+              endDate: endDate,
+            ),
+          );
         },
         routes: [
           GoRoute(
@@ -292,11 +303,19 @@ class AppRouter {
             name: 'cost-of-defect-detail',
             builder: (context, state) {
               final orgId = state.uri.queryParameters['orgId'] ?? '';
-              final typeName = state.uri.queryParameters['typeName'] ?? '';
               final startDate = state.uri.queryParameters['startDate'] ?? '';
               final endDate = state.uri.queryParameters['endDate'] ?? '';
+              final type = state.uri.queryParameters['type'] ?? '';
 
-              return CostDefectDetailPage(typeName: typeName);
+              return BlocProvider(
+                create: (context) => injection<CostDefectBloc>(),
+                child: CostDefectDetailPage(
+                  orgId: orgId,
+                  startDate: startDate,
+                  endDate: endDate,
+                  type: type,
+                ),
+              );
             },
           ),
         ],

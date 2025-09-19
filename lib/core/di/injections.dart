@@ -1,6 +1,16 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:kmk/features/customer_promise/cost_defect/data/data_sources/cost_defect_remote_data_source.dart';
+import 'package:kmk/features/customer_promise/cost_defect/data/repositories/cost_defect_repository_impl.dart';
+import 'package:kmk/features/customer_promise/cost_defect/domain/repositories/cost_defect_repository.dart';
+import 'package:kmk/features/customer_promise/cost_defect/domain/use_cases/get_concp_by_org_use_case.dart';
+import 'package:kmk/features/customer_promise/cost_defect/domain/use_cases/get_concp_detail_use_case.dart';
+import 'package:kmk/features/customer_promise/cost_defect/domain/use_cases/get_concp_hfpa_pass_rate_use_case.dart';
+import 'package:kmk/features/customer_promise/cost_defect/domain/use_cases/get_concp_qc_accuracy_use_case.dart';
+import 'package:kmk/features/customer_promise/cost_defect/domain/use_cases/get_concp_threshold_by_threshold_name_use_case.dart';
+import 'package:kmk/features/customer_promise/cost_defect/domain/use_cases/get_concp_thresholds_use_case.dart';
+import 'package:kmk/features/customer_promise/cost_defect/presentation/bloc/cost_defect_bloc.dart';
 
 import '../../features/auth/data/datasources/auth_local_data_source.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
@@ -138,6 +148,40 @@ Future<void> initDependencies() async {
 
   /// Feature - Customer Promise
   injectCustomerPromise();
+
+  /// Feature - Cost Defect
+  injectCostDefect();
+}
+
+void injectCostDefect() {
+  injection
+    ..registerLazySingleton<CostDefectRemoteDataSource>(
+      () => CostDefectRemoteDataSourceImpl(),
+    )
+    ..registerLazySingleton<CostDefectRepository>(
+      () => CostDefectRepositoryImpl(),
+    )
+    ..registerLazySingleton<GetConcpByOrgUseCase>(
+      () => GetConcpByOrgUseCase(),
+    )
+    ..registerLazySingleton<GetConcpDetailUseCase>(
+      () => GetConcpDetailUseCase(),
+    )
+    ..registerLazySingleton<GetConcpHfpaPassRateUseCase>(
+      () => GetConcpHfpaPassRateUseCase(),
+    )
+    ..registerLazySingleton<GetConcpQcAccuracyUseCase>(
+      () => GetConcpQcAccuracyUseCase(),
+    )
+    ..registerLazySingleton<GetConcpThresholdsUseCase>(
+      () => GetConcpThresholdsUseCase(),
+    )
+    ..registerLazySingleton<GetConcpThresholdByThresholdNameUseCase>(
+      () => GetConcpThresholdByThresholdNameUseCase(),
+    )
+    ..registerFactory(
+      () => CostDefectBloc(),
+    );
 }
 
 void injectCostingMiScore() {

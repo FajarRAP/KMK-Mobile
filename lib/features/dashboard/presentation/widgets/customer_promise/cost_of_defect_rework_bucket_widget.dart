@@ -11,7 +11,14 @@ import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 
 class CostOfDefectReworkBucketWidget extends StatelessWidget {
-  const CostOfDefectReworkBucketWidget({super.key});
+  final String startDate;
+  final String endDate;
+
+  const CostOfDefectReworkBucketWidget({
+    super.key,
+    required this.startDate,
+    required this.endDate,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -140,8 +147,15 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
           final concp = state.calculatedDashboard.concpBucket.concp;
 
           return GestureDetector(
-            onTap: () =>
-                canAcessConcp ? context.pushNamed('cost-of-defect') : null,
+            onTap: () => canAcessConcp
+                ? context.pushNamed(
+                    'cost-of-defect',
+                    queryParameters: {
+                      'startDate': startDate,
+                      'endDate': endDate,
+                    },
+                  )
+                : null,
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,
@@ -262,8 +276,7 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
                                   ? 'Over Budget'
                                   : 'On Budget',
                               style: TextStyle(
-                                color:
-                                    NumberUtil.convertStringToDouble(
+                                color: NumberUtil.convertStringToDouble(
                                           concp.result,
                                         ) >
                                         NumberUtil.convertStringToDouble(

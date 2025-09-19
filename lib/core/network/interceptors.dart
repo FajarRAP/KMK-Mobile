@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:dio/dio.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:logger/logger.dart';
@@ -27,7 +29,7 @@ class LoggerInterceptor extends Interceptor {
   @override
   void onRequest(
       RequestOptions options, RequestInterceptorHandler handler) async {
-    final requestPath = '${options.baseUrl}${options.path}';
+    final requestPath = options.path;
 
     logger.i('${options.method} request ==> $requestPath'); // info log
     handler.next(options); // continue with the Request
@@ -69,6 +71,7 @@ class AuthInterceptor extends Interceptor {
     final accessToken = accessTokenBox.get(HiveBox.getAccessTokenKey);
 
     if (accessToken != null) {
+      log('accessToken: $accessToken');
       options.headers['Authorization'] = 'Bearer $accessToken';
     }
 

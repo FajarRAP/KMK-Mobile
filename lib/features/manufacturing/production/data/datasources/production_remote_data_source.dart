@@ -11,7 +11,7 @@ import 'package:kmk/features/manufacturing/production/data/models/production_thr
 
 abstract class ProductionRemoteDataSource {
   Future<Either<Failure, ProductionByOrganizationResponseModel>>
-  getProductionByOrganizationId(
+      getProductionByOrganizationId(
     String accessToken,
     String orgId,
     String startDate,
@@ -19,7 +19,7 @@ abstract class ProductionRemoteDataSource {
     // String periodCategory,
   );
   Future<Either<Failure, ProductionByBuildingResponseModel>>
-  getProductionByBuilding(
+      getProductionByBuilding(
     String accessToken,
     String orgId,
     String startDate,
@@ -27,7 +27,7 @@ abstract class ProductionRemoteDataSource {
     String building,
   );
   Future<Either<Failure, ProductionThresholdResponseModel>>
-  getProductionThreshold(
+      getProductionThreshold(
     String accessToken,
     String orgId,
     String startDate,
@@ -39,7 +39,7 @@ abstract class ProductionRemoteDataSource {
 class ProductionRemoteDataSourceImpl extends ProductionRemoteDataSource {
   @override
   Future<Either<Failure, ProductionByOrganizationResponseModel>>
-  getProductionByOrganizationId(
+      getProductionByOrganizationId(
     String accessToken,
     String orgId,
     String startDate,
@@ -93,7 +93,7 @@ class ProductionRemoteDataSourceImpl extends ProductionRemoteDataSource {
 
   @override
   Future<Either<Failure, ProductionByBuildingResponseModel>>
-  getProductionByBuilding(
+      getProductionByBuilding(
     String accessToken,
     String orgId,
     String startDate,
@@ -149,7 +149,7 @@ class ProductionRemoteDataSourceImpl extends ProductionRemoteDataSource {
 
   @override
   Future<Either<Failure, ProductionThresholdResponseModel>>
-  getProductionThreshold(
+      getProductionThreshold(
     String accessToken,
     String orgId,
     String startDate,

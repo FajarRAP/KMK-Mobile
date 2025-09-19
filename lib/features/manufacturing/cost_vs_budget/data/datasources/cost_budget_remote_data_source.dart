@@ -12,14 +12,14 @@ import '../models/cost_budget_threshold_response_model.dart';
 
 abstract class CostBudgetRemoteDataSource {
   Future<Either<Failure, CostBudgetByOrganizationResponseModel>>
-  getCostBudgetByOrganization(
+      getCostBudgetByOrganization(
     String accessToken,
     String orgId,
     String startDate,
     String endDate,
   );
   Future<Either<Failure, CostBudgetByCategoryResponseModel>>
-  getCostBudgetByCategory(
+      getCostBudgetByCategory(
     String accessToken,
     String orgId,
     String startDate,
@@ -27,7 +27,7 @@ abstract class CostBudgetRemoteDataSource {
     String category,
   );
   Future<Either<Failure, CostBudgetThresholdResponseModel>>
-  getCostBudgetThreshold(
+      getCostBudgetThreshold(
     String accessToken,
     String orgId,
     String startDate,
@@ -39,7 +39,7 @@ abstract class CostBudgetRemoteDataSource {
 class CostBudgetRemoteDataSourceImpl extends CostBudgetRemoteDataSource {
   @override
   Future<Either<Failure, CostBudgetByCategoryResponseModel>>
-  getCostBudgetByCategory(
+      getCostBudgetByCategory(
     String accessToken,
     String orgId,
     String startDate,
@@ -93,7 +93,7 @@ class CostBudgetRemoteDataSourceImpl extends CostBudgetRemoteDataSource {
 
   @override
   Future<Either<Failure, CostBudgetByOrganizationResponseModel>>
-  getCostBudgetByOrganization(
+      getCostBudgetByOrganization(
     String accessToken,
     String orgId,
     String startDate,
@@ -143,7 +143,7 @@ class CostBudgetRemoteDataSourceImpl extends CostBudgetRemoteDataSource {
 
   @override
   Future<Either<Failure, CostBudgetThresholdResponseModel>>
-  getCostBudgetThreshold(
+      getCostBudgetThreshold(
     String accessToken,
     String orgId,
     String startDate,

@@ -12,14 +12,14 @@ import '../models/setting_ratio_threshold_response_model.dart';
 
 abstract class SettingRatioRemoteDataSource {
   Future<Either<Failure, SettingRatioByOrganizationResponseModel>>
-  getSettingRatioByOrganization(
+      getSettingRatioByOrganization(
     String accessToken,
     String orgId,
     String startDate,
     String endDate,
   );
   Future<Either<Failure, SettingRatioByBuildingResponseModel>>
-  getSettingRatioByBuilding(
+      getSettingRatioByBuilding(
     String accessToken,
     String orgId,
     String startDate,
@@ -27,7 +27,7 @@ abstract class SettingRatioRemoteDataSource {
     String building,
   );
   Future<Either<Failure, SettingRatioThresholdResponseModel>>
-  getSettingRatioThreshold(
+      getSettingRatioThreshold(
     String accessToken,
     String orgId,
     String startDate,
@@ -39,7 +39,7 @@ abstract class SettingRatioRemoteDataSource {
 class SettingRatioRemoteDataSourceImpl extends SettingRatioRemoteDataSource {
   @override
   Future<Either<Failure, SettingRatioByBuildingResponseModel>>
-  getSettingRatioByBuilding(
+      getSettingRatioByBuilding(
     String accessToken,
     String orgId,
     String startDate,
@@ -93,7 +93,7 @@ class SettingRatioRemoteDataSourceImpl extends SettingRatioRemoteDataSource {
 
   @override
   Future<Either<Failure, SettingRatioByOrganizationResponseModel>>
-  getSettingRatioByOrganization(
+      getSettingRatioByOrganization(
     String accessToken,
     String orgId,
     String startDate,
@@ -145,7 +145,7 @@ class SettingRatioRemoteDataSourceImpl extends SettingRatioRemoteDataSource {
 
   @override
   Future<Either<Failure, SettingRatioThresholdResponseModel>>
-  getSettingRatioThreshold(
+      getSettingRatioThreshold(
     String accessToken,
     String orgId,
     String startDate,

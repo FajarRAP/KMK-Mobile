@@ -87,12 +87,12 @@ class _DashboardPageState extends State<DashboardPage>
           }
 
           if (state is DashboardGetSummaryDashboardFailure) {
-            if (state.errorType == ErrorType.unauthorized) {
+            if (state.type == ErrorType.unauthorized) {
               await showCustomSnackbar(context, 'Session Ended');
               if (context.mounted) {
                 context.goNamed('login');
               }
-            } else if (state.errorType == ErrorType.unexpected) {
+            } else if (state.type == ErrorType.unexpected) {
               showCustomSnackbar(context, state.errorMessage);
             }
           } else if (state is DashboardGetSummaryDashboardLoading) {
@@ -329,7 +329,10 @@ class _DashboardPageState extends State<DashboardPage>
             children: [
               const FirstTimeThroughBucketWidget(),
               const OnTimeProductionBucketWidget(),
-              const CostOfDefectReworkBucketWidget(),
+              CostOfDefectReworkBucketWidget(
+                startDate: startDateStr,
+                endDate: endDateStr,
+              ),
               SustainabilityBucketWidget(
                 startDate: startDateStr,
                 endDate: endDateStr,

@@ -19,7 +19,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
   final GetUserOrgId getUserOrgId;
   final GetCalculatedDashboard getCalculatedDashboard;
   final GetAccessCredentialsFromLocalUseCase
-  getAccessCredentialsFromLocalUseCase;
+      getAccessCredentialsFromLocalUseCase;
 
   DashboardBloc({
     required this.getAccessTokenUseCase,
@@ -54,7 +54,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       (failure) {
         emit(
           DashboardGetSummaryDashboardFailure(
-            errorType: failure.type ?? ErrorType.unexpected,
+            type: failure.type ?? ErrorType.unexpected,
             errorMessage: failure.message,
           ),
         );

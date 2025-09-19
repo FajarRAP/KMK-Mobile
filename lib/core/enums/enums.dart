@@ -1,4 +1,4 @@
-enum ErrorType { unauthorized, unexpected }
+enum ErrorType { unauthorized, unexpected, network }
 
 enum Metrics { production, assemblySettingRatio, costVsBudget }
 

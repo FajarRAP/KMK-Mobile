@@ -12,11 +12,11 @@ final class DashboardInitial extends DashboardState {}
 final class DashboardGetSummaryDashboardLoading extends DashboardState {}
 
 final class DashboardGetSummaryDashboardFailure extends DashboardState {
-  final ErrorType errorType;
+  final ErrorType type;
   final String errorMessage;
 
   const DashboardGetSummaryDashboardFailure({
-    required this.errorType,
+    required this.type,
     required this.errorMessage,
   });
 
@@ -37,9 +37,9 @@ final class DashboardGetSummaryDashboardSuccess extends DashboardState {
 
   @override
   List<Object> get props => [
-    /* summaryDashboardEntity, accessCredentialsEntity */ calculatedDashboard,
-    accessCredentials,
-  ];
+        /* summaryDashboardEntity, accessCredentialsEntity */ calculatedDashboard,
+        accessCredentials,
+      ];
 }
 
 final class DashboardGetAccessCredentialsFailure extends DashboardState {
