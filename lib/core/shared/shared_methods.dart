@@ -53,6 +53,6 @@ extension StringExtensions on String {
       this == '...' ? 0.0 : double.parse(replaceAll('%', ''));
 
   /// Current is using comma (,) as thousand separator
-  String get toThousandSeparator => NumberFormat("#,##0.###", "en_US")
+  String get toThousandSeparator => NumberFormat('#,##0.###', 'en_US')
       .format(double.tryParse(replaceAll(',', '.')) ?? 0);
 }
