@@ -1,16 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive_ce/hive.dart';
-import 'package:kmk/features/customer_promise/cost_defect/data/data_sources/cost_defect_remote_data_source.dart';
-import 'package:kmk/features/customer_promise/cost_defect/data/repositories/cost_defect_repository_impl.dart';
-import 'package:kmk/features/customer_promise/cost_defect/domain/repositories/cost_defect_repository.dart';
-import 'package:kmk/features/customer_promise/cost_defect/domain/use_cases/get_concp_by_org_use_case.dart';
-import 'package:kmk/features/customer_promise/cost_defect/domain/use_cases/get_concp_detail_use_case.dart';
-import 'package:kmk/features/customer_promise/cost_defect/domain/use_cases/get_concp_hfpa_pass_rate_use_case.dart';
-import 'package:kmk/features/customer_promise/cost_defect/domain/use_cases/get_concp_qc_accuracy_use_case.dart';
-import 'package:kmk/features/customer_promise/cost_defect/domain/use_cases/get_concp_threshold_by_threshold_name_use_case.dart';
-import 'package:kmk/features/customer_promise/cost_defect/domain/use_cases/get_concp_thresholds_use_case.dart';
-import 'package:kmk/features/customer_promise/cost_defect/presentation/bloc/cost_defect_bloc.dart';
 
 import '../../features/auth/data/datasources/auth_local_data_source.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
@@ -47,6 +37,12 @@ import '../../features/customer_promise/domain/repositories/customer_promise_rep
 import '../../features/customer_promise/domain/usecases/fetch_first_time_through_categories_use_case.dart';
 import '../../features/customer_promise/domain/usecases/fetch_first_time_through_use_case.dart';
 import '../../features/customer_promise/domain/usecases/fetch_sustainability_use_case.dart';
+import '../../features/customer_promise/on_time_production/data/data_source/fotp_remote_data_source.dart';
+import '../../features/customer_promise/on_time_production/data/repositories/fotp_repository_impl.dart';
+import '../../features/customer_promise/on_time_production/domain/repositories/fotp_repository.dart';
+import '../../features/customer_promise/on_time_production/domain/use_case/get_fotp_by_org_use_case.dart';
+import '../../features/customer_promise/on_time_production/domain/use_case/get_fotp_thresholds_use_case.dart';
+import '../../features/customer_promise/on_time_production/presentation/bloc/fotp_bloc.dart';
 import '../../features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
 import '../../features/customer_promise/sustainability/data/datasources/remote/sustainability_remote_datasource.dart';
 import '../../features/customer_promise/sustainability/data/repositories/sustainability_repository_impl.dart';
@@ -170,6 +166,28 @@ Future<void> initDependencies() async {
 
   /// Feature - Cost Defect
   injectCostDefect();
+
+  /// Feature - Fotp
+  injectFotp();
+}
+
+void injectFotp() {
+  injection
+    ..registerLazySingleton<FotpRemoteDataSource>(
+      () => FotpRemoteDataSourceImpl(),
+    )
+    ..registerLazySingleton<FotpRepository>(
+      () => FotpRepositoryImpl(),
+    )
+    ..registerLazySingleton<GetFotpByOrgUseCase>(
+      () => GetFotpByOrgUseCase(),
+    )
+    ..registerLazySingleton<GetFotpThresholdsUseCase>(
+      () => GetFotpThresholdsUseCase(),
+    )
+    ..registerFactory(
+      () => FotpBloc(),
+    );
 }
 
 void injectCostDefect() {

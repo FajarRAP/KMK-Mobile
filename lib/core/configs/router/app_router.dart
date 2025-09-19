@@ -8,7 +8,8 @@ import '../../../features/auth/presentation/pages/login_page.dart';
 import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_detail_page.dart';
 import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_page.dart';
 import '../../../features/customer_promise/costing_mi_score/presentation/pages/costing_mi_score_page.dart';
-import '../../../features/customer_promise/on_time_production/presentation/pages/otp_page.dart';
+import '../../../features/customer_promise/on_time_production/presentation/bloc/fotp_bloc.dart';
+import '../../../features/customer_promise/on_time_production/presentation/pages/fotp_page.dart';
 import '../../../features/customer_promise/presentation/pages/first_time_through_detail_page.dart';
 import '../../../features/customer_promise/presentation/pages/first_time_through_page.dart';
 import '../../../features/customer_promise/presentation/pages/sustainability_detail_page.dart';
@@ -250,28 +251,24 @@ class AppRouter {
         ],
       ),
       GoRoute(
-        path: '/otp',
-        name: 'otp',
+        path: '/fotp',
+        name: 'fotp',
         builder: (context, state) {
           final startDate = state.uri.queryParameters['startDate'] ?? '';
           final endDate = state.uri.queryParameters['endDate'] ?? '';
 
-          return const OtpPage();
+          return BlocProvider(
+            create: (context) => injection<FotpBloc>()
+              ..add(GetFotpByOrg(
+                startDate: startDate,
+                endDate: endDate,
+              )),
+            child: FotpPage(
+              startDate: startDate,
+              endDate: endDate,
+            ),
+          );
         },
-        // routes: [
-        //   GoRoute(
-        //     path: '/otp-detail',
-        //     name: 'otp-detail',
-        //     builder: (context, state) {
-        //       final orgId = state.uri.queryParameters['orgId'] ?? '';
-        //       final category = state.uri.queryParameters['category'] ?? '';
-        //       final startDate = state.uri.queryParameters['startDate'] ?? '';
-        //       final endDate = state.uri.queryParameters['endDate'] ?? '';
-
-        //       return const FttDetailInformationPage();
-        //     },
-        //   ),
-        // ],
       ),
       GoRoute(
         path: '/cost-of-defect',

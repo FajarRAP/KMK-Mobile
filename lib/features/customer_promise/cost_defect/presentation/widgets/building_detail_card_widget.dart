@@ -12,10 +12,6 @@ import '../../domain/entities/concp_hfpa_pass_rate/concp_hfpa_pass_rate_building
 import '../../domain/entities/concp_qc_data_accuracy/concp_qc_data_accuracy_building_entity.dart';
 
 class BuildingDetailCardWidget extends StatefulWidget {
-  final String typeName, buildingId;
-  final dynamic building;
-  final ThresholdEntity threshold;
-
   const BuildingDetailCardWidget({
     super.key,
     required this.typeName,
@@ -23,6 +19,10 @@ class BuildingDetailCardWidget extends StatefulWidget {
     required this.building,
     required this.threshold,
   });
+
+  final String typeName, buildingId;
+  final dynamic building;
+  final ThresholdEntity threshold;
 
   @override
   State<BuildingDetailCardWidget> createState() =>
@@ -254,7 +254,6 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
 
   Widget _buildConcpDetailsTable() {
     final building = widget.building as ConcpDetailBuildingEntity;
-    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
     return Container(
       margin: EdgeInsets.only(top: 12.h, bottom: 20.h),
       decoration: BoxDecoration(

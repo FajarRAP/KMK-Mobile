@@ -19,7 +19,10 @@ class ApiEndpoints {
   static const concpByOrganization = '$_baseUrl/concp/getDataByOrg';
   static const concpDetails = '$_baseUrl/concp/getDataDetails';
   static const concpHfpaPassRate = '$_baseUrl/concp/getDataQCDetection';
-  static const concpQcAccuracy = '$_baseUrl/concp/getDataQCAccuracy';
+  static const concpQcAccuracy = '$_baseUrl/cconcp/getDataQCAccuracy';
+
+  /// Fotp
+  static const fotpByOrg = '$_baseUrl/fotp/getDataByOrg';
 }
 
 const apiUrl = String.fromEnvironment('API_URL');
