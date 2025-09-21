@@ -31,17 +31,21 @@ Future<void> showCustomSnackbar(BuildContext context, String message) async {
   ).show(context);
 }
 
-ServerException handleDioException(DioException de) {
+Exception handleDioException(DioException de) {
   final data = de.response?.data;
   final isMap = data is Map<String, dynamic>;
 
-  switch (de.response?.statusCode) {
-    default:
-      return ServerException(
-        message: isMap ? data['message'] : null,
-        statusCode: de.response?.statusCode,
-      );
+  if (de.error is NotFoundException) {
+    return NotFoundException(
+      message: isMap ? data['message'] : null,
+      statusCode: de.response?.statusCode,
+    );
   }
+
+  return ServerException(
+    message: isMap ? data['message'] : null,
+    statusCode: de.response?.statusCode,
+  );
 }
 
 extension DateTimeFormatting on DateTime {
