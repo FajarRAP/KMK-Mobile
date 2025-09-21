@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kmk/core/exceptions/exceptions.dart';
 import 'package:kmk/core/network/interceptors.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -53,7 +54,38 @@ void main() {
             verify(() => mockHandler.reject(captureAny())).captured;
 
         expect(captured.first, isA<DioException>());
+        final dioException = captured.first as DioException;
+        expect(dioException.error, isA<ServerException>());
       },
     );
   });
+  test(
+    'should reject with a DioException containing NotFoundException when response data has "error": true and "message": "... data not found ..."',
+    () async {
+      final json = {
+        'kind': 'nearmiss#org',
+        'error': true,
+        'message':
+            'Error occurred: unable to retrieve data FROM server [{ Data not found }]',
+        'code': 200,
+        'data': null
+      };
+      final requestOptions = RequestOptions(path: '/test');
+
+      when(() => mockResponse.data).thenReturn(json);
+      when(() => mockResponse.requestOptions).thenReturn(requestOptions);
+
+      // Act
+      interceptor.onResponse(mockResponse, mockHandler);
+
+      // Assert
+      verifyNever(() => mockHandler.next(any()));
+
+      final captured = verify(() => mockHandler.reject(captureAny())).captured;
+
+      expect(captured.first, isA<DioException>());
+      final dioException = captured.first as DioException;
+      expect(dioException.error, isA<NotFoundException>());
+    },
+  );
 }

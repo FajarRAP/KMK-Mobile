@@ -8,6 +8,7 @@ import '../../features/health_and_safety/presentation/bloc/health_safety_bloc.da
     as hsb;
 import '../configs/constants/hive_box.dart';
 import '../di/injections.dart';
+import '../exceptions/exceptions.dart';
 
 /// This interceptor is used to show request and response logs
 class LoggerInterceptor extends Interceptor {
@@ -63,7 +64,7 @@ class AuthInterceptor extends Interceptor {
         break;
     }
 
-    return handler.next(err);
+    return handler.reject(err);
   }
 
   @override
@@ -88,14 +89,26 @@ class CustomErrorInterceptor extends Interceptor {
     final data = response.data;
     final isMap = data is Map<String, dynamic>;
 
-    if (isMap) {
-      if (data.containsKey('error') && data['error'] == true) {
-        return handler.reject(
-          DioException(requestOptions: response.requestOptions),
-        );
-      }
+    if (!isMap) return handler.next(response);
+
+    if (!data.containsKey('error') || !data['error']) {
+      return handler.next(response);
     }
 
-    return handler.next(response);
+    if ('${data['message']}'.toLowerCase().contains('data not found')) {
+      return handler.reject(
+        DioException(
+          requestOptions: response.requestOptions,
+          error: const NotFoundException(),
+        ),
+      );
+    }
+
+    return handler.reject(
+      DioException(
+        requestOptions: response.requestOptions,
+        error: const ServerException(),
+      ),
+    );
   }
 }
