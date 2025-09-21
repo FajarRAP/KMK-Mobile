@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
+import '../../../../core/error/failure.dart';
 import '../../domain/entities/audit_compliance_summary_entity.dart';
 import '../../domain/entities/near_miss_entity.dart';
 import '../../domain/usecases/fetch_audit_compliance_use_case.dart';
@@ -19,7 +20,7 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
         _fetchNearMissUseCase = fetchNearMissUseCase,
         super(HealthSafetyInitial()) {
     on<FetchNearMissEvent>(_fetchNearMiss);
-    on<FetchAuditComplianceSummaryEvent>(_fetchAuditComplianceSummary);
+    on<FetchAuditComplianceEvent>(_fetchAuditComplianceSummary);
     on<TokenExpiredEvent>(_tokenExpired);
   }
 
@@ -44,7 +45,7 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
     final result = await _fetchNearMissUseCase(params);
 
     result.fold(
-      (failure) => emit(FetchNearMissError(failure.message)),
+      (failure) => emit(FetchNearMissError(failure)),
       (nearMiss) {
         if (_nearMisses.length == 1) {
           // After got either K1 or K6, fetch the other one
@@ -60,8 +61,7 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
   }
 
   FutureOr<void> _fetchAuditComplianceSummary(
-      FetchAuditComplianceSummaryEvent event,
-      Emitter<HealthSafetyState> emit) async {
+      FetchAuditComplianceEvent event, Emitter<HealthSafetyState> emit) async {
     emit(FetchAuditComplianceLoading());
 
     final params = FetchAuditComplianceUseCaseParams(
@@ -73,7 +73,7 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
     final result = await _fetchAuditComplianceUseCase(params);
 
     result.fold(
-      (failure) => emit(FetchAuditComplianceError(failure.message)),
+      (failure) => emit(FetchAuditComplianceError(failure)),
       (auditComplianceSummary) {
         if (_auditComplianceSummaries.length == 1) {
           // After got either K1 or K6, fetch the other one

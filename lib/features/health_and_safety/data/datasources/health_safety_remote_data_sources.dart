@@ -36,9 +36,14 @@ class HealthSafetyRemoteDataSourcesImpl
 
       final contents = List.from(response.data['data']);
 
-      return AuditComplianceSummaryModel.fromJson(contents.first).toEntity();
+      return AuditComplianceSummaryModel.fromJson(
+        params.organizationId,
+        contents.first,
+      ).toEntity();
     } on DioException catch (de) {
       throw handleDioException(de);
+    } on NotFoundException catch (_) {
+      rethrow;
     } on ServerException catch (_) {
       rethrow;
     } catch (e) {
@@ -64,6 +69,8 @@ class HealthSafetyRemoteDataSourcesImpl
       return NearMissModel.fromJson(contents.first['summary']).toEntity();
     } on DioException catch (de) {
       throw handleDioException(de);
+    } on NotFoundException catch (_) {
+      rethrow;
     } on ServerException catch (_) {
       rethrow;
     } catch (e) {

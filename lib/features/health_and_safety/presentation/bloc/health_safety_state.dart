@@ -25,12 +25,12 @@ class FetchNearMissLoaded extends FetchNearMiss {
 }
 
 class FetchNearMissError extends FetchNearMiss {
-  FetchNearMissError(this.message);
+  FetchNearMissError(this.failure);
 
-  final String message;
+  final Failure failure;
 
   @override
-  List<Object> get props => [message];
+  List<Object> get props => [failure];
 }
 
 class FetchAuditComplianceLoading extends FetchAuditCompliance {}
@@ -45,12 +45,12 @@ class FetchAuditComplianceLoaded extends FetchAuditCompliance {
 }
 
 class FetchAuditComplianceError extends FetchAuditCompliance {
-  FetchAuditComplianceError(this.message);
+  FetchAuditComplianceError(this.failure);
 
-  final String message;
+  final Failure failure;
 
   @override
-  List<Object> get props => [message];
+  List<Object> get props => [failure];
 }
 
 class TokenExpiredHealthSafetyState extends HealthSafetyState {}

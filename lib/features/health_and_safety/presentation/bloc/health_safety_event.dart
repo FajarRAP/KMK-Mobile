@@ -31,19 +31,19 @@ class FetchNearMissEvent extends HealthSafetyEvent {
   final DateTime endDate;
 }
 
-class FetchAuditComplianceSummaryEvent extends HealthSafetyEvent {
-  const FetchAuditComplianceSummaryEvent({
+class FetchAuditComplianceEvent extends HealthSafetyEvent {
+  const FetchAuditComplianceEvent({
     required this.organizationId,
     required this.startDate,
     required this.endDate,
   });
 
-  FetchAuditComplianceSummaryEvent copyWith({
+  FetchAuditComplianceEvent copyWith({
     String? organizationId,
     DateTime? startDate,
     DateTime? endDate,
   }) {
-    return FetchAuditComplianceSummaryEvent(
+    return FetchAuditComplianceEvent(
       organizationId: organizationId ?? this.organizationId,
       startDate: startDate ?? this.startDate,
       endDate: endDate ?? this.endDate,

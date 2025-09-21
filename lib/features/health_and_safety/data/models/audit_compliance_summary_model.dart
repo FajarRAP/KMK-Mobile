@@ -6,11 +6,13 @@ import 'daily_audit_compliance_model.dart';
 
 class AuditComplianceSummaryModel extends AuditComplianceSummaryEntity {
   const AuditComplianceSummaryModel({
+    required super.organizationId,
     required super.dailyAudits,
     required super.otherAudits,
   });
 
-  factory AuditComplianceSummaryModel.fromJson(Map<String, dynamic> json) {
+  factory AuditComplianceSummaryModel.fromJson(
+      String organizationId, Map<String, dynamic> json) {
     final dailyAudits = <DailyAuditComplianceEntity>[];
     final otherAudits = <AuditComplianceEntity>[];
     final otherKeys = ['monthly', 'quarterly', 'yearly'];
@@ -36,6 +38,7 @@ class AuditComplianceSummaryModel extends AuditComplianceSummaryEntity {
     }
 
     return AuditComplianceSummaryModel(
+      organizationId: organizationId,
       dailyAudits: dailyAudits,
       otherAudits: otherAudits,
     );
@@ -43,6 +46,7 @@ class AuditComplianceSummaryModel extends AuditComplianceSummaryEntity {
 
   AuditComplianceSummaryEntity toEntity() {
     return AuditComplianceSummaryEntity(
+      organizationId: organizationId,
       dailyAudits: dailyAudits,
       otherAudits: otherAudits,
     );

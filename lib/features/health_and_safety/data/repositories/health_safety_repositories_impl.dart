@@ -22,6 +22,11 @@ class HealthSafetyRepositoriesImpl extends HealthSafetyRepositories {
           await healthSafetyRemoteDataSources.fetchAuditCompliance(params);
 
       return Right(result);
+    } on NotFoundException catch (ne) {
+      return Left(NotFoundFailure(
+        message: ne.message,
+        code: ne.statusCode,
+      ));
     } on ServerException catch (se) {
       return Left(ServerFailure(
         message: se.message,
@@ -42,6 +47,11 @@ class HealthSafetyRepositoriesImpl extends HealthSafetyRepositories {
       final result = await healthSafetyRemoteDataSources.fetchNearMiss(params);
 
       return Right(result);
+    } on NotFoundException catch (ne) {
+      return Left(NotFoundFailure(
+        message: ne.message,
+        code: ne.statusCode,
+      ));
     } on ServerException catch (se) {
       return Left(ServerFailure(
         message: se.message,
