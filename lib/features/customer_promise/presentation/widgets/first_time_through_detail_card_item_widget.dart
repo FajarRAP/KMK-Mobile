@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../domain/entities/first_time_through_category_entity.dart';
 import '../../domain/entities/quality_report_detail_entity.dart';
@@ -21,25 +22,18 @@ class FirstTimeThroughDetailCardItemWidget extends StatefulWidget {
 
 class _FirstTimeThroughDetailCardItemWidgetState
     extends State<FirstTimeThroughDetailCardItemWidget> {
-  bool isTableAppeared = false;
+  var _isTableAppeared = false;
 
   @override
   Widget build(BuildContext context) {
+    final report = widget.firstTimeThroughCategory.report;
+
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border.all(color: AppColors.borderColor, width: 0.7.dg),
         borderRadius: BorderRadius.circular(10.r),
-        boxShadow: [
-          BoxShadow(
-            blurRadius: 25.r,
-            color: Colors.black.withValues(alpha: 0.2),
-          ),
-          BoxShadow(
-            blurRadius: 10.r,
-            color: Colors.black.withValues(alpha: 0.05),
-          ),
-        ],
+        boxShadow: cardBoxShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -48,13 +42,12 @@ class _FirstTimeThroughDetailCardItemWidgetState
             padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
             decoration: const BoxDecoration(
               color: AppColors.yellowKMK,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(10),
-                topRight: Radius.circular(10),
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(10),
               ),
             ),
             child: Text(
-              widget.firstTimeThroughCategory.report.name,
+              report.name,
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 14.sp,
@@ -70,21 +63,18 @@ class _FirstTimeThroughDetailCardItemWidgetState
               children: [
                 FttDetailItemWidget(
                   title: 'FTT',
-                  rate: widget.firstTimeThroughCategory.report.rate,
-                  result: widget.firstTimeThroughCategory.report.result,
-                  plan: widget.firstTimeThroughCategory.report.plan,
+                  rate: report.rate,
+                  result: report.result,
+                  plan: report.plan,
                   hasCard: false,
                   isInBuilding: true,
                 ),
-                if (isTableAppeared) _buildTable(),
+                if (_isTableAppeared) _buildTable(),
                 SizedBox(
                   height: 32.h,
                   child: OutlinedButton(
-                    onPressed: () {
-                      setState(() {
-                        isTableAppeared = !isTableAppeared;
-                      });
-                    },
+                    onPressed: () =>
+                        setState(() => _isTableAppeared = !_isTableAppeared),
                     style: OutlinedButton.styleFrom(
                       overlayColor: AppColors.borderColor,
                       shape: RoundedRectangleBorder(
@@ -96,7 +86,7 @@ class _FirstTimeThroughDetailCardItemWidgetState
                       ),
                     ),
                     child: Text(
-                      isTableAppeared ? 'Hide' : 'View Details',
+                      _isTableAppeared ? 'Hide' : 'View Details',
                       style: const TextStyle(
                         color: AppColors.primaryIdeasBlue,
                         fontSize: 12,
@@ -115,160 +105,65 @@ class _FirstTimeThroughDetailCardItemWidgetState
   }
 
   Widget _buildTable() {
-    return Container(
-      decoration: const BoxDecoration(
-        border: Border(
-          bottom: BorderSide(color: AppColors.borderColor, width: 0.7),
+    final rows = widget.firstTimeThroughCategory.details;
+    const style = TextStyle(
+      fontSize: 12,
+      fontWeight: FontWeight.w500,
+      color: AppColors.blackKMK,
+    );
+
+    return Table(
+      border: const TableBorder(
+        bottom: BorderSide(
+          color: AppColors.borderColor,
+          width: 0.7,
+        ),
+        horizontalInside: const BorderSide(
+          color: AppColors.borderColor,
+          width: 0.7,
         ),
       ),
-      child: Column(
-        children: [
-          // Header
-          Container(
-            height: 33,
-            decoration: const BoxDecoration(
-              // color: AppColors.greyKMK,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(10),
-                topRight: Radius.circular(10),
-              ),
+      columnWidths: const {
+        0: FlexColumnWidth(4.5),
+        1: FlexColumnWidth(3),
+        2: FlexColumnWidth(3),
+        3: FlexColumnWidth(5),
+      },
+      defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+      children: [
+        const TableRow(
+          children: [
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: 5),
+              child: Text('Line', style: style),
             ),
-            child: Row(
-              children: [
-                Expanded(
-                  flex: 4,
-                  child: Text(
-                    'Line',
-                    style: TextStyle(
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.blackKMK,
-                    ),
-                    textAlign: TextAlign.start,
-                  ),
-                ),
-                Expanded(
-                  flex: 3,
-                  child: Text(
-                    'FTT',
-                    style: TextStyle(
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.blackKMK,
-                    ),
-                    textAlign: TextAlign.start,
-                  ),
-                ),
-                Expanded(
-                  flex: 3,
-                  child: Text(
-                    'A-Grade',
-                    style: TextStyle(
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.blackKMK,
-                    ),
-                    textAlign: TextAlign.start,
-                  ),
-                ),
-                Expanded(
-                  flex: 4,
-                  child: Text(
-                    'Total Production',
-                    style: TextStyle(
-                      fontSize: 12.sp,
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.blackKMK,
-                    ),
-                    textAlign: TextAlign.start,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          ListView.builder(
-            itemBuilder: (context, index) =>
-                _buildRow(widget.firstTimeThroughCategory.details[index]),
-            itemCount: widget.firstTimeThroughCategory.details.length,
-            physics: const NeverScrollableScrollPhysics(),
-            shrinkWrap: true,
-          ),
-        ],
-      ),
+            Text('FTT', style: style),
+            Text('A-Grade', style: style),
+            Text('Total Production', style: style),
+          ],
+        ),
+        ...rows.map(_buildTableRow),
+      ],
     );
   }
 
-  Widget _buildRow(QualityReportDetailEntity row) {
-    return Container(
-      decoration: const BoxDecoration(
-        border: Border(
-          top: BorderSide(width: 0.5, color: AppColors.borderColor),
+  TableRow _buildTableRow(QualityReportDetailEntity row) {
+    const style = TextStyle(
+      fontSize: 12,
+      color: AppColors.blackKMK,
+      fontWeight: FontWeight.w400,
+    );
+
+    return TableRow(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 5),
+          child: Text(row.name, style: style),
         ),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            flex: 4,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Text(
-                row.name,
-                style: TextStyle(
-                  fontSize: 12.sp,
-                  color: AppColors.blackKMK,
-                  fontWeight: FontWeight.w400,
-                ),
-                textAlign: TextAlign.start,
-              ),
-            ),
-          ),
-          Expanded(
-            flex: 3,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Text(
-                row.rate,
-                style: TextStyle(
-                  fontSize: 12.sp,
-                  color: AppColors.blackKMK,
-                  fontWeight: FontWeight.w400,
-                ),
-                textAlign: TextAlign.start,
-              ),
-            ),
-          ),
-          Expanded(
-            flex: 3,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Text(
-                '${row.result}',
-                style: TextStyle(
-                  fontSize: 12.sp,
-                  color: AppColors.blackKMK,
-                  fontWeight: FontWeight.w400,
-                ),
-                textAlign: TextAlign.start,
-              ),
-            ),
-          ),
-          Expanded(
-            flex: 4,
-            child: Container(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Text(
-                '${row.plan}',
-                style: TextStyle(
-                  fontSize: 12.sp,
-                  color: AppColors.blackKMK,
-                  fontWeight: FontWeight.w400,
-                ),
-                textAlign: TextAlign.start,
-              ),
-            ),
-          ),
-        ],
-      ),
+        Text(row.rate, style: style),
+        Text('${row.result}', style: style),
+        Text('${row.plan}', style: style),
+      ],
     );
   }
 }
