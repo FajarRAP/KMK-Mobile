@@ -1,17 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kmk/common/utils/number_util.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
+
+import '../../../../common/utils/number_util.dart';
+import '../../../../core/configs/theme/app_colors.dart';
 
 class FttDetailItemWidget extends StatelessWidget {
-  final String title;
-  final String rate;
-  final num result;
-  final num plan;
-  final bool hasCard;
-  final bool isInBuilding;
-
   const FttDetailItemWidget({
     super.key,
     required this.title,
@@ -21,6 +15,13 @@ class FttDetailItemWidget extends StatelessWidget {
     required this.hasCard,
     this.isInBuilding = false,
   });
+
+  final String title;
+  final String rate;
+  final num result;
+  final num plan;
+  final bool hasCard;
+  final bool isInBuilding;
 
   @override
   Widget build(BuildContext context) {
