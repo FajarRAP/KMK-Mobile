@@ -3,21 +3,25 @@ import 'quality_report_model.dart';
 
 class FirstTimeThroughModel extends FirstTimeThroughEntity {
   const FirstTimeThroughModel({
+    required super.organizationId,
     required super.firstTimeThrough,
     required super.bottom,
   });
 
-  FirstTimeThroughEntity toEntity() {
-    return FirstTimeThroughEntity(
-      firstTimeThrough: firstTimeThrough,
-      bottom: bottom,
+  factory FirstTimeThroughModel.fromJson(
+      String organizationId, Map<String, dynamic> json) {
+    return FirstTimeThroughModel(
+      organizationId: organizationId,
+      firstTimeThrough: QualityReportModel.fromJson(json['FTT']),
+      bottom: QualityReportModel.fromJson(json['bottom']),
     );
   }
 
-  factory FirstTimeThroughModel.fromJson(Map<String, dynamic> json) {
-    return FirstTimeThroughModel(
-      firstTimeThrough: QualityReportModel.fromJson(json['FTT']),
-      bottom: QualityReportModel.fromJson(json['bottom']),
+  FirstTimeThroughEntity toEntity() {
+    return FirstTimeThroughEntity(
+      organizationId: organizationId,
+      firstTimeThrough: firstTimeThrough,
+      bottom: bottom,
     );
   }
 }

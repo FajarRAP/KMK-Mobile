@@ -25,6 +25,11 @@ class CustomerPromiseRepositoryImpl extends CustomerPromiseRepository {
           await customerPromiseRemoteDataSource.fetchFirstTimeThrough(params);
 
       return Right(result);
+    } on NotFoundException catch (ne) {
+      return Left(NotFoundFailure(
+        message: ne.message,
+        code: ne.statusCode,
+      ));
     } on ServerException catch (se) {
       return Left(ServerFailure(
         message: se.message,
@@ -47,6 +52,11 @@ class CustomerPromiseRepositoryImpl extends CustomerPromiseRepository {
           .fetchFirstTimeThroughCategories(params);
 
       return Right(result);
+    } on NotFoundException catch (ne) {
+      return Left(NotFoundFailure(
+        message: ne.message,
+        code: ne.statusCode,
+      ));
     } on ServerException catch (se) {
       return Left(ServerFailure(
         message: se.message,
@@ -68,6 +78,11 @@ class CustomerPromiseRepositoryImpl extends CustomerPromiseRepository {
           await customerPromiseRemoteDataSource.fetchSustainability(params);
 
       return Right(result);
+    } on NotFoundException catch (ne) {
+      return Left(NotFoundFailure(
+        message: ne.message,
+        code: ne.statusCode,
+      ));
     } on ServerException catch (se) {
       return Left(ServerFailure(
         message: se.message,

@@ -27,12 +27,12 @@ class FetchFirstTimeThroughLoaded extends FetchFirstTimeThrough {
 }
 
 class FetchFirstTimeThroughError extends FetchFirstTimeThrough {
-  FetchFirstTimeThroughError(this.message);
+  FetchFirstTimeThroughError(this.failure);
 
-  final String message;
+  final Failure failure;
 
   @override
-  List<Object> get props => [message];
+  List<Object> get props => [failure];
 }
 
 class FetchFirstTimeThroughCategoryLoading
@@ -49,12 +49,12 @@ class FetchFirstTimeThroughCategoryLoaded
 }
 
 class FetchFirstTimeThroughCategoryError extends FetchFirstTimeThroughCategory {
-  FetchFirstTimeThroughCategoryError(this.message);
+  FetchFirstTimeThroughCategoryError(this.failure);
 
-  final String message;
+  final Failure failure;
 
   @override
-  List<Object> get props => [message];
+  List<Object> get props => [failure];
 }
 
 class FetchSustainabilityLoading extends FetchSustainability {}
@@ -66,12 +66,12 @@ class FetchSustainabilityLoaded extends FetchSustainability {
 }
 
 class FetchSustainabilityError extends FetchSustainability {
-  FetchSustainabilityError(this.message);
+  FetchSustainabilityError(this.failure);
 
-  final String message;
+  final Failure failure;
 
   @override
-  List<Object> get props => [message];
+  List<Object> get props => [failure];
 }
 
 class TokenExpiredCustomerPromiseState extends CustomerPromiseState {}

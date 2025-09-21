@@ -7,6 +7,7 @@ import '../../../../fixtures/fixture_reader.dart';
 
 void main() {
   const tSustainabilityModel = SustainabilityModel(
+    organizationId: 'K1',
     index: 'index',
     buckets: [],
   );
@@ -32,7 +33,7 @@ void main() {
               fixtureReader('customer_promise/models/sustainabillity.json');
           final json = jsonDecode(jsonString);
 
-          final result = SustainabilityModel.fromJson(json);
+          final result = SustainabilityModel.fromJson('K1', json);
 
           expect(result, isA<SustainabilityModel>());
         },
