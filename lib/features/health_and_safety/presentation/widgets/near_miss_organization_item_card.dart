@@ -1,20 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/theme/app_colors.dart';
-import '../../domain/entities/near_miss_detail_entity.dart';
-import '../../domain/entities/near_miss_entity.dart';
+import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../domain/entities/near_miss_by_org/near_miss_detail_entity.dart';
+import '../../domain/entities/near_miss_by_org/near_miss_entity.dart';
 import 'near_miss_count_card.dart';
 
-class NearMissOrganizationCard extends StatelessWidget {
-  const NearMissOrganizationCard({
+class NearMissOrganizationItemCard extends StatelessWidget {
+  const NearMissOrganizationItemCard({
     super.key,
     required this.organizationId,
     required this.nearMiss,
+    required this.threshold,
   });
 
   final String organizationId;
   final NearMissEntity nearMiss;
+  final ThresholdEntity threshold;
 
   @override
   Widget build(BuildContext context) {
@@ -32,17 +37,17 @@ class NearMissOrganizationCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Organization ID Header
           Container(
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               borderRadius: BorderRadius.vertical(
-                top: Radius.circular(10),
+                top: Radius.circular(10.r),
               ),
-              color: AppColors.greenKMK,
+              color:
+                  nearMiss.opened > 0 ? AppColors.redKMK : AppColors.greenKMK,
             ),
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 4,
+            padding: EdgeInsets.symmetric(
+              horizontal: 10.w,
+              vertical: 4.h,
             ),
             width: double.infinity,
             child: Text(
@@ -87,19 +92,21 @@ class NearMissOrganizationCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 22),
-                Table(
-                  defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-                  border: const TableBorder(
-                    horizontalInside: BorderSide(
-                      color: AppColors.borderColor,
-                      width: 0.7,
+                Container(
+                  padding: EdgeInsets.symmetric(vertical: 5.h),
+                  decoration: BoxDecoration(
+                    border: Border(
+                      bottom: BorderSide(
+                        width: 0.5.w,
+                        color: AppColors.borderColor,
+                      ),
                     ),
                   ),
-                  children: [
-                    const TableRow(
-                      children: [
-                        SizedBox(),
-                        Text(
+                  child: const Row(
+                    children: [
+                      Expanded(child: SizedBox()),
+                      Expanded(
+                        child: Text(
                           'Opened',
                           style: TextStyle(
                             color: AppColors.blackKMK,
@@ -108,7 +115,9 @@ class NearMissOrganizationCard extends StatelessWidget {
                           ),
                           textAlign: TextAlign.center,
                         ),
-                        Text(
+                      ),
+                      Expanded(
+                        child: Text(
                           'Closed',
                           style: TextStyle(
                             color: AppColors.blackKMK,
@@ -117,13 +126,34 @@ class NearMissOrganizationCard extends StatelessWidget {
                           ),
                           textAlign: TextAlign.center,
                         ),
-                      ],
+                      ),
+                    ],
+                  ),
+                ),
+                ...List.generate(
+                  nearMiss.details.length,
+                  (index) => GestureDetector(
+                    onTap: () {
+                      context.pushNamed(
+                        'near-miss-detail',
+                        queryParameters: {
+                          'organizationId': organizationId,
+                          'location': nearMiss.details[index].location,
+                        },
+                      );
+                    },
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border(
+                          bottom: BorderSide(
+                            width: 0.5.w,
+                            color: AppColors.borderColor,
+                          ),
+                        ),
+                      ),
+                      child: _buildTableRow(nearMiss.details[index]),
                     ),
-                    ...List.generate(
-                      nearMiss.details.length,
-                      (index) => _buildTableRow(nearMiss.details[index]),
-                    )
-                  ],
+                  ),
                 ),
               ],
             ),
@@ -133,26 +163,32 @@ class NearMissOrganizationCard extends StatelessWidget {
     );
   }
 
-  TableRow _buildTableRow(NearMissDetailEntity item) {
-    return TableRow(
+  Row _buildTableRow(NearMissDetailEntity item) {
+    return Row(
       children: [
-        Container(
-          alignment: Alignment.centerLeft,
-          height: 26,
-          child: Text(
-            item.location,
-            style: const TextStyle(fontSize: 12),
+        Expanded(
+          child: Container(
+            alignment: Alignment.centerLeft,
+            height: 26,
+            child: Text(
+              item.location,
+              style: const TextStyle(fontSize: 12),
+            ),
           ),
         ),
-        Text(
-          '${item.opened}',
-          style: const TextStyle(fontSize: 12),
-          textAlign: TextAlign.center,
+        Expanded(
+          child: Text(
+            '${item.opened}',
+            style: const TextStyle(fontSize: 12),
+            textAlign: TextAlign.center,
+          ),
         ),
-        Text(
-          '${item.closed}',
-          style: const TextStyle(fontSize: 12),
-          textAlign: TextAlign.center,
+        Expanded(
+          child: Text(
+            '${item.closed}',
+            style: const TextStyle(fontSize: 12),
+            textAlign: TextAlign.center,
+          ),
         ),
       ],
     );
