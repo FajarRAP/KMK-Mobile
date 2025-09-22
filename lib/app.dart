@@ -8,7 +8,7 @@ import 'core/configs/theme/app_theme.dart';
 import 'core/di/injections.dart';
 import 'features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
 import 'features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
-import 'features/profile/presentation/bloc/profile_bloc.dart';
+import 'features/manufacturing/presentation/bloc/manufacturing_bloc.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -18,6 +18,8 @@ class App extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => ThemeModeSwitchCubit()),
+        BlocProvider(create: (context) => injection.get<ManufacturingBloc>()),
+        BlocProvider(create: (context) => injection.get<AuthBloc>()),
         BlocProvider(create: (context) => injection.get<CustomerPromiseBloc>()),
         BlocProvider(create: (context) => injection.get<HealthSafetyBloc>()),
         BlocProvider(create: (context) => injection.get<ProfileBloc>()),

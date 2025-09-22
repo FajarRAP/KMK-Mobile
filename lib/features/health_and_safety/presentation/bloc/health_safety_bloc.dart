@@ -32,6 +32,8 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
     on<FetchNearMissEvent>(_fetchNearMiss);
     on<FetchNearMissDetailsEvent>(_fetchNearMissDetails);
     on<FetchAuditComplianceEvent>(_fetchAuditComplianceSummary);
+    on<FetchAuditFindingsEvent>(_fetchAuditFindings);
+    on<FetchNearMissEvent>(_fetchNearMiss);
     on<TokenExpiredEvent>(_tokenExpired);
   }
 
@@ -152,6 +154,24 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
             ..add(auditComplianceSummary);
         }
       },
+    );
+  }
+
+  FutureOr<void> _fetchAuditFindings(
+      FetchAuditFindingsEvent event, Emitter<HealthSafetyState> emit) async {
+    emit(FetchAuditFindingsLoading());
+
+    final params = FetchAuditFindingsUseCaseParams(
+      organizationId: event.organizationId,
+      startDate: event.startDate,
+      endDate: event.endDate,
+    );
+
+    final result = await _fetchAuditFindingsUseCase(params);
+
+    result.fold(
+      (failure) => emit(FetchAuditFindingsError(failure)),
+      (auditFindings) => emit(FetchAuditFindingsLoaded(auditFindings)),
     );
   }
 

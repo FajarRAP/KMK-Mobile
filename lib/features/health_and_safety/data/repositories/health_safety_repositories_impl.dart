@@ -45,6 +45,32 @@ class HealthSafetyRepositoriesImpl extends HealthSafetyRepositories {
   }
 
   @override
+  Future<Either<Failure, List<AuditFindingEntity>>> fetchAuditFindings(
+      FetchAuditFindingsUseCaseParams params) async {
+    try {
+      final result =
+          await healthSafetyRemoteDataSources.fetchAuditFindings(params);
+
+      return Right(result);
+    } on NotFoundException catch (ne) {
+      return Left(NotFoundFailure(
+        message: ne.message,
+        code: ne.statusCode,
+      ));
+    } on ServerException catch (se) {
+      return Left(ServerFailure(
+        message: se.message,
+        code: se.statusCode,
+      ));
+    } on InternalException catch (ie) {
+      return Left(Failure(
+        message: ie.message,
+        code: ie.code,
+      ));
+    }
+  }
+
+  @override
   Future<Either<Failure, NearMissEntity>> fetchNearMiss(
       FetchNearMissUseCaseParams params) async {
     try {

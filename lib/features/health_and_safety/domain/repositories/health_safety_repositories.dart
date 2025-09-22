@@ -13,6 +13,8 @@ import '../usecases/fetch_near_miss_use_case.dart';
 abstract class HealthSafetyRepositories {
   Future<Either<Failure, AuditComplianceSummaryEntity>> fetchAuditCompliance(
       FetchAuditComplianceUseCaseParams params);
+  Future<Either<Failure, List<AuditFindingEntity>>> fetchAuditFindings(
+      FetchAuditFindingsUseCaseParams params);
   Future<Either<Failure, NearMissEntity>> fetchNearMiss(
       FetchNearMissUseCaseParams params);
   Future<Either<Failure, List<NearMissDetailEntity>>> fetchNearMissDetail(

@@ -11,6 +11,8 @@ final class HealthSafetyInitial extends HealthSafetyState {}
 
 class FetchAuditCompliance extends HealthSafetyState {}
 
+class FetchAuditFindings extends HealthSafetyState {}
+
 class FetchNearMiss extends HealthSafetyState {}
 
 class FetchNearMissLoading extends FetchNearMiss {}

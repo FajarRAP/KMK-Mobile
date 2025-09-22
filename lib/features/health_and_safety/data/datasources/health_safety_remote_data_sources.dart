@@ -18,6 +18,8 @@ import '../models/near_miss_details/near_miss_detail_model.dart';
 abstract class HealthSafetyRemoteDataSources {
   Future<AuditComplianceSummaryEntity> fetchAuditCompliance(
       FetchAuditComplianceUseCaseParams params);
+  Future<List<AuditFindingEntity>> fetchAuditFindings(
+      FetchAuditFindingsUseCaseParams params);
   Future<NearMissEntity> fetchNearMiss(FetchNearMissUseCaseParams params);
   Future<List<NearMissDetailEntity>> fetchNearMissDetails(
       FetchNearMissDetailsUseCaseParams params);
@@ -50,6 +52,35 @@ class HealthSafetyRemoteDataSourcesImpl
         params.organizationId,
         contents.first,
       ).toEntity();
+    } on DioException catch (de) {
+      throw handleDioException(de);
+    } on NotFoundException catch (_) {
+      rethrow;
+    } on ServerException catch (_) {
+      rethrow;
+    } catch (e) {
+      throw InternalException(message: '$e');
+    }
+  }
+
+  @override
+  Future<List<AuditFindingEntity>> fetchAuditFindings(
+      FetchAuditFindingsUseCaseParams params) async {
+    try {
+      final response = await client.post(
+        'compliance/getMajorFindingDetails',
+        data: {
+          'orgId': params.organizationId,
+          'startDate': params.startDate.toYmdFormat,
+          'endDate': params.endDate.toYmdFormat,
+        },
+      );
+
+      final contents = List.from(response.data['data']);
+
+      return contents
+          .map((e) => AuditFindingModel.fromJson(e).toEntity())
+          .toList();
     } on DioException catch (de) {
       throw handleDioException(de);
     } on NotFoundException catch (_) {
