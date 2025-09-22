@@ -70,6 +70,7 @@ import '../../features/health_and_safety/accidents/presentation/bloc/accidents_b
 import '../../features/health_and_safety/data/datasources/health_safety_remote_data_sources.dart';
 import '../../features/health_and_safety/data/repositories/health_safety_repositories_impl.dart';
 import '../../features/health_and_safety/domain/repositories/health_safety_repositories.dart';
+import '../../features/health_and_safety/domain/usecases/fetch_audit_compliance_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_use_case.dart';
 import '../../features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
 import '../../features/manufacturing/assembly_setting_ratio/data/datasources/setting_ratio_remote_data_source.dart';
@@ -484,5 +485,7 @@ void injectHealthAndSafety() {
         HealthSafetyRepositoriesImpl(
             healthSafetyRemoteDataSources: injection()))
     ..registerLazySingleton<HealthSafetyBloc>(() => HealthSafetyBloc(
+        fetchAuditComplianceUseCase:
+            FetchAuditComplianceUseCase(repositories: injection()),
         fetchNearMissUseCase: FetchNearMissUseCase(repositories: injection())));
 }

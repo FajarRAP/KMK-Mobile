@@ -15,6 +15,7 @@ void main() {
     details: [],
   );
   const tFirstTimeThroughModel = FirstTimeThroughModel(
+    organizationId: 'K1',
     firstTimeThrough: tQualityReportModel,
     bottom: tQualityReportModel,
   );
@@ -38,7 +39,7 @@ void main() {
         final json = jsonDecode(jsonString);
 
         // act
-        final result = FirstTimeThroughModel.fromJson(json);
+        final result = FirstTimeThroughModel.fromJson('K1', json);
 
         // assert
         expect(result, isA<FirstTimeThroughModel>());

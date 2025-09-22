@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
+import '../../../../core/error/failure.dart';
 import '../../domain/entities/first_time_through_category_entity.dart';
 import '../../domain/entities/first_time_through_entity.dart';
 import '../../domain/entities/sustainability_entity.dart';
@@ -55,7 +56,7 @@ class CustomerPromiseBloc
     final result = await _fetchFirstTimeThroughUseCase(params);
 
     result.fold(
-      (failure) => emit(FetchFirstTimeThroughError(failure.message)),
+      (failure) => emit(FetchFirstTimeThroughError(failure)),
       (firstTimeThrough) {
         if (_firstTimeThroughs.length == 1) {
           // After got either K1 or K6, fetch the other one
@@ -86,7 +87,7 @@ class CustomerPromiseBloc
     final result = await _fetchFirstTimeThroughCategoriesUseCase(params);
 
     result.fold(
-      (failure) => emit(FetchFirstTimeThroughCategoryError(failure.message)),
+      (failure) => emit(FetchFirstTimeThroughCategoryError(failure)),
       (categories) => emit(FetchFirstTimeThroughCategoryLoaded(categories)),
     );
   }
@@ -103,7 +104,7 @@ class CustomerPromiseBloc
     final result = await _fetchSustainabilityUseCase(params);
 
     result.fold(
-      (failure) => emit(FetchSustainabilityError(failure.message)),
+      (failure) => emit(FetchSustainabilityError(failure)),
       (sustainability) {
         if (_sustainabilities.length == 1) {
           // After got either K1 or K6, fetch the other one

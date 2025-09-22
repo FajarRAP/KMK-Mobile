@@ -1,16 +1,16 @@
 import 'package:dio/dio.dart';
-import 'package:kmk/features/customer_promise/data/models/bucket_model.dart';
-import 'package:kmk/features/customer_promise/domain/entities/bucket_entity.dart';
-import 'package:kmk/features/customer_promise/domain/entities/group_entity.dart';
-import 'package:kmk/features/customer_promise/domain/usecases/fetch_sustainability_use_case.dart';
 
 import '../../../../core/exceptions/exceptions.dart';
 import '../../../../core/shared/shared_methods.dart';
+import '../../domain/entities/bucket_entity.dart';
 import '../../domain/entities/first_time_through_category_entity.dart';
 import '../../domain/entities/first_time_through_entity.dart';
+import '../../domain/entities/group_entity.dart';
 import '../../domain/entities/sustainability_entity.dart';
 import '../../domain/usecases/fetch_first_time_through_categories_use_case.dart';
 import '../../domain/usecases/fetch_first_time_through_use_case.dart';
+import '../../domain/usecases/fetch_sustainability_use_case.dart';
+import '../models/bucket_model.dart';
 import '../models/first_time_through_category_model.dart';
 import '../models/first_time_through_model.dart';
 import '../models/sustainability_model.dart';
@@ -45,9 +45,14 @@ class CustomerPromiseRemoteDataSourceImpl
 
       final content = Map<String, dynamic>.from(response.data['data']);
 
-      return FirstTimeThroughModel.fromJson(content).toEntity();
+      return FirstTimeThroughModel.fromJson(
+        params.organizationId,
+        content,
+      ).toEntity();
     } on DioException catch (de) {
       throw handleDioException(de);
+    } on NotFoundException catch (_) {
+      rethrow;
     } on ServerException catch (_) {
       rethrow;
     } catch (e) {
@@ -77,6 +82,8 @@ class CustomerPromiseRemoteDataSourceImpl
           .toList();
     } on DioException catch (de) {
       throw handleDioException(de);
+    } on NotFoundException catch (_) {
+      rethrow;
     } on ServerException catch (_) {
       rethrow;
     } catch (e) {
@@ -113,11 +120,14 @@ class CustomerPromiseRemoteDataSourceImpl
       _reorderHRMGroups(bucketEntities[hrmBucketIndex].groups);
 
       return SustainabilityModel(
+        organizationId: params.organizationId,
         index: content['sustainabilityIndex'],
         buckets: _reorderBuckets(bucketEntities),
       ).toEntity();
     } on DioException catch (de) {
       throw handleDioException(de);
+    } on NotFoundException catch (_) {
+      rethrow;
     } on ServerException catch (_) {
       rethrow;
     } catch (e) {

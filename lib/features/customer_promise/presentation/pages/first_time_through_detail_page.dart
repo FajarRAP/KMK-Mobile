@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
+import '../../../../common/widgets/footer_widget.dart';
+import '../../../../core/error/failure.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../bloc/customer_promise_bloc.dart';
 import '../widgets/first_time_through_detail_card_item_widget.dart';
@@ -61,15 +63,10 @@ class _FirstTimeThroughDetailPageState
           hasBackButton: true,
         ),
       ),
-      body: BlocConsumer<CustomerPromiseBloc, CustomerPromiseState>(
+      body: BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
         bloc: _customerPromiseBloc,
         buildWhen: (previous, current) =>
             current is FetchFirstTimeThroughCategory,
-        listener: (context, state) {
-          if (state is TokenExpiredCustomerPromiseState) {
-            context.goNamed('login');
-          }
-        },
         builder: (context, state) {
           if (state is FetchFirstTimeThroughCategoryLoading) {
             return const Center(
@@ -77,64 +74,48 @@ class _FirstTimeThroughDetailPageState
             );
           }
 
-          if (state is FetchFirstTimeThroughCategoryError) {
-            return Center(
-              child: Text(state.message),
+          if (state is FetchFirstTimeThroughCategoryLoaded) {
+            return RefreshIndicator(
+              onRefresh: () async => _customerPromiseBloc.add(event),
+              child: CustomScrollView(
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsets.all(16),
+                    sliver: SliverList.separated(
+                      itemBuilder: (context, index) =>
+                          FirstTimeThroughDetailCardItemWidget(
+                        firstTimeThroughCategory: state.categories[index],
+                      ),
+                      separatorBuilder: (context, index) =>
+                          SizedBox(height: 15.h),
+                      itemCount: state.categories.length,
+                    ),
+                  ),
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: FooterWidget(
+                        text: 'KPI Master Plan Footer Information',
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             );
           }
 
-          if (state is FetchFirstTimeThroughCategoryLoaded) {
-            // return CustomScrollView(
-            //   slivers: [
-            //     SliverList.separated(
-            //       itemBuilder: (context, index) => FttBuildingCardItemWidget(
-            //           firstTimeThroughCategory: state.categories[index]),
-            //       separatorBuilder: (context, index) => SizedBox(height: 15.h),
-            //       itemCount: state.categories.length,
-            //     ),
-            //     SliverFillRemaining(
-            //       fillOverscroll: false,
-            //       hasScrollBody: false,
-            //       child:
-            //           FooterWidget(text: 'KPI Master Plan Footer Information'),
-            //     ),
-            //   ],
-            // );
-
-            return ListView.separated(
-              itemBuilder: (context, index) =>
-                  FirstTimeThroughDetailCardItemWidget(
-                firstTimeThroughCategory: state.categories[index],
+          if (state is FetchFirstTimeThroughCategoryError &&
+              state.failure is NotFoundFailure) {
+            return Center(
+              child: Text(
+                state.failure.message,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
-              separatorBuilder: (context, index) => SizedBox(height: 15.h),
-              itemCount: state.categories.length,
-              padding: const EdgeInsets.all(16),
             );
-
-            // return LayoutBuilder(
-            //   builder: (context, constraints) {
-            //     return SingleChildScrollView(
-            //       child: ConstrainedBox(
-            //         constraints:
-            //             BoxConstraints(minHeight: constraints.maxHeight),
-            //         child: IntrinsicHeight(
-            //           child: Column(
-            //             children: [
-            //               SizedBox(height: 15.h),
-            //               const FttBuildingCardItemWidget(),
-            //               const FttBuildingCardItemWidget(),
-            //               const Spacer(),
-            //               SizedBox(height: 49.h),
-            //               const FooterWidget(
-            //                 text: 'KPI Master Plan Footer Information',
-            //               ),
-            //             ],
-            //           ),
-            //         ),
-            //       ),
-            //     );
-            //   },
-            // );
           }
 
           return const SizedBox();

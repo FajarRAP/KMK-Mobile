@@ -32,11 +32,12 @@ void main() {
       details: [],
     );
     const tFirstTimeThroughEntity = FirstTimeThroughEntity(
+      organizationId: 'K1',
       firstTimeThrough: tQualityReport,
       bottom: tQualityReport,
     );
     final params = FetchFirstTimeThroughUseCaseParams(
-      organizationId: 'org123',
+      organizationId: 'K1',
       startDate: DateTime.parse('2023-01-01'),
       endDate: DateTime.parse('2023-01-31'),
     );

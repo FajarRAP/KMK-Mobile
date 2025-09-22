@@ -9,6 +9,8 @@ sealed class HealthSafetyState extends Equatable {
 
 final class HealthSafetyInitial extends HealthSafetyState {}
 
+class FetchAuditCompliance extends HealthSafetyState {}
+
 class FetchNearMiss extends HealthSafetyState {}
 
 class FetchNearMissLoading extends FetchNearMiss {}
@@ -23,12 +25,32 @@ class FetchNearMissLoaded extends FetchNearMiss {
 }
 
 class FetchNearMissError extends FetchNearMiss {
-  FetchNearMissError(this.message);
+  FetchNearMissError(this.failure);
 
-  final String message;
+  final Failure failure;
 
   @override
-  List<Object> get props => [message];
+  List<Object> get props => [failure];
+}
+
+class FetchAuditComplianceLoading extends FetchAuditCompliance {}
+
+class FetchAuditComplianceLoaded extends FetchAuditCompliance {
+  FetchAuditComplianceLoaded(this.auditComplianceSummaries);
+
+  final List<AuditComplianceSummaryEntity> auditComplianceSummaries;
+
+  @override
+  List<Object> get props => [auditComplianceSummaries];
+}
+
+class FetchAuditComplianceError extends FetchAuditCompliance {
+  FetchAuditComplianceError(this.failure);
+
+  final Failure failure;
+
+  @override
+  List<Object> get props => [failure];
 }
 
 class TokenExpiredHealthSafetyState extends HealthSafetyState {}

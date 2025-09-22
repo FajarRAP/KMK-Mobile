@@ -1,10 +1,14 @@
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/error/failure.dart';
+import '../entities/audit_compliance_summary_entity.dart';
 import '../entities/near_miss_entity.dart';
+import '../usecases/fetch_audit_compliance_use_case.dart';
 import '../usecases/fetch_near_miss_use_case.dart';
 
 abstract class HealthSafetyRepositories {
+  Future<Either<Failure, AuditComplianceSummaryEntity>> fetchAuditCompliance(
+      FetchAuditComplianceUseCaseParams params);
   Future<Either<Failure, NearMissEntity>> fetchNearMiss(
       FetchNearMissUseCaseParams params);
 }

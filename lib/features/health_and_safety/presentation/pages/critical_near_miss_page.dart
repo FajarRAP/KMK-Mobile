@@ -5,6 +5,7 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/footer_widget.dart';
+import '../../../../core/error/failure.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../bloc/health_safety_bloc.dart';
 import '../widgets/near_miss_organization_card.dart';
@@ -103,6 +104,18 @@ class _CriticalNearMissPageState extends State<CriticalNearMissPage> {
                     ),
                   ),
                 ],
+              ),
+            );
+          }
+
+          if (state is FetchNearMissError && state.failure is NotFoundFailure) {
+            return Center(
+              child: Text(
+                state.failure.message,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
             );
           }
