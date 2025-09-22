@@ -14,7 +14,7 @@ abstract class AccidentsRemoteDataSource {
     GetDataByOrganizationParams params,
   );
   Future<Either<Failure, AccidentsThresholdResponseModel>>
-  getAccidentsThreshold(ThresholdParams params);
+      getAccidentsThreshold(ThresholdParams params);
 }
 
 class AccidentsRemoteDataSourceImpl extends AccidentsRemoteDataSource {
@@ -68,7 +68,7 @@ class AccidentsRemoteDataSourceImpl extends AccidentsRemoteDataSource {
 
   @override
   Future<Either<Failure, AccidentsThresholdResponseModel>>
-  getAccidentsThreshold(ThresholdParams params) async {
+      getAccidentsThreshold(ThresholdParams params) async {
     final url = Uri.parse('https://api.kmk.co.id/api/basic/threshold');
     final header = {'Authorization': 'Bearer ${params.accessToken}'};
     final Map<String, dynamic> requestBody = {

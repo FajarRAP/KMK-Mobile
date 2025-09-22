@@ -3,22 +3,37 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../core/configs/theme/app_colors.dart';
+import '../../domain/entities/concp_by_org/concp_by_org_entity.dart';
 
-class TypeCardWidget extends StatelessWidget {
-  final String typeName, rate, actual, target;
+class TypeCardWidget extends StatefulWidget {
+  final int index;
+  final String orgId;
+  final String startDate;
+  final String endDate;
+  final ConcpByOrgEntity concpOrg;
+  final Color color;
 
   const TypeCardWidget({
     super.key,
-    required this.typeName,
-    required this.rate,
-    required this.actual,
-    required this.target,
+    required this.index,
+    required this.orgId,
+    required this.startDate,
+    required this.endDate,
+    required this.concpOrg,
+    required this.color,
   });
+
+  @override
+  State<TypeCardWidget> createState() => _TypeCardWidgetState();
+}
+
+class _TypeCardWidgetState extends State<TypeCardWidget> {
+  bool isTableAppeared = false;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 20.w),
+      margin: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 10.h),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(10.r),
@@ -37,13 +52,43 @@ class TypeCardWidget extends StatelessWidget {
       child: GestureDetector(
         onTap: () => context.pushNamed(
           'cost-of-defect-detail',
-          queryParameters: {'typeName': typeName},
+          queryParameters: {
+            'orgId': widget.orgId,
+            'startDate': widget.startDate,
+            'endDate': widget.endDate,
+            'type': widget.concpOrg.type,
+          },
         ),
         child: Container(
           color: Colors.transparent,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // Org id
+              widget.index == 0
+                  ? Container(
+                      padding: EdgeInsets.fromLTRB(10.w, 4.h, 10.w, 4.h),
+                      decoration: BoxDecoration(
+                        color: widget.color,
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(10.r),
+                          topRight: Radius.circular(10.r),
+                        ),
+                        border: Border(
+                          bottom: BorderSide(
+                              width: 0.5.h, color: AppColors.borderColor),
+                        ),
+                      ),
+                      child: Text(
+                        widget.orgId,
+                        style: TextStyle(
+                          fontSize: 14.sp,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.white,
+                        ),
+                      ),
+                    )
+                  : const SizedBox.shrink(),
               // Type name
               Container(
                 padding: EdgeInsets.fromLTRB(10.w, 4.h, 10.w, 4.h),
@@ -56,7 +101,13 @@ class TypeCardWidget extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  typeName,
+                  widget.concpOrg.type == 'concp'
+                      ? 'CoNCP'
+                      : widget.concpOrg.type == 'hfpapassrate'
+                          ? 'HFPA Pass Rate'
+                          : widget.concpOrg.type == 'qcdataaccuracy'
+                              ? 'QC Data Accuracy'
+                              : widget.concpOrg.type,
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
@@ -65,81 +116,410 @@ class TypeCardWidget extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.fromLTRB(10.w, 10.h, 30.w, 15.h),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.end,
+                padding: EdgeInsets.all(15.r),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Rate,
-                    Column(
-                      spacing: 15.h,
-                      children: [
-                        Text(
-                          'Rate',
-                          style: TextStyle(
-                            fontSize: 12.sp,
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.blackKMK,
+                    widget.index == 0
+                        ? Row(
+                            spacing: 35.h,
+                            children: [
+                              // Actual target
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                spacing: 10.h,
+                                children: [
+                                  Text(
+                                    'Actual Target',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.blackKMK,
+                                    ),
+                                  ),
+                                  Text.rich(
+                                    TextSpan(
+                                      text: widget.concpOrg.actual,
+                                      style: TextStyle(
+                                        fontSize: 14.sp,
+                                        fontWeight: FontWeight.w600,
+                                        color: widget.color,
+                                      ),
+                                      children: [
+                                        TextSpan(
+                                          text: ' / ',
+                                          style: TextStyle(
+                                            fontSize: 14.sp,
+                                            fontWeight: FontWeight.w600,
+                                            color: AppColors.blackKMK,
+                                          ),
+                                        ),
+                                        TextSpan(
+                                          text: widget.concpOrg.target,
+                                          style: TextStyle(
+                                            fontSize: 14.sp,
+                                            fontWeight: FontWeight.w400,
+                                            color: AppColors.blackKMK,
+                                          ),
+                                        ),
+                                        TextSpan(
+                                          text: ' \$ Pair',
+                                          style: TextStyle(
+                                            fontSize: 10.sp,
+                                            fontWeight: FontWeight.w400,
+                                            color: AppColors.blackKMK,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              // CoPQ,
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                spacing: 10.h,
+                                children: [
+                                  Text(
+                                    'CoPQ',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.blackKMK,
+                                    ),
+                                  ),
+                                  Text(
+                                    '\$ ${widget.concpOrg.copq}',
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.blackColor,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          )
+                        : Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              // Rate,
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                spacing: 15.h,
+                                children: [
+                                  Text(
+                                    'Rate',
+                                    style: TextStyle(
+                                      fontSize: 12.sp,
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColors.blackKMK,
+                                    ),
+                                  ),
+                                  Text(
+                                    widget.concpOrg.rate,
+                                    style: TextStyle(
+                                      fontSize: 16.sp,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.blackKMK,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              // Actual target,
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                spacing: 5.h,
+                                children: [
+                                  Text(
+                                    widget.concpOrg.type == 'hfpapassrate'
+                                        ? 'HFPA A Grade / Total HFPA'
+                                        : widget.concpOrg.type ==
+                                                'qcdataaccuracy'
+                                            ? 'QC Data Accuracy Actual / Target'
+                                            : '',
+                                    style: TextStyle(
+                                      fontSize: 12.sp,
+                                      color: AppColors.blackKMK,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                                  ),
+                                  Stack(
+                                    alignment: Alignment.center,
+                                    children: [
+                                      SizedBox(
+                                        width: 205.w,
+                                        child: TweenAnimationBuilder<double>(
+                                          tween: Tween<double>(
+                                            begin: 0.0,
+                                            end: widget.concpOrg.rate == '-' ||
+                                                    widget.concpOrg.rate ==
+                                                        'N/A'
+                                                ? 0.0
+                                                : double.parse(
+                                                      widget.concpOrg.rate
+                                                          .replaceAll('%', ''),
+                                                    ) /
+                                                    100,
+                                          ),
+                                          duration:
+                                              const Duration(milliseconds: 800),
+                                          curve: Curves.easeOut,
+                                          builder: (context, value, child) {
+                                            return LinearProgressIndicator(
+                                              backgroundColor: AppColors
+                                                  .linearProgressBgColor,
+                                              minHeight: 14.h,
+                                              borderRadius:
+                                                  BorderRadius.circular(20),
+                                              value: value,
+                                              valueColor:
+                                                  AlwaysStoppedAnimation(
+                                                      widget.color),
+                                            );
+                                          },
+                                        ),
+                                      ),
+                                      Text(
+                                        '\$${widget.concpOrg.actual}/ \$${widget.concpOrg.target}',
+                                        style: TextStyle(
+                                          fontSize: 12.sp,
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w500,
+                                          letterSpacing: -0.03,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ],
                           ),
-                        ),
-                        Text(
-                          rate,
-                          style: TextStyle(
-                            fontSize: 16.sp,
-                            fontWeight: FontWeight.w600,
-                            color: AppColors.blackKMK,
-                          ),
-                        ),
-                      ],
-                    ),
-                    // Actual target,
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 5.h,
-                      children: [
-                        Text(
-                          'HFPA A Grade / Total HFPA',
-                          style: TextStyle(
-                            fontSize: 12.sp,
-                            color: AppColors.blackKMK,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            SizedBox(
-                              width: 205.w,
-                              child: LinearProgressIndicator(
-                                backgroundColor:
-                                    AppColors.linearProgressBgColor,
-                                minHeight: 14.h,
-                                borderRadius: BorderRadius.circular(20),
-                                value: 0,
-                                valueColor: const AlwaysStoppedAnimation(
-                                  AppColors.yellowKMK,
-                                ),
+                    // Details table,
+                    if (isTableAppeared) ...[
+                      SizedBox(height: 15.h),
+                      _buildDetailsTable(),
+                    ],
+                    // Button details
+                    if (widget.concpOrg.detail.isNotEmpty) ...[
+                      SizedBox(height: 20.h),
+                      SizedBox(
+                        height: 32.h,
+                        child: OutlinedButton(
+                          onPressed: () {
+                            setState(() {
+                              isTableAppeared = !isTableAppeared;
+                            });
+                          },
+                          style: OutlinedButton.styleFrom(
+                            overlayColor: AppColors.borderColor,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadiusGeometry.circular(
+                                8.r,
                               ),
                             ),
-                            Text(
-                              '\$$actual/ \$$target',
-                              style: TextStyle(
-                                fontSize: 12.sp,
-                                color: Colors.white,
-                                fontWeight: FontWeight.w500,
-                                letterSpacing: -0.03,
-                              ),
+                            side: BorderSide(
+                              color: AppColors.primaryIdeasBlue,
+                              width: 0.7.w,
                             ),
-                          ],
+                          ),
+                          child: Text(
+                            isTableAppeared ? 'Hide' : 'View Details',
+                            style: TextStyle(
+                              color: AppColors.primaryIdeasBlue,
+                              fontSize: 12.sp,
+                              fontWeight: FontWeight.w500,
+                              letterSpacing: -0.02,
+                            ),
+                          ),
                         ),
-                      ],
-                    ),
+                      ),
+                    ]
                   ],
                 ),
-              ),
+              )
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildDetailsTable() {
+    return Container(
+      decoration: const BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: AppColors.borderColor, width: 0.7),
+        ),
+      ),
+      child: Column(
+        children: [
+          // Header
+          Container(
+            height: 33,
+            decoration: const BoxDecoration(
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(10),
+                topRight: Radius.circular(10),
+              ),
+            ),
+            child: Row(
+              children: [
+                const Expanded(flex: 2, child: SizedBox()),
+                Expanded(
+                  child: Text(
+                    'CoNCP',
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.blackKMK,
+                    ),
+                    textAlign: TextAlign.start,
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.only(top: 5.h, right: 3.w, bottom: 5.h),
+                    child: Text(
+                      'Prs',
+                      style: TextStyle(
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.blackKMK,
+                      ),
+                      textAlign: TextAlign.end,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // Rows
+          ...List.generate(
+            widget.concpOrg.detail.length,
+            (index) {
+              final detail = widget.concpOrg.detail[index];
+              return detail.type != 'Total'
+                  ? Container(
+                      decoration: const BoxDecoration(
+                        border: Border(
+                          top: BorderSide(
+                              width: 0.5, color: AppColors.borderColor),
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(vertical: 5.r),
+                              child: Text(
+                                detail.type,
+                                style: TextStyle(
+                                  fontSize: 12.sp,
+                                  color: AppColors.blackKMK,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                                textAlign: TextAlign.start,
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(vertical: 5.r),
+                              child: Text(
+                                '\$${detail.concp}',
+                                style: TextStyle(
+                                  fontSize: 12.sp,
+                                  color: AppColors.blackKMK,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                                textAlign: TextAlign.start,
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Container(
+                              padding: EdgeInsets.only(
+                                top: 5.h,
+                                right: 3.w,
+                                bottom: 5.h,
+                              ),
+                              child: Text(
+                                detail.pairs,
+                                style: TextStyle(
+                                  fontSize: 12.sp,
+                                  color: AppColors.blackKMK,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                                textAlign: TextAlign.end,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    )
+                  : Container(
+                      color: AppColors.greyD0D0DB,
+                      padding: EdgeInsets.only(left: 5.w, right: 3.w),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Flexible(
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(vertical: 5.r),
+                              child: Text(
+                                detail.type,
+                                style: TextStyle(
+                                  fontSize: 12.sp,
+                                  color: AppColors.blackKMK,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                textAlign: TextAlign.start,
+                              ),
+                            ),
+                          ),
+                          SizedBox(width: 102.w),
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.only(
+                                top: 5.h,
+                                right: 20.w,
+                                bottom: 5.h,
+                              ),
+                              child: Text(
+                                '\$${detail.concp}',
+                                style: TextStyle(
+                                  fontSize: 12.sp,
+                                  color: AppColors.blackKMK,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                textAlign: TextAlign.start,
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Container(
+                              padding: EdgeInsets.symmetric(vertical: 5.r),
+                              child: Text(
+                                detail.pairs,
+                                style: TextStyle(
+                                  fontSize: 12.sp,
+                                  color: AppColors.blackKMK,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                                textAlign: TextAlign.end,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+            },
+          ),
+          // Total
+        ],
       ),
     );
   }

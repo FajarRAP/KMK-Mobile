@@ -3,23 +3,25 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../../common/utils/map_color_util.dart';
+import '../../../../../common/utils/number_util.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/domain/entities/threshold_entity.dart';
+import '../../domain/entities/concp_detail/concp_detail_building_entity.dart';
+import '../../domain/entities/concp_hfpa_pass_rate/concp_hfpa_pass_rate_building_entity.dart';
+import '../../domain/entities/concp_qc_data_accuracy/concp_qc_data_accuracy_building_entity.dart';
 
 class BuildingDetailCardWidget extends StatefulWidget {
-  final String typeName, buildingName, copq, concp, plan, target;
-  final Color color;
-  final List<dynamic> lines;
+  final String typeName, buildingId;
+  final dynamic building;
+  final ThresholdEntity threshold;
 
   const BuildingDetailCardWidget({
     super.key,
     required this.typeName,
-    required this.buildingName,
-    required this.copq,
-    required this.concp,
-    required this.plan,
-    required this.target,
-    required this.color,
-    required this.lines,
+    required this.buildingId,
+    required this.building,
+    required this.threshold,
   });
 
   @override
@@ -34,7 +36,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
   Widget build(BuildContext context) {
     log('typeName: ${widget.typeName}');
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 20.w),
+      margin: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 10.h),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(10.r),
@@ -53,56 +55,85 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _buildBuildingName(),
-          Padding(
-            padding: EdgeInsets.fromLTRB(15.w, 10.h, 15.w, 15.h),
-            child: switch (widget.typeName) {
-              'CoNCP' => Column(
+          switch (widget.typeName) {
+            'concp' => Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _buildCopq(),
-                  SizedBox(height: 10.h),
-                  _buildConcp(),
-                  SizedBox(height: 15.h),
-                  if (isTableAppeared) _buildConcpDetailsTable(),
-                  _buildViewDetailsButton(),
+                  _buildDetailBuildingId(),
+                  Padding(
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 15.w, vertical: 10.h),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _buildCopq(),
+                        SizedBox(height: 10.h),
+                        _buildConcp(),
+                        SizedBox(height: 15.h),
+                        if (isTableAppeared) _buildConcpDetailsTable(),
+                        _buildViewDetailsButton(),
+                      ],
+                    ),
+                  ),
                 ],
               ),
-              'HFPA Pass Rate' => Column(
+            'hfpapassrate' => Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _buildAchievement(),
-                  SizedBox(height: 10.h),
-                  _buildAGrade(),
-                  SizedBox(height: 15.h),
-                  if (isTableAppeared) _buildHfpaDetailsTable(),
-                  _buildViewDetailsButton(),
+                  _buildHfpaPassRateBuildingId(),
+                  Padding(
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 15.w, vertical: 10.h),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _buildAchievement(),
+                        SizedBox(height: 10.h),
+                        _buildAGrade(),
+                        SizedBox(height: 15.h),
+                        if (isTableAppeared) _buildHfpaDetailsTable(),
+                        _buildViewDetailsButton(),
+                      ],
+                    ),
+                  ),
                 ],
               ),
-              'QC Data Accuracy' => Column(
+            'qcdataaccuracy' => Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  _buildGapVsTarget(),
-                  SizedBox(height: 10.h),
-                  _buildQcDataAccuracy(),
-                  SizedBox(height: 15.h),
-                  if (isTableAppeared) _buildQcDetailsTable(),
-                  _buildViewDetailsButton(),
+                  _buildQcDataAccuracyBuildingId(),
+                  Padding(
+                    padding:
+                        EdgeInsets.symmetric(horizontal: 15.w, vertical: 10.h),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _buildGapVsTarget(),
+                        SizedBox(height: 10.h),
+                        _buildQcDataAccuracy(),
+                        SizedBox(height: 15.h),
+                        if (isTableAppeared) _buildQcDetailsTable(),
+                        _buildViewDetailsButton(),
+                      ],
+                    ),
+                  ),
                 ],
               ),
-              _ => const SizedBox(),
-            },
-          ),
+            _ => const SizedBox(),
+          },
         ],
       ),
     );
   }
 
-  Container _buildBuildingName() {
+  // Concp
+  Container _buildDetailBuildingId() {
+    final building = widget.building as ConcpDetailBuildingEntity;
+    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
     return Container(
       padding: EdgeInsets.fromLTRB(10.w, 4.h, 10.w, 4.h),
       decoration: BoxDecoration(
-        color: widget.color,
+        color: color,
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(10.r),
           topRight: Radius.circular(10.r),
@@ -112,7 +143,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
         ),
       ),
       child: Text(
-        widget.buildingName,
+        widget.buildingId,
         style: TextStyle(
           fontSize: 14.sp,
           fontWeight: FontWeight.w600,
@@ -122,8 +153,9 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
     );
   }
 
-  // CoNCP
   Row _buildCopq() {
+    final building = widget.building as ConcpDetailBuildingEntity;
+    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -136,11 +168,11 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
           ),
         ),
         Text(
-          '\$${widget.copq}',
+          '\$${NumberUtil.formatWithThousandsAndDecimal(building.copq)}',
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.w600,
-            color: widget.color,
+            color: color,
           ),
         ),
       ],
@@ -148,6 +180,8 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
   }
 
   Row _buildConcp() {
+    final building = widget.building as ConcpDetailBuildingEntity;
+    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -175,16 +209,34 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
               children: [
                 SizedBox(
                   width: 205.w,
-                  child: LinearProgressIndicator(
-                    backgroundColor: AppColors.linearProgressBgColor,
-                    minHeight: 14.h,
-                    borderRadius: BorderRadius.circular(20),
-                    value: 0.4,
-                    valueColor: AlwaysStoppedAnimation(widget.color),
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween<double>(
+                      begin: 0.0,
+                      end: building.achievement == '-' ||
+                              building.achievement == 'N/A'
+                          ? 0.0
+                          : double.parse(
+                                building.plan,
+                              ) /
+                              double.parse(
+                                building.target,
+                              ),
+                    ),
+                    duration: const Duration(milliseconds: 800),
+                    curve: Curves.easeOut,
+                    builder: (context, value, child) {
+                      return LinearProgressIndicator(
+                        backgroundColor: AppColors.linearProgressBgColor,
+                        minHeight: 14.h,
+                        borderRadius: BorderRadius.circular(20),
+                        value: value,
+                        valueColor: AlwaysStoppedAnimation(color),
+                      );
+                    },
                   ),
                 ),
                 Text(
-                  '\$${widget.plan}/ \$${widget.target}',
+                  '\$${building.plan}/ \$${building.target}',
                   style: TextStyle(
                     fontSize: 12.sp,
                     color: Colors.white,
@@ -201,6 +253,8 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
   }
 
   Widget _buildConcpDetailsTable() {
+    final building = widget.building as ConcpDetailBuildingEntity;
+    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
     return Container(
       margin: EdgeInsets.only(top: 12.h, bottom: 20.h),
       decoration: BoxDecoration(
@@ -265,67 +319,74 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
           ),
           // Rows
           ...List.generate(
-            4,
-            (index) => Container(
-              decoration: const BoxDecoration(
-                border: Border(
-                  top: BorderSide(width: 0.5, color: AppColors.borderColor),
+            building.line.length,
+            (index) {
+              final line = building.line[index];
+              // final concpColor = _mapConcpColor(widget.target, line.concp);
+              final concpColor =
+                  MapColorUtil.mapColor(line.achievement, widget.threshold);
+
+              return Container(
+                decoration: const BoxDecoration(
+                  border: Border(
+                    top: BorderSide(width: 0.5, color: AppColors.borderColor),
+                  ),
                 ),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    flex: 6,
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 5.r),
-                      child: Text(
-                        'D1 LINE F1 A',
-                        style: TextStyle(
-                          fontSize: 12.sp,
-                          color: AppColors.blackKMK,
-                          fontWeight: FontWeight.w400,
+                child: Row(
+                  children: [
+                    Expanded(
+                      flex: 6,
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(vertical: 5.r),
+                        child: Text(
+                          line.line,
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            color: AppColors.blackKMK,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          textAlign: TextAlign.start,
                         ),
-                        textAlign: TextAlign.start,
                       ),
                     ),
-                  ),
-                  Expanded(
-                    flex: 5,
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: 5.r),
-                      child: Text(
-                        '\$0.0011',
-                        style: TextStyle(
-                          fontSize: 12.sp,
-                          color: widget.color,
-                          fontWeight: FontWeight.w400,
+                    Expanded(
+                      flex: 5,
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(vertical: 5.r),
+                        child: Text(
+                          '\$${line.concp}',
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            color: concpColor,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          textAlign: TextAlign.start,
                         ),
-                        textAlign: TextAlign.start,
                       ),
                     ),
-                  ),
-                  Expanded(
-                    flex: 3,
-                    child: Container(
-                      padding: EdgeInsets.only(
-                        top: 5.h,
-                        right: 3.w,
-                        bottom: 5.h,
-                      ),
-                      child: Text(
-                        '\$48',
-                        style: TextStyle(
-                          fontSize: 12.sp,
-                          color: AppColors.blackKMK,
-                          fontWeight: FontWeight.w400,
+                    Expanded(
+                      flex: 3,
+                      child: Container(
+                        padding: EdgeInsets.only(
+                          top: 5.h,
+                          right: 3.w,
+                          bottom: 5.h,
                         ),
-                        textAlign: TextAlign.start,
+                        child: Text(
+                          '\$${line.copq}',
+                          style: TextStyle(
+                            fontSize: 12.sp,
+                            color: AppColors.blackKMK,
+                            fontWeight: FontWeight.w400,
+                          ),
+                          textAlign: TextAlign.start,
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ),
+                  ],
+                ),
+              );
+            },
           ),
         ],
       ),
@@ -333,7 +394,35 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
   }
 
   // HFPA Pass Rate
+  Container _buildHfpaPassRateBuildingId() {
+    final building = widget.building as ConcpHfpaPassRateBuildingEntity;
+    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
+    return Container(
+      padding: EdgeInsets.fromLTRB(10.w, 4.h, 10.w, 4.h),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(10.r),
+          topRight: Radius.circular(10.r),
+        ),
+        border: Border(
+          bottom: BorderSide(width: 0.5.h, color: AppColors.borderColor),
+        ),
+      ),
+      child: Text(
+        widget.buildingId,
+        style: TextStyle(
+          fontSize: 14.sp,
+          fontWeight: FontWeight.w600,
+          color: Colors.white,
+        ),
+      ),
+    );
+  }
+
   Row _buildAchievement() {
+    final building = widget.building as ConcpHfpaPassRateBuildingEntity;
+    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -350,7 +439,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.w600,
-            color: widget.color,
+            color: color,
           ),
         ),
       ],
@@ -358,6 +447,8 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
   }
 
   Row _buildAGrade() {
+    final building = widget.building as ConcpHfpaPassRateBuildingEntity;
+    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -385,16 +476,35 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
               children: [
                 SizedBox(
                   width: 205.w,
-                  child: LinearProgressIndicator(
-                    backgroundColor: AppColors.linearProgressBgColor,
-                    minHeight: 14.h,
-                    borderRadius: BorderRadius.circular(20),
-                    value: 0.4,
-                    valueColor: AlwaysStoppedAnimation(widget.color),
+                  child: TweenAnimationBuilder<double>(
+                    tween: Tween<double>(
+                      begin: 0.0,
+                      end: building.achievement == '-' ||
+                              building.achievement == 'N/A'
+                          ? 0.0
+                          : double.parse(
+                                building.aGrade,
+                              ) /
+                              double.parse(
+                                building.rework,
+                              ) /
+                              100,
+                    ),
+                    duration: const Duration(milliseconds: 800),
+                    curve: Curves.easeOut,
+                    builder: (context, value, child) {
+                      return LinearProgressIndicator(
+                        backgroundColor: AppColors.linearProgressBgColor,
+                        minHeight: 14.h,
+                        borderRadius: BorderRadius.circular(20),
+                        value: value,
+                        valueColor: AlwaysStoppedAnimation(color),
+                      );
+                    },
                   ),
                 ),
                 Text(
-                  '\$${widget.plan}/ \$${widget.target}',
+                  '\$${building.aGrade}/ \$${building.rework}',
                   style: TextStyle(
                     fontSize: 12.sp,
                     color: Colors.white,
@@ -411,6 +521,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
   }
 
   Widget _buildHfpaDetailsTable() {
+    final building = widget.building as ConcpHfpaPassRateBuildingEntity;
     return Container(
       margin: EdgeInsets.only(top: 12.h, bottom: 20.h),
       decoration: BoxDecoration(
@@ -474,9 +585,11 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
             ),
           ),
           // Rows
-          ...List.generate(
-            4,
-            (index) => Container(
+          ...List.generate(4, (index) {
+            final line = building.line[index];
+            final aGradeColor =
+                MapColorUtil.mapColor(line.achievement, widget.threshold);
+            return Container(
               decoration: const BoxDecoration(
                 border: Border(
                   top: BorderSide(width: 0.5, color: AppColors.borderColor),
@@ -489,7 +602,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: 5.r),
                       child: Text(
-                        'D1 LINE F1 A',
+                        line.line,
                         style: TextStyle(
                           fontSize: 12.sp,
                           color: AppColors.blackKMK,
@@ -504,10 +617,10 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: 5.r),
                       child: Text(
-                        '4956',
+                        line.aGrade,
                         style: TextStyle(
                           fontSize: 12.sp,
-                          color: widget.color,
+                          color: aGradeColor,
                           fontWeight: FontWeight.w400,
                         ),
                         textAlign: TextAlign.start,
@@ -523,7 +636,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                         bottom: 5.h,
                       ),
                       child: Text(
-                        '48',
+                        line.rework,
                         style: TextStyle(
                           fontSize: 12.sp,
                           color: AppColors.blackKMK,
@@ -535,15 +648,43 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                   ),
                 ],
               ),
-            ),
-          ),
+            );
+          }),
         ],
       ),
     );
   }
 
   // QC Data Accuracy
+  Container _buildQcDataAccuracyBuildingId() {
+    final building = widget.building as ConcpQcDataAccuracyBuildingEntity;
+    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
+    return Container(
+      padding: EdgeInsets.fromLTRB(10.w, 4.h, 10.w, 4.h),
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(10.r),
+          topRight: Radius.circular(10.r),
+        ),
+        border: Border(
+          bottom: BorderSide(width: 0.5.h, color: AppColors.borderColor),
+        ),
+      ),
+      child: Text(
+        widget.buildingId,
+        style: TextStyle(
+          fontSize: 14.sp,
+          fontWeight: FontWeight.w600,
+          color: Colors.white,
+        ),
+      ),
+    );
+  }
+
   Row _buildGapVsTarget() {
+    final building = widget.building as ConcpQcDataAccuracyBuildingEntity;
+    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -556,11 +697,11 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
           ),
         ),
         Text(
-          '-79%',
+          building.achievement,
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.w600,
-            color: widget.color,
+            color: color,
           ),
         ),
       ],
@@ -568,6 +709,8 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
   }
 
   Row _buildQcDataAccuracy() {
+    final building = widget.building as ConcpQcDataAccuracyBuildingEntity;
+    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       spacing: 20.w,
@@ -597,16 +740,34 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                 children: [
                   SizedBox(
                     width: 205.w,
-                    child: LinearProgressIndicator(
-                      backgroundColor: AppColors.linearProgressBgColor,
-                      minHeight: 14.h,
-                      borderRadius: BorderRadius.circular(20),
-                      value: 0.4,
-                      valueColor: AlwaysStoppedAnimation(widget.color),
+                    child: TweenAnimationBuilder<double>(
+                      tween: Tween<double>(
+                        begin: 0.0,
+                        end: building.achievement == '-' ||
+                                building.achievement == 'N/A'
+                            ? 0.0
+                            : double.parse(
+                                  building.accuracy.replaceAll('%', ''),
+                                ) /
+                                double.parse(
+                                  building.target.replaceAll('%', ''),
+                                ),
+                      ),
+                      duration: const Duration(milliseconds: 800),
+                      curve: Curves.easeOut,
+                      builder: (context, value, child) {
+                        return LinearProgressIndicator(
+                          backgroundColor: AppColors.linearProgressBgColor,
+                          minHeight: 14.h,
+                          borderRadius: BorderRadius.circular(20),
+                          value: value,
+                          valueColor: AlwaysStoppedAnimation(color),
+                        );
+                      },
                     ),
                   ),
                   Text(
-                    '\$${widget.plan}/ \$${widget.target}',
+                    '\$${building.accuracy}/ \$${building.target}',
                     style: TextStyle(
                       fontSize: 12.sp,
                       color: Colors.white,
@@ -624,6 +785,8 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
   }
 
   Widget _buildQcDetailsTable() {
+    final building = widget.building as ConcpQcDataAccuracyBuildingEntity;
+    log('building: $building');
     return Container(
       margin: EdgeInsets.only(top: 12.h, bottom: 20.h),
       decoration: BoxDecoration(
@@ -693,9 +856,12 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
             ),
           ),
           // Rows
-          ...List.generate(
-            4,
-            (index) => Container(
+          ...List.generate(building.line.length, (index) {
+            final line = building.line[index];
+            final qcDataAccuracyColor =
+                MapColorUtil.mapColor(line.achievement, widget.threshold);
+
+            return Container(
               decoration: const BoxDecoration(
                 border: Border(
                   top: BorderSide(width: 0.5, color: AppColors.borderColor),
@@ -708,7 +874,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: 5.r),
                       child: Text(
-                        'D1 LINE F1 A',
+                        line.line,
                         style: TextStyle(
                           fontSize: 12.sp,
                           color: AppColors.blackKMK,
@@ -723,10 +889,10 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: 5.r),
                       child: Text(
-                        '-2.51',
+                        line.accuracy,
                         style: TextStyle(
                           fontSize: 12.sp,
-                          color: widget.color,
+                          color: qcDataAccuracyColor,
                           fontWeight: FontWeight.w400,
                         ),
                         textAlign: TextAlign.start,
@@ -742,7 +908,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                         bottom: 5.h,
                       ),
                       child: Text(
-                        '-17.5%',
+                        line.achievement,
                         style: TextStyle(
                           fontSize: 12.sp,
                           color: AppColors.blackKMK,
@@ -754,8 +920,8 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                   ),
                 ],
               ),
-            ),
-          ),
+            );
+          }),
         ],
       ),
     );

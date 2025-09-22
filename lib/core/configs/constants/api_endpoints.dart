@@ -14,6 +14,12 @@ class ApiEndpoints {
   /// Costing mi score
   static const costingMiScoreByOrganization =
       '$_baseUrl/costing/getDataMIScore';
+
+  /// Cost defect
+  static const concpByOrganization = '$_baseUrl/concp/getDataByOrg';
+  static const concpDetails = '$_baseUrl/concp/getDataDetails';
+  static const concpHfpaPassRate = '$_baseUrl/concp/getDataQCDetection';
+  static const concpQcAccuracy = '$_baseUrl/concp/getDataQCAccuracy';
 }
 
 const apiUrl = String.fromEnvironment('API_URL');
