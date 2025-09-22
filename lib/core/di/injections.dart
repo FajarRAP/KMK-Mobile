@@ -1,16 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive_ce/hive.dart';
-import 'package:kmk/features/customer_promise/cost_defect/data/data_sources/cost_defect_remote_data_source.dart';
-import 'package:kmk/features/customer_promise/cost_defect/data/repositories/cost_defect_repository_impl.dart';
-import 'package:kmk/features/customer_promise/cost_defect/domain/repositories/cost_defect_repository.dart';
-import 'package:kmk/features/customer_promise/cost_defect/domain/use_cases/get_concp_by_org_use_case.dart';
-import 'package:kmk/features/customer_promise/cost_defect/domain/use_cases/get_concp_detail_use_case.dart';
-import 'package:kmk/features/customer_promise/cost_defect/domain/use_cases/get_concp_hfpa_pass_rate_use_case.dart';
-import 'package:kmk/features/customer_promise/cost_defect/domain/use_cases/get_concp_qc_accuracy_use_case.dart';
-import 'package:kmk/features/customer_promise/cost_defect/domain/use_cases/get_concp_threshold_by_threshold_name_use_case.dart';
-import 'package:kmk/features/customer_promise/cost_defect/domain/use_cases/get_concp_thresholds_use_case.dart';
-import 'package:kmk/features/customer_promise/cost_defect/presentation/bloc/cost_defect_bloc.dart';
 
 import '../../features/auth/data/datasources/auth_local_data_source.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
@@ -71,6 +61,7 @@ import '../../features/health_and_safety/data/datasources/health_safety_remote_d
 import '../../features/health_and_safety/data/repositories/health_safety_repositories_impl.dart';
 import '../../features/health_and_safety/domain/repositories/health_safety_repositories.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_audit_compliance_use_case.dart';
+import '../../features/health_and_safety/domain/usecases/fetch_audit_findings_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_use_case.dart';
 import '../../features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
 import '../../features/manufacturing/assembly_setting_ratio/data/datasources/setting_ratio_remote_data_source.dart';
@@ -487,5 +478,7 @@ void injectHealthAndSafety() {
     ..registerLazySingleton<HealthSafetyBloc>(() => HealthSafetyBloc(
         fetchAuditComplianceUseCase:
             FetchAuditComplianceUseCase(repositories: injection()),
+        fetchAuditFindingsUseCase:
+            FetchAuditFindingsUseCase(repositories: injection()),
         fetchNearMissUseCase: FetchNearMissUseCase(repositories: injection())));
 }
