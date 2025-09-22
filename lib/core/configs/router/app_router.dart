@@ -339,12 +339,12 @@ class AppRouter {
       ),
       GoRoute(
         path: '/audit-compliance',
-        name: auditComplianceRoute,
+        name: 'audit-compliance',
         builder: (context, state) => const AuditCompliancePage(),
         routes: [
           GoRoute(
-            path: '/audit-findings',
-            name: auditFindingsRoute,
+            path: '/audit-compliance-detail',
+            name: 'audit-compliance-detail',
             builder: (context, state) => AuditComplianceDetailPage(
               organizationId: '${state.extra}',
             ),

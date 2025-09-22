@@ -350,7 +350,7 @@ class _DailyCard extends StatelessWidget {
                 Expanded(
                   child: GestureDetector(
                     onTap: () => context.pushNamed(
-                      auditFindingsRoute,
+                      'audit-compliance-detail',
                       extra: organizationId,
                     ),
                     child: Column(
