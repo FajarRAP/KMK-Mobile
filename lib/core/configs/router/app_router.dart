@@ -17,7 +17,7 @@ import '../../../features/customer_promise/presentation/pages/sustainability_pag
 import '../../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import '../../../features/dashboard/presentation/pages/dashboard_page.dart';
 import '../../../features/health_and_safety/accidents/presentation/pages/accidents_page.dart';
-import '../../../features/health_and_safety/audit_compliance/presentation/pages/audit_compliance_detail_information_page.dart';
+import '../../../features/health_and_safety/presentation/pages/audit_compliance_detail_page.dart';
 import '../../../features/health_and_safety/presentation/pages/audit_compliance_page.dart';
 import '../../../features/health_and_safety/presentation/pages/critical_near_miss_detail_page.dart';
 import '../../../features/health_and_safety/presentation/pages/critical_near_miss_page.dart';
@@ -333,24 +333,14 @@ class AppRouter {
       GoRoute(
         path: '/audit-compliance',
         name: 'audit-compliance',
-        builder: (context, state) {
-          final startDate = state.uri.queryParameters['startDate'] ?? '';
-          final endDate = state.uri.queryParameters['endDate'] ?? '';
-
-          return const AuditCompliancePage();
-        },
+        builder: (context, state) => const AuditCompliancePage(),
         routes: [
           GoRoute(
             path: '/audit-compliance-detail',
             name: 'audit-compliance-detail',
-            builder: (context, state) {
-              final orgId = state.uri.queryParameters['orgId'] ?? '';
-              final typeName = state.uri.queryParameters['typeName'] ?? '';
-              final startDate = state.uri.queryParameters['startDate'] ?? '';
-              final endDate = state.uri.queryParameters['endDate'] ?? '';
-
-              return const AuditComplianceDetailInformationPage();
-            },
+            builder: (context, state) => AuditComplianceDetailPage(
+              organizationId: '${state.extra}',
+            ),
           ),
         ],
       ),
