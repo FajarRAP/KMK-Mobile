@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:kmk/core/configs/assets/app_vectors.dart';
+
+import '../../configs/assets/app_vectors.dart';
 
 class SplashLogoWidget extends StatelessWidget {
   const SplashLogoWidget({super.key});
@@ -8,11 +9,8 @@ class SplashLogoWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Align(
-      alignment: Alignment.center,
-      child: Padding(
-        padding: const EdgeInsets.only(bottom: 200),
-        child: SvgPicture.asset(AppVectors.splashLogo),
-      ),
+      alignment: const Alignment(0, -.35),
+      child: SvgPicture.asset(AppVectors.splashLogo),
     );
   }
 }
