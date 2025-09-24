@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:kmk/core/configs/assets/app_images.dart';
+
+import '../../configs/assets/app_images.dart';
 
 class SplashBackgroundWidget extends StatelessWidget {
   const SplashBackgroundWidget({super.key});
