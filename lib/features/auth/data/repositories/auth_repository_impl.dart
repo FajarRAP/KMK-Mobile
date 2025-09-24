@@ -143,9 +143,9 @@ class AuthRepositoryImpl extends AuthRepository {
   }
 
   @override
-  Either<Failure, String?> getAccessToken() {
+  Future<Either<Failure, String?>> getAccessToken() async {
     try {
-      final result = authLocalDataSource.getAccessToken();
+      final result = await authLocalDataSource.getAccessToken();
 
       return Right(result);
     } on CacheException catch (ce) {
@@ -172,9 +172,9 @@ class AuthRepositoryImpl extends AuthRepository {
   }
 
   @override
-  Either<Failure, bool?> getRememberMe() {
+  Future<Either<Failure, bool?>> getRememberMe() async {
     try {
-      final result = authLocalDataSource.getRememberMe();
+      final result = await authLocalDataSource.getRememberMe();
 
       return Right(result);
     } on CacheException catch (ce) {

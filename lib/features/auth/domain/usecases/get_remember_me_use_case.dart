@@ -5,13 +5,13 @@ import '../../../../core/error/failure.dart';
 import '../../../../core/params/params.dart';
 import '../../../../core/usecase/usecase.dart';
 
-class GetRememberMeUseCase implements SyncUseCase<bool?, NoParams> {
+class GetRememberMeUseCase implements UseCase<bool?, NoParams> {
   const GetRememberMeUseCase({required this.authRepository});
 
   final AuthRepository authRepository;
 
   @override
-  Either<Failure, bool?> call(NoParams params) {
-    return authRepository.getRememberMe();
+  Future<Either<Failure, bool?>> call(NoParams params) async {
+    return await authRepository.getRememberMe();
   }
 }

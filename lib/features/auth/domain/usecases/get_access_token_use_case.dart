@@ -5,12 +5,12 @@ import '../../../../core/params/params.dart';
 import '../../../../core/usecase/usecase.dart';
 import '../repository/auth_repository.dart';
 
-class GetAccessTokenUseCase implements SyncUseCase<String?, NoParams> {
+class GetAccessTokenUseCase implements UseCase<String?, NoParams> {
   const GetAccessTokenUseCase({required this.authRepository});
   final AuthRepository authRepository;
 
   @override
-  Either<Failure, String?> call(NoParams params) {
-    return authRepository.getAccessToken();
+  Future<Either<Failure, String?>> call(NoParams params) async {
+    return await authRepository.getAccessToken();
   }
 }

@@ -12,8 +12,8 @@ abstract class AuthLocalDataSource {
   Future<void> saveAccessToken(String accessToken);
   Future<void> saveRememberMe(bool rememberMe);
   Future<void> saveUser(UserEntity user);
-  String? getAccessToken();
-  bool? getRememberMe();
+  Future<String?> getAccessToken();
+  Future<bool?> getRememberMe();
   Future<UserEntity?> getUser();
 }
 
@@ -21,30 +21,6 @@ class AuthLocalDataSourceImpl extends AuthLocalDataSource {
   AuthLocalDataSourceImpl({required this.hive});
 
   final HiveInterface hive;
-
-  @override
-  Future<void> saveAccessToken(String accessToken) async {
-    try {
-      final accessTokenBox = hive.box(HiveBox.accessTokenBox);
-      return await accessTokenBox.put(HiveBox.getAccessTokenKey, accessToken);
-    } catch (e) {
-      throw CacheException(message: '$e');
-    }
-  }
-
-  @override
-  String? getAccessToken() {
-    try {
-      final accessTokenBox = hive.box(HiveBox.accessTokenBox);
-      final accessToken = accessTokenBox.get(HiveBox.getAccessTokenKey);
-
-      if (accessToken == null) return null;
-
-      return accessToken;
-    } catch (e) {
-      throw CacheException(message: '$e');
-    }
-  }
 
   @override
   Future<void> clearAllBoxes() async {
@@ -66,6 +42,16 @@ class AuthLocalDataSourceImpl extends AuthLocalDataSource {
   }
 
   @override
+  Future<void> saveAccessToken(String accessToken) async {
+    try {
+      final accessTokenBox = hive.box(HiveBox.accessTokenBox);
+      return await accessTokenBox.put(HiveBox.getAccessTokenKey, accessToken);
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
   Future<void> saveRememberMe(bool rememberMe) {
     try {
       final employeeBox = hive.box(HiveBox.employeeBox);
@@ -76,7 +62,33 @@ class AuthLocalDataSourceImpl extends AuthLocalDataSource {
   }
 
   @override
-  bool? getRememberMe() {
+  Future<void> saveUser(UserEntity user) async {
+    try {
+      final userJson = UserModel.fromEntity(user).toJson();
+      final userBox = hive.box(HiveBox.userBox);
+
+      return userBox.put(HiveBox.getUserKey, jsonEncode(userJson));
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<String?> getAccessToken() async {
+    try {
+      final accessTokenBox = hive.box(HiveBox.accessTokenBox);
+      final accessToken = accessTokenBox.get(HiveBox.getAccessTokenKey);
+
+      if (accessToken == null) return null;
+
+      return accessToken;
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<bool?> getRememberMe() async {
     try {
       final employeeBox = hive.box(HiveBox.employeeBox);
       final isRemembered = employeeBox.get(HiveBox.getRememberMeKey);
@@ -99,18 +111,6 @@ class AuthLocalDataSourceImpl extends AuthLocalDataSource {
 
       final userJson = jsonDecode(userString);
       return UserModel.fromLocalJson(userJson).toEntity();
-    } catch (e) {
-      throw CacheException(message: '$e');
-    }
-  }
-
-  @override
-  Future<void> saveUser(UserEntity user) async {
-    try {
-      final userJson = UserModel.fromEntity(user).toJson();
-      final userBox = hive.box(HiveBox.userBox);
-
-      return userBox.put(HiveBox.getUserKey, jsonEncode(userJson));
     } catch (e) {
       throw CacheException(message: '$e');
     }
