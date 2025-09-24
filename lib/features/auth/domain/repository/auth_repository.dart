@@ -10,6 +10,6 @@ abstract class AuthRepository {
   Future<Either<Failure, String>> logout();
   Future<Either<Failure, UserAccessEntity>> fetchUserAccess();
   Future<Either<Failure, UserEntity?>> fetchUserFromLocal();
-  Either<Failure, bool?> getRememberMe();
-  Either<Failure, String?> getAccessToken();
+  Future<Either<Failure, bool?>> getRememberMe();
+  Future<Either<Failure, String?>> getAccessToken();
 }
