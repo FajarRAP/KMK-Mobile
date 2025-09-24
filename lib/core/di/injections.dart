@@ -166,7 +166,6 @@ Future<void> initDependencies() async {
 
   /// Feature - Fotp
   injectFotp();
-
   injection<Dio>().interceptors.addAll([
     LoggerInterceptor(),
     AuthInterceptor(injection()),
