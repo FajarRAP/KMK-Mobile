@@ -1,0 +1,25 @@
+{
+    "orgId": "KMK",
+    "compType": "EXTERNAL",
+    "empNo": "kmkdevelopment",
+    "empName": "KMK Development",
+    "sex": "",
+    "deptNm": null,
+    "deptDetail": null,
+    "jobName": null,
+    "levelName": null,
+    "profilePicture": "https://apiservice.ptsci.id/api/streamFileByEmployeeNo/kmkdevelopment",
+    "access": {
+        "production": true,
+        "settingRatio": true,
+        "fotp": true,
+        "concp": true,
+        "sustainability": true,
+        "miScore": true,
+        "accidents": true,
+        "nearmiss": true,
+        "costBudget": true,
+        "compliance": true,
+        "ftt": true
+    }
+}
