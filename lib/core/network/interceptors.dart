@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:logger/logger.dart';
 
+import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../features/customer_promise/presentation/bloc/customer_promise_bloc.dart'
     as cpb;
 import '../../features/health_and_safety/presentation/bloc/health_safety_bloc.dart'
@@ -63,6 +64,9 @@ class AuthInterceptor extends Interceptor {
         accessTokenBox.delete(HiveBox.getAccessTokenKey);
         injection.get<cpb.CustomerPromiseBloc>().add(cpb.TokenExpiredEvent());
         injection.get<hsb.HealthSafetyBloc>().add(hsb.TokenExpiredEvent());
+        injection<AuthBloc>()
+          ..add(const TokenExpiredEvent())
+          ..add(const LogoutEvent());
         break;
     }
 
@@ -102,6 +106,7 @@ class CustomErrorInterceptor extends Interceptor {
       return handler.reject(
         DioException(
           requestOptions: response.requestOptions,
+          response: response,
           error: const NotFoundException(),
         ),
       );
@@ -110,6 +115,7 @@ class CustomErrorInterceptor extends Interceptor {
     return handler.reject(
       DioException(
         requestOptions: response.requestOptions,
+        response: response,
         error: const ServerException(),
       ),
     );
