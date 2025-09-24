@@ -1,14 +1,15 @@
 import 'package:dartz/dartz.dart';
-import 'package:kmk/core/error/failure.dart';
-import 'package:kmk/core/params/params.dart';
-import 'package:kmk/features/auth/domain/entities/access_credentials_entity.dart';
+
+import '../../../../core/error/failure.dart';
+import '../entities/user_access_entity.dart';
+import '../entities/user_entity.dart';
+import '../usecases/login_usecase.dart';
 
 abstract class AuthRepository {
-  Future<Either<Failure, String>> login(LoginParams params);
+  Future<Either<Failure, UserEntity>> login(LoginUseCaseParams params);
   Future<Either<Failure, String>> logout();
-  Future<Either<Failure, String>> getAccessCredentials(String? accessToken);
-  Either<Failure, AccessCredentialsEntity> getAccessCredentialsFromLocal();
-  bool? getRememberMe();
-  String? getAccessToken();
-  String? getOrganizationIdFromLocal();
+  Future<Either<Failure, UserAccessEntity>> fetchUserAccess();
+  Future<Either<Failure, UserEntity?>> fetchUserFromLocal();
+  Either<Failure, bool?> getRememberMe();
+  Either<Failure, String?> getAccessToken();
 }

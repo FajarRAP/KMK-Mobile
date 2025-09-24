@@ -1,84 +1,118 @@
+import 'dart:convert';
+
 import 'package:hive_ce_flutter/hive_flutter.dart';
-import 'package:kmk/core/configs/constants/hive_box.dart';
-import 'package:kmk/features/auth/data/models/access_credentials_model.dart';
-import 'package:kmk/features/auth/data/models/employee_data_model.dart';
+
+import '../../../../core/configs/constants/hive_box.dart';
+import '../../../../core/exceptions/exceptions.dart';
+import '../../domain/entities/user_entity.dart';
+import '../models/user_model.dart';
 
 abstract class AuthLocalDataSource {
-  Future<void> saveAccessToken(String accessToken);
-  Future<void> saveEmployeeData(EmployeeDataModel employeeData);
-  Future<void> saveAcccessList(AccessCredentialsModel accessCredentials);
-  Future<void> saveRememberMe(bool rememberMe);
-  bool? getRememberMe();
-  String? getAccessToken();
-  String? getOrganizationId();
-  AccessCredentialsModel? getAccessCridentials();
   Future<void> clearAllBoxes();
+  Future<void> saveAccessToken(String accessToken);
+  Future<void> saveRememberMe(bool rememberMe);
+  Future<void> saveUser(UserEntity user);
+  String? getAccessToken();
+  bool? getRememberMe();
+  Future<UserEntity?> getUser();
 }
 
 class AuthLocalDataSourceImpl extends AuthLocalDataSource {
-  final HiveInterface hive;
-
   AuthLocalDataSourceImpl({required this.hive});
+
+  final HiveInterface hive;
 
   @override
   Future<void> saveAccessToken(String accessToken) async {
-    final accessTokenBox = hive.box(HiveBox.accessTokenBox);
-    await accessTokenBox.put(HiveBox.getAccessTokenKey, accessToken);
-  }
-
-  @override
-  Future<void> saveEmployeeData(EmployeeDataModel employeeData) async {
-    final employeeBox = hive.box(HiveBox.employeeBox);
-    await employeeBox.put(HiveBox.getEmployeeDataKey, employeeData);
-  }
-
-  @override
-  Future<void> saveAcccessList(AccessCredentialsModel accessList) async {
-    final employeeBox = hive.box(HiveBox.employeeBox);
-    await employeeBox.put(HiveBox.getAccessCredentialsKey, accessList);
+    try {
+      final accessTokenBox = hive.box(HiveBox.accessTokenBox);
+      return await accessTokenBox.put(HiveBox.getAccessTokenKey, accessToken);
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
   }
 
   @override
   String? getAccessToken() {
-    final accessTokenBox = hive.box(HiveBox.accessTokenBox);
-    return accessTokenBox.get(HiveBox.getAccessTokenKey);
+    try {
+      final accessTokenBox = hive.box(HiveBox.accessTokenBox);
+      final accessToken = accessTokenBox.get(HiveBox.getAccessTokenKey);
+
+      if (accessToken == null) return null;
+
+      return accessToken;
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
   }
 
   @override
   Future<void> clearAllBoxes() async {
-    // Clear access token box
-    final accessTokenBox = hive.box(HiveBox.accessTokenBox);
-    await accessTokenBox.clear();
+    try {
+      // Clear access token box
+      final accessTokenBox = hive.box(HiveBox.accessTokenBox);
+      await accessTokenBox.clear();
 
-    // Clear employee box
-    final employeeBox = hive.box(HiveBox.employeeBox);
-    await employeeBox.clear();
-  }
+      // Clear employee box
+      final employeeBox = hive.box(HiveBox.employeeBox);
+      await employeeBox.clear();
 
-  @override
-  AccessCredentialsModel? getAccessCridentials() {
-    final employeeBox = hive.box(HiveBox.employeeBox);
-    return employeeBox.get(HiveBox.getAccessCredentialsKey);
+      // Clear user box
+      final userBox = hive.box(HiveBox.userBox);
+      await userBox.clear();
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
   }
 
   @override
   Future<void> saveRememberMe(bool rememberMe) {
-    final employeeBox = hive.box(HiveBox.employeeBox);
-    return employeeBox.put(HiveBox.getRememberMeKey, rememberMe);
+    try {
+      final employeeBox = hive.box(HiveBox.employeeBox);
+      return employeeBox.put(HiveBox.getRememberMeKey, rememberMe);
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
   }
 
   @override
   bool? getRememberMe() {
-    final employeeBox = hive.box(HiveBox.employeeBox);
-    return employeeBox.get(HiveBox.getRememberMeKey);
+    try {
+      final employeeBox = hive.box(HiveBox.employeeBox);
+      final isRemembered = employeeBox.get(HiveBox.getRememberMeKey);
+
+      if (isRemembered == null) return null;
+
+      return isRemembered;
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
   }
 
   @override
-  String? getOrganizationId() {
-    final employeeBox = hive.box(HiveBox.employeeBox);
-    final EmployeeDataModel employeeData = employeeBox.get(
-      HiveBox.getEmployeeDataKey,
-    );
-    return employeeData.orgId;
+  Future<UserEntity?> getUser() async {
+    try {
+      final userBox = hive.box(HiveBox.userBox);
+      final userString = userBox.get(HiveBox.getUserKey);
+
+      if (userString == null) return null;
+
+      final userJson = jsonDecode(userString);
+      return UserModel.fromLocalJson(userJson).toEntity();
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<void> saveUser(UserEntity user) async {
+    try {
+      final userJson = UserModel.fromEntity(user).toJson();
+      final userBox = hive.box(HiveBox.userBox);
+
+      return userBox.put(HiveBox.getUserKey, jsonEncode(userJson));
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
   }
 }

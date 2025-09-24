@@ -1,53 +1,19 @@
-import 'package:json_annotation/json_annotation.dart';
-import 'package:kmk/features/auth/data/models/data_model.dart';
+import '../../domain/entities/user_entity.dart';
+import 'user_model.dart';
 
-part 'login_response_model.g.dart';
-
-@JsonSerializable()
 class LoginResponseModel {
-  final String kind;
-  final bool error;
-  final String? message;
-  final int code;
-  @FlexibleDataConverter()
-  final dynamic data;
-
-  LoginResponseModel({
-    required this.kind,
-    required this.error,
-    required this.message,
-    required this.code,
-    required this.data,
+  const LoginResponseModel({
+    required this.accessToken,
+    required this.user,
   });
 
-  factory LoginResponseModel.fromJson(Map<String, dynamic> json) =>
-      _$LoginResponseModelFromJson(json);
-
-  Map<String, dynamic> toJson() => _$LoginResponseModelToJson(this);
-}
-
-class FlexibleDataConverter implements JsonConverter<dynamic, dynamic> {
-  const FlexibleDataConverter();
-
-  @override
-  dynamic fromJson(dynamic json) {
-    if (json is Map<String, dynamic>) {
-      return DataModel.fromJson(json);
-    } else if (json is String) {
-      return json;
-    } else {
-      return null;
-    }
+  factory LoginResponseModel.fromJson(Map<String, dynamic> json) {
+    return LoginResponseModel(
+      accessToken: json['accessToken'],
+      user: UserModel.fromJson(json).toEntity(),
+    );
   }
 
-  @override
-  dynamic toJson(dynamic object) {
-    if (object is DataModel) {
-      return object.toJson();
-    } else if (object is String) {
-      return object;
-    } else {
-      return null;
-    }
-  }
+  final String accessToken;
+  final UserEntity user;
 }

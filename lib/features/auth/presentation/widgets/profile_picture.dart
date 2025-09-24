@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class ProfilePictureWidget extends StatelessWidget {
-  final ImageProvider image;
+class ProfilePicture extends StatelessWidget {
+  const ProfilePicture({
+    super.key,
+    required this.image,
+  });
 
-  const ProfilePictureWidget({super.key, required this.image});
+  final ImageProvider image;
 
   @override
   Widget build(BuildContext context) {
