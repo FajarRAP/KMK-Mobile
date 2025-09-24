@@ -100,11 +100,7 @@ Future<void> initDependencies() async {
         connectTimeout: const Duration(seconds: 10),
         receiveTimeout: const Duration(seconds: 6),
       ),
-    )..interceptors.addAll([
-        LoggerInterceptor(),
-        AuthInterceptor(),
-        CustomErrorInterceptor(),
-      ]),
+    ),
   );
 
   // FCM
@@ -148,6 +144,12 @@ Future<void> initDependencies() async {
 
   /// Feature - Cost Defect
   injectCostDefect();
+
+  injection<Dio>().interceptors.addAll([
+    LoggerInterceptor(),
+    AuthInterceptor(injection()),
+    const CustomErrorInterceptor(),
+  ]);
 }
 
 void injectCostDefect() {
