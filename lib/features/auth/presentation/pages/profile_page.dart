@@ -1,0 +1,260 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../core/configs/assets/app_images.dart';
+import '../../../../core/configs/constants/constants.dart';
+import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/shared/shared_methods.dart';
+import '../widgets/profile_picture.dart';
+import '../../domain/entities/user_entity.dart';
+import '../bloc/auth_bloc.dart';
+
+class ProfilePage extends StatelessWidget {
+  const ProfilePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final authBloc = context.read<AuthBloc>();
+
+    return Scaffold(
+      body: BlocBuilder<AuthBloc, AuthState>(
+        bloc: authBloc..add(const GetUserEvent()),
+        buildWhen: (previous, current) => current is GetUser,
+        builder: (context, state) {
+          if (state is GetUserLoading) {
+            return const Center(
+              child: CircularProgressIndicator.adaptive(),
+            );
+          }
+
+          if (state is GetUserLoaded) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  height: 500.h,
+                  child: Stack(
+                    children: [
+                      Container(
+                        alignment: Alignment.center,
+                        height: 147.h,
+                        width: double.infinity,
+                        decoration: const BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              AppColors.primaryPurple,
+                              AppColors.primaryBlue,
+                            ],
+                          ),
+                        ),
+                        child: Text(
+                          'Profile',
+                          style: TextStyle(
+                            fontFamily: 'Plus Jakarta Sans',
+                            fontSize: 22.sp,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.white,
+                            letterSpacing: -0.02,
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        left: 0,
+                        top: 98.h,
+                        right: 0,
+                        child: _EmployeeProfile(state.user),
+                      ),
+                    ],
+                  ),
+                ),
+                const Spacer(),
+                Text(
+                  'Version ${packageInfo.version}',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppColors.softGreyColor,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 20),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20.w),
+                  child: const _LogoutButton(),
+                ),
+                const SizedBox(height: 30),
+              ],
+            );
+          }
+
+          return const SizedBox();
+        },
+      ),
+    );
+  }
+}
+
+class _EmployeeProfile extends StatelessWidget {
+  const _EmployeeProfile(this.user);
+
+  final UserEntity? user;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        // Profile pic
+        CachedNetworkImage(
+          imageUrl: user?.profilePicture ?? '',
+          imageBuilder: (context, imageProvider) =>
+              ProfilePicture(image: imageProvider),
+          placeholder: (context, _) => const ProfilePicture(
+            image: AssetImage(AppImages.profileIcon),
+          ),
+          errorWidget: (context, _, __) => const ProfilePicture(
+            image: AssetImage(AppImages.profileIcon),
+          ),
+          fit: BoxFit.cover,
+          fadeInDuration: const Duration(milliseconds: 300),
+          fadeInCurve: Curves.easeIn,
+        ),
+        SizedBox(height: 10.h),
+        // Name
+        Text(
+          user?.employeeName ?? '',
+          style: TextStyle(
+            fontSize: 18.sp,
+            fontWeight: FontWeight.w600,
+            color: Colors.black,
+          ),
+        ),
+        SizedBox(height: 10.h),
+        // Position,
+        Text(
+          '${user?.departmentName ?? ''} | ${(user?.departmentDetail ?? '').toTitleCase}',
+          style: TextStyle(
+            fontSize: 14.sp,
+            fontWeight: FontWeight.w400,
+            color: AppColors.neutralKMKColor,
+          ),
+        ),
+        SizedBox(height: 5.h),
+        // Telephone number
+        Text(
+          user?.employeeNumber ?? '',
+          style: TextStyle(
+            fontSize: 16.sp,
+            fontWeight: FontWeight.w400,
+            color: AppColors.blackKMK,
+          ),
+        ),
+        SizedBox(height: 30.h),
+        // Card,
+        Container(
+          margin: EdgeInsets.symmetric(horizontal: 20.w),
+          padding: EdgeInsets.symmetric(
+            horizontal: 15.w,
+            vertical: 12.h,
+          ),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(5.r),
+          ),
+          child: Column(
+            spacing: 10.h,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Organization ID:',
+                    style: TextStyle(fontSize: 14.sp),
+                  ),
+                  Text(
+                    user?.organizationId ?? '',
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.blackKMK,
+                    ),
+                  ),
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Employee Status:',
+                    style: TextStyle(fontSize: 14.sp),
+                  ),
+                  Text(
+                    'Active',
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.greenKMK,
+                    ),
+                  ),
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Sex:', style: TextStyle(fontSize: 14.sp)),
+                  Text(
+                    (user?.sex ?? '').toTitleCase,
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w500,
+                      color: AppColors.blackKMK,
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _LogoutButton extends StatelessWidget {
+  const _LogoutButton();
+
+  @override
+  Widget build(BuildContext context) {
+    final authBloc = context.read<AuthBloc>();
+
+    return SizedBox(
+      height: 44.h,
+      child: BlocListener<AuthBloc, AuthState>(
+        bloc: authBloc,
+        listener: (context, state) {
+          if (state is LogoutError) {
+            dangerFlushbar(state.failure.message);
+          }
+
+          if (state is LogoutLoaded) {
+            context.goNamed('login');
+          }
+        },
+        child: FilledButton(
+          onPressed: () => context.read<AuthBloc>().add(const LogoutEvent()),
+          style: FilledButton.styleFrom(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(5.r),
+            ),
+            backgroundColor: AppColors.primaryFutureBlueColor,
+          ),
+          child: Text(
+            'Sign Out',
+            style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w500),
+          ),
+        ),
+      ),
+    );
+  }
+}

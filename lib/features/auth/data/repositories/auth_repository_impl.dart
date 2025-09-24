@@ -1,76 +1,57 @@
-import 'dart:developer';
-
-import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dartz/dartz.dart';
-import 'package:hive_ce/hive.dart';
-import 'package:kmk/features/auth/domain/entities/access_credentials_entity.dart';
 
 import '../../../../core/error/failure.dart';
-import '../../../../core/params/params.dart';
+import '../../../../core/exceptions/exceptions.dart';
+import '../../domain/entities/user_access_entity.dart';
+import '../../domain/entities/user_entity.dart';
 import '../../domain/repository/auth_repository.dart';
+import '../../domain/usecases/login_usecase.dart';
 import '../datasources/auth_local_data_source.dart';
 import '../datasources/auth_remote_data_source.dart';
-import '../models/data_model.dart';
 
 class AuthRepositoryImpl extends AuthRepository {
-  final AuthRemoteDataSource authRemoteDatasource;
-  final AuthLocalDataSource authLocalDataSource;
-  final HiveInterface hive;
-
   AuthRepositoryImpl({
     required this.authRemoteDatasource,
     required this.authLocalDataSource,
-    required this.hive,
   });
 
+  final AuthRemoteDataSource authRemoteDatasource;
+  final AuthLocalDataSource authLocalDataSource;
+
   @override
-  Future<Either<Failure, String>> login(LoginParams params) async {
+  Future<Either<Failure, UserEntity>> login(LoginUseCaseParams params) async {
     try {
-      // Check internet
-      final List<ConnectivityResult> connectivityResult = await (Connectivity()
-          .checkConnectivity());
+      // final connectivityResult = await (Connectivity().checkConnectivity());
 
-      if (connectivityResult.contains(ConnectivityResult.none)) {
-        // No available network
-        return const Left(Failure(message: 'No internet connection'));
-      } else {
-        // Available network
-        final loginResponse = await authRemoteDatasource.login(params);
-        log('loginResponse: ${loginResponse.toJson()}');
+      final result = await authRemoteDatasource.login(params);
 
-        // Check whether the login response return error or not
-        if (loginResponse.error) {
-          return Left(
-            Failure(message: loginResponse.message!, code: loginResponse.code),
-          );
-        } else {
-          final data = loginResponse.data;
-          log('data: $data');
-
-          if (data is DataModel) {
-            if (params.rememberMe) {
-              // Save remember me to local storage
-              await authLocalDataSource.saveRememberMe(params.rememberMe);
-            }
-
-            // Save access token to local storage
-            await authLocalDataSource.saveAccessToken(data.accessToken);
-
-            // Save employee data to local storage
-            await authLocalDataSource.saveEmployeeData(data.employeeData);
-
-            // Save access list to local storage
-            await authLocalDataSource.saveAcccessList(data.accessList);
-          } else if (loginResponse.data is String) {
-            //
-          } else {
-            //
-          }
-        }
+      await authLocalDataSource.saveUser(result.user);
+      await authLocalDataSource.saveAccessToken(result.accessToken);
+      if (params.rememberMe) {
+        await authLocalDataSource.saveRememberMe(params.rememberMe);
       }
-      return const Right('Login Berhasil');
-    } catch (e) {
-      return Left(Failure(message: 'Login error: $e'));
+
+      return Right(result.user);
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
+    } on NotFoundException catch (nfe) {
+      return Left(NotFoundFailure(
+        message: nfe.message,
+        code: nfe.statusCode,
+      ));
+    } on ServerException catch (se) {
+      return Left(ServerFailure(
+        message: se.message,
+        code: se.statusCode,
+      ));
+    } on InternalException catch (ie) {
+      return Left(Failure(
+        message: ie.message,
+        code: ie.code,
+      ));
     }
   }
 
@@ -78,80 +59,205 @@ class AuthRepositoryImpl extends AuthRepository {
   Future<Either<Failure, String>> logout() async {
     try {
       await authLocalDataSource.clearAllBoxes();
+
       return const Right('Logout berhasil');
-    } catch (e) {
-      return Left(Failure(message: 'getAuthenticationStatus error: $e'));
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
+    } on NotFoundException catch (nfe) {
+      return Left(NotFoundFailure(
+        message: nfe.message,
+        code: nfe.statusCode,
+      ));
+    } on ServerException catch (se) {
+      return Left(ServerFailure(
+        message: se.message,
+        code: se.statusCode,
+      ));
+    } on InternalException catch (ie) {
+      return Left(Failure(
+        message: ie.message,
+        code: ie.code,
+      ));
     }
   }
 
   @override
-  Future<Either<Failure, String>> getAccessCredentials(
-    String? accessToken,
-  ) async {
-    // Check internet
-    final List<ConnectivityResult> connectivityResult = await Connectivity()
-        .checkConnectivity();
-    log('connectivityResult: $connectivityResult');
+  Future<Either<Failure, UserEntity?>> fetchUserFromLocal() async {
+    try {
+      final result = await authLocalDataSource.getUser();
 
-    if (connectivityResult.contains(ConnectivityResult.none)) {
-      // No available network
-      return const Left(Failure(message: 'No internet connection'));
-    } else {
-      // Available network
-      final result = await authRemoteDatasource.getAccessCredentials(
-        accessToken,
-      );
-
-      return result.fold(
-        (failure) async {
-          // Clear all boxes
-          authLocalDataSource.clearAllBoxes();
-          log('all boxes cleared');
-
-          return Left(Failure(message: failure.message, code: failure.code));
-        },
-        (authResponse) async {
-          // Check whether the login response return error or not
-          if (authResponse.error) {
-            return Left(
-              Failure(message: authResponse.message!, code: authResponse.code),
-            );
-          } else {
-            final accessList = authResponse.data!.first;
-
-            // Save access list to local storage
-            await authLocalDataSource.saveAcccessList(accessList);
-
-            return const Right('Auth Berhasil');
-          }
-        },
-      );
+      return Right(result);
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
+    } on NotFoundException catch (nfe) {
+      return Left(NotFoundFailure(
+        message: nfe.message,
+        code: nfe.statusCode,
+      ));
+    } on ServerException catch (se) {
+      return Left(ServerFailure(
+        message: se.message,
+        code: se.statusCode,
+      ));
+    } on InternalException catch (ie) {
+      return Left(Failure(
+        message: ie.message,
+        code: ie.code,
+      ));
     }
   }
 
   @override
-  String? getAccessToken() {
-    return authLocalDataSource.getAccessToken();
-  }
+  Future<Either<Failure, UserAccessEntity>> fetchUserAccess() async {
+    try {
+      final result = await authRemoteDatasource.fetchUserAccess();
 
-  @override
-  Either<Failure, AccessCredentialsEntity> getAccessCredentialsFromLocal() {
-    final accessCredentialsModel = authLocalDataSource.getAccessCridentials();
-
-    if (accessCredentialsModel == null) {
-      return const Left(Failure(message: ' acess credentials null'));
-    } else {
-      return Right(accessCredentialsModel.toEntity());
+      return Right(result);
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
+    } on NotFoundException catch (nfe) {
+      return Left(NotFoundFailure(
+        message: nfe.message,
+        code: nfe.statusCode,
+      ));
+    } on ServerException catch (se) {
+      return Left(ServerFailure(
+        message: se.message,
+        code: se.statusCode,
+      ));
+    } on InternalException catch (ie) {
+      return Left(Failure(
+        message: ie.message,
+        code: ie.code,
+      ));
     }
   }
 
   @override
-  bool? getRememberMe() {
-    return authLocalDataSource.getRememberMe();
+  Either<Failure, String?> getAccessToken() {
+    try {
+      final result = authLocalDataSource.getAccessToken();
+
+      return Right(result);
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
+    } on NotFoundException catch (nfe) {
+      return Left(NotFoundFailure(
+        message: nfe.message,
+        code: nfe.statusCode,
+      ));
+    } on ServerException catch (se) {
+      return Left(ServerFailure(
+        message: se.message,
+        code: se.statusCode,
+      ));
+    } on InternalException catch (ie) {
+      return Left(Failure(
+        message: ie.message,
+        code: ie.code,
+      ));
+    }
   }
 
   @override
-  String? getOrganizationIdFromLocal() {
-    return authLocalDataSource.getOrganizationId();
+  Either<Failure, bool?> getRememberMe() {
+    try {
+      final result = authLocalDataSource.getRememberMe();
+
+      return Right(result);
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
+    } on NotFoundException catch (nfe) {
+      return Left(NotFoundFailure(
+        message: nfe.message,
+        code: nfe.statusCode,
+      ));
+    } on ServerException catch (se) {
+      return Left(ServerFailure(
+        message: se.message,
+        code: se.statusCode,
+      ));
+    } on InternalException catch (ie) {
+      return Left(Failure(
+        message: ie.message,
+        code: ie.code,
+      ));
+    }
   }
+
+  // @override
+  // Future<Either<Failure, String>> getAccessCredentials(
+  //   String? accessToken,
+  // ) async {
+  //   // Check internet
+  //   final List<ConnectivityResult> connectivityResult =
+  //       await Connectivity().checkConnectivity();
+  //   log('connectivityResult: $connectivityResult');
+  //   if (connectivityResult.contains(ConnectivityResult.none)) {
+  //     // No available network
+  //     return const Left(Failure(message: 'No internet connection'));
+  //   } else {
+  //     // Available network
+  //     final result = await authRemoteDatasource.getAccessCredentials(
+  //       accessToken,
+  //     );
+  //     return result.fold(
+  //       (failure) async {
+  //         // Clear all boxes
+  //         authLocalDataSource.clearAllBoxes();
+  //         log('all boxes cleared');
+  //         return Left(Failure(message: failure.message, code: failure.code));
+  //       },
+  //       (authResponse) async {
+  //         // Check whether the login response return error or not
+  //         if (authResponse.error) {
+  //           return Left(
+  //             Failure(message: authResponse.message!, code: authResponse.code),
+  //           );
+  //         } else {
+  //           final accessList = authResponse.data!.first;
+  //           // Save access list to local storage
+  //           await authLocalDataSource.saveAcccessList(accessList);
+  //           return const Right('Auth Berhasil');
+  //         }
+  //       },
+  //     );
+  //   }
+  // }
+  // @override
+  // String? getAccessToken() {
+  //   return authLocalDataSource.getAccessToken();
+  // }
+  // @override
+  // Either<Failure, UserAccessEntity> getAccessCredentialsFromLocal() {
+  //   final accessCredentialsModel = authLocalDataSource.getAccessCridentials();
+  //   if (accessCredentialsModel == null) {
+  //     return const Left(Failure(message: ' acess credentials null'));
+  //   } else {
+  //     return Right(accessCredentialsModel.toEntity());
+  //   }
+  // }
+  // @override
+  // bool? getRememberMe() {
+  //   return authLocalDataSource.getRememberMe();
+  // }
+  // @override
+  // String? getOrganizationIdFromLocal() {
+  //   return authLocalDataSource.getOrganizationId();
+  // }
 }

@@ -6,6 +6,7 @@ import 'common/bloc/theme_mode_switch_cubit.dart';
 import 'core/configs/router/app_router.dart';
 import 'core/configs/theme/app_theme.dart';
 import 'core/di/injections.dart';
+import 'features/auth/presentation/bloc/auth_bloc.dart';
 import 'features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
 import 'features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
 import 'features/manufacturing/presentation/bloc/manufacturing_bloc.dart';
@@ -22,7 +23,6 @@ class App extends StatelessWidget {
         BlocProvider(create: (context) => injection.get<AuthBloc>()),
         BlocProvider(create: (context) => injection.get<CustomerPromiseBloc>()),
         BlocProvider(create: (context) => injection.get<HealthSafetyBloc>()),
-        BlocProvider(create: (context) => injection.get<ProfileBloc>()),
       ],
       child: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
