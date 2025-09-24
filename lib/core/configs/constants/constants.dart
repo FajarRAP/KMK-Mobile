@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 const cardBoxShadow = [
   BoxShadow(
@@ -11,3 +12,5 @@ const cardBoxShadow = [
     blurRadius: 10,
   )
 ];
+
+late final PackageInfo packageInfo;
