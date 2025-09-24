@@ -1,10 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kmk/features/customer_promise/cost_defect/presentation/bloc/cost_defect_bloc.dart';
 
 import '../../../common/widgets/main_wrapper_widget.dart';
-import '../../../features/auth/presentation/bloc/login_bloc.dart';
 import '../../../features/auth/presentation/pages/login_page.dart';
+import '../../../features/auth/presentation/pages/profile_page.dart';
+import '../../../features/customer_promise/cost_defect/presentation/bloc/cost_defect_bloc.dart';
 import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_detail_page.dart';
 import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_page.dart';
 import '../../../features/customer_promise/costing_mi_score/presentation/pages/costing_mi_score_page.dart';
@@ -26,12 +26,21 @@ import '../../../features/manufacturing/cost_vs_budget/presentation/pages/cost_v
 import '../../../features/manufacturing/production/presentation/pages/production_detail_information.dart';
 import '../../../features/manufacturing/production/presentation/pages/production_page.dart';
 import '../../../features/notification/presentation/pages/notification_page.dart';
-import '../../../features/profile/presentation/pages/profile_page.dart';
 import '../../../features/splash/presentation/bloc/splash_bloc.dart';
 import '../../../features/splash/presentation/pages/splash_page.dart';
 import '../../di/injections.dart';
 
+const dashboardRoute = 'dashboard';
+const loginRoute = 'login';
+const notificationRoute = 'notification';
+const profileRoute = 'profile';
+
+// customer promise domain
 const firstTimeThroughRoute = 'first-time-through';
+const auditComplianceRoute = 'audit-compliance';
+const auditFindingsRoute = 'audit-findigs';
+const sustainabilityRoute = 'sustainability';
+const sustainabilityDetailRoute = 'sustainability-detail';
 
 class AppRouter {
   static final router = GoRouter(
@@ -48,11 +57,8 @@ class AppRouter {
       ),
       GoRoute(
         path: '/login',
-        name: 'login',
-        builder: (context, state) => BlocProvider(
-          create: (context) => injection<LoginBloc>(),
-          child: const LoginPage(),
-        ),
+        name: loginRoute,
+        builder: (context, state) => const LoginPage(),
       ),
       ShellRoute(
         builder: (context, state, child) {
@@ -66,19 +72,19 @@ class AppRouter {
         routes: [
           GoRoute(
             path: '/dashboard',
-            name: 'dashboard',
+            name: dashboardRoute,
             pageBuilder: (context, state) =>
                 const NoTransitionPage(child: DashboardPage()),
           ),
           GoRoute(
             path: '/notification',
-            name: 'notification',
+            name: notificationRoute,
             pageBuilder: (context, state) =>
                 const NoTransitionPage(child: NotificationPage()),
           ),
           GoRoute(
             path: '/profile',
-            name: 'profile',
+            name: profileRoute,
             pageBuilder: (context, state) =>
                 const NoTransitionPage(child: ProfilePage()),
           ),
@@ -229,7 +235,7 @@ class AppRouter {
       ),
       GoRoute(
         path: '/first-time-through',
-        name: 'first-time-through',
+        name: firstTimeThroughRoute,
         builder: (context, state) => const FirstTimeThroughPage(),
         routes: [
           GoRoute(
@@ -316,33 +322,27 @@ class AppRouter {
         ],
       ),
       GoRoute(
-          path: '/sustainability',
-          name: 'sustainability',
-          builder: (context, state) => const SustainabilityPage(),
-          routes: <RouteBase>[
-            GoRoute(
-              path: '/sustainability-detail',
-              name: 'sustainability-detail',
-              builder: (context, state) => SustainabilityDetailPage(
-                groupName: '${state.extra}',
-              ),
+        path: '/sustainability',
+        name: sustainabilityRoute,
+        builder: (context, state) => const SustainabilityPage(),
+        routes: <RouteBase>[
+          GoRoute(
+            path: '/sustainability-detail',
+            name: sustainabilityDetailRoute,
+            builder: (context, state) => SustainabilityDetailPage(
+              groupName: '${state.extra}',
             ),
-          ]
-          // builder: (context, state) {
-          // final startDate = state.uri.queryParameters['startDate'] ?? '';
-          // final endDate = state.uri.queryParameters['endDate'] ?? '';
-
-          // return SustainabilityPage(startDate: startDate, endDate: endDate);
-          // },
           ),
+        ],
+      ),
       GoRoute(
         path: '/audit-compliance',
-        name: 'audit-compliance',
+        name: auditComplianceRoute,
         builder: (context, state) => const AuditCompliancePage(),
         routes: [
           GoRoute(
-            path: '/audit-compliance-detail',
-            name: 'audit-compliance-detail',
+            path: '/audit-findings',
+            name: auditFindingsRoute,
             builder: (context, state) => AuditComplianceDetailPage(
               organizationId: '${state.extra}',
             ),
