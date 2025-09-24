@@ -26,7 +26,6 @@ import '../../../features/manufacturing/cost_vs_budget/presentation/pages/cost_v
 import '../../../features/manufacturing/production/presentation/pages/production_detail_information.dart';
 import '../../../features/manufacturing/production/presentation/pages/production_page.dart';
 import '../../../features/notification/presentation/pages/notification_page.dart';
-import '../../../features/splash/presentation/bloc/splash_bloc.dart';
 import '../../../features/splash/presentation/pages/splash_page.dart';
 import '../../di/injections.dart';
 
@@ -50,10 +49,7 @@ class AppRouter {
       GoRoute(
         path: '/splash',
         name: 'splash',
-        builder: (context, state) => BlocProvider(
-          create: (context) => injection<SplashBloc>(),
-          child: const SplashPage(),
-        ),
+        builder: (context, state) => const SplashPage(),
       ),
       GoRoute(
         path: '/login',
