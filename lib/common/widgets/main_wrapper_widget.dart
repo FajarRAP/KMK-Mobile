@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/configs/assets/app_vectors.dart';
 import '../../core/configs/theme/app_colors.dart';
+import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
 import '../../features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
 
@@ -49,6 +50,13 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
 
     return MultiBlocListener(
       listeners: [
+        BlocListener<AuthBloc, AuthState>(
+          listener: (context, state) {
+            if (state is TokenExpired) {
+              context.goNamed('login');
+            }
+          },
+        ),
         BlocListener<CustomerPromiseBloc, CustomerPromiseState>(
           listener: (context, state) {
             if (state is TokenExpiredCustomerPromiseState) {
