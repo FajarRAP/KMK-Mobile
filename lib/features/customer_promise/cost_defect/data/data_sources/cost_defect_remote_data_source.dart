@@ -103,7 +103,7 @@ class CostDefectRemoteDataSourceImpl implements CostDefectRemoteDataSource {
       );
       final data = response.data['data'] as List<dynamic>;
       final thresholds =
-          data.map((map) => ThresholdModel.fromJson(map)).toList();
+          data.map((map) => ThresholdModel.fromMap(map)).toList();
       return thresholds;
     } on DioException catch (de) {
       throw handleDioException(de);
@@ -122,7 +122,7 @@ class CostDefectRemoteDataSourceImpl implements CostDefectRemoteDataSource {
       );
       final data = response.data['data'] as List<dynamic>;
       final thresholds =
-          data.map((map) => ThresholdModel.fromJson(map)).toList();
+          data.map((map) => ThresholdModel.fromMap(map)).toList();
       final selectedThreshold = thresholds
           .singleWhere((e) => e.thresholdName == params.thresholdName);
       return selectedThreshold;
