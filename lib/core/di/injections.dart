@@ -248,7 +248,7 @@ void injectAuthentication() {
 void injectDashboard() {
   // Datasource
   injection.registerSingleton<DashboardRemoteDataSource>(
-    DashboardRemoteDataSourceImpl(),
+    DashboardRemoteDataSourcesImpl(client: injection()),
   );
   // Repository
   injection.registerSingleton<DashboardRepository>(
