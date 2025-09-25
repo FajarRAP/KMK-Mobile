@@ -13,6 +13,8 @@ import 'package:kmk/features/health_and_safety/accidents/presentation/widgets/se
 import 'package:kmk/features/health_and_safety/accidents/presentation/widgets/severity_table_widget.dart';
 import 'package:kmk/core/di/injections.dart';
 
+import '../../../../auth/presentation/bloc/auth_bloc.dart';
+
 class AccidentsPage extends StatelessWidget {
   final String startDate;
   final String endDate;
@@ -25,12 +27,14 @@ class AccidentsPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final authBloc = context.read<AuthBloc>();
     return BlocProvider(
       create: (context) => injection<AccidentsBloc>()
         ..add(
           AccidentsByOrganizationFetched(
             startDate: startDate,
             endDate: endDate,
+            user: authBloc.user,
           ),
         ),
       child: Scaffold(

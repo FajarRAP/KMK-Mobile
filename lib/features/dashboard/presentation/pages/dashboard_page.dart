@@ -10,6 +10,7 @@ import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/shared/shared_methods.dart';
+import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../customer_promise/presentation/bloc/customer_promise_bloc.dart';
 import '../../../health_and_safety/presentation/bloc/health_safety_bloc.dart';
 import '../bloc/dashboard_bloc.dart';
@@ -35,12 +36,14 @@ class DashboardPage extends StatefulWidget {
 class _DashboardPageState extends State<DashboardPage>
     with TickerProviderStateMixin {
   late final TabController tabController;
+  late final AuthBloc _authBloc;
   String startDateStr = '';
   String endDateStr = '';
 
   @override
   void initState() {
     super.initState();
+    _authBloc = context.read<AuthBloc>();
     tabController = TabController(length: 3, vsync: this);
 
     // The dashboard will display data from the current week by default (Monday to Sunday)
@@ -67,9 +70,11 @@ class _DashboardPageState extends State<DashboardPage>
     if (state is DashboardInitial) {
       context.read<DashboardBloc>().add(
             DashboardGetDefaultSummaryDashboard(
+              organizationId: _authBloc.user.organizationId,
               startDate: startDateStr,
               endDate: endDateStr,
               periodCategory: 'WEEK',
+              userAccess: _authBloc.user.access,
             ),
           );
     }
@@ -136,9 +141,11 @@ class _DashboardPageState extends State<DashboardPage>
 
                 context.read<DashboardBloc>().add(
                       DashboardGetDefaultSummaryDashboard(
+                        organizationId: _authBloc.user.organizationId,
                         startDate: startDateStr,
                         endDate: endDateStr,
                         periodCategory: 'WEEK',
+                        userAccess: _authBloc.user.access,
                       ),
                     );
               },
@@ -156,9 +163,11 @@ class _DashboardPageState extends State<DashboardPage>
 
                 context.read<DashboardBloc>().add(
                       DashboardGetDefaultSummaryDashboard(
+                        organizationId: _authBloc.user.organizationId,
                         startDate: startDateStr,
                         endDate: endDateStr,
                         periodCategory: 'MONTHLY',
+                        userAccess: _authBloc.user.access,
                       ),
                     );
               },
@@ -176,9 +185,11 @@ class _DashboardPageState extends State<DashboardPage>
 
                 context.read<DashboardBloc>().add(
                       DashboardGetDefaultSummaryDashboard(
+                        organizationId: _authBloc.user.organizationId,
                         startDate: startDateStr,
                         endDate: endDateStr,
                         periodCategory: 'DATE',
+                        userAccess: _authBloc.user.access,
                       ),
                     );
               },
@@ -267,9 +278,11 @@ class _DashboardPageState extends State<DashboardPage>
       onRefresh: () async {
         context.read<DashboardBloc>().add(
               DashboardGetDefaultSummaryDashboard(
+                organizationId: _authBloc.user.organizationId,
                 startDate: startDateStr,
                 endDate: endDateStr,
                 periodCategory: 'WEEK',
+                userAccess: _authBloc.user.access,
               ),
             );
       },
@@ -315,9 +328,11 @@ class _DashboardPageState extends State<DashboardPage>
       onRefresh: () async {
         context.read<DashboardBloc>().add(
               DashboardGetDefaultSummaryDashboard(
+                organizationId: _authBloc.user.organizationId,
                 startDate: startDateStr,
                 endDate: endDateStr,
                 periodCategory: 'WEEK',
+                userAccess: _authBloc.user.access,
               ),
             );
       },
@@ -359,10 +374,11 @@ class _DashboardPageState extends State<DashboardPage>
       onRefresh: () async {
         context.read<DashboardBloc>().add(
               DashboardGetDefaultSummaryDashboard(
-                startDate: startDateStr,
-                endDate: endDateStr,
-                periodCategory: 'WEEK',
-              ),
+                  organizationId: _authBloc.user.organizationId,
+                  startDate: startDateStr,
+                  endDate: endDateStr,
+                  periodCategory: 'WEEK',
+                  userAccess: _authBloc.user.access),
             );
       },
       child: SingleChildScrollView(

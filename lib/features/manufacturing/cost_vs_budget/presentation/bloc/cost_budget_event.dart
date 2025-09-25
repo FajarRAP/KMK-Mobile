@@ -8,13 +8,15 @@ sealed class CostBudgetEvent extends Equatable {
 }
 
 final class CostBudgetByOrganizationFetched extends CostBudgetEvent {
-  final String startDate;
-  final String endDate;
-
   const CostBudgetByOrganizationFetched({
     required this.startDate,
     required this.endDate,
+    required this.user,
   });
+
+  final String startDate;
+  final String endDate;
+  final UserEntity user;
 
   @override
   List<Object> get props => [startDate, endDate];

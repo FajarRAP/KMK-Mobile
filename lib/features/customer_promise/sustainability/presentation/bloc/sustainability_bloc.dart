@@ -7,8 +7,8 @@ import 'package:kmk/features/customer_promise/sustainability/domain/entities/by_
 import 'package:kmk/features/customer_promise/sustainability/domain/usecases/get_sustainability_by_organization_usecase.dart';
 import 'package:kmk/features/customer_promise/sustainability/domain/usecases/reorder_buckets_usecase.dart';
 
-import '../../../../auth/domain/usecases/get_access_token_usecase.dart';
-import '../../../../auth/domain/usecases/get_user_org_id.dart';
+import '../../../../auth/domain/usecases/get_access_token_use_case.dart';
+// import '../../../../auth/domain/usecases/get_user_org_id.dart';
 
 part 'sustainability_event.dart';
 part 'sustainability_state.dart';
@@ -16,14 +16,14 @@ part 'sustainability_state.dart';
 class SustainabilityBloc
     extends Bloc<SustainabilityEvent, SustainabilityState> {
   final GetAccessTokenUseCase getAccessTokenUseCase;
-  final GetUserOrgId getUserOrgId;
+  // final GetUserOrgId getUserOrgId;
   final GetSustainabilityByOrganizationUseCase
       getSustainabilityByOrganizationUseCase;
   final ReorderBucketsUseCase reorderBucketsUsecase;
 
   SustainabilityBloc({
     required this.getAccessTokenUseCase,
-    required this.getUserOrgId,
+    // required this.getUserOrgId,
     required this.getSustainabilityByOrganizationUseCase,
     required this.reorderBucketsUsecase,
   }) : super(SustainabilityInitial()) {
@@ -38,17 +38,17 @@ class SustainabilityBloc
   ) async {
     emit(SustainabilityLoading());
 
-    final accessToken = getAccessTokenUseCase.call();
+    final accessToken = getAccessTokenUseCase.call(NoParams());
 
     final resultK1Either = await getSustainabilityByOrganizationUseCase.call(
       GetDataByOrganizationParams(
-        accessToken: accessToken!,
+        accessToken: 'accessToken!',
         orgId: 'K1',
         startDate: event.startDate,
         endDate: event.endDate,
       ),
       ThresholdParams(
-        accessToken: accessToken,
+        accessToken: 'accessToken',
         orgId: 'K1',
         startDate: event.startDate,
         endDate: event.endDate,
@@ -58,13 +58,13 @@ class SustainabilityBloc
 
     final resultK6Either = await getSustainabilityByOrganizationUseCase.call(
       GetDataByOrganizationParams(
-        accessToken: accessToken,
+        accessToken: 'accessToken',
         orgId: 'K6',
         startDate: event.startDate,
         endDate: event.endDate,
       ),
       ThresholdParams(
-        accessToken: accessToken,
+        accessToken: 'accessToken',
         orgId: 'K6',
         startDate: event.startDate,
         endDate: event.endDate,

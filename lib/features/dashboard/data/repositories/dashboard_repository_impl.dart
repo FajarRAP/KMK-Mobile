@@ -4,6 +4,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/error/failure.dart';
+import '../../../../core/exceptions/exceptions.dart';
 import '../../domain/entities/summary_dashboard_entity.dart';
 import '../../domain/entities/treshold_entity.dart';
 import '../../domain/repositories/dashboard_repository.dart';
@@ -22,8 +23,8 @@ class DashboardRepositoryImpl extends DashboardRepository {
     String periodCategory,
   ) async {
     // Check internet
-    final List<ConnectivityResult> connectivityResult = await Connectivity()
-        .checkConnectivity();
+    final List<ConnectivityResult> connectivityResult =
+        await Connectivity().checkConnectivity();
     log('connectivityResult: $connectivityResult');
 
     if (connectivityResult.contains(ConnectivityResult.none)) {
@@ -65,8 +66,8 @@ class DashboardRepositoryImpl extends DashboardRepository {
     String endDate,
   ) async {
     // Check internet
-    final List<ConnectivityResult> connectivityResult = await Connectivity()
-        .checkConnectivity();
+    final List<ConnectivityResult> connectivityResult =
+        await Connectivity().checkConnectivity();
 
     if (connectivityResult.contains(ConnectivityResult.none)) {
       // No available network

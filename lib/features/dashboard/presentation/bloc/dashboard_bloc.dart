@@ -4,10 +4,9 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kmk/core/enums/enums.dart';
 
-import '../../../auth/domain/entities/access_credentials_entity.dart';
-import '../../../auth/domain/usecases/get_access_credentials_from_local_usecase.dart';
-import '../../../auth/domain/usecases/get_access_token_usecase.dart';
-import '../../../auth/domain/usecases/get_user_org_id.dart';
+import '../../../../core/params/params.dart';
+import '../../../auth/domain/entities/user_access_entity.dart';
+import '../../../auth/domain/usecases/get_access_token_use_case.dart';
 import '../../domain/entities/calculated_dashboard_entity.dart';
 import '../../domain/usecases/get_calculated_dashboard.dart';
 
@@ -16,16 +15,11 @@ part 'dashboard_state.dart';
 
 class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
   final GetAccessTokenUseCase getAccessTokenUseCase;
-  final GetUserOrgId getUserOrgId;
   final GetCalculatedDashboard getCalculatedDashboard;
-  final GetAccessCredentialsFromLocalUseCase
-      getAccessCredentialsFromLocalUseCase;
 
   DashboardBloc({
     required this.getAccessTokenUseCase,
-    required this.getUserOrgId,
     required this.getCalculatedDashboard,
-    required this.getAccessCredentialsFromLocalUseCase,
   }) : super(DashboardInitial()) {
     on<DashboardGetDefaultSummaryDashboard>(_onGetDefaultSummaryDashboard);
   }
@@ -36,19 +30,19 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
   ) async {
     emit(DashboardGetSummaryDashboardLoading());
 
-    final accessToken = getAccessTokenUseCase.call();
+    final accessToken = getAccessTokenUseCase.call(NoParams());
 
-    final orgId = getUserOrgId.call();
+    // final orgId = getUserOrgId.call();
 
     final dashboard = await getCalculatedDashboard.call(
-      accessToken!,
+      'accessToken!',
       event.startDate,
       event.endDate,
-      orgId!,
+      event.organizationId,
       event.periodCategory,
     );
 
-    final accessCredentials = getAccessCredentialsFromLocalUseCase.call();
+    // final accessCredentials = getAccessCredentialsFromLocalUseCase.call();
 
     dashboard.fold(
       (failure) {
@@ -60,19 +54,25 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
         );
       },
       (calculatedDashboard) {
-        accessCredentials.fold(
-          (failure) => emit(
-            DashboardGetAccessCredentialsFailure(errorMessage: failure.message),
+        emit(
+          DashboardGetSummaryDashboardSuccess(
+            calculatedDashboard: calculatedDashboard,
+            accessCredentials: event.userAccess,
           ),
-          (accessCredentials) {
-            emit(
-              DashboardGetSummaryDashboardSuccess(
-                calculatedDashboard: calculatedDashboard,
-                accessCredentials: accessCredentials,
-              ),
-            );
-          },
         );
+        // accessCredentials.fold(
+        //   (failure) => emit(
+        //     DashboardGetAccessCredentialsFailure(errorMessage: failure.message),
+        //   ),
+        //   (accessCredentials) {
+        //     emit(
+        //       DashboardGetSummaryDashboardSuccess(
+        //         calculatedDashboard: calculatedDashboard,
+        //         accessCredentials: accessCredentials,
+        //       ),
+        //     );
+        //   },
+        // );
       },
     );
   }

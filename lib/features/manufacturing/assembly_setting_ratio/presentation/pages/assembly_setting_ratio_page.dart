@@ -9,6 +9,7 @@ import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/enums/enums.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../../core/di/injections.dart';
+import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../bloc/setting_ratio_bloc.dart';
 import '../widgets/setting_ratio_building_widget.dart';
 
@@ -24,12 +25,14 @@ class AssemblySettingRatioPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final authBloc = context.read<AuthBloc>();
     return BlocProvider(
       create: (context) => injection<SettingRatioBloc>()
         ..add(
           SettingRatioByOrganizationFetched(
             startDate: startDate,
             endDate: endDate,
+            user: authBloc.user,
           ),
         ),
       child: Scaffold(
@@ -101,8 +104,8 @@ class AssemblySettingRatioPage extends StatelessWidget {
                                     height: 35,
                                     padding: const EdgeInsets.only(left: 12),
                                     decoration: BoxDecoration(
-                                      color: switch (settingRatioByOrganization
-                                          .color) {
+                                      color: switch (
+                                          settingRatioByOrganization.color) {
                                         ThresholdColor.green =>
                                           AppColors.greenKMK,
                                         ThresholdColor.yellow =>

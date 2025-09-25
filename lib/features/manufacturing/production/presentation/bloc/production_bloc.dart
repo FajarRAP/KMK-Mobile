@@ -5,8 +5,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kmk/features/manufacturing/production/domain/entities/production_by_building_entity.dart';
 import 'package:kmk/features/manufacturing/production/domain/usecases/get_production_by_building_usecase.dart';
 
-import '../../../../auth/domain/usecases/get_access_token_usecase.dart';
-import '../../../../auth/domain/usecases/get_user_org_id.dart';
+import '../../../../../core/params/params.dart';
+import '../../../../auth/domain/entities/user_entity.dart';
+import '../../../../auth/domain/usecases/get_access_token_use_case.dart';
+// import '../../../../auth/domain/usecases/get_user_org_id.dart';
 import '../../domain/entities/production_by_organization_entity.dart';
 import '../../domain/usecases/get_production_by_organization_usecase.dart';
 
@@ -17,13 +19,13 @@ class ProductionBloc extends Bloc<ProductionEvent, ProductionState> {
   final GetProductionByOrganizationUseCase getProductionByOrganizationUseCase;
   final GetProductionByBuildingUseCase getProductionByBuildingUseCase;
   final GetAccessTokenUseCase getAccessTokenUseCase;
-  final GetUserOrgId getUserOrgId;
+  // final GetUserOrgId getUserOrgId;
 
   ProductionBloc({
     required this.getProductionByOrganizationUseCase,
     required this.getProductionByBuildingUseCase,
     required this.getAccessTokenUseCase,
-    required this.getUserOrgId,
+    // required this.getUserOrgId,
   }) : super(ProductionInitial()) {
     on<ProductionByOrganizationFetched>(_onProductionDataFetched);
     on<ProductionByBuildingFetched>(_onProductionByBuildingFetched);
@@ -33,16 +35,21 @@ class ProductionBloc extends Bloc<ProductionEvent, ProductionState> {
     ProductionByOrganizationFetched event,
     Emitter<ProductionState> emit,
   ) async {
+    String? accessToken;
     emit(ProductionByOrganizationLoading());
 
-    final accessToken = getAccessTokenUseCase.call();
+    final accessTokenResult = await getAccessTokenUseCase.call(NoParams());
+    accessTokenResult.fold(
+      (failure) =>
+          emit(ProductionByOrganizationFailure(errorMessage: failure.message)),
+      (token) => accessToken = token,
+    );
 
     // final orgId = getUserOrgId.call();
-    const orgId = 'K1';
 
     final result = await getProductionByOrganizationUseCase.call(
       accessToken!,
-      orgId!,
+      event.user.organizationId,
       event.startDate,
       event.endDate,
     );
@@ -51,7 +58,8 @@ class ProductionBloc extends Bloc<ProductionEvent, ProductionState> {
       (failure) =>
           emit(ProductionByOrganizationFailure(errorMessage: failure.message)),
       (production) => emit(
-        ProductionByOrganizationSuccess(orgId: orgId, production: production),
+        ProductionByOrganizationSuccess(
+            orgId: event.user.organizationId, production: production),
       ),
     );
   }
@@ -60,9 +68,15 @@ class ProductionBloc extends Bloc<ProductionEvent, ProductionState> {
     ProductionByBuildingFetched event,
     Emitter<ProductionState> emit,
   ) async {
+    String? accessToken;
     emit(ProductionByBuildingLoading());
 
-    final accessToken = getAccessTokenUseCase.call();
+    final accessTokenResult = await getAccessTokenUseCase.call(NoParams());
+    accessTokenResult.fold(
+      (failure) =>
+          emit(ProductionByBuildingFailure(errorMessage: failure.message)),
+      (token) => accessToken = token,
+    );
 
     final result = await getProductionByBuildingUseCase.call(
       accessToken!,
