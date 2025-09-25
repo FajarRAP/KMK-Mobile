@@ -322,9 +322,14 @@ class AppRouter {
           GoRoute(
             path: '/sustainability-detail',
             name: sustainabilityDetailRoute,
-            builder: (context, state) => SustainabilityDetailPage(
-              groupName: '${state.extra}',
-            ),
+            builder: (context, state) {
+              final extras = state.extra as Map<String, dynamic>;
+              final groupName = extras['groupName'] as String;
+
+              return SustainabilityDetailPage(
+                groupName: groupName,
+              );
+            },
           ),
         ],
       ),
