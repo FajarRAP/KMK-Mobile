@@ -64,6 +64,19 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
             accessCredentials: event.userAccessEntity.access,
           ),
         );
+        // accessCredentials.fold(
+        //   (failure) => emit(
+        //     DashboardGetAccessCredentialsFailure(errorMessage: failure.message),
+        //   ),
+        //   (accessCredentials) {
+        //     emit(
+        //       DashboardGetSummaryDashboardSuccess(
+        //         calculatedDashboard: calculatedDashboard,
+        //         accessCredentials: accessCredentials,
+        //       ),
+        //     );
+        //   },
+        // );
       },
     );
   }

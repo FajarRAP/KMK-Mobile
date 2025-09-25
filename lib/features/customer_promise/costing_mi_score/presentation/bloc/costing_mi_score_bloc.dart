@@ -25,6 +25,7 @@ class CostingMiScoreBloc
     GetDataMiScoreEvent event,
     Emitter<CostingMiScoreState> emit,
   ) async {
+    String? accessToken;
     emit(CostingMiScoreLoading());
 
     String? accessToken;

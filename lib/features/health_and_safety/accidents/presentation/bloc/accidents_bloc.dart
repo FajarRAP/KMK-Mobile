@@ -26,6 +26,7 @@ class AccidentsBloc extends Bloc<AccidentsEvent, AccidentsState> {
     AccidentsByOrganizationFetched event,
     Emitter<AccidentsState> emit,
   ) async {
+    String? accessToken;
     emit(AccidentsLoading());
 
     String? accessToken;

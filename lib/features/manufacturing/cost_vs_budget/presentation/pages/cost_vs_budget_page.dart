@@ -25,6 +25,8 @@ class CostVsBudgetPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final authBloc = context.read<AuthBloc>();
+
     return BlocProvider(
       create: (context) => injection<CostBudgetBloc>()
         ..add(

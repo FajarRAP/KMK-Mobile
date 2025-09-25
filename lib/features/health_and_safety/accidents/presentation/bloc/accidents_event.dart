@@ -8,13 +8,13 @@ sealed class AccidentsEvent extends Equatable {
 }
 
 final class AccidentsByOrganizationFetched extends AccidentsEvent {
-  final String startDate;
-  final String endDate;
-  final UserEntity userEntity;
-
   const AccidentsByOrganizationFetched({
     required this.startDate,
     required this.endDate,
-    required this.userEntity,
+    required this.user,
   });
+
+  final String startDate;
+  final String endDate;
+  final UserEntity user;
 }

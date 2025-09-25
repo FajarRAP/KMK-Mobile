@@ -47,13 +47,13 @@ class SustainabilityBloc
 
     final resultK1Either = await getSustainabilityByOrganizationUseCase.call(
       GetDataByOrganizationParams(
-        accessToken: accessToken!,
+        accessToken: 'accessToken!',
         orgId: 'K1',
         startDate: event.startDate,
         endDate: event.endDate,
       ),
       ThresholdParams(
-        accessToken: accessToken,
+        accessToken: 'accessToken',
         orgId: 'K1',
         startDate: event.startDate,
         endDate: event.endDate,
@@ -63,13 +63,13 @@ class SustainabilityBloc
 
     final resultK6Either = await getSustainabilityByOrganizationUseCase.call(
       GetDataByOrganizationParams(
-        accessToken: accessToken,
+        accessToken: 'accessToken',
         orgId: 'K6',
         startDate: event.startDate,
         endDate: event.endDate,
       ),
       ThresholdParams(
-        accessToken: accessToken,
+        accessToken: 'accessToken',
         orgId: 'K6',
         startDate: event.startDate,
         endDate: event.endDate,
