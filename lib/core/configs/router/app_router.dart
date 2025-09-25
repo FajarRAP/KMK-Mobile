@@ -20,10 +20,10 @@ import '../../../features/health_and_safety/presentation/pages/audit_compliance_
 import '../../../features/health_and_safety/presentation/pages/audit_compliance_page.dart';
 import '../../../features/health_and_safety/presentation/pages/critical_near_miss_detail_page.dart';
 import '../../../features/health_and_safety/presentation/pages/critical_near_miss_page.dart';
-import '../../../features/manufacturing/assembly_setting_ratio/presentation/pages/assembly_setting_ratio_detail_information_page.dart';
-import '../../../features/manufacturing/assembly_setting_ratio/presentation/pages/assembly_setting_ratio_page.dart';
 import '../../../features/manufacturing/cost_vs_budget/presentation/pages/cost_vs_budget_detail_information_page.dart';
 import '../../../features/manufacturing/cost_vs_budget/presentation/pages/cost_vs_budget_page.dart';
+import '../../../features/manufacturing/presentation/pages/setting_ratio_detail_page.dart';
+import '../../../features/manufacturing/presentation/pages/setting_ratio_page.dart';
 import '../../../features/manufacturing/production/presentation/pages/production_detail_information.dart';
 import '../../../features/manufacturing/production/presentation/pages/production_page.dart';
 import '../../../features/notification/presentation/pages/notification_page.dart';
@@ -123,7 +123,7 @@ class AppRouter {
           final startDate = state.uri.queryParameters['startDate'] ?? '';
           final endDate = state.uri.queryParameters['endDate'] ?? '';
 
-          return AssemblySettingRatioPage(
+          return SettingRatioPage(
             startDate: startDate,
             endDate: endDate,
           );
@@ -138,7 +138,7 @@ class AppRouter {
               final startDate = state.uri.queryParameters['startDate'] ?? '';
               final endDate = state.uri.queryParameters['endDate'] ?? '';
 
-              return AssemblySettingRatioDetailInformationPage(
+              return SettingRatioDetailPage(
                 orgId: orgId,
                 building: building,
                 startDate: startDate,

@@ -21,6 +21,7 @@ class LoggerInterceptor extends Interceptor {
     final requestPath = '${options.baseUrl}${options.path}';
     logger.e('${options.method} request ==> $requestPath'); // error log
     logger.d(
+      'Error status code: ${err.response?.statusCode} \n'
       'Error type: ${err.error} \n '
       'Error message: ${err.message}',
     ); //Debug log

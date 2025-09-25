@@ -76,7 +76,7 @@ class CostDefectRepositoryImpl implements CostDefectRepository {
     try {
       final result = await injection<CostDefectRemoteDataSource>()
           .getConcpThresholds(params);
-      return Right(result.map((e) => e.toEntity()).toList());
+      return Right(result.map((e) => e).toList());
     } on ServerException catch (se) {
       return Left(ServerFailure(message: se.message, code: se.statusCode));
     } on InternalException catch (ie) {
@@ -90,7 +90,7 @@ class CostDefectRepositoryImpl implements CostDefectRepository {
     try {
       final result = await injection<CostDefectRemoteDataSource>()
           .getConcpThresholdByThresholdName(params);
-      return Right(result.toEntity());
+      return Right(result);
     } on ServerException catch (se) {
       return Left(ServerFailure(message: se.message, code: se.statusCode));
     } on InternalException catch (ie) {
