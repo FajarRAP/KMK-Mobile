@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/configs/assets/app_vectors.dart';
+import '../../core/configs/router/app_router.dart';
 import '../../core/configs/theme/app_colors.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
@@ -51,23 +52,24 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
     return MultiBlocListener(
       listeners: [
         BlocListener<AuthBloc, AuthState>(
+          bloc: context.read<AuthBloc>(),
           listener: (context, state) {
             if (state is TokenExpired) {
-              context.goNamed('login');
+              context.goNamed(loginRoute);
             }
           },
         ),
         BlocListener<CustomerPromiseBloc, CustomerPromiseState>(
           listener: (context, state) {
             if (state is TokenExpiredCustomerPromiseState) {
-              context.goNamed('login');
+              context.goNamed(loginRoute);
             }
           },
         ),
         BlocListener<HealthSafetyBloc, HealthSafetyState>(
           listener: (context, state) {
             if (state is TokenExpiredHealthSafetyState) {
-              context.goNamed('login');
+              context.goNamed(loginRoute);
             }
           },
         ),
