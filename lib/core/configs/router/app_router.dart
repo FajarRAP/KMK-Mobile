@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../common/widgets/main_wrapper_widget.dart';
+import '../../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../../features/auth/presentation/pages/login_page.dart';
 import '../../../features/auth/presentation/pages/profile_page.dart';
 import '../../../features/customer_promise/cost_defect/presentation/bloc/cost_defect_bloc.dart';
@@ -26,7 +27,7 @@ import '../../../features/manufacturing/cost_vs_budget/presentation/pages/cost_v
 import '../../../features/manufacturing/production/presentation/pages/production_detail_information.dart';
 import '../../../features/manufacturing/production/presentation/pages/production_page.dart';
 import '../../../features/notification/presentation/pages/notification_page.dart';
-import '../../../features/splash/presentation/pages/splash_page.dart';
+import '../../presentation/pages/splash_page.dart';
 import '../../di/injections.dart';
 
 const dashboardRoute = 'dashboard';
@@ -325,9 +326,16 @@ class AppRouter {
           GoRoute(
             path: '/sustainability-detail',
             name: sustainabilityDetailRoute,
-            builder: (context, state) => SustainabilityDetailPage(
-              groupName: '${state.extra}',
-            ),
+            builder: (context, state) {
+              final extras = state.extra as Map<String, dynamic>;
+              final bucketName = extras['bucketName'] as String;
+              final groupName = extras['groupName'] as String;
+
+              return SustainabilityDetailPage(
+                bucketName: bucketName,
+                groupName: groupName,
+              );
+            },
           ),
         ],
       ),
