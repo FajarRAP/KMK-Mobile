@@ -1,10 +1,12 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/core/domain/entities/threshold_entity.dart';
+
+import '../../core/configs/theme/app_colors.dart';
+import '../../core/domain/entities/threshold_entity.dart';
 
 class MapColorUtil {
+  /// Returns a color based on the given [value] and [threshold].
   static Color mapColor(String value, ThresholdEntity threshold) {
     final parsedRate = double.tryParse(value.replaceAll('%', '')) ?? 0.0;
     log('parsedRate: $parsedRate');

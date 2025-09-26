@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:kmk/features/health_and_safety/data/models/near_miss_detail_model.dart';
-import 'package:kmk/features/health_and_safety/domain/entities/near_miss_detail_entity.dart';
+import 'package:kmk/features/health_and_safety/data/models/near_miss_by_org/near_miss_detail_model.dart';
+import 'package:kmk/features/health_and_safety/domain/entities/near_miss_by_org/near_miss_detail_entity.dart';
 
 import '../../../../fixtures/fixture_reader.dart';
 

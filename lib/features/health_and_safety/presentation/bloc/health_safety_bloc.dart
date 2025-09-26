@@ -3,59 +3,125 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
+import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/error/failure.dart';
 import '../../domain/entities/audit_compliance_summary_entity.dart';
-import '../../domain/entities/near_miss_entity.dart';
+import '../../domain/entities/near_miss_by_org/near_miss_entity.dart';
+import '../../domain/entities/near_miss_details/near_miss_detail_entity.dart';
 import '../../domain/usecases/fetch_audit_compliance_use_case.dart';
+import '../../domain/usecases/fetch_hse_thresholds_by_threshold_name_use_case.dart';
+import '../../domain/usecases/fetch_near_miss_details_use_case.dart';
 import '../../domain/usecases/fetch_near_miss_use_case.dart';
 
 part 'health_safety_event.dart';
 part 'health_safety_state.dart';
 
 class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
-  HealthSafetyBloc({
-    required FetchAuditComplianceUseCase fetchAuditComplianceUseCase,
-    required FetchNearMissUseCase fetchNearMissUseCase,
-  })  : _fetchAuditComplianceUseCase = fetchAuditComplianceUseCase,
+  HealthSafetyBloc(
+      {required FetchAuditComplianceUseCase fetchAuditComplianceUseCase,
+      required FetchNearMissUseCase fetchNearMissUseCase,
+      required FetchNearMissDetailsUseCase fetchNearMissDetailsUseCase,
+      required FetchHseThresholdsByThresholdNameUseCase
+          fetchHseThresholdsByThresholdNameUseCase})
+      : _fetchAuditComplianceUseCase = fetchAuditComplianceUseCase,
         _fetchNearMissUseCase = fetchNearMissUseCase,
+        _fetchNearMissDetailsUseCase = fetchNearMissDetailsUseCase,
+        _fetchHseThresholdsByThresholdNameUseCase =
+            fetchHseThresholdsByThresholdNameUseCase,
         super(HealthSafetyInitial()) {
     on<FetchNearMissEvent>(_fetchNearMiss);
+    on<FetchNearMissDetailsEvent>(_fetchNearMissDetails);
     on<FetchAuditComplianceEvent>(_fetchAuditComplianceSummary);
     on<TokenExpiredEvent>(_tokenExpired);
   }
 
-  final FetchNearMissUseCase _fetchNearMissUseCase;
   final FetchAuditComplianceUseCase _fetchAuditComplianceUseCase;
+  final FetchNearMissUseCase _fetchNearMissUseCase;
+  final FetchNearMissDetailsUseCase _fetchNearMissDetailsUseCase;
+  final FetchHseThresholdsByThresholdNameUseCase
+      _fetchHseThresholdsByThresholdNameUseCase;
 
-  final _nearMisses = <NearMissEntity>[];
+  NearMissEntity? _k1NearMiss;
+  ThresholdEntity? _k1Threshold;
+  NearMissEntity? _k6NearMiss;
+  ThresholdEntity? _k6Threshold;
   final _auditComplianceSummaries = <AuditComplianceSummaryEntity>[];
+
   var startDate = DateTime.now();
   var endDate = DateTime.now();
 
-  FutureOr<void> _fetchNearMiss(
-      FetchNearMissEvent event, Emitter<HealthSafetyState> emit) async {
+  Future<void> _fetchNearMiss(
+    FetchNearMissEvent event,
+    Emitter<HealthSafetyState> emit,
+  ) async {
     emit(FetchNearMissLoading());
 
-    final params = FetchNearMissUseCaseParams(
+    final fetchNearMissParams = FetchNearMissUseCaseParams(
       organizationId: event.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
     );
 
-    final result = await _fetchNearMissUseCase(params);
+    final fetchHseThresholdParams = FetchHseThresholdByThresholdsNameParams(
+      organizationId: event.organizationId,
+      startDate: event.startDate,
+      endDate: event.endDate,
+      category: 'HSE',
+      thresholdName: 'Nearmiss',
+    );
 
-    result.fold(
+    final (fetchNearMissResult, fetchHseThresholdResult) = await (
+      _fetchNearMissUseCase(fetchNearMissParams),
+      _fetchHseThresholdsByThresholdNameUseCase(fetchHseThresholdParams)
+    ).wait;
+
+    fetchNearMissResult.fold(
       (failure) => emit(FetchNearMissError(failure)),
       (nearMiss) {
-        if (_nearMisses.length == 1) {
-          // After got either K1 or K6, fetch the other one
-          emit(FetchNearMissLoaded(List.from(_nearMisses..add(nearMiss))));
-        } else {
-          // Fetch first organization, either K1 or K6
-          _nearMisses
-            ..clear()
-            ..add(nearMiss);
-        }
+        fetchHseThresholdResult.fold(
+          (failure) => emit(FetchNearMissError(failure)),
+          (threshold) {
+            if (event.organizationId == 'K1') {
+              _k1NearMiss = nearMiss;
+              _k1Threshold = threshold;
+            } else if (event.organizationId == 'K6') {
+              _k6NearMiss = nearMiss;
+              _k6Threshold = threshold;
+            }
+
+            if (_k1NearMiss != null && _k6NearMiss != null) {
+              emit(FetchNearMissLoaded(
+                k1NearMiss: _k1NearMiss!,
+                k1Threshold: _k1Threshold!,
+                k6NearMiss: _k6NearMiss!,
+                k6Threshold: _k6Threshold!,
+              ));
+            }
+          },
+        );
+      },
+    );
+  }
+
+  Future<void> _fetchNearMissDetails(
+    FetchNearMissDetailsEvent event,
+    Emitter<HealthSafetyState> emit,
+  ) async {
+    emit(FetchNearMissDetailsLoading());
+
+    final params = FetchNearMissDetailsUseCaseParams(
+      organizationId: event.organizationId,
+      startDate: event.startDate,
+      endDate: event.endDate,
+      location: event.location,
+    );
+
+    final result = await _fetchNearMissDetailsUseCase(params);
+
+    result.fold(
+      (failure) => emit(FetchNearMissDetailsError(message: failure.message)),
+      (nearMissDetails) {
+        emit(FetchNearMissDetailsLoaded(nearMissDetails: nearMissDetails));
       },
     );
   }
@@ -90,6 +156,15 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
   }
 
   FutureOr<void> _tokenExpired(
-          TokenExpiredEvent event, Emitter<HealthSafetyState> emit) async =>
+    TokenExpiredEvent event,
+    Emitter<HealthSafetyState> emit,
+  ) async =>
       emit(TokenExpiredHealthSafetyState());
+
+  FutureOr<void> _updateNearMissDetailSliderIndex(
+    UpdateNearMissDetailSliderIndex event,
+    Emitter<HealthSafetyState> emit,
+  ) {
+    emit(DetailSliderIndexState(index: event.newIndex));
+  }
 }

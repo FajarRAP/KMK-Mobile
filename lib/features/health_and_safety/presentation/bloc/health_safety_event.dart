@@ -1,3 +1,4 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 part of 'health_safety_bloc.dart';
 
 sealed class HealthSafetyEvent extends Equatable {
@@ -38,6 +39,10 @@ class FetchAuditComplianceEvent extends HealthSafetyEvent {
     required this.endDate,
   });
 
+  final String organizationId;
+  final DateTime startDate;
+  final DateTime endDate;
+
   FetchAuditComplianceEvent copyWith({
     String? organizationId,
     DateTime? startDate,
@@ -49,10 +54,40 @@ class FetchAuditComplianceEvent extends HealthSafetyEvent {
       endDate: endDate ?? this.endDate,
     );
   }
+}
+
+class FetchNearMissDetailsEvent extends HealthSafetyEvent {
+  FetchNearMissDetailsEvent({
+    required this.organizationId,
+    required this.startDate,
+    required this.endDate,
+    required this.location,
+  });
+
+  FetchNearMissDetailsEvent copyWith({
+    String? organizationId,
+    DateTime? startDate,
+    DateTime? endDate,
+    String? location,
+  }) {
+    return FetchNearMissDetailsEvent(
+      organizationId: organizationId ?? this.organizationId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      location: location ?? this.location,
+    );
+  }
 
   final String organizationId;
   final DateTime startDate;
   final DateTime endDate;
+  final String location;
 }
 
 class TokenExpiredEvent extends HealthSafetyEvent {}
+
+class UpdateNearMissDetailSliderIndex extends HealthSafetyEvent {
+  UpdateNearMissDetailSliderIndex({required this.newIndex});
+
+  final int newIndex;
+}

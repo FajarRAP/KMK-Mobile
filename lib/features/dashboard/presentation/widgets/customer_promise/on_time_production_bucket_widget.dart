@@ -12,7 +12,14 @@ import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 
 class OnTimeProductionBucketWidget extends StatelessWidget {
-  const OnTimeProductionBucketWidget({super.key});
+  const OnTimeProductionBucketWidget({
+    super.key,
+    required this.startDate,
+    required this.endDate,
+  });
+
+  final String startDate;
+  final String endDate;
 
   @override
   Widget build(BuildContext context) {
@@ -223,7 +230,15 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
               state.calculatedDashboard.fotpBucket.costOvertime;
 
           return GestureDetector(
-            onTap: () => canAccessFotp ? context.pushNamed('otp') : null,
+            onTap: () => canAccessFotp
+                ? context.pushNamed(
+                    'fotp',
+                    queryParameters: {
+                      'startDate': startDate,
+                      'endDate': endDate,
+                    },
+                  )
+                : null,
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,
@@ -323,10 +338,10 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
                                     TextSpan(
                                       children: [
                                         TextSpan(
-                                          text:
-                                              NumberUtil.formatWithThousandsAndDecimal(
-                                                fotp.result,
-                                              ),
+                                          text: NumberUtil
+                                              .formatWithThousandsAndDecimal(
+                                            fotp.result,
+                                          ),
                                           style: const TextStyle(
                                             fontWeight: FontWeight.w600,
                                             color: AppColors.blackColor,
@@ -376,20 +391,15 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
                                             valueColor: switch (bucketColor) {
                                               ThresholdColor.green =>
                                                 const AlwaysStoppedAnimation<
-                                                  Color
-                                                >(AppColors.greenKMK),
+                                                    Color>(AppColors.greenKMK),
                                               ThresholdColor.red =>
                                                 const AlwaysStoppedAnimation<
-                                                  Color
-                                                >(AppColors.redKMK),
+                                                    Color>(AppColors.redKMK),
                                               ThresholdColor.yellow =>
                                                 const AlwaysStoppedAnimation<
-                                                  Color
-                                                >(AppColors.yellowKMK),
-                                              _ =>
-                                                const AlwaysStoppedAnimation<
-                                                  Color
-                                                >(AppColors.greyKMK),
+                                                    Color>(AppColors.yellowKMK),
+                                              _ => const AlwaysStoppedAnimation<
+                                                  Color>(AppColors.greyKMK),
                                             },
                                           );
                                         },
@@ -465,8 +475,7 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
                                   ? 'Over Budget'
                                   : 'On Budget',
                               style: TextStyle(
-                                color:
-                                    NumberUtil.convertStringToDouble(
+                                color: NumberUtil.convertStringToDouble(
                                           costOvertime.result,
                                         ) >
                                         NumberUtil.convertStringToDouble(
