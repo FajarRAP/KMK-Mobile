@@ -6,12 +6,14 @@ import 'package:kmk/common/widgets/app_bar_widget.dart';
 import 'package:kmk/common/widgets/custom_card_widget.dart';
 import 'package:kmk/common/widgets/footer_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
+import 'package:kmk/core/di/injections.dart';
 import 'package:kmk/core/enums/enums.dart';
 import 'package:kmk/core/shared/shared_methods.dart';
 import 'package:kmk/features/health_and_safety/accidents/presentation/bloc/accidents_bloc.dart';
 import 'package:kmk/features/health_and_safety/accidents/presentation/widgets/severity_status_widget.dart';
 import 'package:kmk/features/health_and_safety/accidents/presentation/widgets/severity_table_widget.dart';
-import 'package:kmk/core/di/injections.dart';
+
+import '../../../../auth/presentation/bloc/auth_bloc.dart';
 
 class AccidentsPage extends StatelessWidget {
   final String startDate;
@@ -31,6 +33,7 @@ class AccidentsPage extends StatelessWidget {
           AccidentsByOrganizationFetched(
             startDate: startDate,
             endDate: endDate,
+            userEntity: context.read<AuthBloc>().user,
           ),
         ),
       child: Scaffold(

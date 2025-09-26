@@ -154,7 +154,7 @@ Future<void> initDependencies() async {
 
   /// Feature - Fotp
   injectFotp();
-  
+
   injection<Dio>().interceptors.addAll([
     LoggerInterceptor(),
     AuthInterceptor(injection()),
@@ -319,8 +319,6 @@ void injectProduction() {
     () => ProductionBloc(
       getProductionByOrganizationUseCase: injection(),
       getProductionByBuildingUseCase: injection(),
-      getAccessTokenUseCase: injection(),
-      // getUserOrgId: injection(),
     ),
   );
 }
@@ -346,8 +344,6 @@ void injectSettingRatio() {
     () => SettingRatioBloc(
       getSettingRatioByOrganizationUseCase: injection(),
       getSettingRatioByBuildingUseCase: injection(),
-      getAccessTokenUseCase: injection(),
-      // getUserOrgId: injection(),
     ),
   );
 }
@@ -373,8 +369,6 @@ void injectCostAndBudget() {
     () => CostBudgetBloc(
       getCostBudgetByOrganizationUseCase: injection(),
       getCostBudgetByCategoryUseCase: injection(),
-      getAccessTokenUseCase: injection(),
-      // getUserOrgId: injection(),
     ),
   );
 }
@@ -396,8 +390,6 @@ void injectAccidents() {
   injection.registerFactory(
     () => AccidentsBloc(
       getAccidentsByOrganizationUsecase: injection(),
-      getAccessTokenUseCase: injection(),
-      // getUserOrgId: injection(),
     ),
   );
 }
@@ -429,8 +421,6 @@ void injectSustainability() {
   // Bloc
   injection.registerFactory(
     () => SustainabilityBloc(
-      getAccessTokenUseCase: injection(),
-      // getUserOrgId: injection(),
       getSustainabilityByOrganizationUseCase: injection(),
       reorderBucketsUsecase: injection(),
     ),

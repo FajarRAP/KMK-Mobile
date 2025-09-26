@@ -3,18 +3,17 @@
 // Check in to version control
 
 import 'package:hive_ce/hive.dart';
-import 'package:kmk/core/hive/hive_adapters.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
-    registerAdapter(AccessCredentialsModelAdapter());
-    registerAdapter(EmployeeDataModelAdapter());
+    // registerAdapter(AccessCredentialsModelAdapter());
+    // registerAdapter(EmployeeDataModelAdapter());
   }
 }
 
 extension IsolatedHiveRegistrar on IsolatedHiveInterface {
   void registerAdapters() {
-    registerAdapter(AccessCredentialsModelAdapter());
-    registerAdapter(EmployeeDataModelAdapter());
+    // registerAdapter(AccessCredentialsModelAdapter());
+    // registerAdapter(EmployeeDataModelAdapter());
   }
 }

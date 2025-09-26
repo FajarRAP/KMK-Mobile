@@ -6,9 +6,10 @@ import 'package:go_router/go_router.dart';
 import '../../../../../common/widgets/app_bar_widget.dart';
 import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/di/injections.dart';
 import '../../../../../core/enums/enums.dart';
 import '../../../../../core/shared/shared_methods.dart';
-import '../../../../../core/di/injections.dart';
+import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../bloc/cost_budget_bloc.dart';
 import '../widgets/cost_budget_type_widget.dart';
 
@@ -30,6 +31,7 @@ class CostVsBudgetPage extends StatelessWidget {
           CostBudgetByOrganizationFetched(
             startDate: startDate,
             endDate: endDate,
+            userEntity: context.read<AuthBloc>().user,
           ),
         ),
       child: Scaffold(
@@ -99,8 +101,8 @@ class CostVsBudgetPage extends StatelessWidget {
                                     height: 35.h,
                                     padding: const EdgeInsets.only(left: 12),
                                     decoration: BoxDecoration(
-                                      color: switch (costBudgetByOrganization
-                                          .color) {
+                                      color: switch (
+                                          costBudgetByOrganization.color) {
                                         ThresholdColor.green =>
                                           AppColors.greenKMK,
                                         ThresholdColor.yellow =>

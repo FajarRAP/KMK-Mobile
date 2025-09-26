@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../auth/domain/usecases/get_access_token_usecase.dart';
-import '../../../../auth/domain/usecases/get_user_org_id.dart';
+import '../../../../../core/di/injections.dart';
+import '../../../../../core/params/params.dart';
+import '../../../../auth/domain/entities/user_entity.dart';
+import '../../../../auth/domain/usecases/get_access_token_use_case.dart';
 import '../../domain/entities/cost_budget_by_category_entity.dart';
 import '../../domain/entities/cost_budget_by_organization_entity.dart';
 import '../../domain/usecases/get_cost_budget_by_category.dart';
@@ -16,14 +18,10 @@ part 'cost_budget_state.dart';
 class CostBudgetBloc extends Bloc<CostBudgetEvent, CostBudgetState> {
   final GetCostBudgetByOrganizationUseCase getCostBudgetByOrganizationUseCase;
   final GetCostBudgetByCategoryUseCase getCostBudgetByCategoryUseCase;
-  final GetAccessTokenUseCase getAccessTokenUseCase;
-  final GetUserOrgId getUserOrgId;
 
   CostBudgetBloc({
     required this.getCostBudgetByOrganizationUseCase,
     required this.getCostBudgetByCategoryUseCase,
-    required this.getAccessTokenUseCase,
-    required this.getUserOrgId,
   }) : super(CostBudgetInitial()) {
     on<CostBudgetByOrganizationFetched>(_onCostBudgetByOrganizationFetched);
     on<CostBudgetByCategoryFetched>(_onCostBudgetByCategoryFetched);
@@ -35,14 +33,19 @@ class CostBudgetBloc extends Bloc<CostBudgetEvent, CostBudgetState> {
   ) async {
     emit(CostBudgetByOrganizationLoading());
 
-    final accessToken = getAccessTokenUseCase.call();
+    String? accessToken;
 
-    // final orgId = getUserOrgId.call();
-    final orgId = 'K1';
+    final accessTokenUseCase =
+        await injection<GetAccessTokenUseCase>().call(NoParams());
+
+    accessTokenUseCase.fold(
+      (l) => null,
+      (r) => accessToken = r,
+    );
 
     final result = await getCostBudgetByOrganizationUseCase.call(
       accessToken!,
-      orgId!,
+      event.userEntity.organizationId,
       event.startDate,
       event.endDate,
     );
@@ -52,7 +55,7 @@ class CostBudgetBloc extends Bloc<CostBudgetEvent, CostBudgetState> {
           emit(CostBudgetByOrganizationFailure(errorMessage: failure.message)),
       (costBudgetByOrganization) => emit(
         CostBudgetByOrganizationSuccess(
-          orgId: orgId,
+          orgId: event.userEntity.organizationId,
           costBudgetByOrganization: costBudgetByOrganization,
         ),
       ),
@@ -65,7 +68,15 @@ class CostBudgetBloc extends Bloc<CostBudgetEvent, CostBudgetState> {
   ) async {
     emit(CostBudgetByCategoryLoading());
 
-    final accessToken = getAccessTokenUseCase.call();
+    String? accessToken;
+
+    final accessTokenUseCase =
+        await injection<GetAccessTokenUseCase>().call(NoParams());
+
+    accessTokenUseCase.fold(
+      (l) => null,
+      (r) => accessToken = r,
+    );
 
     final result = await getCostBudgetByCategoryUseCase.call(
       accessToken!,

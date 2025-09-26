@@ -8,6 +8,7 @@ import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/di/injections.dart';
 import '../../../../../core/shared/shared_methods.dart';
+import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../domain/entities/costing_mi_score_entity.dart';
 import '../bloc/costing_mi_score_bloc.dart';
 
@@ -37,7 +38,11 @@ class CostingMiScorePage extends StatelessWidget {
       ),
       body: BlocProvider(
         create: (context) => injection<CostingMiScoreBloc>()
-          ..add(GetDataMiScore(startDate: startDate, endDate: endDate)),
+          ..add(GetDataMiScore(
+            startDate: startDate,
+            endDate: endDate,
+            userEntity: context.read<AuthBloc>().user,
+          )),
         child: BlocConsumer<CostingMiScoreBloc, CostingMiScoreState>(
           listener: (context, state) {
             if (state is CostingMiScoreFailure) {

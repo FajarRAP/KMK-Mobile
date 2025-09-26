@@ -3,8 +3,10 @@ import 'dart:async';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../auth/domain/usecases/get_access_token_usecase.dart';
-import '../../../../auth/domain/usecases/get_user_org_id.dart';
+import '../../../../../core/di/injections.dart';
+import '../../../../../core/params/params.dart';
+import '../../../../auth/domain/entities/user_entity.dart';
+import '../../../../auth/domain/usecases/get_access_token_use_case.dart';
 import '../../domain/entities/setting_ratio_by_building_entity.dart';
 import '../../domain/entities/setting_ratio_by_organization_entity.dart';
 import '../../domain/usecases/get_setting_ratio_by_building_usecase.dart';
@@ -15,16 +17,12 @@ part 'setting_ratio_state.dart';
 
 class SettingRatioBloc extends Bloc<SettingRatioEvent, SettingRatioState> {
   final GetSettingRatioByOrganizationUseCase
-  getSettingRatioByOrganizationUseCase;
+      getSettingRatioByOrganizationUseCase;
   final GetSettingRatioByBuildingUseCase getSettingRatioByBuildingUseCase;
-  final GetAccessTokenUseCase getAccessTokenUseCase;
-  final GetUserOrgId getUserOrgId;
 
   SettingRatioBloc({
     required this.getSettingRatioByOrganizationUseCase,
     required this.getSettingRatioByBuildingUseCase,
-    required this.getAccessTokenUseCase,
-    required this.getUserOrgId,
   }) : super(SettingRatioInitial()) {
     on<SettingRatioByOrganizationFetched>(_onSettingRatioByOrganizationFetched);
     on<SettingRatioByBuildingFetched>(_onSettingRatioByBuildingFetched);
@@ -36,14 +34,19 @@ class SettingRatioBloc extends Bloc<SettingRatioEvent, SettingRatioState> {
   ) async {
     emit(SettingRatioByOrganizationLoading());
 
-    final accessToken = getAccessTokenUseCase.call();
+    String? accessToken;
 
-    // final orgId = getUserOrgId.call();
-    final orgId = 'K1';
+    final accessTokenUseCase =
+        await injection<GetAccessTokenUseCase>().call(NoParams());
+
+    accessTokenUseCase.fold(
+      (l) => null,
+      (r) => accessToken = r,
+    );
 
     final result = await getSettingRatioByOrganizationUseCase.call(
       accessToken!,
-      orgId!,
+      event.userEntity.organizationId,
       event.startDate,
       event.endDate,
     );
@@ -54,7 +57,7 @@ class SettingRatioBloc extends Bloc<SettingRatioEvent, SettingRatioState> {
       ),
       (settingRatioByOrganization) => emit(
         SettingRatioByOrganizationSuccess(
-          orgId: orgId,
+          orgId: event.userEntity.organizationId,
           settingRatioByOrganization: settingRatioByOrganization,
         ),
       ),
@@ -67,7 +70,15 @@ class SettingRatioBloc extends Bloc<SettingRatioEvent, SettingRatioState> {
   ) async {
     emit(SettingRatioByBuildingLoading());
 
-    final accessToken = getAccessTokenUseCase.call();
+    String? accessToken;
+
+    final accessTokenUseCase =
+        await injection<GetAccessTokenUseCase>().call(NoParams());
+
+    accessTokenUseCase.fold(
+      (l) => null,
+      (r) => accessToken = r,
+    );
 
     final result = await getSettingRatioByBuildingUseCase.call(
       accessToken!,

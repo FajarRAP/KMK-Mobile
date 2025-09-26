@@ -12,10 +12,6 @@ import '../../domain/usecases/fetch_hse_thresholds_by_threshold_name_use_case.da
 import '../../domain/usecases/fetch_near_miss_details_use_case.dart';
 import '../../domain/usecases/fetch_near_miss_use_case.dart';
 import '../models/audit_compliance_summary_model.dart';
-import '../models/near_miss_by_org/near_miss_model.dart';
-import '../models/near_miss_details/near_miss_detail_model.dart';
-
-abstract class HealthSafetyRemoteDataSources {
   Future<AuditComplianceSummaryEntity> fetchAuditCompliance(
       FetchAuditComplianceUseCaseParams params);
   Future<List<AuditFindingEntity>> fetchAuditFindings(

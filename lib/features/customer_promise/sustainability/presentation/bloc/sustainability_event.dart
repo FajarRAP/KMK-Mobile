@@ -10,9 +10,11 @@ sealed class SustainabilityEvent extends Equatable {
 final class SustainabilityGetDataByOrganization extends SustainabilityEvent {
   final String startDate;
   final String endDate;
+  final UserEntity userEntity;
 
   const SustainabilityGetDataByOrganization({
     required this.startDate,
     required this.endDate,
+    required this.userEntity,
   });
 }

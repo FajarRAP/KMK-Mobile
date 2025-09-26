@@ -10,10 +10,12 @@ sealed class CostBudgetEvent extends Equatable {
 final class CostBudgetByOrganizationFetched extends CostBudgetEvent {
   final String startDate;
   final String endDate;
+  final UserEntity userEntity;
 
   const CostBudgetByOrganizationFetched({
     required this.startDate,
     required this.endDate,
+    required this.userEntity,
   });
 
   @override
