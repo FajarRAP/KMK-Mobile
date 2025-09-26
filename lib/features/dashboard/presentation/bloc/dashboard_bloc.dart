@@ -44,7 +44,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       accessToken ?? '',
       event.startDate,
       event.endDate,
-      event.userAccessEntity.organizationId,
+      event.userEntity.organizationId,
       event.periodCategory,
     );
 
@@ -61,7 +61,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
         emit(
           DashboardGetSummaryDashboardSuccess(
             calculatedDashboard: calculatedDashboard,
-            accessCredentials: event.userAccessEntity.access,
+            accessCredentials: event.userEntity.access,
           ),
         );
         // accessCredentials.fold(

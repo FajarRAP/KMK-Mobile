@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../../core/di/injections.dart';
 import '../../../../../core/error/failure.dart';
 import '../../../../../core/params/params.dart';
+import '../../../../auth/domain/entities/user_entity.dart';
 import '../../../../auth/domain/usecases/get_access_token_use_case.dart';
 import '../../domain/entities/costing_mi_score_entity.dart';
 import '../../domain/usecases/get_costing_mi_score_bucket_color_usecase.dart';
@@ -25,7 +26,6 @@ class CostingMiScoreBloc
     GetDataMiScoreEvent event,
     Emitter<CostingMiScoreState> emit,
   ) async {
-    String? accessToken;
     emit(CostingMiScoreLoading());
 
     String? accessToken;
@@ -40,14 +40,14 @@ class CostingMiScoreBloc
 
     final getDataParams = GetDataByOrganizationParams(
       accessToken: accessToken!,
-      orgId: event.organizationId,
+      orgId: event.userEntity.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
     );
 
     final thresholdParams = ThresholdParams(
       accessToken: accessToken,
-      orgId: event.organizationId,
+      orgId: event.userEntity.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'mi score',

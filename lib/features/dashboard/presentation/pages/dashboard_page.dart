@@ -49,7 +49,7 @@ class _DashboardPageState extends State<DashboardPage>
       startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
       endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
       periodCategory: 'WEEK',
-      userAccessEntity: context.read<AuthBloc>().user,
+      userEntity: context.read<AuthBloc>().user,
     ));
   }
 
@@ -69,7 +69,7 @@ class _DashboardPageState extends State<DashboardPage>
       startDate: range.startDate!.toYmdFormat,
       endDate: range.endDate!.toYmdFormat,
       periodCategory: 'WEEK',
-      userAccessEntity: context.read<AuthBloc>().user,
+      userEntity: context.read<AuthBloc>().user,
     ));
   }
 
@@ -129,7 +129,7 @@ class _DashboardPageState extends State<DashboardPage>
                 startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
                 endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
                 periodCategory: 'WEEK',
-                userAccessEntity: context.read<AuthBloc>().user,
+                userEntity: context.read<AuthBloc>().user,
               ),
             );
       },
@@ -175,7 +175,7 @@ class _DashboardPageState extends State<DashboardPage>
                 startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
                 endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
                 periodCategory: 'WEEK',
-                userAccessEntity: context.read<AuthBloc>().user,
+                userEntity: context.read<AuthBloc>().user,
               ),
             );
       },
@@ -223,7 +223,7 @@ class _DashboardPageState extends State<DashboardPage>
                 startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
                 endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
                 periodCategory: 'WEEK',
-                userAccessEntity: context.read<AuthBloc>().user,
+                userEntity: context.read<AuthBloc>().user,
               ),
             );
       },
