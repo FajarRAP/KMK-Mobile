@@ -18,9 +18,9 @@ class App extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => ThemeModeSwitchCubit()),
-        BlocProvider(create: (context) => injection.get<AuthBloc>()),
-        BlocProvider(create: (context) => injection.get<CustomerPromiseBloc>()),
-        BlocProvider(create: (context) => injection.get<HealthSafetyBloc>()),
+        BlocProvider(create: (context) => injection<AuthBloc>()),
+        BlocProvider(create: (context) => injection<CustomerPromiseBloc>()),
+        BlocProvider(create: (context) => injection<HealthSafetyBloc>()),
       ],
       child: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
