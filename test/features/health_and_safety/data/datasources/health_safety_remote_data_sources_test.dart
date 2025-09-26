@@ -7,9 +7,11 @@ import 'package:kmk/features/health_and_safety/data/datasources/health_safety_re
 import 'package:kmk/features/health_and_safety/data/models/audit_compliance_summary_model.dart';
 import 'package:kmk/features/health_and_safety/data/models/audit_finding_model.dart';
 import 'package:kmk/features/health_and_safety/data/models/near_miss_model.dart';
+import 'package:kmk/features/health_and_safety/data/models/near_miss_by_org/near_miss_model.dart';
 import 'package:kmk/features/health_and_safety/domain/entities/audit_compliance_summary_entity.dart';
 import 'package:kmk/features/health_and_safety/domain/entities/audit_finding_entity.dart';
 import 'package:kmk/features/health_and_safety/domain/entities/near_miss_entity.dart';
+import 'package:kmk/features/health_and_safety/domain/entities/near_miss_by_org/near_miss_entity.dart';
 import 'package:kmk/features/health_and_safety/domain/usecases/fetch_audit_compliance_use_case.dart';
 import 'package:kmk/features/health_and_safety/domain/usecases/fetch_audit_findings_use_case.dart';
 import 'package:kmk/features/health_and_safety/domain/usecases/fetch_near_miss_use_case.dart';

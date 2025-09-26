@@ -18,12 +18,25 @@ class FetchNearMiss extends HealthSafetyState {}
 class FetchNearMissLoading extends FetchNearMiss {}
 
 class FetchNearMissLoaded extends FetchNearMiss {
-  FetchNearMissLoaded(this.nearMisses);
+  FetchNearMissLoaded({
+    required this.k1NearMiss,
+    required this.k1Threshold,
+    required this.k6NearMiss,
+    required this.k6Threshold,
+  });
 
-  final List<NearMissEntity> nearMisses;
+  final NearMissEntity k1NearMiss;
+  final ThresholdEntity k1Threshold;
+  final NearMissEntity k6NearMiss;
+  final ThresholdEntity k6Threshold;
 
   @override
-  List<Object> get props => [nearMisses];
+  List<Object> get props => [
+        k1NearMiss,
+        k1Threshold,
+        k6NearMiss,
+        k6Threshold,
+      ];
 }
 
 class FetchNearMissError extends FetchNearMiss {
@@ -73,6 +86,39 @@ class FetchAuditFindingsError extends FetchAuditFindings {
 
   @override
   List<Object> get props => [failure];
+}
+  
+class FetchNearMissDetails extends HealthSafetyState {}
+
+class FetchNearMissDetailsLoading extends FetchNearMissDetails {}
+
+class FetchNearMissDetailsLoaded extends FetchNearMissDetails {
+  FetchNearMissDetailsLoaded({required this.nearMissDetails});
+
+  final List<NearMissDetailEntity> nearMissDetails;
+
+  @override
+  List<Object> get props => [nearMissDetails];
+}
+
+class FetchNearMissDetailsError extends FetchNearMissDetails {
+  FetchNearMissDetailsError({required this.message});
+
+  final String message;
+
+  @override
+  List<Object> get props => [message];
+}
+
+class NearMissDetailsAction extends HealthSafetyState {}
+
+class DetailSliderIndexState extends NearMissDetailsAction {
+  DetailSliderIndexState({required this.index});
+
+  final int index;
+
+  @override
+  List<Object> get props => [index];
 }
 
 class TokenExpiredHealthSafetyState extends HealthSafetyState {}

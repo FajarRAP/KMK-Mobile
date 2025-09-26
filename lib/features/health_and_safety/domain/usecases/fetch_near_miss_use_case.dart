@@ -3,7 +3,7 @@ import 'package:dartz/dartz.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/params/params.dart';
 import '../../../../core/usecase/usecase.dart';
-import '../entities/near_miss_entity.dart';
+import '../entities/near_miss_by_org/near_miss_entity.dart';
 import '../repositories/health_safety_repositories.dart';
 
 class FetchNearMissUseCase

@@ -37,6 +37,12 @@ import '../../features/customer_promise/domain/usecases/fetch_first_time_through
 import '../../features/customer_promise/domain/usecases/fetch_first_time_through_use_case.dart';
 import '../../features/customer_promise/domain/usecases/fetch_sustainability_detail_use_case.dart';
 import '../../features/customer_promise/domain/usecases/fetch_sustainability_use_case.dart';
+import '../../features/customer_promise/on_time_production/data/data_source/fotp_remote_data_source.dart';
+import '../../features/customer_promise/on_time_production/data/repositories/fotp_repository_impl.dart';
+import '../../features/customer_promise/on_time_production/domain/repositories/fotp_repository.dart';
+import '../../features/customer_promise/on_time_production/domain/use_case/get_fotp_by_org_use_case.dart';
+import '../../features/customer_promise/on_time_production/domain/use_case/get_fotp_thresholds_use_case.dart';
+import '../../features/customer_promise/on_time_production/presentation/bloc/fotp_bloc.dart';
 import '../../features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
 import '../../features/customer_promise/sustainability/data/datasources/remote/sustainability_remote_datasource.dart';
 import '../../features/customer_promise/sustainability/data/repositories/sustainability_repository_impl.dart';
@@ -62,6 +68,8 @@ import '../../features/health_and_safety/data/repositories/health_safety_reposit
 import '../../features/health_and_safety/domain/repositories/health_safety_repositories.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_audit_compliance_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_audit_findings_use_case.dart';
+import '../../features/health_and_safety/domain/usecases/fetch_hse_thresholds_by_threshold_name_use_case.dart';
+import '../../features/health_and_safety/domain/usecases/fetch_near_miss_details_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_use_case.dart';
 import '../../features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
 import '../../features/manufacturing/assembly_setting_ratio/data/datasources/setting_ratio_remote_data_source.dart';
@@ -146,11 +154,33 @@ Future<void> initDependencies() async {
   /// Feature - Cost Defect
   injectCostDefect();
 
+  /// Feature - Fotp
+  injectFotp();
+  
   injection<Dio>().interceptors.addAll([
     LoggerInterceptor(),
     AuthInterceptor(injection()),
     const CustomErrorInterceptor(),
   ]);
+}
+
+void injectFotp() {
+  injection
+    ..registerLazySingleton<FotpRemoteDataSource>(
+      () => FotpRemoteDataSourceImpl(),
+    )
+    ..registerLazySingleton<FotpRepository>(
+      () => FotpRepositoryImpl(),
+    )
+    ..registerLazySingleton<GetFotpByOrgUseCase>(
+      () => GetFotpByOrgUseCase(),
+    )
+    ..registerLazySingleton<GetFotpThresholdsUseCase>(
+      () => GetFotpThresholdsUseCase(),
+    )
+    ..registerFactory(
+      () => FotpBloc(),
+    );
 }
 
 void injectCostDefect() {
@@ -429,15 +459,12 @@ void injectCustomerPromise() {
 
 void injectHealthAndSafety() {
   injection
-    ..registerLazySingleton<HealthSafetyRemoteDataSources>(
-        () => HealthSafetyRemoteDataSourcesImpl(client: injection()))
-    ..registerLazySingleton<HealthSafetyRepositories>(() =>
-        HealthSafetyRepositoriesImpl(
-            healthSafetyRemoteDataSources: injection()))
+    ..registerLazySingleton<HealthSafetyRemoteDataSources>(() => HealthSafetyRemoteDataSourcesImpl(client: injection()))
+    ..registerLazySingleton<HealthSafetyRepositories>(() => HealthSafetyRepositoriesImpl(healthSafetyRemoteDataSources: injection()))
     ..registerLazySingleton<HealthSafetyBloc>(() => HealthSafetyBloc(
-        fetchAuditComplianceUseCase:
-            FetchAuditComplianceUseCase(repositories: injection()),
-        fetchAuditFindingsUseCase:
-            FetchAuditFindingsUseCase(repositories: injection()),
-        fetchNearMissUseCase: FetchNearMissUseCase(repositories: injection())));
+        fetchAuditComplianceUseCase: FetchAuditComplianceUseCase(repositories: injection()),
+        fetchAuditFindingsUseCase: FetchAuditFindingsUseCase(repositories: injection()),
+        fetchNearMissUseCase: FetchNearMissUseCase(repositories: injection()),
+        fetchNearMissDetailsUseCase: FetchNearMissDetailsUseCase(repositories: injection()),
+        fetchHseThresholdsByThresholdNameUseCase: FetchHseThresholdsByThresholdNameUseCase(repositories: injection())));
 }

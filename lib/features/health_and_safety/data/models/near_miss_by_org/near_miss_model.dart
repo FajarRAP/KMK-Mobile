@@ -1,4 +1,4 @@
-import '../../domain/entities/near_miss_entity.dart';
+import '../../../domain/entities/near_miss_by_org/near_miss_entity.dart';
 import 'near_miss_detail_model.dart';
 
 class NearMissModel extends NearMissEntity {

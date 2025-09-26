@@ -348,7 +348,10 @@ class _DashboardPageState extends State<DashboardPage>
             spacing: 10,
             children: [
               const FirstTimeThroughBucketWidget(),
-              const OnTimeProductionBucketWidget(),
+              OnTimeProductionBucketWidget(
+                startDate: startDateStr,
+                endDate: endDateStr,
+              ),
               CostOfDefectReworkBucketWidget(
                 startDate: startDateStr,
                 endDate: endDateStr,
