@@ -87,4 +87,36 @@ final class FetchSustainabilityEvent extends CustomerPromiseEvent {
   final DateTime endDate;
 }
 
+class FetchSustainabilityDetailEvent extends CustomerPromiseEvent {
+  const FetchSustainabilityDetailEvent({
+    required this.organizationId,
+    required this.startDate,
+    required this.endDate,
+    required this.bucketName,
+    required this.groupName,
+  });
+
+  FetchSustainabilityDetailEvent copyWith({
+    String? organizationId,
+    DateTime? startDate,
+    DateTime? endDate,
+    String? bucketName,
+    String? groupName,
+  }) {
+    return FetchSustainabilityDetailEvent(
+      organizationId: organizationId ?? this.organizationId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      bucketName: bucketName ?? this.bucketName,
+      groupName: groupName ?? this.groupName,
+    );
+  }
+
+  final String organizationId;
+  final DateTime startDate;
+  final DateTime endDate;
+  final String bucketName;
+  final String groupName;
+}
+
 final class TokenExpiredEvent extends CustomerPromiseEvent {}

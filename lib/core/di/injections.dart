@@ -35,6 +35,7 @@ import '../../features/customer_promise/data/repository/customer_promise_reposit
 import '../../features/customer_promise/domain/repositories/customer_promise_repository.dart';
 import '../../features/customer_promise/domain/usecases/fetch_first_time_through_categories_use_case.dart';
 import '../../features/customer_promise/domain/usecases/fetch_first_time_through_use_case.dart';
+import '../../features/customer_promise/domain/usecases/fetch_sustainability_detail_use_case.dart';
 import '../../features/customer_promise/domain/usecases/fetch_sustainability_use_case.dart';
 import '../../features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
 import '../../features/customer_promise/sustainability/data/datasources/remote/sustainability_remote_datasource.dart';
@@ -421,7 +422,9 @@ void injectCustomerPromise() {
         fetchFirstTimeThroughCategoriesUseCase:
             FetchFirstTimeThroughCategoriesUseCase(repository: injection()),
         fetchSustainabilityUseCase:
-            FetchSustainabilityUseCase(repository: injection())));
+            FetchSustainabilityUseCase(repository: injection()),
+        fetchSustainabilityDetailUseCase:
+            FetchSustainabilityDetailUseCase(repository: injection())));
 }
 
 void injectHealthAndSafety() {
