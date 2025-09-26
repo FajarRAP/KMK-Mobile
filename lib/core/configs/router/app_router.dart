@@ -324,9 +324,13 @@ class AppRouter {
             name: sustainabilityDetailRoute,
             builder: (context, state) {
               final extras = state.extra as Map<String, dynamic>;
+              final organizationId = extras['organizationId'] as String;
+              final bucketName = extras['bucketName'] as String;
               final groupName = extras['groupName'] as String;
 
               return SustainabilityDetailPage(
+                organizationId: organizationId,
+                bucketName: bucketName,
                 groupName: groupName,
               );
             },
