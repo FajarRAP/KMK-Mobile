@@ -2,21 +2,18 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/shared/shared_methods.dart';
+import '../../domain/entities/sustainability_detail_entity.dart';
+import '../../domain/entities/sustainability_detail_index_entity.dart';
 import '../../sustainability/presentation/widgets/view_details_button_widget.dart';
 
 class CosmaCardItem extends StatefulWidget {
   const CosmaCardItem({
     super.key,
-    required this.name,
-    required this.rate,
-    required this.result,
-    required this.plan,
+    required this.sustainabilityDetail,
   });
 
-  final String name;
-  final String rate;
-  final String result;
-  final String plan;
+  final SustainabilityDetailEntity sustainabilityDetail;
 
   @override
   State<CosmaCardItem> createState() => _CosmaCardItemState();
@@ -27,6 +24,11 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
 
   @override
   Widget build(BuildContext context) {
+    final totalResult = widget.sustainabilityDetail.indices
+        .fold<double>(0, (prev, e) => prev + e.result.toDouble);
+    final totalTarget = widget.sustainabilityDetail.indices
+        .fold<double>(0, (prev, e) => prev + e.target.toDouble);
+
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: AppColors.borderColor),
@@ -44,7 +46,7 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
               Expanded(
                 flex: 3,
                 child: Text(
-                  widget.name,
+                  widget.sustainabilityDetail.categoryName,
                   style: const TextStyle(
                     color: AppColors.blackKMK,
                     fontSize: 10,
@@ -65,7 +67,7 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
                       ),
                     ),
                     Text(
-                      '${widget.plan} / ${widget.rate}',
+                      '$totalResult / $totalTarget',
                       style: const TextStyle(
                         color: AppColors.blackKMK,
                         fontSize: 12,
@@ -89,7 +91,7 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
                       ),
                     ),
                     Text(
-                      widget.result,
+                      '${(totalResult / totalTarget * 100).toStringAsFixed(1)}%',
                       style: const TextStyle(
                         color: AppColors.blackKMK,
                         fontSize: 12,
@@ -106,6 +108,11 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
             Table(
               defaultVerticalAlignment: TableCellVerticalAlignment.middle,
               border: TableBorder.all(color: AppColors.borderColor),
+              columnWidths: const {
+                0: FlexColumnWidth(3),
+                1: FlexColumnWidth(2),
+                2: FlexColumnWidth(1.5),
+              },
               children: [
                 const TableRow(
                   decoration: BoxDecoration(
@@ -142,13 +149,9 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
                   ],
                 ),
                 ...List.generate(
-                  7,
+                  widget.sustainabilityDetail.indices.length,
                   (index) => _buildTableRow(
-                    name: widget.name,
-                    rate: widget.rate,
-                    result: widget.result,
-                    plan: widget.plan,
-                  ),
+                      index: widget.sustainabilityDetail.indices[index]),
                 ),
               ],
             ),
@@ -163,16 +166,26 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
     );
   }
 
-  TableRow _buildTableRow({
-    required String name,
-    required String rate,
-    required String result,
-    required String plan,
-  }) {
+  TableRow _buildTableRow({required SustainabilityDetailIndexEntity index}) {
     return TableRow(
       children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 10,
+            vertical: 5,
+          ),
+          child: Text(
+            index.indexName,
+            style: const TextStyle(
+              color: AppColors.blackKMK,
+              fontSize: 10,
+              fontWeight: FontWeight.w500,
+            ),
+            textAlign: TextAlign.left,
+          ),
+        ),
         Text(
-          name,
+          '${index.result} / ${index.target}',
           style: const TextStyle(
             color: AppColors.blackKMK,
             fontSize: 10,
@@ -181,16 +194,7 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
           textAlign: TextAlign.center,
         ),
         Text(
-          '$rate / $plan',
-          style: const TextStyle(
-            color: AppColors.blackKMK,
-            fontSize: 10,
-            fontWeight: FontWeight.w500,
-          ),
-          textAlign: TextAlign.center,
-        ),
-        Text(
-          result,
+          index.achievement,
           style: const TextStyle(
             color: AppColors.blackKMK,
             fontSize: 10,
