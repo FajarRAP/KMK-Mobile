@@ -1,9 +1,17 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/shared/shared_methods.dart';
+import '../../domain/entities/sustainability_detail_entity.dart';
+import '../../domain/entities/sustainability_detail_index_entity.dart';
 
 class SustainabilityDetailTable extends StatelessWidget {
-  const SustainabilityDetailTable({super.key});
+  const SustainabilityDetailTable({
+    super.key,
+    required this.sustainabilityDetails,
+  });
+
+  final List<SustainabilityDetailEntity> sustainabilityDetails;
 
   @override
   Widget build(BuildContext context) {
@@ -64,54 +72,18 @@ class SustainabilityDetailTable extends StatelessWidget {
             ),
           ],
         ),
-        ...List.generate(
-          7,
-          (index) => _buildTableRow(
-            name: 'LOREM',
-            category: 'LOREM' * 3,
-            result: '1.88',
-          ),
-        ),
-        const TableRow(
-          decoration: BoxDecoration(
-            color: AppColors.greyF2F5F6,
-          ),
-          children: [
-            Padding(
-              padding: EdgeInsets.all(8.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'TOTAL / AVERAGE RATE ',
-                    style: TextStyle(
-                      color: AppColors.blackKMK,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  Text(
-                    '3.18',
-                    style: TextStyle(
-                      color: AppColors.blackKMK,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+        ...sustainabilityDetails
+            .expand((e) => e.indices
+                .map((index) => _buildTableRow(e.categoryName, index))
+                .toList()
+              ..add(_buildTotalRow(e)))
+            .toList(),
       ],
     );
   }
 
-  TableRow _buildTableRow({
-    required String category,
-    required String name,
-    required String result,
-  }) {
+  TableRow _buildTableRow(
+      String categoryName, SustainabilityDetailIndexEntity index) {
     return TableRow(
       decoration: const BoxDecoration(color: Colors.white),
       children: [
@@ -129,7 +101,7 @@ class SustainabilityDetailTable extends StatelessWidget {
                   alignment: Alignment.center,
                   height: 36,
                   child: Text(
-                    category,
+                    categoryName,
                     style: const TextStyle(
                       color: AppColors.blackKMK,
                       fontSize: 10,
@@ -138,7 +110,7 @@ class SustainabilityDetailTable extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  name,
+                  index.indexName,
                   style: const TextStyle(
                     color: AppColors.blackKMK,
                     fontSize: 10,
@@ -146,7 +118,7 @@ class SustainabilityDetailTable extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
                 Text(
-                  result,
+                  index.result,
                   style: const TextStyle(
                     color: AppColors.blackKMK,
                     fontSize: 10,
@@ -156,6 +128,43 @@ class SustainabilityDetailTable extends StatelessWidget {
               ],
             )
           ],
+        ),
+      ],
+    );
+  }
+
+  TableRow _buildTotalRow(SustainabilityDetailEntity sustainabilityDetail) {
+    final totalRate = sustainabilityDetail.indices
+        .fold<double>(0, (prev, e) => prev + e.result.toDouble);
+
+    return TableRow(
+      decoration: const BoxDecoration(
+        color: AppColors.greyF2F5F6,
+      ),
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                'TOTAL / AVERAGE RATE (${sustainabilityDetail.categoryName})',
+                style: const TextStyle(
+                  color: AppColors.blackKMK,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              Text(
+                '$totalRate',
+                style: const TextStyle(
+                  color: AppColors.blackKMK,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
         ),
       ],
     );
