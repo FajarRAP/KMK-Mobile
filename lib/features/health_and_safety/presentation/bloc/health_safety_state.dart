@@ -11,6 +11,8 @@ final class HealthSafetyInitial extends HealthSafetyState {}
 
 class FetchAuditCompliance extends HealthSafetyState {}
 
+class FetchAuditFindings extends HealthSafetyState {}
+
 class FetchNearMiss extends HealthSafetyState {}
 
 class FetchNearMissLoading extends FetchNearMiss {}
@@ -66,6 +68,26 @@ class FetchAuditComplianceError extends FetchAuditCompliance {
   List<Object> get props => [failure];
 }
 
+class FetchAuditFindingsLoading extends FetchAuditFindings {}
+
+class FetchAuditFindingsLoaded extends FetchAuditFindings {
+  FetchAuditFindingsLoaded(this.auditFindings);
+
+  final List<AuditFindingEntity> auditFindings;
+
+  @override
+  List<Object> get props => [auditFindings];
+}
+
+class FetchAuditFindingsError extends FetchAuditFindings {
+  FetchAuditFindingsError(this.failure);
+
+  final Failure failure;
+
+  @override
+  List<Object> get props => [failure];
+}
+  
 class FetchNearMissDetails extends HealthSafetyState {}
 
 class FetchNearMissDetailsLoading extends FetchNearMissDetails {}

@@ -31,6 +31,50 @@ Future<void> showCustomSnackbar(BuildContext context, String message) async {
   ).show(context);
 }
 
+Flushbar dangerFlushbar(String message) {
+  return Flushbar(
+    margin: const EdgeInsets.all(8),
+    borderRadius: BorderRadius.circular(8),
+    flushbarPosition: FlushbarPosition.TOP,
+    icon: SvgPicture.asset(AppVectors.alertIcon),
+    padding: EdgeInsets.fromLTRB(16.w, 14.h, 10.w, 14.h),
+    backgroundColor: AppColors.notifErrorColor,
+    dismissDirection: FlushbarDismissDirection.HORIZONTAL,
+    messageText: Text(
+      message,
+      style: TextStyle(
+        color: AppColors.neutral100KMKColor,
+        fontSize: 14.sp,
+        fontWeight: FontWeight.w500,
+        letterSpacing: -0.03,
+      ),
+    ),
+    duration: const Duration(seconds: 2),
+  );
+}
+
+Flushbar successFlushbar(String message) {
+  return Flushbar(
+    margin: const EdgeInsets.all(8),
+    borderRadius: BorderRadius.circular(8),
+    flushbarPosition: FlushbarPosition.TOP,
+    icon: SvgPicture.asset(AppVectors.alertIcon),
+    padding: EdgeInsets.fromLTRB(16.w, 14.h, 10.w, 14.h),
+    backgroundColor: AppColors.greenKMK,
+    dismissDirection: FlushbarDismissDirection.HORIZONTAL,
+    messageText: Text(
+      message,
+      style: TextStyle(
+        color: AppColors.neutral100KMKColor,
+        fontSize: 14.sp,
+        fontWeight: FontWeight.w500,
+        letterSpacing: -0.03,
+      ),
+    ),
+    duration: const Duration(seconds: 2),
+  );
+}
+
 Exception handleDioException(DioException de) {
   final data = de.response?.data;
   final isMap = data is Map<String, dynamic>;
@@ -61,4 +105,9 @@ extension StringExtensions on String {
   /// Current is using comma (,) as thousand separator
   String get toThousandSeparator => NumberFormat('#,##0.###', 'en_US')
       .format(double.tryParse(replaceAll(',', '.')) ?? 0);
+
+  String get toTitleCase => toLowerCase().split(' ').map((word) {
+        if (word.isEmpty) return word;
+        return word[0].toUpperCase() + word.substring(1);
+      }).join(' ');
 }

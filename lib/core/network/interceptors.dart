@@ -1,16 +1,13 @@
 import 'dart:developer';
 
 import 'package:dio/dio.dart';
-import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:logger/logger.dart';
 
-import '../../features/customer_promise/presentation/bloc/customer_promise_bloc.dart'
-    as cpb;
-import '../../features/health_and_safety/presentation/bloc/health_safety_bloc.dart'
-    as hsb;
-import '../configs/constants/hive_box.dart';
+import '../../features/auth/domain/usecases/get_access_token_use_case.dart';
+import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../di/injections.dart';
 import '../exceptions/exceptions.dart';
+import '../params/params.dart';
 
 /// This interceptor is used to show request and response logs
 class LoggerInterceptor extends Interceptor {
@@ -52,17 +49,18 @@ class LoggerInterceptor extends Interceptor {
 }
 
 class AuthInterceptor extends Interceptor {
-  final HiveInterface _hive = injection<HiveInterface>();
+  const AuthInterceptor(this._getAccessTokenUseCase);
+
+  final GetAccessTokenUseCase _getAccessTokenUseCase;
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
     switch (err.response?.statusCode) {
       case 401:
       case 500:
-        final accessTokenBox = _hive.box(HiveBox.accessTokenBox);
-        accessTokenBox.delete(HiveBox.getAccessTokenKey);
-        injection.get<cpb.CustomerPromiseBloc>().add(cpb.TokenExpiredEvent());
-        injection.get<hsb.HealthSafetyBloc>().add(hsb.TokenExpiredEvent());
+        injection<AuthBloc>()
+          ..add(const TokenExpiredEvent())
+          ..add(const LogoutEvent());
         break;
     }
 
@@ -72,13 +70,17 @@ class AuthInterceptor extends Interceptor {
   @override
   void onRequest(
       RequestOptions options, RequestInterceptorHandler handler) async {
-    final accessTokenBox = _hive.box(HiveBox.accessTokenBox);
-    final accessToken = accessTokenBox.get(HiveBox.getAccessTokenKey);
+    final result = await _getAccessTokenUseCase(NoParams());
 
-    if (accessToken != null) {
-      log('accessToken: $accessToken');
-      options.headers['Authorization'] = 'Bearer $accessToken';
-    }
+    result.fold(
+      (failure) => null,
+      (accessToken) {
+        if (accessToken != null) {
+          log('accessToken: $accessToken');
+          options.headers['Authorization'] = 'Bearer $accessToken';
+        }
+      },
+    );
 
     options.headers['Accept'] = 'application/json';
 
@@ -87,6 +89,8 @@ class AuthInterceptor extends Interceptor {
 }
 
 class CustomErrorInterceptor extends Interceptor {
+  const CustomErrorInterceptor();
+
   @override
   void onResponse(Response response, ResponseInterceptorHandler handler) {
     final data = response.data;
@@ -102,6 +106,7 @@ class CustomErrorInterceptor extends Interceptor {
       return handler.reject(
         DioException(
           requestOptions: response.requestOptions,
+          response: response,
           error: const NotFoundException(),
         ),
       );
@@ -110,6 +115,7 @@ class CustomErrorInterceptor extends Interceptor {
     return handler.reject(
       DioException(
         requestOptions: response.requestOptions,
+        response: response,
         error: const ServerException(),
       ),
     );

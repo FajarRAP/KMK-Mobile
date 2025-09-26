@@ -1,11 +1,12 @@
 import 'package:dartz/dartz.dart';
-import 'package:kmk/core/error/failure.dart';
-import 'package:kmk/features/auth/domain/repository/auth_repository.dart';
+
+import '../../../../core/error/failure.dart';
+import '../repository/auth_repository.dart';
 
 class LogoutUseCase {
-  final AuthRepository authRepository;
-
   LogoutUseCase({required this.authRepository});
+
+  final AuthRepository authRepository;
 
   Future<Either<Failure, String>> call() async {
     return await authRepository.logout();

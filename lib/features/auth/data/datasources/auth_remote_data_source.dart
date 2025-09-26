@@ -1,58 +1,60 @@
-import 'dart:convert';
-import 'dart:developer';
+import 'package:dio/dio.dart';
 
-import 'package:dartz/dartz.dart';
-import 'package:http/http.dart' as http;
-
-import '../../../../core/error/failure.dart';
-import '../../../../core/params/params.dart';
-import '../models/auth_response_model.dart';
+import '../../../../core/exceptions/exceptions.dart';
+import '../../../../core/shared/shared_methods.dart';
+import '../../domain/entities/user_access_entity.dart';
+import '../../domain/usecases/login_usecase.dart';
 import '../models/login_response_model.dart';
-import 'auth_local_data_source.dart';
+import '../models/user_access_model.dart';
 
 abstract class AuthRemoteDataSource {
-  Future<LoginResponseModel> login(LoginParams params);
-  Future<Either<Failure, AuthResponseModel>> getAccessCredentials(
-    String? accessToken,
-  );
+  Future<LoginResponseModel> login(LoginUseCaseParams params);
+  Future<UserAccessEntity> fetchUserAccess();
 }
 
-class AuthRemoteDataSourceImpl extends AuthRemoteDataSource {
-  final AuthLocalDataSource authLocalDataSource;
+class AuthRemoteDataSourcesImpl extends AuthRemoteDataSource {
+  AuthRemoteDataSourcesImpl({required this.client});
 
-  AuthRemoteDataSourceImpl({required this.authLocalDataSource});
-
+  final Dio client;
   @override
-  Future<LoginResponseModel> login(LoginParams params) async {
-    final url = Uri.parse('https://api.kmk.co.id/api/login');
-    final Map<String, dynamic> requestBody = {
-      'uId': params.userId,
-      'password': params.password,
-      'rememberMe': params.rememberMe ? 'Y' : 'N',
-    };
-    final response = await http.post(url, body: requestBody);
+  Future<UserAccessEntity> fetchUserAccess() async {
+    try {
+      final response = await client.post('auth');
+      final contents = List.from(response.data['data']);
 
-    final Map<String, dynamic> dataBody = jsonDecode(response.body);
-    log('dataBody login: $dataBody');
-
-    return LoginResponseModel.fromJson(dataBody);
+      return UserAccessModel.fromJson(contents.first).toEntity();
+    } on DioException catch (de) {
+      throw handleDioException(de);
+    } on NotFoundException catch (_) {
+      rethrow;
+    } on ServerException catch (_) {
+      rethrow;
+    } catch (e) {
+      throw InternalException(message: '$e');
+    }
   }
 
   @override
-  Future<Either<Failure, AuthResponseModel>> getAccessCredentials(
-    String? accessToken,
-  ) async {
-    final url = Uri.parse('https://api.kmk.co.id/api/auth');
-    final header = {'Authorization': 'Bearer $accessToken'};
-    final response = await http.post(url, headers: header);
-    log('response getAccessList: ${response.statusCode}, ${response.body}');
+  Future<LoginResponseModel> login(LoginUseCaseParams params) async {
+    try {
+      final response = await client.post(
+        'login',
+        data: {
+          'uId': params.userId,
+          'password': params.password,
+          'rememberMe': params.rememberMe ? 'Y' : 'N',
+        },
+      );
 
-    if (response.statusCode == 200) {
-      final Map<String, dynamic> dataBody = jsonDecode(response.body);
-
-      return Right(AuthResponseModel.fromJson(dataBody));
-    } else {
-      return Left(Failure(message: 'Token expired', code: response.statusCode));
+      return LoginResponseModel.fromJson(response.data['data']);
+    } on DioException catch (de) {
+      throw handleDioException(de);
+    } on NotFoundException catch (_) {
+      rethrow;
+    } on ServerException catch (_) {
+      rethrow;
+    } catch (e) {
+      throw InternalException(message: '$e');
     }
   }
 }

@@ -1,0 +1,13 @@
+{
+    "production": true,
+    "settingRatio": true,
+    "fotp": true,
+    "concp": true,
+    "sustainability": true,
+    "miScore": true,
+    "accidents": true,
+    "nearmiss": true,
+    "costBudget": true,
+    "compliance": true,
+    "ftt": true
+}

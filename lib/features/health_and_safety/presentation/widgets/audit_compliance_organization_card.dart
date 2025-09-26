@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/audit_compliance_entity.dart';
 import '../../domain/entities/audit_compliance_summary_entity.dart';
+import '../../domain/entities/daily_audit_compliance_entity.dart';
 import 'other_audit_card.dart';
 
 class AuditComplianceOrganizationCard extends StatelessWidget {
@@ -61,7 +63,10 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               // Daily Card
-              _buildDailyCard(),
+              _DailyCard(
+                organizationId: organizationId,
+                dailyAudits: auditComplianceSummary.dailyAudits,
+              ),
               const SizedBox(height: 10),
               // Monthly Card
               _buildMonthlyCard(monthlyAudit),
@@ -76,111 +81,6 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
         // Yearly Card
         _buildYearlyCard(yearlyAudit),
       ],
-    );
-  }
-
-  Widget _buildDailyCard() {
-    final [auditEvent, majorFindings] = auditComplianceSummary.dailyAudits;
-
-    return Container(
-      decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderColor),
-        borderRadius: BorderRadius.circular(5),
-        color: Colors.white,
-      ),
-      margin: const EdgeInsets.symmetric(horizontal: 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 5,
-            ),
-            child: Text(
-              'Daily',
-              style: const TextStyle(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-          const Divider(
-            color: AppColors.borderColor,
-            height: 1,
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 8,
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Expanded(
-                  child: Text(
-                    'High Risk Operation',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 30),
-                Expanded(
-                  child: Column(
-                    children: [
-                      const Text(
-                        'Audit Event',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                      Text(
-                        auditEvent.achievement,
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.greenKMK,
-                        ),
-                      ),
-                      Text(
-                        '${auditEvent.result.toThousandSeparator} / ${auditEvent.target.toThousandSeparator}',
-                        style: const TextStyle(
-                          color: AppColors.softGreyColor,
-                          fontSize: 12,
-                        ),
-                      )
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 30),
-                Expanded(
-                  child: Column(
-                    children: [
-                      const Text(
-                        'Major Findings',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                      Text(
-                        majorFindings.achievement,
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.redKMK,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          )
-        ],
-      ),
     );
   }
 
@@ -356,6 +256,128 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
               : OtherAuditCard(otherAudit: otherAudit.details[secondIndex]),
         ),
       ],
+    );
+  }
+}
+
+class _DailyCard extends StatelessWidget {
+  const _DailyCard({
+    required this.dailyAudits,
+    required this.organizationId,
+  });
+
+  final String organizationId;
+  final List<DailyAuditComplianceEntity> dailyAudits;
+
+  @override
+  Widget build(BuildContext context) {
+    final [auditEvent, majorFindings] = dailyAudits;
+
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(color: AppColors.borderColor),
+        borderRadius: BorderRadius.circular(5),
+        color: Colors.white,
+      ),
+      margin: const EdgeInsets.symmetric(horizontal: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 5,
+            ),
+            child: Text(
+              'Daily',
+              style: const TextStyle(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          const Divider(
+            color: AppColors.borderColor,
+            height: 1,
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 8,
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Expanded(
+                  child: Text(
+                    'High Risk Operation',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 30),
+                Expanded(
+                  child: Column(
+                    children: [
+                      const Text(
+                        'Audit Event',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      Text(
+                        auditEvent.achievement,
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.greenKMK,
+                        ),
+                      ),
+                      Text(
+                        '${auditEvent.result.toThousandSeparator} / ${auditEvent.target.toThousandSeparator}',
+                        style: const TextStyle(
+                          color: AppColors.softGreyColor,
+                          fontSize: 12,
+                        ),
+                      )
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 30),
+                Expanded(
+                  child: GestureDetector(
+                    onTap: () => context.pushNamed(
+                      'audit-compliance-detail',
+                      extra: organizationId,
+                    ),
+                    child: Column(
+                      children: [
+                        const Text(
+                          'Major Findings',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        Text(
+                          majorFindings.achievement,
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.redKMK,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
     );
   }
 }

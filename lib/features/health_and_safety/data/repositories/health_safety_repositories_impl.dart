@@ -4,10 +4,14 @@ import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/exceptions/exceptions.dart';
 import '../../domain/entities/audit_compliance_summary_entity.dart';
+import '../../domain/entities/audit_finding_entity.dart';
+import '../../domain/entities/near_miss_entity.dart';
 import '../../domain/entities/near_miss_by_org/near_miss_entity.dart';
 import '../../domain/entities/near_miss_details/near_miss_detail_entity.dart';
 import '../../domain/repositories/health_safety_repositories.dart';
 import '../../domain/usecases/fetch_audit_compliance_use_case.dart';
+import '../../domain/usecases/fetch_audit_compliance_use_case.dart';
+import '../../domain/usecases/fetch_audit_findings_use_case.dart';
 import '../../domain/usecases/fetch_hse_thresholds_by_threshold_name_use_case.dart';
 import '../../domain/usecases/fetch_near_miss_details_use_case.dart';
 import '../../domain/usecases/fetch_near_miss_use_case.dart';
@@ -24,6 +28,32 @@ class HealthSafetyRepositoriesImpl extends HealthSafetyRepositories {
     try {
       final result =
           await healthSafetyRemoteDataSources.fetchAuditCompliance(params);
+
+      return Right(result);
+    } on NotFoundException catch (ne) {
+      return Left(NotFoundFailure(
+        message: ne.message,
+        code: ne.statusCode,
+      ));
+    } on ServerException catch (se) {
+      return Left(ServerFailure(
+        message: se.message,
+        code: se.statusCode,
+      ));
+    } on InternalException catch (ie) {
+      return Left(Failure(
+        message: ie.message,
+        code: ie.code,
+      ));
+    }
+  }
+
+  @override
+  Future<Either<Failure, List<AuditFindingEntity>>> fetchAuditFindings(
+      FetchAuditFindingsUseCaseParams params) async {
+    try {
+      final result =
+          await healthSafetyRemoteDataSources.fetchAuditFindings(params);
 
       return Right(result);
     } on NotFoundException catch (ne) {

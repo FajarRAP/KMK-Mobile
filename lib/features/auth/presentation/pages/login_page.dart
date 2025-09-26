@@ -1,18 +1,15 @@
-import 'dart:developer';
-
-import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../common/widgets/custom_filled_button_widget.dart';
 import '../../../../common/widgets/custom_form_field_widget.dart';
 import '../../../../core/configs/assets/app_vectors.dart';
+import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/configs/theme/app_colors.dart';
-import '../../../../core/params/params.dart';
-import '../bloc/login_bloc.dart';
+import '../../../../core/shared/shared_methods.dart';
+import '../bloc/auth_bloc.dart';
+import '../widgets/login_button.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -22,31 +19,30 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final userIdController =
-      TextEditingController(text: const String.fromEnvironment('username'));
-  final passwordController =
-      TextEditingController(text: const String.fromEnvironment('password'));
-  final _formKey = GlobalKey<FormState>();
+  late final AuthBloc _authBloc;
+  late final TextEditingController _userIdController;
+  late final TextEditingController _passwordController;
+  late final GlobalKey<FormState> _formKey;
+  var _isObscure = true;
+  var _isChecked = false;
 
   @override
   void initState() {
     super.initState();
-    userIdController.addListener(onFieldChanged);
-    passwordController.addListener(onFieldChanged);
+    _authBloc = context.read<AuthBloc>();
+    _userIdController =
+        TextEditingController(text: const String.fromEnvironment('username'));
+    _passwordController =
+        TextEditingController(text: const String.fromEnvironment('password'));
+    _isChecked = const String.fromEnvironment('username').isNotEmpty;
+    _formKey = GlobalKey<FormState>();
   }
 
   @override
   Future<void> dispose() async {
-    userIdController.dispose();
-    passwordController.dispose();
+    _userIdController.dispose();
+    _passwordController.dispose();
     super.dispose();
-  }
-
-  void onFieldChanged() {
-    context.read<LoginBloc>().add(
-          LoginCheckLoginFormField(
-              userIdController.text, passwordController.text),
-        );
   }
 
   @override
@@ -101,7 +97,8 @@ class _LoginPageState extends State<LoginPage> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14),
       child: CustomFormFieldWidget(
-        controller: userIdController,
+        onChanged: (value) => setState(() {}),
+        controller: _userIdController,
         title: 'User ID',
         hintText: 'Enter your user ID',
         validator: (userId) {
@@ -117,31 +114,24 @@ class _LoginPageState extends State<LoginPage> {
   Widget buildPasswordField() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14),
-      child: BlocBuilder<LoginBloc, LoginState>(
-        builder: (context, state) {
-          return CustomFormFieldWidget(
-            controller: passwordController,
-            title: 'Password',
-            hintText: 'Enter your password',
-            obscureText: !state.isPasswordVisible,
-            suffixIcon: IconButton(
-              onPressed: () {
-                context.read<LoginBloc>().add(LoginTogglePasswordVisibility());
-              },
-              icon: Icon(
-                Icons.visibility_off,
-                color: state.isPasswordVisible
-                    ? AppColors.borderColor
-                    : AppColors.blackColor,
-              ),
-            ),
-            validator: (password) {
-              if (password == null || password.trim().isEmpty) {
-                return 'Please enter your password';
-              }
-              return null;
-            },
-          );
+      child: CustomFormFieldWidget(
+        onChanged: (value) => setState(() {}),
+        controller: _passwordController,
+        title: 'Password',
+        hintText: 'Enter your password',
+        obscureText: _isObscure,
+        suffixIcon: IconButton(
+          onPressed: () => setState(() => _isObscure = !_isObscure),
+          icon: Icon(
+            Icons.visibility_off,
+            color: !_isObscure ? AppColors.borderColor : AppColors.blackColor,
+          ),
+        ),
+        validator: (password) {
+          if (password == null || password.trim().isEmpty) {
+            return 'Please enter your password';
+          }
+          return null;
         },
       ),
     );
@@ -150,31 +140,26 @@ class _LoginPageState extends State<LoginPage> {
   Widget buildRememberMeCheckbox() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 5),
-      child: BlocBuilder<LoginBloc, LoginState>(
-        builder: (context, state) {
-          return CheckboxListTile(
-            value: const String.fromEnvironment('username') == ""
-                ? state.isCheckboxChecked
-                : true,
-            onChanged: (value) {
-              context.read<LoginBloc>().add(LoginToggleCheckBoxValue());
-            },
-            title: const Text(
-              'Remember me',
-              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w400),
-            ),
-            controlAffinity: ListTileControlAffinity.leading,
-            side: const BorderSide(
-              color: AppColors.enabledCheckboxColor,
-              width: 2.2,
-            ),
-            activeColor: AppColors.focusedColor,
-            splashRadius: 0,
-            dense: true,
-            visualDensity: VisualDensity.compact,
-            contentPadding: EdgeInsets.zero,
-          );
-        },
+      child: CheckboxListTile(
+        onChanged: (value) => setState(() => _isChecked = value ?? false),
+        value: _isChecked,
+        title: const Text(
+          'Remember me',
+          style: TextStyle(
+            fontSize: 13,
+            fontWeight: FontWeight.w400,
+          ),
+        ),
+        controlAffinity: ListTileControlAffinity.leading,
+        side: const BorderSide(
+          color: AppColors.enabledCheckboxColor,
+          width: 2.2,
+        ),
+        activeColor: AppColors.focusedColor,
+        splashRadius: 0,
+        dense: true,
+        visualDensity: VisualDensity.compact,
+        contentPadding: EdgeInsets.zero,
       ),
     );
   }
@@ -182,65 +167,37 @@ class _LoginPageState extends State<LoginPage> {
   Widget buildLoginButton() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14),
-      child: BlocConsumer<LoginBloc, LoginState>(
-        listenWhen: (previous, current) {
-          return previous.status != LoginStatus.failure;
-        },
+      child: BlocConsumer<AuthBloc, AuthState>(
         listener: (context, state) {
-          log('login status: ${state.status}');
-          if (state.status == LoginStatus.success) {
-            context.goNamed('dashboard');
-          } else if (state.status == LoginStatus.failure) {
-            Flushbar(
-              margin: const EdgeInsets.all(8),
-              borderRadius: BorderRadius.circular(8),
-              flushbarPosition: FlushbarPosition.TOP,
-              icon: SvgPicture.asset(AppVectors.alertIcon),
-              padding: EdgeInsets.fromLTRB(16.w, 14.h, 0, 14.h),
-              backgroundColor: AppColors.notifErrorColor,
-              titleText: Text(
-                'Login Failure',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: -0.02,
-                ),
-              ),
-              messageText: Text(
-                state.errorMessage,
-                style: TextStyle(
-                  color: AppColors.neutral100KMKColor,
-                  fontSize: 12.sp,
-                  letterSpacing: -0.03,
-                ),
-              ),
-              duration: const Duration(seconds: 2),
-            ).show(context);
+          if (state is LoginError) {
+            dangerFlushbar(state.failure.message).show(context);
+          }
+
+          if (state is LoginLoaded) {
+            context.goNamed(dashboardRoute);
           }
         },
         builder: (context, state) {
-          return CustomFilledButtonWidget(
-            enabled: state.isButtonEnabled,
-            title: 'Login',
-            isLoading: state.status == LoginStatus.loading ||
-                state.status == LoginStatus.success,
-            onTap: () {
-              FocusScope.of(context).unfocus();
-              final isValidated = _formKey.currentState!.validate();
-              if (isValidated) {
-                final loginParams = LoginParams(
-                  userId: userIdController.text,
-                  password: passwordController.text,
-                  rememberMe: state.isCheckboxChecked,
-                );
-                log(
-                  'loginParams --> userId: ${loginParams.userId}, password: ${loginParams.password}, rememberMe: ${loginParams.rememberMe}',
-                );
-                context.read<LoginBloc>().add(LoginButtonPressed(loginParams));
-              }
-            },
-          );
+          final onTap = switch (state) {
+            LoginLoading() => null,
+            _ => () {
+                FocusScope.of(context).unfocus();
+                if (!_formKey.currentState!.validate()) return;
+
+                _authBloc.add(LoginEvent(
+                  userId: _userIdController.text,
+                  password: _passwordController.text,
+                  rememberMe: _isChecked,
+                ));
+              },
+          };
+
+          return LoginButton(
+              onTap: _userIdController.text.isEmpty ||
+                      _passwordController.text.isEmpty
+                  ? null
+                  : onTap,
+              title: 'Login');
         },
       ),
     );

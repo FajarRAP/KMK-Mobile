@@ -6,14 +6,13 @@ import '../../features/auth/data/datasources/auth_local_data_source.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repository/auth_repository.dart';
-import '../../features/auth/domain/usecases/get_access_credentials_from_local_usecase.dart';
-import '../../features/auth/domain/usecases/get_access_credentials_usecase.dart';
-import '../../features/auth/domain/usecases/get_access_token_usecase.dart';
-import '../../features/auth/domain/usecases/get_remember_me_usecase.dart';
-import '../../features/auth/domain/usecases/get_user_org_id.dart';
+import '../../features/auth/domain/usecases/fetch_user_access_use_case.dart';
+import '../../features/auth/domain/usecases/get_access_token_use_case.dart';
+import '../../features/auth/domain/usecases/get_remember_me_use_case.dart';
+import '../../features/auth/domain/usecases/get_user_from_local_use_case.dart';
 import '../../features/auth/domain/usecases/login_usecase.dart';
 import '../../features/auth/domain/usecases/logout_usecase.dart';
-import '../../features/auth/presentation/bloc/login_bloc.dart';
+import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../features/customer_promise/cost_defect/data/data_sources/cost_defect_remote_data_source.dart';
 import '../../features/customer_promise/cost_defect/data/repositories/cost_defect_repository_impl.dart';
 import '../../features/customer_promise/cost_defect/domain/repositories/cost_defect_repository.dart';
@@ -67,6 +66,7 @@ import '../../features/health_and_safety/data/datasources/health_safety_remote_d
 import '../../features/health_and_safety/data/repositories/health_safety_repositories_impl.dart';
 import '../../features/health_and_safety/domain/repositories/health_safety_repositories.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_audit_compliance_use_case.dart';
+import '../../features/health_and_safety/domain/usecases/fetch_audit_findings_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_hse_thresholds_by_threshold_name_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_details_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_use_case.dart';
@@ -89,12 +89,6 @@ import '../../features/manufacturing/production/domain/repositories/production_r
 import '../../features/manufacturing/production/domain/usecases/get_production_by_building_usecase.dart';
 import '../../features/manufacturing/production/domain/usecases/get_production_by_organization_usecase.dart';
 import '../../features/manufacturing/production/presentation/bloc/production_bloc.dart';
-import '../../features/profile/data/datasources/profile_local_datasource.dart';
-import '../../features/profile/data/repositories/profile_repository_impl.dart';
-import '../../features/profile/domain/repositories/profile_repository.dart';
-import '../../features/profile/domain/usecases/get_user_data_usecase.dart';
-import '../../features/profile/presentation/bloc/profile_bloc.dart';
-import '../../features/splash/presentation/bloc/splash_bloc.dart';
 import '../configs/constants/api_endpoints.dart';
 import '../network/interceptors.dart';
 import '../services/firebase_messaging_service.dart';
@@ -111,14 +105,10 @@ Future<void> initDependencies() async {
     () => Dio(
       BaseOptions(
         baseUrl: apiUrl,
-        connectTimeout: const Duration(seconds: 5),
-        receiveTimeout: const Duration(seconds: 3),
+        connectTimeout: const Duration(seconds: 10),
+        receiveTimeout: const Duration(seconds: 6),
       ),
-    )..interceptors.addAll([
-        LoggerInterceptor(),
-        AuthInterceptor(),
-        CustomErrorInterceptor(),
-      ]),
+    ),
   );
 
   // FCM
@@ -130,17 +120,11 @@ Future<void> initDependencies() async {
     () => LocalNotificationService(),
   );
 
-  /// Feature - Splash
-  injectSplash();
-
   /// Feature - Authentication
   injectAuthentication();
 
   /// Feature - Dashboard
   injectDashboard();
-
-  /// Feature - Profile
-  injectProfile();
 
   /// Feature - Production
   injectProduction();
@@ -171,6 +155,12 @@ Future<void> initDependencies() async {
 
   /// Feature - Fotp
   injectFotp();
+  
+  injection<Dio>().interceptors.addAll([
+    LoggerInterceptor(),
+    AuthInterceptor(injection()),
+    const CustomErrorInterceptor(),
+  ]);
 }
 
 void injectFotp() {
@@ -243,57 +233,46 @@ void injectCostingMiScore() {
   injection.registerFactory(() => CostingMiScoreBloc());
 }
 
-void injectSplash() {
-  // Bloc
-  injection.registerFactory(
-    () => SplashBloc(
-      getAccessCredentialsUseCase: injection(),
-      getAccessTokenUseCase: injection(),
-      getRememberMeUseCase: injection(),
-    ),
-  );
-}
-
 void injectAuthentication() {
   // Datasource
-  injection.registerSingleton<AuthLocalDataSource>(
-    AuthLocalDataSourceImpl(hive: injection()),
-  );
-  injection.registerSingleton<AuthRemoteDataSource>(
-    AuthRemoteDataSourceImpl(authLocalDataSource: injection()),
-  );
+  injection
+    ..registerSingleton<AuthLocalDataSource>(
+        AuthLocalDataSourceImpl(hive: injection()))
+    ..registerSingleton<AuthRemoteDataSource>(
+      AuthRemoteDataSourcesImpl(client: injection()),
+    );
+
   // Repository
   injection.registerSingleton<AuthRepository>(
     AuthRepositoryImpl(
       authRemoteDatasource: injection(),
       authLocalDataSource: injection(),
-      hive: injection(),
     ),
   );
-  // Usecase
-  injection.registerSingleton<LoginUseCase>(
-    LoginUseCase(authRepository: injection()),
-  );
-  injection.registerSingleton<GetAccessCredentialsUseCase>(
-    GetAccessCredentialsUseCase(authRepository: injection()),
-  );
-  injection.registerSingleton<GetAccessTokenUseCase>(
-    GetAccessTokenUseCase(authRepository: injection()),
-  );
-  injection.registerSingleton<GetAccessCredentialsFromLocalUseCase>(
-    GetAccessCredentialsFromLocalUseCase(authRepository: injection()),
-  );
-  injection.registerSingleton<GetRememberMeUseCase>(
-    GetRememberMeUseCase(authRepository: injection()),
-  );
-  injection.registerSingleton<LogoutUseCase>(
-    LogoutUseCase(authRepository: injection()),
-  );
-  injection.registerSingleton<GetUserOrgId>(
-    GetUserOrgId(authRepository: injection()),
-  );
+
+  // Usecases
+  injection
+    ..registerSingleton<LoginUseCase>(LoginUseCase(authRepository: injection()))
+    ..registerSingleton<FetchUserAccessUseCase>(
+        FetchUserAccessUseCase(authRepository: injection()))
+    ..registerSingleton<GetAccessTokenUseCase>(
+        GetAccessTokenUseCase(authRepository: injection()))
+    ..registerSingleton<GetRememberMeUseCase>(
+        GetRememberMeUseCase(authRepository: injection()))
+    ..registerSingleton<LogoutUseCase>(
+        LogoutUseCase(authRepository: injection()))
+    ..registerSingleton<GetUserFromLocalUseCase>(
+        GetUserFromLocalUseCase(authRepository: injection()));
+
   // Bloc
-  injection.registerFactory(() => LoginBloc(loginUseCase: injection()));
+  injection.registerFactory(
+    () => AuthBloc(
+      getRememberMeUseCase: injection(),
+      getUserFromLocalUseCase: injection(),
+      loginUseCase: injection(),
+      logoutUseCase: injection(),
+    ),
+  );
 }
 
 void injectDashboard() {
@@ -312,32 +291,10 @@ void injectDashboard() {
   // Bloc
   injection.registerFactory(
     () => DashboardBloc(
-      getAccessCredentialsFromLocalUseCase: injection(),
+      // getAccessCredentialsFromLocalUseCase: injection(),
       getAccessTokenUseCase: injection(),
-      getUserOrgId: injection(),
+      // getUserOrgId: injection(),
       getCalculatedDashboard: injection(),
-    ),
-  );
-}
-
-void injectProfile() {
-  // Datasource
-  injection.registerSingleton<ProfileLocalDatasource>(
-    ProfileLocalDatasourceImpl(hive: injection()),
-  );
-  // Repository
-  injection.registerSingleton<ProfileRepository>(
-    ProfileRepositoryImpl(profileLocalDatasource: injection()),
-  );
-  // Usecase
-  injection.registerSingleton<GetUserDataUseCase>(
-    GetUserDataUseCase(profileRepository: injection()),
-  );
-  // Bloc
-  injection.registerFactory(
-    () => ProfileBloc(
-      getUserDataUseCase: injection(),
-      logoutUsecase: injection(),
     ),
   );
 }
@@ -364,7 +321,7 @@ void injectProduction() {
       getProductionByOrganizationUseCase: injection(),
       getProductionByBuildingUseCase: injection(),
       getAccessTokenUseCase: injection(),
-      getUserOrgId: injection(),
+      // getUserOrgId: injection(),
     ),
   );
 }
@@ -391,7 +348,7 @@ void injectSettingRatio() {
       getSettingRatioByOrganizationUseCase: injection(),
       getSettingRatioByBuildingUseCase: injection(),
       getAccessTokenUseCase: injection(),
-      getUserOrgId: injection(),
+      // getUserOrgId: injection(),
     ),
   );
 }
@@ -418,7 +375,7 @@ void injectCostAndBudget() {
       getCostBudgetByOrganizationUseCase: injection(),
       getCostBudgetByCategoryUseCase: injection(),
       getAccessTokenUseCase: injection(),
-      getUserOrgId: injection(),
+      // getUserOrgId: injection(),
     ),
   );
 }
@@ -441,7 +398,7 @@ void injectAccidents() {
     () => AccidentsBloc(
       getAccidentsByOrganizationUsecase: injection(),
       getAccessTokenUseCase: injection(),
-      getUserOrgId: injection(),
+      // getUserOrgId: injection(),
     ),
   );
 }
@@ -474,7 +431,7 @@ void injectSustainability() {
   injection.registerFactory(
     () => SustainabilityBloc(
       getAccessTokenUseCase: injection(),
-      getUserOrgId: injection(),
+      // getUserOrgId: injection(),
       getSustainabilityByOrganizationUseCase: injection(),
       reorderBucketsUsecase: injection(),
     ),
@@ -499,19 +456,12 @@ void injectCustomerPromise() {
 
 void injectHealthAndSafety() {
   injection
-    ..registerLazySingleton<HealthSafetyRemoteDataSources>(
-        () => HealthSafetyRemoteDataSourcesImpl(client: injection()))
-    ..registerLazySingleton<HealthSafetyRepositories>(() =>
-        HealthSafetyRepositoriesImpl(
-            healthSafetyRemoteDataSources: injection()))
+    ..registerLazySingleton<HealthSafetyRemoteDataSources>(() => HealthSafetyRemoteDataSourcesImpl(client: injection()))
+    ..registerLazySingleton<HealthSafetyRepositories>(() => HealthSafetyRepositoriesImpl(healthSafetyRemoteDataSources: injection()))
     ..registerLazySingleton<HealthSafetyBloc>(() => HealthSafetyBloc(
-          fetchAuditComplianceUseCase:
-              FetchAuditComplianceUseCase(repositories: injection()),
-          fetchNearMissUseCase: FetchNearMissUseCase(repositories: injection()),
-          fetchNearMissDetailsUseCase:
-              FetchNearMissDetailsUseCase(repositories: injection()),
-          fetchHseThresholdsByThresholdNameUseCase:
-              FetchHseThresholdsByThresholdNameUseCase(
-                  repositories: injection()),
-        ));
+        fetchAuditComplianceUseCase: FetchAuditComplianceUseCase(repositories: injection()),
+        fetchAuditFindingsUseCase: FetchAuditFindingsUseCase(repositories: injection()),
+        fetchNearMissUseCase: FetchNearMissUseCase(repositories: injection()),
+        fetchNearMissDetailsUseCase: FetchNearMissDetailsUseCase(repositories: injection()),
+        fetchHseThresholdsByThresholdNameUseCase: FetchHseThresholdsByThresholdNameUseCase(repositories: injection())));
 }
