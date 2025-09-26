@@ -23,12 +23,18 @@ class LoginLoaded extends Login {
   LoginLoaded(this.user);
 
   final UserEntity user;
+
+  @override
+  List<Object> get props => [user];
 }
 
 class LoginError extends Login {
   LoginError(this.failure);
 
   final Failure failure;
+
+  @override
+  List<Object> get props => [failure];
 }
 
 class LogoutLoading extends Logout {}
@@ -37,12 +43,18 @@ class LogoutLoaded extends Logout {
   LogoutLoaded(this.message);
 
   final String message;
+
+  @override
+  List<Object> get props => [message];
 }
 
 class LogoutError extends Logout {
   LogoutError(this.failure);
 
   final Failure failure;
+
+  @override
+  List<Object> get props => [failure];
 }
 
 class GetUserLoading extends GetUser {}
@@ -50,19 +62,32 @@ class GetUserLoading extends GetUser {}
 class GetUserLoaded extends GetUser {
   GetUserLoaded(this.user);
 
-  final UserEntity? user;
+  final UserEntity user;
+
+  @override
+  List<Object> get props => [user];
 }
+
+class GetUserEmpty extends GetUser {}
 
 class GetUserError extends GetUser {
   GetUserError(this.failure);
 
   final Failure failure;
+
+  @override
+  List<Object> get props => [failure];
 }
 
-class GetUserEmpty extends GetUser {}
+class CheckingAuthentication extends AuthState {}
 
-class IsRemembered extends AuthState {}
+class Authenticated extends AuthState {
+  Authenticated(this.user);
 
-class IsNotRemembered extends AuthState {}
+  final UserEntity user;
 
-class CheckRememberMeError extends AuthState {}
+  @override
+  List<Object> get props => [user];
+}
+
+class Unauthenticated extends AuthState {}
