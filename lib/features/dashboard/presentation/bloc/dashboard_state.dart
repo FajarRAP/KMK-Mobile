@@ -27,7 +27,7 @@ final class DashboardGetSummaryDashboardFailure extends DashboardState {
 final class DashboardGetSummaryDashboardSuccess extends DashboardState {
   // final SummaryDashboardEntity summaryDashboardEntity;
   final CalculatedDashboardEntity calculatedDashboard;
-  final AccessCredentialsEntity accessCredentials;
+  final UserAccessEntity accessCredentials;
 
   const DashboardGetSummaryDashboardSuccess({
     // required this.summaryDashboardEntity,

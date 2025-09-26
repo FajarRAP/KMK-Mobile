@@ -10,10 +10,12 @@ sealed class ProductionEvent extends Equatable {
 final class ProductionByOrganizationFetched extends ProductionEvent {
   final String startDate;
   final String endDate;
+  final UserEntity userEntity;
 
   const ProductionByOrganizationFetched({
     required this.startDate,
     required this.endDate,
+    required this.userEntity,
   });
 
   @override

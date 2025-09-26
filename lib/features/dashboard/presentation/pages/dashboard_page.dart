@@ -10,6 +10,7 @@ import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/shared/shared_methods.dart';
+import '../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../customer_promise/presentation/bloc/customer_promise_bloc.dart';
 import '../../../health_and_safety/presentation/bloc/health_safety_bloc.dart';
 import '../bloc/dashboard_bloc.dart';
@@ -70,6 +71,7 @@ class _DashboardPageState extends State<DashboardPage>
               startDate: startDateStr,
               endDate: endDateStr,
               periodCategory: 'WEEK',
+              userAccessEntity: context.read<AuthBloc>().user,
             ),
           );
     }
@@ -139,6 +141,7 @@ class _DashboardPageState extends State<DashboardPage>
                         startDate: startDateStr,
                         endDate: endDateStr,
                         periodCategory: 'WEEK',
+                        userAccessEntity: context.read<AuthBloc>().user,
                       ),
                     );
               },
@@ -159,6 +162,7 @@ class _DashboardPageState extends State<DashboardPage>
                         startDate: startDateStr,
                         endDate: endDateStr,
                         periodCategory: 'MONTHLY',
+                        userAccessEntity: context.read<AuthBloc>().user,
                       ),
                     );
               },
@@ -179,6 +183,7 @@ class _DashboardPageState extends State<DashboardPage>
                         startDate: startDateStr,
                         endDate: endDateStr,
                         periodCategory: 'DATE',
+                        userAccessEntity: context.read<AuthBloc>().user,
                       ),
                     );
               },
@@ -270,6 +275,7 @@ class _DashboardPageState extends State<DashboardPage>
                 startDate: startDateStr,
                 endDate: endDateStr,
                 periodCategory: 'WEEK',
+                userAccessEntity: context.read<AuthBloc>().user,
               ),
             );
       },
@@ -318,6 +324,7 @@ class _DashboardPageState extends State<DashboardPage>
                 startDate: startDateStr,
                 endDate: endDateStr,
                 periodCategory: 'WEEK',
+                userAccessEntity: context.read<AuthBloc>().user,
               ),
             );
       },
@@ -365,6 +372,7 @@ class _DashboardPageState extends State<DashboardPage>
                 startDate: startDateStr,
                 endDate: endDateStr,
                 periodCategory: 'WEEK',
+                userAccessEntity: context.read<AuthBloc>().user,
               ),
             );
       },

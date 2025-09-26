@@ -28,8 +28,8 @@ import '../../../features/manufacturing/cost_vs_budget/presentation/pages/cost_v
 import '../../../features/manufacturing/production/presentation/pages/production_detail_information.dart';
 import '../../../features/manufacturing/production/presentation/pages/production_page.dart';
 import '../../../features/notification/presentation/pages/notification_page.dart';
-import '../../../features/splash/presentation/pages/splash_page.dart';
 import '../../di/injections.dart';
+import '../../presentation/pages/splash_page.dart';
 
 const dashboardRoute = 'dashboard';
 const loginRoute = 'login';
@@ -39,7 +39,7 @@ const profileRoute = 'profile';
 // customer promise domain
 const firstTimeThroughRoute = 'first-time-through';
 const auditComplianceRoute = 'audit-compliance';
-const auditFindingsRoute = 'audit-findigs';
+const auditFindingsRoute = 'audit-findings';
 const sustainabilityRoute = 'sustainability';
 const sustainabilityDetailRoute = 'sustainability-detail';
 

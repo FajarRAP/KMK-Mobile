@@ -6,9 +6,10 @@ import 'package:go_router/go_router.dart';
 import '../../../../../common/widgets/app_bar_widget.dart';
 import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/di/injections.dart';
 import '../../../../../core/enums/enums.dart';
 import '../../../../../core/shared/shared_methods.dart';
-import '../../../../../core/di/injections.dart';
+import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../bloc/setting_ratio_bloc.dart';
 import '../widgets/setting_ratio_building_widget.dart';
 
@@ -30,6 +31,7 @@ class AssemblySettingRatioPage extends StatelessWidget {
           SettingRatioByOrganizationFetched(
             startDate: startDate,
             endDate: endDate,
+            userEntity: context.read<AuthBloc>().user,
           ),
         ),
       child: Scaffold(
@@ -101,8 +103,8 @@ class AssemblySettingRatioPage extends StatelessWidget {
                                     height: 35,
                                     padding: const EdgeInsets.only(left: 12),
                                     decoration: BoxDecoration(
-                                      color: switch (settingRatioByOrganization
-                                          .color) {
+                                      color: switch (
+                                          settingRatioByOrganization.color) {
                                         ThresholdColor.green =>
                                           AppColors.greenKMK,
                                         ThresholdColor.yellow =>

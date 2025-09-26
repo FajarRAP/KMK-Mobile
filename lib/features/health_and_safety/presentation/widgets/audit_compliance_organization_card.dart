@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/configs/constants/constants.dart';
+import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/audit_compliance_entity.dart';
@@ -349,7 +350,7 @@ class _DailyCard extends StatelessWidget {
                 Expanded(
                   child: GestureDetector(
                     onTap: () => context.pushNamed(
-                      'audit-compliance-detail',
+                      auditFindingsRoute,
                       extra: organizationId,
                     ),
                     child: Column(
