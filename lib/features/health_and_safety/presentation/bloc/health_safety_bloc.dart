@@ -7,7 +7,6 @@ import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/error/failure.dart';
 import '../../domain/entities/audit_compliance_summary_entity.dart';
 import '../../domain/entities/audit_finding_entity.dart';
-import '../../domain/entities/near_miss_entity.dart';
 import '../../domain/entities/near_miss_by_org/near_miss_entity.dart';
 import '../../domain/entities/near_miss_details/near_miss_detail_entity.dart';
 import '../../domain/usecases/fetch_audit_compliance_use_case.dart';
@@ -39,7 +38,6 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
     on<FetchNearMissDetailsEvent>(_fetchNearMissDetails);
     on<FetchAuditComplianceEvent>(_fetchAuditComplianceSummary);
     on<FetchAuditFindingsEvent>(_fetchAuditFindings);
-    on<FetchNearMissEvent>(_fetchNearMiss);
     on<TokenExpiredEvent>(_tokenExpired);
   }
 

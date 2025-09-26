@@ -6,7 +6,6 @@ import '../../../../core/exceptions/exceptions.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/audit_compliance_summary_entity.dart';
 import '../../domain/entities/audit_finding_entity.dart';
-import '../../domain/entities/near_miss_entity.dart';
 import '../../domain/entities/near_miss_by_org/near_miss_entity.dart';
 import '../../domain/entities/near_miss_details/near_miss_detail_entity.dart';
 import '../../domain/usecases/fetch_audit_compliance_use_case.dart';
@@ -16,7 +15,6 @@ import '../../domain/usecases/fetch_near_miss_use_case.dart';
 import '../../domain/usecases/fetch_near_miss_details_use_case.dart';
 import '../models/audit_compliance_summary_model.dart';
 import '../models/audit_finding_model.dart';
-import '../models/near_miss_model.dart';
 import '../models/near_miss_by_org/near_miss_model.dart';
 import '../models/near_miss_details/near_miss_detail_model.dart';
 
