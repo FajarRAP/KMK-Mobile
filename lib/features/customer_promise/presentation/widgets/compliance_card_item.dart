@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/configs/theme/app_colors.dart';
+import '../../domain/entities/sustainability_detail_entity.dart';
 
 class ComplianceCardItem extends StatelessWidget {
   const ComplianceCardItem({
     super.key,
-    required this.achivement,
-    required this.name,
-    required this.status,
+    required this.sustainabilityDetail,
   });
 
-  final String achivement;
-  final String name;
-  final String status;
+  final SustainabilityDetailEntity sustainabilityDetail;
 
   @override
   Widget build(BuildContext context) {
@@ -27,19 +24,20 @@ class ComplianceCardItem extends StatelessWidget {
         vertical: 8,
       ),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                name,
+                sustainabilityDetail.categoryName,
                 style: const TextStyle(
                   color: AppColors.blackKMK,
                   fontWeight: FontWeight.w500,
                 ),
               ),
               Text(
-                achivement,
+                sustainabilityDetail.total,
                 style: const TextStyle(
                   color: AppColors.blackKMK,
                   fontSize: 10,
@@ -48,16 +46,24 @@ class ComplianceCardItem extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 7),
-          ElevatedButton(
-            onPressed: () {},
-            style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.greenKMK,
-              foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(5),
+          Container(
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: AppColors.greenKMK,
+              borderRadius: BorderRadius.circular(5),
+            ),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 8,
+              vertical: 4,
+            ),
+            child: Text(
+              sustainabilityDetail.format,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
               ),
             ),
-            child: Text(status),
           ),
         ],
       ),
