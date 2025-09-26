@@ -1,0 +1,60 @@
+{
+    "bucketName": "Health & Safety Improvement",
+    "groupName": "COSMA",
+    "categoryName": "Leadership Engagement and Accountability",
+    "total": "10.0000",
+    "result": "6.0000",
+    "format": "%",
+    "totalyn": "Y",
+    "detail": [
+        {
+            "indexName": "Leadership acknowledgement of Hoshin Kanri process ",
+            "target": "10.0000",
+            "result": "6.0000",
+            "resultperpair": "69.00",
+            "achievement": "60.00%"
+        },
+        {
+            "indexName": "Leadership acknowledgement of multi-year safety strategy/priorities",
+            "target": "10.0000",
+            "result": "8.0000",
+            "resultperpair": "69.00",
+            "achievement": "80.00%"
+        },
+        {
+            "indexName": "Leadership engagement in safety issue identification & resolution",
+            "target": "10.0000",
+            "result": "8.0000",
+            "resultperpair": "69.00",
+            "achievement": "80.00%"
+        },
+        {
+            "indexName": "Leadership engagement in safety visibility & monitoring & compliance",
+            "target": "10.0000",
+            "result": "6.0000",
+            "resultperpair": "69.00",
+            "achievement": "60.00%"
+        },
+        {
+            "indexName": "Leadership safety awareness & execution",
+            "target": "10.0000",
+            "result": "7.0000",
+            "resultperpair": "69.00",
+            "achievement": "70.00%"
+        },
+        {
+            "indexName": "Leadership safety mission/vision recognition",
+            "target": "10.0000",
+            "result": "10.0000",
+            "resultperpair": "69.00",
+            "achievement": "100.00%"
+        },
+        {
+            "indexName": "Safety included in performance evaluation",
+            "target": "10.0000",
+            "result": "4.0000",
+            "resultperpair": "69.00",
+            "achievement": "40.00%"
+        }
+    ]
+}

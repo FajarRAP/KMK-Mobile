@@ -1,0 +1,124 @@
+{
+    "kind": "dashboard#summary",
+    "error": false,
+    "message": "",
+    "code": 200,
+    "data": [
+        {
+            "production": {
+                "rate": "99.04%",
+                "result": "1519479",
+                "target": "1534282",
+                "lastResult": "99%"
+            },
+            "settingRatio": {
+                "rate": "0.00%",
+                "result": "0",
+                "target": "0",
+                "lastResult": "0%"
+            },
+            "spkAccuracy": {
+                "rate": "48.31%",
+                "result": "604732",
+                "target": "1251866",
+                "lastResult": "48%"
+            },
+            "costLabor": {
+                "rate": "99.00%",
+                "result": "0.1720",
+                "target": "0.1740",
+                "lastResult": "99%"
+            },
+            "costMaterial": {
+                "rate": "151.00%",
+                "result": "0.2715",
+                "target": "0.1795",
+                "lastResult": "71%"
+            },
+            "costOverhead": {
+                "rate": "120.00%",
+                "result": "1.9867",
+                "target": "1.6502",
+                "lastResult": "44%"
+            },
+            "fotp": {
+                "rate": "99.91%",
+                "result": "2284777",
+                "target": "2286829",
+                "lastResult": "100%"
+            },
+            "costOvertime": {
+                "rate": "111.38%",
+                "result": "86872",
+                "target": "77999",
+                "lastResult": "38%"
+            },
+            "ftt": {
+                "rate": "93.90%",
+                "result": "1427662.00",
+                "target": "1520368.50",
+                "lastResult": "94%"
+            },
+            "concp": {
+                "rate": "102.65%",
+                "result": "0.0665",
+                "target": "0.0648",
+                "lastResult": "-12,473%"
+            },
+            "sustainability": {
+                "rate": "96.84%",
+                "result": "0",
+                "target": "0",
+                "lastResult": "40%"
+            },
+            "miScore": {
+                "rate": "0.00%",
+                "result": "93",
+                "target": "0",
+                "lastResult": "-2"
+            },
+            "mediumAccidents": {
+                "rate": "0.00%",
+                "result": "0",
+                "target": "0",
+                "lastResult": "0"
+            },
+            "seriousAccidents": {
+                "rate": "0.00%",
+                "result": "0",
+                "target": "0",
+                "lastResult": "0"
+            },
+            "fatalityAccidents": {
+                "rate": "0.00%",
+                "result": "0",
+                "target": "0",
+                "lastResult": "0"
+            },
+            "criticalNearMiss": {
+                "rate": "0.00%",
+                "result": "0",
+                "target": "0",
+                "lastResult": "0"
+            },
+            "auditCompliance": {
+                "rate": "100.00%",
+                "result": "17",
+                "target": "17",
+                "lastResult": "0%"
+            },
+            "selfAssesment": {
+                "rate": "100.00%",
+                "result": "109",
+                "target": "109",
+                "lastResult": "100%"
+            },
+            "majorFinding": {
+                "rate": "0.00%",
+                "result": "0",
+                "target": "0",
+                "lastResult": "0"
+            }
+        }
+    ]
+}

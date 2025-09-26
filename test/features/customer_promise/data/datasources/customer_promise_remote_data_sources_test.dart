@@ -9,9 +9,11 @@ import 'package:kmk/features/customer_promise/data/models/first_time_through_mod
 import 'package:kmk/features/customer_promise/data/models/sustainability_model.dart';
 import 'package:kmk/features/customer_promise/domain/entities/first_time_through_category_entity.dart';
 import 'package:kmk/features/customer_promise/domain/entities/first_time_through_entity.dart';
+import 'package:kmk/features/customer_promise/domain/entities/sustainability_detail_entity.dart';
 import 'package:kmk/features/customer_promise/domain/entities/sustainability_entity.dart';
 import 'package:kmk/features/customer_promise/domain/usecases/fetch_first_time_through_categories_use_case.dart';
 import 'package:kmk/features/customer_promise/domain/usecases/fetch_first_time_through_use_case.dart';
+import 'package:kmk/features/customer_promise/domain/usecases/fetch_sustainability_detail_use_case.dart';
 import 'package:kmk/features/customer_promise/domain/usecases/fetch_sustainability_use_case.dart';
 import 'package:mocktail/mocktail.dart';
 
@@ -204,6 +206,72 @@ void main() {
 
       // Assert
       expect(() => result(params), throwsA(isA<InternalException>()));
+    });
+  });
+
+  group('fetch sustainability detail remote data sources test', () {
+    final params = FetchSustainabilityDetailUseCaseParams(
+      organizationId: 'org123',
+      startDate: DateTime.parse('2023-01-01'),
+      endDate: DateTime.parse('2023-01-31'),
+      bucketName: 'bucket1',
+      groupName: 'group1',
+    );
+
+    test(
+        'should return List<SustainabilityDetailEntity> when request status code is 200',
+        () async {
+      // arrange
+      final jsonString = fixtureReader(
+          'customer_promise/datasources/success_get_sustainability_detail_cosma.json');
+      final json = jsonDecode(jsonString);
+      when(() => mockDio.post(any(), data: any(named: 'data'))).thenAnswer(
+        (_) async => Response(
+          requestOptions: RequestOptions(),
+          data: json,
+          statusCode: 200,
+        ),
+      );
+
+      // act
+      final result = await dataSource.fetchSustainabilityDetails(params);
+
+      // assert
+      expect(result, isA<List<SustainabilityDetailEntity>>());
+    });
+
+    test('should throw ServerException when request status code is not 200',
+        () async {
+      // arrange
+      when(() => mockDio.post(any(), data: any(named: 'data'))).thenThrow(
+        DioException(
+          requestOptions: RequestOptions(),
+          response: Response(
+            requestOptions: RequestOptions(),
+            data: {'message': 'Unauthorized'},
+            statusCode: 401,
+          ),
+        ),
+      );
+
+      // act
+      final result = dataSource.fetchSustainabilityDetails(params);
+
+      // assert
+      await expectLater(result, throwsA(isA<ServerException>()));
+    });
+
+    test('should throw InternalException when an unexpected error occurs',
+        () async {
+      // arrange
+      when(() => mockDio.post(any(), data: any(named: 'data')))
+          .thenThrow(const InternalException());
+
+      // act
+      final result = dataSource.fetchSustainabilityDetails(params);
+
+      // assert
+      await expectLater(result, throwsA(isA<InternalException>()));
     });
   });
 }
