@@ -5,10 +5,10 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/footer_widget.dart';
-import '../../../../core/error/failure.dart';
+import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../bloc/health_safety_bloc.dart';
-import '../widgets/near_miss_organization_card.dart';
+import '../widgets/near_miss_organization_item_card.dart';
 
 class CriticalNearMissPage extends StatefulWidget {
   const CriticalNearMissPage({super.key});
@@ -58,19 +58,25 @@ class _CriticalNearMissPageState extends State<CriticalNearMissPage> {
           hasBackButton: true,
         ),
       ),
-      body: BlocBuilder<HealthSafetyBloc, HealthSafetyState>(
-        bloc: _healthSafetyBloc,
+      body: BlocConsumer<HealthSafetyBloc, HealthSafetyState>(
+        listener: (context, state) {
+          if (state is TokenExpiredHealthSafetyState) {
+            context.goNamed('login');
+          }
+        },
         buildWhen: (previous, current) => current is FetchNearMiss,
         builder: (context, state) {
           if (state is FetchNearMissLoading) {
             return const Center(
-              child: CircularProgressIndicator.adaptive(),
+              child: CircularProgressIndicator.adaptive(
+                valueColor: AlwaysStoppedAnimation(AppColors.primaryPurple),
+              ),
             );
-          }
-
-          if (state is FetchNearMissLoaded) {
-            final k1NearMiss = state.nearMisses[0];
-            final k6NearMiss = state.nearMisses[1];
+          } else if (state is FetchNearMissLoaded) {
+            final k1NearMiss = state.k1NearMiss;
+            final k1NearMissThreshold = state.k1Threshold;
+            final k6NearMiss = state.k6NearMiss;
+            final k6NearMissThreshold = state.k6Threshold;
 
             return RefreshIndicator(
               onRefresh: () async => _healthSafetyBloc
@@ -82,14 +88,16 @@ class _CriticalNearMissPageState extends State<CriticalNearMissPage> {
                     padding: const EdgeInsets.symmetric(vertical: 20),
                     sliver: SliverList.list(
                       children: [
-                        NearMissOrganizationCard(
+                        NearMissOrganizationItemCard(
                           organizationId: 'K1',
                           nearMiss: k1NearMiss,
+                          threshold: k1NearMissThreshold,
                         ),
                         const SizedBox(height: 10),
-                        NearMissOrganizationCard(
+                        NearMissOrganizationItemCard(
                           organizationId: 'K6',
                           nearMiss: k6NearMiss,
+                          threshold: k6NearMissThreshold,
                         ),
                       ],
                     ),
@@ -106,21 +114,9 @@ class _CriticalNearMissPageState extends State<CriticalNearMissPage> {
                 ],
               ),
             );
+          } else {
+            return const SizedBox();
           }
-
-          if (state is FetchNearMissError && state.failure is NotFoundFailure) {
-            return Center(
-              child: Text(
-                state.failure.message,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            );
-          }
-
-          return const SizedBox();
         },
       ),
     );

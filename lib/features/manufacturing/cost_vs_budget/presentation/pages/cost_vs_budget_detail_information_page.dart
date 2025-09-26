@@ -8,9 +8,9 @@ import 'package:kmk/features/manufacturing/cost_vs_budget/presentation/widgets/i
 import '../../../../../common/widgets/app_bar_widget.dart';
 import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/di/injections.dart';
 import '../../../../../core/enums/enums.dart';
 import '../../../../../core/shared/shared_methods.dart';
-import '../../../../../core/di/injections.dart';
 import '../bloc/cost_budget_bloc.dart';
 
 class CostVsBudgetDetailInformationPage extends StatelessWidget {
@@ -102,8 +102,8 @@ class CostVsBudgetDetailInformationPage extends StatelessWidget {
                                     height: 35,
                                     padding: const EdgeInsets.only(left: 12),
                                     decoration: BoxDecoration(
-                                      color: switch (costBudgetByCategory
-                                          .color) {
+                                      color: switch (
+                                          costBudgetByCategory.color) {
                                         ThresholdColor.green =>
                                           AppColors.greenKMK,
                                         ThresholdColor.yellow =>

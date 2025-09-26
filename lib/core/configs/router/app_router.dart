@@ -8,7 +8,8 @@ import '../../../features/customer_promise/cost_defect/presentation/bloc/cost_de
 import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_detail_page.dart';
 import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_page.dart';
 import '../../../features/customer_promise/costing_mi_score/presentation/pages/costing_mi_score_page.dart';
-import '../../../features/customer_promise/on_time_production/presentation/pages/otp_page.dart';
+import '../../../features/customer_promise/on_time_production/presentation/bloc/fotp_bloc.dart';
+import '../../../features/customer_promise/on_time_production/presentation/pages/fotp_page.dart';
 import '../../../features/customer_promise/presentation/pages/first_time_through_detail_page.dart';
 import '../../../features/customer_promise/presentation/pages/first_time_through_page.dart';
 import '../../../features/customer_promise/presentation/pages/sustainability_detail_page.dart';
@@ -18,6 +19,7 @@ import '../../../features/dashboard/presentation/pages/dashboard_page.dart';
 import '../../../features/health_and_safety/accidents/presentation/pages/accidents_page.dart';
 import '../../../features/health_and_safety/presentation/pages/audit_compliance_detail_page.dart';
 import '../../../features/health_and_safety/presentation/pages/audit_compliance_page.dart';
+import '../../../features/health_and_safety/presentation/pages/critical_near_miss_detail_page.dart';
 import '../../../features/health_and_safety/presentation/pages/critical_near_miss_page.dart';
 import '../../../features/manufacturing/assembly_setting_ratio/presentation/pages/assembly_setting_ratio_detail_information_page.dart';
 import '../../../features/manufacturing/assembly_setting_ratio/presentation/pages/assembly_setting_ratio_page.dart';
@@ -209,25 +211,22 @@ class AppRouter {
         path: '/near-miss',
         name: 'near-miss',
         builder: (context, state) => const CriticalNearMissPage(),
-        // routes: [
-        //   GoRoute(
-        //     path: '/accidents-detail',
-        //     name: 'accidents-detail',
-        //     builder: (context, state) {
-        //       final orgId = state.uri.queryParameters['orgId'] ?? '';
-        //       final category = state.uri.queryParameters['category'] ?? '';
-        //       final startDate = state.uri.queryParameters['startDate'] ?? '';
-        //       final endDate = state.uri.queryParameters['endDate'] ?? '';
+        routes: [
+          GoRoute(
+            path: '/near-miss-detail',
+            name: 'near-miss-detail',
+            builder: (context, state) {
+              final organizationId =
+                  state.uri.queryParameters['organizationId'] ?? '';
+              final location = state.uri.queryParameters['location'] ?? '';
 
-        //       return CostVsBudgetDetailInformationPage(
-        //         orgId: orgId,
-        //         category: category,
-        //         startDate: startDate,
-        //         endDate: endDate,
-        //       );
-        //     },
-        //   ),
-        // ],
+              return CriticalNearMissDetailPage(
+                organizationId: organizationId,
+                location: location,
+              );
+            },
+          ),
+        ],
       ),
       GoRoute(
         path: '/first-time-through',
@@ -252,28 +251,24 @@ class AppRouter {
         ],
       ),
       GoRoute(
-        path: '/otp',
-        name: 'otp',
+        path: '/fotp',
+        name: 'fotp',
         builder: (context, state) {
           final startDate = state.uri.queryParameters['startDate'] ?? '';
           final endDate = state.uri.queryParameters['endDate'] ?? '';
 
-          return const OtpPage();
+          return BlocProvider(
+            create: (context) => injection<FotpBloc>()
+              ..add(GetFotpByOrg(
+                startDate: startDate,
+                endDate: endDate,
+              )),
+            child: FotpPage(
+              startDate: startDate,
+              endDate: endDate,
+            ),
+          );
         },
-        // routes: [
-        //   GoRoute(
-        //     path: '/otp-detail',
-        //     name: 'otp-detail',
-        //     builder: (context, state) {
-        //       final orgId = state.uri.queryParameters['orgId'] ?? '';
-        //       final category = state.uri.queryParameters['category'] ?? '';
-        //       final startDate = state.uri.queryParameters['startDate'] ?? '';
-        //       final endDate = state.uri.queryParameters['endDate'] ?? '';
-
-        //       return const FttDetailInformationPage();
-        //     },
-        //   ),
-        // ],
       ),
       GoRoute(
         path: '/cost-of-defect',
