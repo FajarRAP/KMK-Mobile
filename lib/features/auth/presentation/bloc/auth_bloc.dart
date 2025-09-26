@@ -25,7 +25,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         _loginUseCase = loginUseCase,
         _logoutUseCase = logoutUseCase,
         super(AuthInitial()) {
-    on<CheckRememberMeEvent>(_checkRememberMe);
+    on<CheckAuthEvent>(_checkAuth);
     on<GetUserEvent>(_getUserFromLocal);
     on<LoginEvent>(_login);
     on<LogoutEvent>(_logout);
@@ -39,16 +39,26 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   late UserEntity user;
 
-  FutureOr<void> _checkRememberMe(
-      CheckRememberMeEvent event, Emitter<AuthState> emit) async {
-    final result = await _getRememberMeUseCase(NoParams());
+  FutureOr<void> _checkAuth(
+      CheckAuthEvent event, Emitter<AuthState> emit) async {
+    emit(CheckingAuthentication());
+    var isRemembered = false;
 
-    result.fold(
-      (failure) => emit(CheckRememberMeError()),
-      (isRemembered) => (isRemembered ?? false)
-          ? emit(IsRemembered())
-          : emit(IsNotRemembered()),
-    );
+    final checkRememberMe = await _getRememberMeUseCase(NoParams());
+    checkRememberMe.fold((_) => _, (r) => isRemembered = r ?? false);
+
+    if (!isRemembered) {
+      await _logoutUseCase();
+      return emit(Unauthenticated());
+    }
+
+    final getUser = await _getUserFromLocalUseCase(NoParams());
+
+    getUser.fold(
+        (_) => emit(Unauthenticated()),
+        (user) => user == null
+            ? emit(Unauthenticated())
+            : emit(Authenticated(this.user = user)));
   }
 
   FutureOr<void> _getUserFromLocal(
