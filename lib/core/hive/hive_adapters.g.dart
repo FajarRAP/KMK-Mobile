@@ -1,10 +1,10 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
+// // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'hive_adapters.dart';
+// part of 'hive_adapters.dart';
 
-// **************************************************************************
-// AdaptersGenerator
-// **************************************************************************
+// // **************************************************************************
+// // AdaptersGenerator
+// // **************************************************************************
 
 // class EmployeeDataModelAdapter extends TypeAdapter<EmployeeDataModel> {
 //   @override

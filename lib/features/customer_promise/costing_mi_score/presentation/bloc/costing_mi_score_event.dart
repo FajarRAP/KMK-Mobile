@@ -17,4 +17,10 @@ final class GetDataMiScore extends CostingMiScoreEvent {
   final String startDate;
   final String endDate;
   final UserEntity user;
+
+  const GetDataMiScore({
+    required this.startDate,
+    required this.endDate,
+    required this.userEntity,
+  });
 }

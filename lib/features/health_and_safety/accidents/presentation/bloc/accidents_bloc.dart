@@ -6,8 +6,10 @@ import 'package:kmk/core/params/params.dart';
 import 'package:kmk/features/auth/domain/usecases/get_access_token_use_case.dart';
 import 'package:kmk/features/health_and_safety/accidents/domain/entities/accidents_data_entity.dart';
 import 'package:kmk/features/health_and_safety/accidents/domain/usecases/get_accidents_by_organization_usecase.dart';
-
 import '../../../../auth/domain/entities/user_entity.dart';
+import '../../../../../core/di/injections.dart';
+import '../../../../auth/domain/entities/user_entity.dart';
+import '../../../../auth/domain/usecases/get_access_token_use_case.dart';
 
 part 'accidents_event.dart';
 part 'accidents_state.dart';
@@ -15,12 +17,10 @@ part 'accidents_state.dart';
 class AccidentsBloc extends Bloc<AccidentsEvent, AccidentsState> {
   final GetAccidentsByOrganizationUsecase getAccidentsByOrganizationUsecase;
   final GetAccessTokenUseCase getAccessTokenUseCase;
-  // final GetUserOrgId getUserOrgId;
 
   AccidentsBloc({
     required this.getAccidentsByOrganizationUsecase,
     required this.getAccessTokenUseCase,
-    // required this.getUserOrgId,
   }) : super(AccidentsInitial()) {
     on<AccidentsByOrganizationFetched>(_onAccidentsByOrganizationFetched);
   }
@@ -35,8 +35,6 @@ class AccidentsBloc extends Bloc<AccidentsEvent, AccidentsState> {
     final accessTokenResult = await getAccessTokenUseCase.call(NoParams());
 
     accessTokenResult.fold((_) => _, (result) => accessToken = result);
-    // final orgId = getUserOrgId.call();
-    // final orgId = 'K1';
 
     final result = await getAccidentsByOrganizationUsecase.call(
       GetDataByOrganizationParams(

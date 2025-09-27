@@ -156,7 +156,7 @@ Future<void> initDependencies() async {
 
   /// Feature - Fotp
   injectFotp();
-  
+
   injection<Dio>().interceptors.addAll([
     LoggerInterceptor(),
     AuthInterceptor(injection()),
@@ -321,8 +321,6 @@ void injectProduction() {
     () => ProductionBloc(
       getProductionByOrganizationUseCase: injection(),
       getProductionByBuildingUseCase: injection(),
-      getAccessTokenUseCase: injection(),
-      // getUserOrgId: injection(),
     ),
   );
 }
@@ -348,8 +346,6 @@ void injectSettingRatio() {
     () => SettingRatioBloc(
       getSettingRatioByOrganizationUseCase: injection(),
       getSettingRatioByBuildingUseCase: injection(),
-      getAccessTokenUseCase: injection(),
-      // getUserOrgId: injection(),
     ),
   );
 }
@@ -375,8 +371,6 @@ void injectCostAndBudget() {
     () => CostBudgetBloc(
       getCostBudgetByOrganizationUseCase: injection(),
       getCostBudgetByCategoryUseCase: injection(),
-      getAccessTokenUseCase: injection(),
-      // getUserOrgId: injection(),
     ),
   );
 }
@@ -398,8 +392,6 @@ void injectAccidents() {
   injection.registerFactory(
     () => AccidentsBloc(
       getAccidentsByOrganizationUsecase: injection(),
-      getAccessTokenUseCase: injection(),
-      // getUserOrgId: injection(),
     ),
   );
 }
@@ -431,8 +423,6 @@ void injectSustainability() {
   // Bloc
   injection.registerFactory(
     () => SustainabilityBloc(
-      getAccessTokenUseCase: injection(),
-      // getUserOrgId: injection(),
       getSustainabilityByOrganizationUseCase: injection(),
       reorderBucketsUsecase: injection(),
     ),
@@ -459,12 +449,20 @@ void injectCustomerPromise() {
 
 void injectHealthAndSafety() {
   injection
-    ..registerLazySingleton<HealthSafetyRemoteDataSources>(() => HealthSafetyRemoteDataSourcesImpl(client: injection()))
-    ..registerLazySingleton<HealthSafetyRepositories>(() => HealthSafetyRepositoriesImpl(healthSafetyRemoteDataSources: injection()))
+    ..registerLazySingleton<HealthSafetyRemoteDataSources>(
+        () => HealthSafetyRemoteDataSourcesImpl(client: injection()))
+    ..registerLazySingleton<HealthSafetyRepositories>(() =>
+        HealthSafetyRepositoriesImpl(
+            healthSafetyRemoteDataSources: injection()))
     ..registerLazySingleton<HealthSafetyBloc>(() => HealthSafetyBloc(
-        fetchAuditComplianceUseCase: FetchAuditComplianceUseCase(repositories: injection()),
-        fetchAuditFindingsUseCase: FetchAuditFindingsUseCase(repositories: injection()),
+        fetchAuditComplianceUseCase:
+            FetchAuditComplianceUseCase(repositories: injection()),
+        fetchAuditFindingsUseCase:
+            FetchAuditFindingsUseCase(repositories: injection()),
         fetchNearMissUseCase: FetchNearMissUseCase(repositories: injection()),
-        fetchNearMissDetailsUseCase: FetchNearMissDetailsUseCase(repositories: injection()),
-        fetchHseThresholdsByThresholdNameUseCase: FetchHseThresholdsByThresholdNameUseCase(repositories: injection())));
+        fetchNearMissDetailsUseCase:
+            FetchNearMissDetailsUseCase(repositories: injection()),
+        fetchHseThresholdsByThresholdNameUseCase:
+            FetchHseThresholdsByThresholdNameUseCase(
+                repositories: injection())));
 }
