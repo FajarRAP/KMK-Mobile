@@ -66,6 +66,7 @@ import '../../features/health_and_safety/data/datasources/health_safety_remote_d
 import '../../features/health_and_safety/data/repositories/health_safety_repositories_impl.dart';
 import '../../features/health_and_safety/domain/repositories/health_safety_repositories.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_audit_compliance_use_case.dart';
+import '../../features/health_and_safety/domain/usecases/fetch_audit_findings_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_hse_thresholds_by_threshold_name_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_details_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_use_case.dart';
@@ -91,6 +92,7 @@ import '../../features/manufacturing/production/domain/usecases/get_production_b
 import '../../features/manufacturing/production/presentation/bloc/production_bloc.dart';
 import '../configs/constants/api_endpoints.dart';
 import '../network/interceptors.dart';
+import '../presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../services/firebase_messaging_service.dart';
 import '../services/local_notification_service.dart';
 
@@ -98,7 +100,6 @@ final injection = GetIt.instance;
 
 Future<void> initDependencies() async {
   /// General
-  // Hive
   injection.registerSingleton<HiveInterface>(Hive);
 
   injection.registerLazySingleton<Dio>(
@@ -111,13 +112,16 @@ Future<void> initDependencies() async {
     ),
   );
 
-  // FCM
   injection.registerLazySingleton<FirebaseMessagingService>(
     () => FirebaseMessagingService(),
   );
-  // Local notification
+
   injection.registerLazySingleton<LocalNotificationService>(
     () => LocalNotificationService(),
+  );
+
+  injection.registerLazySingleton<DateFilterBloc>(
+    () => DateFilterBloc(),
   );
 
   /// Feature - Authentication
@@ -190,7 +194,7 @@ void injectCostDefect() {
     )
     ..registerLazySingleton<CostDefectRepository>(
       () => CostDefectRepositoryImpl(),
-    ),
+    )
     ..registerLazySingleton<GetConcpByOrgUseCase>(
       () => GetConcpByOrgUseCase(),
     )
@@ -278,23 +282,21 @@ void injectAuthentication() {
 
 void injectDashboard() {
   // Datasource
-  injection.registerSingleton<DashboardRemoteDataSource>(
-    DashboardRemoteDataSourceImpl(),
+  injection.registerLazySingleton<DashboardRemoteDataSource>(
+    () => DashboardRemoteDataSourceImpl(),
   );
   // Repository
-  injection.registerSingleton<DashboardRepository>(
-    DashboardRepositoryImpl(dashboardRemoteDataSource: injection()),
+  injection.registerLazySingleton<DashboardRepository>(
+    () => DashboardRepositoryImpl(dashboardRemoteDataSource: injection()),
   );
   // Usecase
-  injection.registerSingleton<GetCalculatedDashboard>(
-    GetCalculatedDashboard(dashboardRepository: injection()),
+  injection.registerLazySingleton<GetCalculatedDashboard>(
+    () => GetCalculatedDashboard(dashboardRepository: injection()),
   );
   // Bloc
-  injection.registerFactory(
+  injection.registerLazySingleton<DashboardBloc>(
     () => DashboardBloc(
-      // getAccessCredentialsFromLocalUseCase: injection(),
       getAccessTokenUseCase: injection(),
-      // getUserOrgId: injection(),
       getCalculatedDashboard: injection(),
     ),
   );
@@ -436,6 +438,8 @@ void injectHealthAndSafety() {
           fetchHseThresholdsByThresholdNameUseCase:
               FetchHseThresholdsByThresholdNameUseCase(
                   repositories: injection()),
+          fetchAuditFindingsUseCase:
+              FetchAuditFindingsUseCase(repositories: injection()),
         ));
 }
 

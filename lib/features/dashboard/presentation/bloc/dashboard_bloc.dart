@@ -40,8 +40,8 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       (r) => accessToken = r,
     );
 
-    final dashboard = await getCalculatedDashboard.call(
-      accessToken!,
+    final dashboard = await getCalculatedDashboard(
+      accessToken ?? '',
       event.startDate,
       event.endDate,
       event.userAccessEntity.organizationId,

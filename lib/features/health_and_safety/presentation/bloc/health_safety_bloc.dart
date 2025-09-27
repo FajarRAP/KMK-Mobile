@@ -6,9 +6,11 @@ import 'package:equatable/equatable.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/error/failure.dart';
 import '../../domain/entities/audit_compliance_summary_entity.dart';
+import '../../domain/entities/audit_finding_entity.dart';
 import '../../domain/entities/near_miss_by_org/near_miss_entity.dart';
 import '../../domain/entities/near_miss_details/near_miss_detail_entity.dart';
 import '../../domain/usecases/fetch_audit_compliance_use_case.dart';
+import '../../domain/usecases/fetch_audit_findings_use_case.dart';
 import '../../domain/usecases/fetch_hse_thresholds_by_threshold_name_use_case.dart';
 import '../../domain/usecases/fetch_near_miss_details_use_case.dart';
 import '../../domain/usecases/fetch_near_miss_use_case.dart';
@@ -22,18 +24,21 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
       required FetchNearMissUseCase fetchNearMissUseCase,
       required FetchNearMissDetailsUseCase fetchNearMissDetailsUseCase,
       required FetchHseThresholdsByThresholdNameUseCase
-          fetchHseThresholdsByThresholdNameUseCase})
+          fetchHseThresholdsByThresholdNameUseCase,
+      required FetchAuditFindingsUseCase fetchAuditFindingsUseCase})
       : _fetchAuditComplianceUseCase = fetchAuditComplianceUseCase,
         _fetchNearMissUseCase = fetchNearMissUseCase,
         _fetchNearMissDetailsUseCase = fetchNearMissDetailsUseCase,
         _fetchHseThresholdsByThresholdNameUseCase =
             fetchHseThresholdsByThresholdNameUseCase,
+        _fetchAuditFindingsUseCase = fetchAuditFindingsUseCase,
         super(HealthSafetyInitial()) {
     on<FetchNearMissEvent>(_fetchNearMiss);
     on<FetchNearMissDetailsEvent>(_fetchNearMissDetails);
     on<FetchAuditComplianceEvent>(_fetchAuditComplianceSummary);
     on<FetchAuditFindingsEvent>(_fetchAuditFindings);
     on<TokenExpiredEvent>(_tokenExpired);
+    on<UpdateNearMissDetailSliderIndex>(_updateNearMissDetailSliderIndex);
   }
 
   final FetchAuditComplianceUseCase _fetchAuditComplianceUseCase;
@@ -41,6 +46,7 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
   final FetchNearMissDetailsUseCase _fetchNearMissDetailsUseCase;
   final FetchHseThresholdsByThresholdNameUseCase
       _fetchHseThresholdsByThresholdNameUseCase;
+  final FetchAuditFindingsUseCase _fetchAuditFindingsUseCase;
 
   NearMissEntity? _k1NearMiss;
   ThresholdEntity? _k1Threshold;

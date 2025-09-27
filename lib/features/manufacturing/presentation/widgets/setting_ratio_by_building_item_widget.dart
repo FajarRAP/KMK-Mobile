@@ -8,28 +8,21 @@ import '../../domain/entities/setting_ratio_by_building_entity.dart';
 import 'setting_ratio_line_item_widget.dart';
 
 class SettingRatioByBuildingItemWidget extends StatelessWidget {
-  final String startDate;
-  final String endDate;
-
-  final String organizationId;
-  final String building;
-  final List<SettingRatioByBuildingEntity> settingRatioByBuildings;
-  final ThresholdEntity threshold;
-
   const SettingRatioByBuildingItemWidget({
     super.key,
-    required this.startDate,
-    required this.endDate,
     required this.organizationId,
     required this.building,
     required this.settingRatioByBuildings,
     required this.threshold,
   });
 
+  final String organizationId, building;
+  final List<SettingRatioByBuildingEntity> settingRatioByBuildings;
+  final ThresholdEntity threshold;
+
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border.all(
@@ -74,19 +67,19 @@ class SettingRatioByBuildingItemWidget extends StatelessWidget {
               ),
             ),
           ),
-          ...List.generate(settingRatioByBuildings.length, (index) {
-            final settingRatioByBuilding = settingRatioByBuildings[index];
+          Padding(
+            padding: EdgeInsets.fromLTRB(10.w, 0, 10.w, 10.h),
+            child: Column(
+              children: List.generate(settingRatioByBuildings.length, (index) {
+                final settingRatioByBuilding = settingRatioByBuildings[index];
 
-            return Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: 10.w,
-              ),
-              child: SettingRatioLineItemWidget(
-                settingRatioByBuilding: settingRatioByBuilding,
-                threshold: threshold,
-              ),
-            );
-          }),
+                return SettingRatioLineItemWidget(
+                  settingRatioByBuilding: settingRatioByBuilding,
+                  threshold: threshold,
+                );
+              }),
+            ),
+          )
         ],
       ),
     );

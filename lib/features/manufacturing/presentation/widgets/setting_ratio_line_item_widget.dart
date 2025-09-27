@@ -8,40 +8,40 @@ import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../domain/entities/setting_ratio_by_building_entity.dart';
 
 class SettingRatioLineItemWidget extends StatelessWidget {
-  final SettingRatioByBuildingEntity settingRatioByBuilding;
-  final ThresholdEntity threshold;
-
   const SettingRatioLineItemWidget({
     super.key,
     required this.settingRatioByBuilding,
     required this.threshold,
   });
 
-  @override
-  Widget build(BuildContext context) {
-    return settingRatioByBuilding.line == 'TOTAL'
-        ? _buildTotal()
-        : _buildOthers();
+  final SettingRatioByBuildingEntity settingRatioByBuilding;
+  final ThresholdEntity threshold;
+
+  double _calculateAverageSettingDays() {
+    if (settingRatioByBuilding.result == 0 &&
+        settingRatioByBuilding.plan == 0) {
+      return 0.0;
+    }
+
+    return (settingRatioByBuilding.result / settingRatioByBuilding.plan);
   }
 
   Container _buildTotal() {
     return Container(
+      margin: EdgeInsets.symmetric(vertical: 10.h),
       padding: EdgeInsets.symmetric(
         horizontal: 5.w,
         vertical: 18.h,
       ),
       child: Row(
-        spacing: 2.w,
+        spacing: 8.w,
         children: [
           SizedBox(
             width: 120.w,
             child: Text(
               settingRatioByBuilding.rate,
               style: TextStyle(
-                color: MapColorUtil.mapColor(
-                  settingRatioByBuilding.rate,
-                  threshold,
-                ),
+                color: AppColors.blackKMK,
                 fontSize: 30.sp,
                 fontWeight: FontWeight.w600,
                 letterSpacing: -0.02,
@@ -135,6 +135,8 @@ class SettingRatioLineItemWidget extends StatelessWidget {
   }
 
   Container _buildOthers() {
+    final averageSettingDays = _calculateAverageSettingDays();
+
     return Container(
       margin: EdgeInsets.only(top: 10.h),
       decoration: BoxDecoration(
@@ -185,17 +187,15 @@ class SettingRatioLineItemWidget extends StatelessWidget {
           Padding(
             padding: EdgeInsets.fromLTRB(14.w, 25.h, 20.w, 17.h),
             child: Row(
+              spacing: 8.w,
               children: [
                 SizedBox(
-                  width: 122.h,
+                  width: 130.w,
                   child: Text(
                     settingRatioByBuilding.rate,
                     style: TextStyle(
-                      color: MapColorUtil.mapColor(
-                        settingRatioByBuilding.rate,
-                        threshold,
-                      ),
-                      fontSize: 28.sp,
+                      color: AppColors.blackKMK,
+                      fontSize: 30.sp,
                       fontWeight: FontWeight.w600,
                       letterSpacing: -0.02,
                     ),
@@ -270,7 +270,9 @@ class SettingRatioLineItemWidget extends StatelessWidget {
                             },
                           ),
                           Text(
-                            '${_calculateAverageSettingDays()} Days',
+                            averageSettingDays == 0
+                                ? averageSettingDays.toInt().toString()
+                                : '${averageSettingDays.toStringAsFixed(1)} Days',
                             style: TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w500,
@@ -291,8 +293,10 @@ class SettingRatioLineItemWidget extends StatelessWidget {
     );
   }
 
-  String _calculateAverageSettingDays() {
-    return (settingRatioByBuilding.result / settingRatioByBuilding.plan)
-        .toStringAsFixed(1);
+  @override
+  Widget build(BuildContext context) {
+    return settingRatioByBuilding.line != 'TOTAL'
+        ? _buildOthers()
+        : const SizedBox.shrink();
   }
 }

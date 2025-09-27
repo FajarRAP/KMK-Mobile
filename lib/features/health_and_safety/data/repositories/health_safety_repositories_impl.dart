@@ -4,10 +4,16 @@ import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/exceptions/exceptions.dart';
 import '../../domain/entities/audit_compliance_summary_entity.dart';
+import '../../domain/entities/audit_finding_entity.dart';
 import '../../domain/entities/near_miss_by_org/near_miss_entity.dart';
 import '../../domain/entities/near_miss_details/near_miss_detail_entity.dart';
 import '../../domain/repositories/health_safety_repositories.dart';
 import '../../domain/usecases/fetch_audit_compliance_use_case.dart';
+import '../../domain/usecases/fetch_audit_findings_use_case.dart';
+import '../../domain/usecases/fetch_hse_thresholds_by_threshold_name_use_case.dart';
+import '../../domain/usecases/fetch_near_miss_details_use_case.dart';
+import '../../domain/usecases/fetch_near_miss_use_case.dart';
+import '../datasources/health_safety_remote_data_sources.dart';
 
 class HealthSafetyRepositoriesImpl extends HealthSafetyRepositories {
   HealthSafetyRepositoriesImpl({required this.healthSafetyRemoteDataSources});

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,7 +11,6 @@ import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/shared/shared_methods.dart';
-import '../../../manufacturing/cost_vs_budget/presentation/widgets/item_not_found_widget.dart';
 import '../../domain/entities/near_miss_details/near_miss_detail_entity.dart';
 import '../bloc/health_safety_bloc.dart';
 import '../widgets/near_miss_detail_item_widget.dart';
@@ -110,7 +111,7 @@ class _CriticalNearMissDetailPageState
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           _buildCardHeader(),
-                          _buildNearMissDetail(nearMissDetails),
+                          _buildNearMissDetail([]),
                           _buildSliderIndicator(),
                         ],
                       ),
@@ -128,7 +129,7 @@ class _CriticalNearMissDetailPageState
                 ],
               ),
             );
-          } else if (state is FetchNearMissDetailsError) {
+          } /* else if (state is FetchNearMissDetailsError) {
             if (state.message == 'Data not found.') {
               return RefreshIndicator(
                 onRefresh: () async =>
@@ -156,8 +157,49 @@ class _CriticalNearMissDetailPageState
             } else {
               return const SizedBox.shrink();
             }
-          } else {
-            return const SizedBox.shrink();
+          } */
+          else {
+            // return const SizedBox.shrink();
+            return CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(
+                  child: Container(
+                    margin: EdgeInsets.all(15.dg),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(10.r),
+                      boxShadow: [
+                        BoxShadow(
+                          blurRadius: 25.r,
+                          color: Colors.black.withValues(alpha: 0.2),
+                        ),
+                        BoxShadow(
+                          blurRadius: 10.r,
+                          color: Colors.black.withValues(alpha: 0.05),
+                        )
+                      ],
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _buildCardHeader(),
+                        _buildNearMissDetail([]),
+                        _buildSliderIndicator(),
+                      ],
+                    ),
+                  ),
+                ),
+                const SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: FooterWidget(
+                      text: 'KPI Master Plan Footer Information',
+                    ),
+                  ),
+                ),
+              ],
+            );
           }
         },
       ),
@@ -197,14 +239,22 @@ class _CriticalNearMissDetailPageState
       List<NearMissDetailEntity> nearMissDetails) {
     return CarouselSlider(
       carouselController: _carouselController,
-      items: nearMissDetails.map(
-        (nearMissDetail) {
-          return const NearMissDetailItemWidget();
-        },
-      ).toList(),
+      // items: nearMissDetails.map(
+      //   (nearMissDetail) {
+      //     return const NearMissDetailItemWidget();
+      //   },
+      // ).toList(),
+      items: [
+        NearMissDetailItemWidget(),
+        NearMissDetailItemWidget(),
+        NearMissDetailItemWidget(),
+        NearMissDetailItemWidget(),
+        NearMissDetailItemWidget(),
+      ],
       options: CarouselOptions(
         viewportFraction: 1,
         onPageChanged: (index, reason) {
+          log('index: $index');
           _healthSafetyBloc
               .add(UpdateNearMissDetailSliderIndex(newIndex: index));
         },

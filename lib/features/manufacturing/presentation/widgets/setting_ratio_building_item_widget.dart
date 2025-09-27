@@ -19,29 +19,34 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
   final ThresholdEntity threshold;
   final void Function() onTap;
 
-  @override
-  Widget build(BuildContext context) {
-    return building.building == 'TOTAL' ? _buildTotal() : _buildOthers();
+  double _calculateAverageSettingDays() {
+    if (building.result == 0 && building.plan == 0) {
+      return 0.0;
+    }
+
+    return (building.result / building.plan);
   }
 
   Container _buildTotal() {
+    final averageSettingDays = _calculateAverageSettingDays();
+
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: 5.w,
         vertical: 18.h,
       ),
       child: Row(
-        spacing: 4.w,
+        spacing: 8.w,
         children: [
           SizedBox(
-            width: 120.w,
+            width: 130.w,
             child: Text(
               building.rate,
               style: TextStyle(
-                color: MapColorUtil.mapColor(building.rate, threshold),
-                fontSize: 28.sp,
+                color: AppColors.blackKMK,
+                fontSize: 30.sp,
                 fontWeight: FontWeight.w600,
-                // letterSpacing: -0.02,
+                letterSpacing: -0.02,
               ),
             ),
           ),
@@ -83,7 +88,9 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                       },
                     ),
                     Text(
-                      '${_calculateAverageSettingDays()} Days',
+                      averageSettingDays == 0
+                          ? averageSettingDays.toInt().toString()
+                          : '${averageSettingDays.toStringAsFixed(1)} Days',
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w500,
@@ -102,6 +109,8 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
   }
 
   GestureDetector _buildOthers() {
+    final averageSettingDays = _calculateAverageSettingDays();
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -154,16 +163,17 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
             Padding(
               padding: EdgeInsets.fromLTRB(14.w, 25.h, 20.w, 17.h),
               child: Row(
+                spacing: 8.w,
                 children: [
                   SizedBox(
-                    width: 122.w,
+                    width: 130.w,
                     child: Text(
                       building.rate,
                       style: TextStyle(
-                        color: MapColorUtil.mapColor(building.rate, threshold),
-                        fontSize: 28.sp,
+                        color: AppColors.blackKMK,
+                        fontSize: 30.sp,
                         fontWeight: FontWeight.w600,
-                        letterSpacing: -0.03,
+                        letterSpacing: -0.02,
                       ),
                     ),
                   ),
@@ -210,7 +220,9 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                               },
                             ),
                             Text(
-                              '${_calculateAverageSettingDays()} Days',
+                              averageSettingDays == 0
+                                  ? averageSettingDays.toInt().toString()
+                                  : '${averageSettingDays.toStringAsFixed(1)} Days',
                               style: TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.w500,
@@ -232,7 +244,8 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
     );
   }
 
-  String _calculateAverageSettingDays() {
-    return (building.result / building.plan).toStringAsFixed(1);
+  @override
+  Widget build(BuildContext context) {
+    return building.building == 'TOTAL' ? _buildTotal() : _buildOthers();
   }
 }

@@ -9,21 +9,16 @@ import '../../domain/entities/setting_ratio_by_organization_entity.dart';
 import 'setting_ratio_building_item_widget.dart';
 
 class SettingRatioByOrganizationItemWidget extends StatelessWidget {
-  final String startDate;
-  final String endDate;
-
-  final String organizationId;
-  final SettingRatioByOrganizationEntity settingRatioByOrganizations;
-  final ThresholdEntity threshold;
-
   const SettingRatioByOrganizationItemWidget({
     super.key,
-    required this.startDate,
-    required this.endDate,
     required this.organizationId,
     required this.settingRatioByOrganizations,
     required this.threshold,
   });
+
+  final String organizationId;
+  final SettingRatioByOrganizationEntity settingRatioByOrganizations;
+  final ThresholdEntity threshold;
 
   @override
   Widget build(BuildContext context) {
@@ -84,10 +79,8 @@ class SettingRatioByOrganizationItemWidget extends StatelessWidget {
               child: SettingRatioBuildingItemWidget(
                 building: settingRatio,
                 onTap: () {
-                  context.pushNamed('setting-ratio-detail', queryParameters: {
+                  context.goNamed('setting-ratio-detail', queryParameters: {
                     'orgId': organizationId,
-                    'startDate': startDate,
-                    'endDate': endDate,
                     'building': settingRatio.building,
                   });
                 },

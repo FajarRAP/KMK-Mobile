@@ -1,25 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
-import 'package:kmk/features/dashboard/presentation/widgets/access_locked_widget.dart';
 
 import '../../../../../common/utils/number_util.dart';
 import '../../../../../common/widgets/divider_widget.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/enums/enums.dart';
+import '../../../../../core/shared/shared_methods.dart';
+import '../../../domain/entities/target_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
+import '../access_locked_widget.dart';
 import '../percentage_rate_widget.dart';
 
 class SettingRatioBucketWidget extends StatelessWidget {
-  final String startDate;
-  final String endDate;
-
-  const SettingRatioBucketWidget({
-    super.key,
-    required this.startDate,
-    required this.endDate,
-  });
+  const SettingRatioBucketWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -219,15 +214,8 @@ class SettingRatioBucketWidget extends StatelessWidget {
               state.calculatedDashboard.settingRatioBucket.spkAccuracy;
 
           return GestureDetector(
-            onTap: () => canAccessSettingRatio
-                ? context.pushNamed(
-                    'setting-ratio',
-                    queryParameters: {
-                      'startDate': startDate,
-                      'endDate': endDate,
-                    },
-                  )
-                : null,
+            onTap: () =>
+                canAccessSettingRatio ? context.goNamed('setting-ratio') : null,
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,
@@ -323,36 +311,36 @@ class SettingRatioBucketWidget extends StatelessWidget {
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text:
-                                              NumberUtil.formatWithThousandsAndDecimal(
-                                                settingRatio.result,
-                                              ),
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.w600,
-                                            color: AppColors.blackColor,
-                                            fontSize: 14,
-                                            letterSpacing: -0.02,
-                                          ),
-                                        ),
-                                        TextSpan(
-                                          text:
-                                              ' / ${NumberUtil.formatWithThousandsAndDecimal(settingRatio.target)}',
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.w400,
-                                            color: AppColors.softGreyColor,
-                                            fontSize: 14,
-                                            letterSpacing: -0.02,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    textAlign: TextAlign.center,
-                                  ),
-                                  const SizedBox(height: 10),
+                                  // Text.rich(
+                                  //   TextSpan(
+                                  //     children: [
+                                  //       TextSpan(
+                                  //         text:
+                                  //             NumberUtil.formatWithThousandsAndDecimal(
+                                  //               settingRatio.result,
+                                  //             ),
+                                  //         style: const TextStyle(
+                                  //           fontWeight: FontWeight.w600,
+                                  //           color: AppColors.blackColor,
+                                  //           fontSize: 14,
+                                  //           letterSpacing: -0.02,
+                                  //         ),
+                                  //       ),
+                                  //       TextSpan(
+                                  //         text:
+                                  //             ' / ${NumberUtil.formatWithThousandsAndDecimal(settingRatio.target)}',
+                                  //         style: const TextStyle(
+                                  //           fontWeight: FontWeight.w400,
+                                  //           color: AppColors.softGreyColor,
+                                  //           fontSize: 14,
+                                  //           letterSpacing: -0.02,
+                                  //         ),
+                                  //       ),
+                                  //     ],
+                                  //   ),
+                                  //   textAlign: TextAlign.center,
+                                  // ),
+                                  // const SizedBox(height: 10),
                                   Stack(
                                     alignment: Alignment.center,
                                     children: [
@@ -380,33 +368,37 @@ class SettingRatioBucketWidget extends StatelessWidget {
                                             valueColor: switch (bucketColor) {
                                               ThresholdColor.green =>
                                                 const AlwaysStoppedAnimation<
-                                                  Color
-                                                >(AppColors.greenKMK),
+                                                    Color>(AppColors.greenKMK),
                                               ThresholdColor.red =>
                                                 const AlwaysStoppedAnimation<
-                                                  Color
-                                                >(AppColors.redKMK),
+                                                    Color>(AppColors.redKMK),
                                               ThresholdColor.yellow =>
                                                 const AlwaysStoppedAnimation<
-                                                  Color
-                                                >(AppColors.yellowKMK),
-                                              _ =>
-                                                const AlwaysStoppedAnimation<
-                                                  Color
-                                                >(AppColors.greyKMK),
+                                                    Color>(AppColors.yellowKMK),
+                                              _ => const AlwaysStoppedAnimation<
+                                                  Color>(AppColors.greyKMK),
                                             },
                                           );
                                         },
                                       ),
+                                      // Text(
+                                      //   NumberUtil.calculatePercentage(
+                                      //     settingRatio.result,
+                                      //     settingRatio.target,
+                                      //   ),
+                                      //   style: const TextStyle(
+                                      //     color: Colors.white,
+                                      //     fontWeight: FontWeight.w500,
+                                      //     fontSize: 12,
+                                      //   ),
+                                      // ),
                                       Text(
-                                        NumberUtil.calculatePercentage(
-                                          settingRatio.result,
-                                          settingRatio.target,
-                                        ),
-                                        style: const TextStyle(
+                                        '${(settingRatio.result.toDouble / settingRatio.target.toDouble).toStringAsFixed(1)} Days',
+                                        style: TextStyle(
                                           color: Colors.white,
                                           fontWeight: FontWeight.w500,
-                                          fontSize: 12,
+                                          fontSize: 12.sp,
+                                          letterSpacing: -0.03,
                                         ),
                                       ),
                                     ],

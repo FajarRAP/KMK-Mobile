@@ -102,3 +102,17 @@ class DetailSliderIndexState extends NearMissDetailsAction {
 }
 
 class TokenExpiredHealthSafetyState extends HealthSafetyState {}
+
+class FetchAuditFindingsLoading extends FetchAuditFindings {}
+
+class FetchAuditFindingsLoaded extends FetchAuditFindings {
+  FetchAuditFindingsLoaded(this.auditFindings);
+
+  final List<AuditFindingEntity> auditFindings;
+}
+
+class FetchAuditFindingsError extends FetchAuditFindings {
+  FetchAuditFindingsError(this.failure);
+
+  final Failure failure;
+}

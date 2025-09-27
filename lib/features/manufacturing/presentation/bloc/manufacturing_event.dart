@@ -11,6 +11,18 @@ final class GetSettingRatioByOrganizationEvent extends ManufacturingEvent {
     required this.endDate,
   });
 
+  GetSettingRatioByOrganizationEvent copyWith({
+    String? organizationId,
+    DateTime? startDate,
+    DateTime? endDate,
+  }) {
+    return GetSettingRatioByOrganizationEvent(
+      organizationId: organizationId ?? this.organizationId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+    );
+  }
+
   final String organizationId;
   final DateTime startDate;
   final DateTime endDate;
@@ -23,6 +35,20 @@ final class GetSettingRatioByBuildingEvent extends ManufacturingEvent {
     required this.endDate,
     required this.building,
   });
+
+  GetSettingRatioByBuildingEvent copyWith({
+    String? organizationId,
+    DateTime? startDate,
+    DateTime? endDate,
+    String? building,
+  }) {
+    return GetSettingRatioByBuildingEvent(
+      organizationId: organizationId ?? this.organizationId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      building: building ?? this.building,
+    );
+  }
 
   final String organizationId;
   final DateTime startDate;

@@ -39,6 +39,9 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
       <SettingRatioByOrganizationEntity>[];
   final _settingRatioThresholdSummaries = <ThresholdEntity>[];
 
+  DateTime? startDate;
+  DateTime? endDate;
+
   Future<void> _onGetSettingRatioByOrganizationEvent(
     GetSettingRatioByOrganizationEvent event,
     Emitter<ManufacturingState> emit,

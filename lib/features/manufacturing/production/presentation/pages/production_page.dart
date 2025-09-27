@@ -14,14 +14,13 @@ import '../bloc/production_bloc.dart';
 import '../widgets/production_building_widget.dart';
 
 class ProductionPage extends StatelessWidget {
-  final String startDate;
-  final String endDate;
-
   const ProductionPage({
     super.key,
     required this.startDate,
     required this.endDate,
   });
+
+  final String startDate, endDate;
 
   @override
   Widget build(BuildContext context) {

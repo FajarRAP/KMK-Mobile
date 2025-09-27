@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../common/widgets/main_wrapper_widget.dart';
 import '../../../features/auth/presentation/pages/login_page.dart';
+import '../../../features/auth/presentation/pages/profile_page.dart';
 import '../../../features/customer_promise/cost_defect/presentation/bloc/cost_defect_bloc.dart';
 import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_detail_page.dart';
 import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_page.dart';
@@ -13,7 +14,6 @@ import '../../../features/customer_promise/presentation/pages/first_time_through
 import '../../../features/customer_promise/presentation/pages/first_time_through_page.dart';
 import '../../../features/customer_promise/presentation/pages/sustainability_detail_page.dart';
 import '../../../features/customer_promise/presentation/pages/sustainability_page.dart';
-import '../../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import '../../../features/dashboard/presentation/pages/dashboard_page.dart';
 import '../../../features/health_and_safety/accidents/presentation/pages/accidents_page.dart';
 import '../../../features/health_and_safety/presentation/pages/audit_compliance_detail_page.dart';
@@ -59,12 +59,7 @@ class AppRouter {
       ),
       ShellRoute(
         builder: (context, state, child) {
-          return MultiBlocProvider(
-            providers: [
-              BlocProvider(create: (context) => injection<DashboardBloc>()),
-            ],
-            child: MainWrapperWidget(child: child),
-          );
+          return MainWrapperWidget(child: child);
         },
         routes: [
           GoRoute(
@@ -128,25 +123,34 @@ class AppRouter {
             endDate: endDate,
           );
         },
-        routes: [
-          GoRoute(
-            path: '/setting-ratio-detail',
-            name: 'setting-ratio-detail',
-            builder: (context, state) {
-              final orgId = state.uri.queryParameters['orgId'] ?? '';
-              final building = state.uri.queryParameters['building'] ?? '';
-              final startDate = state.uri.queryParameters['startDate'] ?? '';
-              final endDate = state.uri.queryParameters['endDate'] ?? '';
+        // routes: [
+        //   GoRoute(
+        //     path: '/setting-ratio-detail',
+        //     name: 'setting-ratio-detail',
+        //     builder: (context, state) {
+        //       final orgId = state.uri.queryParameters['orgId'] ?? '';
+        //       final building = state.uri.queryParameters['building'] ?? '';
 
-              return SettingRatioDetailPage(
-                orgId: orgId,
-                building: building,
-                startDate: startDate,
-                endDate: endDate,
-              );
-            },
-          ),
-        ],
+        //       return SettingRatioDetailPage(
+        //         orgId: orgId,
+        //         building: building,
+        //       );
+        //     },
+        //   ),
+        // ],
+      ),
+      GoRoute(
+        path: '/setting-ratio-detail',
+        name: 'setting-ratio-detail',
+        builder: (context, state) {
+          final orgId = state.uri.queryParameters['orgId'] ?? '';
+          final building = state.uri.queryParameters['building'] ?? '';
+
+          return SettingRatioDetailPage(
+            orgId: orgId,
+            building: building,
+          );
+        },
       ),
       GoRoute(
         path: '/cost-budget',
