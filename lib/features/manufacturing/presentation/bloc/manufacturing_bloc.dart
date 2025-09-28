@@ -165,9 +165,6 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
     );
   }
 
-  DateTime? startDate;
-  DateTime? endDate;
-
   Future<void> _onGetSettingRatioByOrganizationEvent(
     GetSettingRatioByOrganizationEvent event,
     Emitter<ManufacturingState> emit,
