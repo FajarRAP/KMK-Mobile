@@ -8,8 +8,6 @@ import '../../domain/entities/concp_by_org/concp_by_org_entity.dart';
 class TypeCardWidget extends StatefulWidget {
   final int index;
   final String orgId;
-  final String startDate;
-  final String endDate;
   final ConcpByOrgEntity concpOrg;
   final Color color;
 
@@ -17,8 +15,6 @@ class TypeCardWidget extends StatefulWidget {
     super.key,
     required this.index,
     required this.orgId,
-    required this.startDate,
-    required this.endDate,
     required this.concpOrg,
     required this.color,
   });
@@ -50,12 +46,10 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
         ],
       ),
       child: GestureDetector(
-        onTap: () => context.pushNamed(
+        onTap: () => context.goNamed(
           'cost-of-defect-detail',
           queryParameters: {
             'orgId': widget.orgId,
-            'startDate': widget.startDate,
-            'endDate': widget.endDate,
             'type': widget.concpOrg.type,
           },
         ),

@@ -273,43 +273,45 @@ class AppRouter {
         path: '/cost-of-defect',
         name: 'cost-of-defect',
         builder: (context, state) {
-          final startDate = state.uri.queryParameters['startDate'] ?? '';
-          final endDate = state.uri.queryParameters['endDate'] ?? '';
+          return BlocProvider(
+            create: (context) => injection<CostDefectBloc>(),
+            child: const CostDefectPage(),
+          );
+        },
+        // routes: [
+        //   GoRoute(
+        //     path: '/cost-of-defect-detail',
+        //     name: 'cost-of-defect-detail',
+        //     builder: (context, state) {
+        //       final orgId = state.uri.queryParameters['orgId'] ?? '';
+        //       final type = state.uri.queryParameters['type'] ?? '';
+
+        //       return BlocProvider(
+        //         create: (context) => injection<CostDefectBloc>(),
+        //         child: CostDefectDetailPage(
+        //           orgId: orgId,
+        //           type: type,
+        //         ),
+        //       );
+        //     },
+        //   ),
+        // ],
+      ),
+      GoRoute(
+        path: '/cost-of-defect-detail',
+        name: 'cost-of-defect-detail',
+        builder: (context, state) {
+          final orgId = state.uri.queryParameters['orgId'] ?? '';
+          final type = state.uri.queryParameters['type'] ?? '';
 
           return BlocProvider(
-            create: (context) => injection<CostDefectBloc>()
-              ..add(GetConcpByOrg(
-                startDate: startDate,
-                endDate: endDate,
-              )),
-            child: CostDefectPage(
-              startDate: startDate,
-              endDate: endDate,
+            create: (context) => injection<CostDefectBloc>(),
+            child: CostDefectDetailPage(
+              orgId: orgId,
+              type: type,
             ),
           );
         },
-        routes: [
-          GoRoute(
-            path: '/cost-of-defect-detail',
-            name: 'cost-of-defect-detail',
-            builder: (context, state) {
-              final orgId = state.uri.queryParameters['orgId'] ?? '';
-              final startDate = state.uri.queryParameters['startDate'] ?? '';
-              final endDate = state.uri.queryParameters['endDate'] ?? '';
-              final type = state.uri.queryParameters['type'] ?? '';
-
-              return BlocProvider(
-                create: (context) => injection<CostDefectBloc>(),
-                child: CostDefectDetailPage(
-                  orgId: orgId,
-                  startDate: startDate,
-                  endDate: endDate,
-                  type: type,
-                ),
-              );
-            },
-          ),
-        ],
       ),
       GoRoute(
         path: '/sustainability',
