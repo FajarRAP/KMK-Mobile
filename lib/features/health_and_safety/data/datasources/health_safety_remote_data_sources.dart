@@ -168,7 +168,7 @@ class HealthSafetyRemoteDataSourcesImpl
 
       final contents = List.from(response.data['data']);
 
-      return contents.map((e) => ThresholdModel.fromMap(e)).toList();
+      return contents.map((e) => ThresholdModel.fromJson(e)).toList();
     } on DioException catch (de) {
       throw handleDioException(de);
     } on ServerException catch (_) {

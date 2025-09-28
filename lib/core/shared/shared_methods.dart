@@ -98,7 +98,7 @@ extension DateTimeFormatting on DateTime {
 
 extension StringExtensions on String {
   double get removePercentToDouble =>
-      this == '...' ? 0.0 : double.parse(replaceAll('%', ''));
+      this == '...' ? 0.0 : double.tryParse(replaceAll('%', '')) ?? 0.0;
 
   double get toDouble => double.tryParse(this) ?? 0.0;
 

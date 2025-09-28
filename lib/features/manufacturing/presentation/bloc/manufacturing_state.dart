@@ -1,5 +1,6 @@
 part of 'manufacturing_bloc.dart';
 
+/// Base state for ManufacturingBloc
 sealed class ManufacturingState extends Equatable {
   const ManufacturingState();
 
@@ -7,14 +8,74 @@ sealed class ManufacturingState extends Equatable {
   List<Object> get props => [];
 }
 
+/// Initial state
 final class ManufacturingInitial extends ManufacturingState {}
 
-// sealed class ProductionState extends ManufacturingState {}
+/// State for production
+sealed class ProductionState extends ManufacturingState {}
 
+/// State for assembly setting ratio
 sealed class AssemblySettingRatioState extends ManufacturingState {}
 
-// sealed class CostBudgetState extends ManufacturingState {}
+/// State for cost budget
+sealed class CostBudgetState extends ManufacturingState {}
 
+final class GetProductionByOrganizationState extends ProductionState {}
+
+final class ProductionByOrganizationLoading extends ProductionState {}
+
+final class ProductionByOrganizationSuccess extends ProductionState {
+  final List<ProductionByOrganizationEntity> productionByOrganization;
+  final List<ThresholdEntity> productionThreshold;
+
+  ProductionByOrganizationSuccess({
+    required this.productionByOrganization,
+    required this.productionThreshold,
+  });
+
+  @override
+  List<Object> get props => [productionByOrganization, productionThreshold];
+}
+
+final class ProductionByOrganizationFailure extends ProductionState {
+  final Failure failure;
+
+  ProductionByOrganizationFailure({required this.failure});
+
+  @override
+  List<Object> get props => [failure];
+}
+
+final class GetProductionByBuildigState extends ProductionState {}
+
+final class ProductionByBuildingLoading extends ProductionState {}
+
+final class ProductionByBuildingSuccess extends ProductionState {
+  final List<ProductionByBuildingEntity> productionByBuilding;
+  final ThresholdEntity productionThreshold;
+
+  ProductionByBuildingSuccess({
+    required this.productionByBuilding,
+    required this.productionThreshold,
+  });
+
+  @override
+  List<Object> get props => [productionByBuilding, productionThreshold];
+}
+
+final class ProductionByBuildingFailure extends ProductionState {
+  final Failure failure;
+
+  ProductionByBuildingFailure({required this.failure});
+
+  @override
+  List<Object> get props => [failure];
+}
+
+/// -----------------------------
+/// Setting Ratio By Organization
+/// -----------------------------
+/// Base state for get setting ratio by organization
 final class GetSettingRatioByOrganizationState
     extends AssemblySettingRatioState {}
 
@@ -46,7 +107,10 @@ final class SettingRatioByOrganizationFailure
   List<Object> get props => [errorMessage];
 }
 
-///
+/// -----------------------------
+/// Setting Ratio By Building
+/// -----------------------------
+/// Base state for get setting ratio by building
 final class GetSettingRatioByBuildingState extends AssemblySettingRatioState {}
 
 final class SettingRatioByBuildingLoading
@@ -76,6 +140,9 @@ final class SettingRatioByBuildingFailure
   List<Object> get props => [errorMessage];
 }
 
+/// -----------------------------
+/// Token Expired
+/// -----------------------------
 final class TokenExpiredState extends AssemblySettingRatioState {
   @override
   List<Object> get props => [];

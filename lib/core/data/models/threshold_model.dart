@@ -12,7 +12,7 @@ class ThresholdModel extends ThresholdEntity {
     required super.max,
   });
 
-  factory ThresholdModel.fromMap(Map<String, dynamic> map) {
+  factory ThresholdModel.fromJson(Map<String, dynamic> map) {
     return ThresholdModel(
       orgId: map['orgId'] as String,
       periodMonth: map['periodMonth'] as String,
@@ -23,5 +23,11 @@ class ThresholdModel extends ThresholdEntity {
       mid: map['mid'] as int,
       max: map['max'] as int,
     );
+  }
+
+  static List<ThresholdModel> fromJsonList(List data) {
+    if (data.isEmpty) return [];
+
+    return data.map((e) => ThresholdModel.fromJson(e)).toList();
   }
 }

@@ -1,11 +1,17 @@
 import 'dart:async';
 
-import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/domain/usecases/get_threshold_by_category_use_case.dart';
+import '../../../../core/error/failure.dart';
+import '../../domain/entities/production_by_building_entity.dart';
+import '../../domain/entities/production_by_organization_entity.dart';
 import '../../domain/entities/setting_ratio_by_building_entity.dart';
 import '../../domain/entities/setting_ratio_by_organization_entity.dart';
+import '../../domain/usecases/get_production_by_building_use_case .dart';
+import '../../domain/usecases/get_production_by_organization_use_case.dart';
 import '../../domain/usecases/get_setting_ratio_by_building_use_case.dart';
 import '../../domain/usecases/get_setting_ratio_by_organization_use_case.dart';
 import '../../domain/usecases/get_setting_ratio_threshold_use_case.dart';
@@ -15,32 +21,149 @@ part 'manufacturing_state.dart';
 
 class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
   ManufacturingBloc({
+    required GetProductionByOrganizationUseCase
+        getProductionByOrganizationUseCase,
+    required GetProductionByBuildingUseCase getProductionByBuildingUseCase,
+    required GetThresholdByCategoryUseCase getThresholdByCategoryUseCase,
     required GetSettingRatioByOrganizationUseCase
         getSettingRatioByOrganizationUseCase,
     required GetSettingRatioByBuildingUseCase getSettingRatioByBuildingUseCase,
     required GetSettingRatioThresholdUseCase getSettingRatioThresholdUseCase,
-  })  : _getSettingRatioByOrganizationUseCase =
+  })  : _getProductionByOrganizationUseCase =
+            getProductionByOrganizationUseCase,
+        _getProductionByBuildingUseCase = getProductionByBuildingUseCase,
+        _getThresholdByCategoryUseCase = getThresholdByCategoryUseCase,
+        _getSettingRatioByOrganizationUseCase =
             getSettingRatioByOrganizationUseCase,
         _getSettingRatioByBuildingUseCase = getSettingRatioByBuildingUseCase,
         _getSettingRatioThresholdUseCase = getSettingRatioThresholdUseCase,
         super(ManufacturingInitial()) {
     on<TokenExpiredEvent>(_onTokenExpiredEvent);
+    on<GetProductionByOrganizationEvent>(_onGetProductionByOrganizationEvent);
+    on<GetProductionByBuildingEvent>(_onGetProductionByBuildingEvent);
     on<GetSettingRatioByOrganizationEvent>(
         _onGetSettingRatioByOrganizationEvent);
     on<GetSettingRatioByBuildingEvent>(_onGetSettingRatioByBuildingEvent);
   }
 
+  final GetProductionByOrganizationUseCase _getProductionByOrganizationUseCase;
+  final GetProductionByBuildingUseCase _getProductionByBuildingUseCase;
+  final GetThresholdByCategoryUseCase _getThresholdByCategoryUseCase;
   final GetSettingRatioByOrganizationUseCase
       _getSettingRatioByOrganizationUseCase;
   final GetSettingRatioByBuildingUseCase _getSettingRatioByBuildingUseCase;
   final GetSettingRatioThresholdUseCase _getSettingRatioThresholdUseCase;
 
+  final _productionByOrganizationSummaries = <ProductionByOrganizationEntity>[];
+  final _thresholdSummaries = <ThresholdEntity>[];
   final _settingRatioByOrganizationSummaries =
       <SettingRatioByOrganizationEntity>[];
-  final _settingRatioThresholdSummaries = <ThresholdEntity>[];
 
   DateTime? startDate;
   DateTime? endDate;
+
+  Future<void> _onGetProductionByOrganizationEvent(
+    GetProductionByOrganizationEvent event,
+    Emitter<ManufacturingState> emit,
+  ) async {
+    emit(ProductionByOrganizationLoading());
+
+    final getProductionByOrganizationUseCaseParams =
+        GetProductionByOrganizationUseCaseParams(
+      organizationId: event.organizationId,
+      startDate: event.startDate,
+      endDate: event.endDate,
+    );
+
+    final getThresholdByCategoryUseCaseParams =
+        GetThresholdByCategoryUseCaseParams(
+      organizationId: event.organizationId,
+      startDate: event.startDate,
+      endDate: event.endDate,
+      category: 'production',
+    );
+
+    final (productionByOrganizationEither, productionThresholdEither) = await (
+      _getProductionByOrganizationUseCase(
+          getProductionByOrganizationUseCaseParams),
+      _getThresholdByCategoryUseCase(getThresholdByCategoryUseCaseParams),
+    ).wait;
+
+    productionByOrganizationEither.fold(
+      (failure) => emit(ProductionByOrganizationFailure(failure: failure)),
+      (productionByOrganization) {
+        productionThresholdEither.fold(
+          (failure) => emit(ProductionByOrganizationFailure(failure: failure)),
+          (productionThreshold) {
+            if (_productionByOrganizationSummaries.length == 1) {
+              emit(
+                ProductionByOrganizationSuccess(
+                  productionByOrganization: List.from(
+                    _productionByOrganizationSummaries
+                      ..add(productionByOrganization),
+                  ),
+                  productionThreshold: List.from(
+                    _thresholdSummaries..add(productionThreshold.first),
+                  ),
+                ),
+              );
+            } else {
+              _productionByOrganizationSummaries
+                ..clear()
+                ..add(productionByOrganization);
+
+              _thresholdSummaries
+                ..clear()
+                ..add(productionThreshold.first);
+            }
+          },
+        );
+      },
+    );
+  }
+
+  FutureOr<void> _onGetProductionByBuildingEvent(
+    GetProductionByBuildingEvent event,
+    Emitter<ManufacturingState> emit,
+  ) async {
+    emit(ProductionByBuildingLoading());
+
+    final getProductionByOrganizationUseCaseParams =
+        GetProductionByBuildingUseCaseParams(
+      organizationId: event.organizationId,
+      startDate: event.startDate,
+      endDate: event.endDate,
+      building: event.building,
+    );
+
+    final getThresholdByCategoryUseCaseParams =
+        GetThresholdByCategoryUseCaseParams(
+      organizationId: event.organizationId,
+      startDate: event.startDate,
+      endDate: event.endDate,
+      category: 'production',
+    );
+
+    final (productionByBuildingEither, productionThresholdEither) = await (
+      _getProductionByBuildingUseCase(getProductionByOrganizationUseCaseParams),
+      _getThresholdByCategoryUseCase(getThresholdByCategoryUseCaseParams),
+    ).wait;
+
+    productionByBuildingEither.fold(
+      (failure) => emit(ProductionByBuildingFailure(failure: failure)),
+      (productionByBuilding) {
+        productionThresholdEither.fold(
+          (failure) => emit(ProductionByBuildingFailure(failure: failure)),
+          (productionThreshold) {
+            emit(ProductionByBuildingSuccess(
+              productionByBuilding: productionByBuilding,
+              productionThreshold: productionThreshold.first,
+            ));
+          },
+        );
+      },
+    );
+  }
 
   Future<void> _onGetSettingRatioByOrganizationEvent(
     GetSettingRatioByOrganizationEvent event,
@@ -93,7 +216,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
                       ..add(settingRatioByOrganizations),
                   ),
                   settingRatioThresholds: List.from(
-                    _settingRatioThresholdSummaries
+                    _thresholdSummaries
                       ..add(settingRatioByOrganizationThreshold),
                   ),
                 ),
@@ -103,7 +226,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
                 ..clear()
                 ..add(settingRatioByOrganizations);
 
-              _settingRatioThresholdSummaries
+              _thresholdSummaries
                 ..clear()
                 ..add(settingRatioByOrganizationThreshold);
             }

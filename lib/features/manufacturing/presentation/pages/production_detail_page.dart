@@ -2,72 +2,110 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
+import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../../common/widgets/app_bar_widget.dart';
 import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
-import '../../../../../core/enums/enums.dart';
 import '../../../../../core/shared/shared_methods.dart';
-import '../../../../../core/di/injections.dart';
-import '../bloc/production_bloc.dart';
-import '../widgets/production_line_widget.dart';
+import '../../../../common/utils/map_color_util.dart';
+import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../bloc/manufacturing_bloc.dart';
+import '../widgets/production_by_building_card_widget.dart';
 
-class ProductionDetailInformation extends StatelessWidget {
+class ProductionDetailPage extends StatefulWidget {
   final String orgId;
   final String building;
-  final String startDate;
-  final String endDate;
 
-  const ProductionDetailInformation({
+  const ProductionDetailPage({
     super.key,
     required this.orgId,
     required this.building,
-    required this.startDate,
-    required this.endDate,
   });
 
   @override
-  Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => injection<ProductionBloc>()
-        ..add(
-          ProductionByBuildingFetched(
-            orgId: orgId,
-            building: building,
-            startDate: startDate,
-            endDate: endDate,
-          ),
-        ),
-      child: Scaffold(
-        appBar: PreferredSize(
-          preferredSize: const Size.fromHeight(140),
-          child: AppBarWidget(
-            title: 'Detail Information',
-            hasSwitch: false,
-            hasBackButton: true,
-            startDate: startDate,
-            endDate: endDate,
-            onBackButtonPressed: () => context.pop(context),
-          ),
-        ),
-        body: BlocConsumer<ProductionBloc, ProductionState>(
-          listener: (context, state) {
-            if (state is ProductionByBuildingFailure) {
-              showCustomSnackbar(context, state.errorMessage);
-            }
-          },
-          builder: (context, state) {
-            if (state is ProductionByBuildingLoading) {
-              return const Center(
-                child: CircularProgressIndicator(
-                  color: AppColors.primaryPurple,
-                ),
-              );
-            } else if (state is ProductionByBuildingSuccess) {
-              final production = state.production;
-              final lines = state.production.lines;
+  State<ProductionDetailPage> createState() => _ProductionDetailPageState();
+}
 
-              return LayoutBuilder(
+class _ProductionDetailPageState extends State<ProductionDetailPage> {
+  late final ManufacturingBloc _manufacturingBloc;
+  late final DateFilterBloc _dateFilterBloc;
+  late final GetProductionByBuildingEvent _getProductionByBuildingEvent;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _manufacturingBloc = context.read<ManufacturingBloc>();
+    _dateFilterBloc = context.read<DateFilterBloc>();
+
+    _getProductionByBuildingEvent = GetProductionByBuildingEvent(
+      organizationId: widget.orgId,
+      startDate: _dateFilterBloc.state.startDate!,
+      endDate: _dateFilterBloc.state.endDate!,
+      building: widget.building,
+    );
+
+    _manufacturingBloc.add(_getProductionByBuildingEvent);
+  }
+
+  void _onRangePicked(PickerDateRange range) {
+    if (range.startDate == null || range.endDate == null) {
+      return;
+    }
+
+    _dateFilterBloc.add(ChangeDate(
+      startDate: range.startDate!,
+      endDate: range.endDate!,
+    ));
+
+    _manufacturingBloc
+      ..add(_getProductionByBuildingEvent.copyWith(
+        startDate: range.startDate,
+        endDate: range.endDate,
+      ));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(140),
+        child: AppBarWidget(
+          title: 'Detail Information',
+          hasSwitch: false,
+          hasBackButton: true,
+          startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
+          endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
+          onWeeklySubmit: _onRangePicked,
+          onMonthlySelectionChanged: _onRangePicked,
+          onCustomSubmit: _onRangePicked,
+          onBackButtonPressed: () => context.goNamed('production'),
+        ),
+      ),
+      body: BlocConsumer<ManufacturingBloc, ManufacturingState>(
+        listener: (context, state) {
+          if (state is ProductionByBuildingFailure) {
+            showCustomSnackbar(context, state.failure.message);
+          }
+        },
+        builder: (context, state) {
+          if (state is ProductionByBuildingLoading) {
+            return const Center(
+              child: CircularProgressIndicator(
+                color: AppColors.primaryPurple,
+              ),
+            );
+          } else if (state is ProductionByBuildingSuccess) {
+            final productionByBuilding = state.productionByBuilding;
+            final productionThreshold = state.productionThreshold;
+
+            return RefreshIndicator(
+              color: AppColors.primaryPurple,
+              onRefresh: () async {
+                _manufacturingBloc.add(_getProductionByBuildingEvent);
+              },
+              child: LayoutBuilder(
                 builder: (context, constraints) {
                   return SingleChildScrollView(
                     child: ConstrainedBox(
@@ -104,14 +142,10 @@ class ProductionDetailInformation extends StatelessWidget {
                                     height: 35,
                                     padding: const EdgeInsets.only(left: 12),
                                     decoration: BoxDecoration(
-                                      color: switch (production.color) {
-                                        ThresholdColor.green =>
-                                          AppColors.greenKMK,
-                                        ThresholdColor.yellow =>
-                                          AppColors.yellowKMK,
-                                        ThresholdColor.red => AppColors.redKMK,
-                                        _ => AppColors.greyKMK,
-                                      },
+                                      color: MapColorUtil.mapColor(
+                                        productionByBuilding.first.rate,
+                                        productionThreshold,
+                                      ),
                                       borderRadius: const BorderRadius.only(
                                         topLeft: Radius.circular(8),
                                         topRight: Radius.circular(8),
@@ -120,7 +154,7 @@ class ProductionDetailInformation extends StatelessWidget {
                                     child: Align(
                                       alignment: Alignment.centerLeft,
                                       child: Text(
-                                        '$orgId - $building',
+                                        '${widget.orgId} - ${widget.building}',
                                         style: const TextStyle(
                                           fontSize: 16,
                                           color: Colors.white,
@@ -130,13 +164,18 @@ class ProductionDetailInformation extends StatelessWidget {
                                       ),
                                     ),
                                   ),
-                                  ...List.generate(lines.length, (index) {
-                                    final line = lines[index];
+                                  ...List.generate(productionByBuilding.length,
+                                      (index) {
                                     return Padding(
                                       padding: EdgeInsets.symmetric(
                                         horizontal: 10.w,
                                       ),
-                                      child: ProductionLineWidget(lines: line),
+                                      child: ProductionByBuildingCardWidget(
+                                        productionByBuilding:
+                                            productionByBuilding[index],
+                                        productionThreshold:
+                                            productionThreshold,
+                                      ),
                                     );
                                   }),
                                 ],
@@ -150,12 +189,12 @@ class ProductionDetailInformation extends StatelessWidget {
                     ),
                   );
                 },
-              );
-            }
+              ),
+            );
+          }
 
-            return const SizedBox();
-          },
-        ),
+          return const SizedBox();
+        },
       ),
     );
   }

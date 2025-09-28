@@ -22,10 +22,10 @@ import '../../../features/health_and_safety/presentation/pages/critical_near_mis
 import '../../../features/health_and_safety/presentation/pages/critical_near_miss_page.dart';
 import '../../../features/manufacturing/cost_vs_budget/presentation/pages/cost_vs_budget_detail_information_page.dart';
 import '../../../features/manufacturing/cost_vs_budget/presentation/pages/cost_vs_budget_page.dart';
+import '../../../features/manufacturing/presentation/pages/production_detail_page.dart';
+import '../../../features/manufacturing/presentation/pages/production_page.dart';
 import '../../../features/manufacturing/presentation/pages/setting_ratio_detail_page.dart';
 import '../../../features/manufacturing/presentation/pages/setting_ratio_page.dart';
-import '../../../features/manufacturing/production/presentation/pages/production_detail_information.dart';
-import '../../../features/manufacturing/production/presentation/pages/production_page.dart';
 import '../../../features/notification/presentation/pages/notification_page.dart';
 import '../../di/injections.dart';
 import '../../presentation/pages/splash_page.dart';
@@ -86,30 +86,36 @@ class AppRouter {
         path: '/production',
         name: 'production',
         builder: (context, state) {
-          final startDate = state.uri.queryParameters['startDate'] ?? '';
-          final endDate = state.uri.queryParameters['endDate'] ?? '';
-
-          return ProductionPage(startDate: startDate, endDate: endDate);
+          return const ProductionPage();
         },
-        routes: [
-          GoRoute(
-            path: '/production-detail',
-            name: 'production-detail',
-            builder: (context, state) {
-              final orgId = state.uri.queryParameters['orgId'] ?? '';
-              final building = state.uri.queryParameters['building'] ?? '';
-              final startDate = state.uri.queryParameters['startDate'] ?? '';
-              final endDate = state.uri.queryParameters['endDate'] ?? '';
+        // routes: [
+        //   GoRoute(
+        //     path: '/production-detail',
+        //     name: 'production-detail',
+        //     builder: (context, state) {
+        //       final orgId = state.uri.queryParameters['orgId'] ?? '';
+        //       final building = state.uri.queryParameters['building'] ?? '';
 
-              return ProductionDetailInformation(
-                orgId: orgId,
-                building: building,
-                startDate: startDate,
-                endDate: endDate,
-              );
-            },
-          ),
-        ],
+        //       return ProductionDetailPage(
+        //         orgId: orgId,
+        //         building: building,
+        //       );
+        //     },
+        //   ),
+        // ],
+      ),
+      GoRoute(
+        path: '/production-detail',
+        name: 'production-detail',
+        builder: (context, state) {
+          final orgId = state.uri.queryParameters['orgId'] ?? '';
+          final building = state.uri.queryParameters['building'] ?? '';
+
+          return ProductionDetailPage(
+            orgId: orgId,
+            building: building,
+          );
+        },
       ),
       GoRoute(
         path: '/setting-ratio',

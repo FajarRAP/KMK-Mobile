@@ -172,7 +172,7 @@ class ProductionBucketWidget extends StatelessWidget {
 
           return GestureDetector(
             onTap: () => canAccessProduction
-                ? context.pushNamed(
+                ? context.goNamed(
                     'production',
                     queryParameters: {
                       'startDate': startDate,
