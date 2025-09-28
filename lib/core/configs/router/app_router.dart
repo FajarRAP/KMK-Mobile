@@ -263,19 +263,9 @@ class AppRouter {
         path: '/fotp',
         name: 'fotp',
         builder: (context, state) {
-          final startDate = state.uri.queryParameters['startDate'] ?? '';
-          final endDate = state.uri.queryParameters['endDate'] ?? '';
-
           return BlocProvider(
-            create: (context) => injection<FotpBloc>()
-              ..add(GetFotpByOrg(
-                startDate: startDate,
-                endDate: endDate,
-              )),
-            child: FotpPage(
-              startDate: startDate,
-              endDate: endDate,
-            ),
+            create: (context) => injection<FotpBloc>(),
+            child: const FotpPage(),
           );
         },
       ),
