@@ -321,6 +321,7 @@ void injectProduction() {
     () => ProductionBloc(
       getProductionByOrganizationUseCase: injection(),
       getProductionByBuildingUseCase: injection(),
+      getAccessTokenUseCase: injection(),
     ),
   );
 }
@@ -346,6 +347,7 @@ void injectSettingRatio() {
     () => SettingRatioBloc(
       getSettingRatioByOrganizationUseCase: injection(),
       getSettingRatioByBuildingUseCase: injection(),
+      getAccessTokenUseCase: injection(),
     ),
   );
 }
@@ -371,6 +373,7 @@ void injectCostAndBudget() {
     () => CostBudgetBloc(
       getCostBudgetByOrganizationUseCase: injection(),
       getCostBudgetByCategoryUseCase: injection(),
+      getAccessTokenUseCase: injection(),
     ),
   );
 }
@@ -392,6 +395,7 @@ void injectAccidents() {
   injection.registerFactory(
     () => AccidentsBloc(
       getAccidentsByOrganizationUsecase: injection(),
+      getAccessTokenUseCase: injection(),
     ),
   );
 }
@@ -425,6 +429,7 @@ void injectSustainability() {
     () => SustainabilityBloc(
       getSustainabilityByOrganizationUseCase: injection(),
       reorderBucketsUsecase: injection(),
+      getAccessTokenUseCase: injection(),
     ),
   );
 }

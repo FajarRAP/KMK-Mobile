@@ -6,7 +6,6 @@ import 'package:kmk/core/enums/enums.dart';
 
 import '../../../../core/params/params.dart';
 import '../../../auth/domain/entities/user_access_entity.dart';
-import '../../../auth/domain/entities/user_entity.dart';
 import '../../../auth/domain/usecases/get_access_token_use_case.dart';
 import '../../domain/entities/calculated_dashboard_entity.dart';
 import '../../domain/usecases/get_calculated_dashboard.dart';
@@ -31,6 +30,8 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
   ) async {
     emit(DashboardGetSummaryDashboardLoading());
 
+    String? accessToken;
+
     final accessTokenUseCase = await getAccessTokenUseCase.call(NoParams());
 
     accessTokenUseCase.fold(
@@ -45,7 +46,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       event.organizationId,
       event.periodCategory,
     );
-    
+
     dashboard.fold(
       (failure) {
         emit(
