@@ -47,11 +47,9 @@ class _DashboardPageState extends State<DashboardPage>
     _dashboardBloc = context.read<DashboardBloc>();
 
     _dashboardBloc.add(DashboardGetDefaultSummaryDashboard(
-      organizationId: 'KMK',
       startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
       endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
-      periodCategory: 'WEEK',
-      userAccess: _authBloc.user.access,
+      userAccess: context.read<AuthBloc>().user.access,
     ));
   }
 
@@ -68,10 +66,8 @@ class _DashboardPageState extends State<DashboardPage>
     ));
 
     _dashboardBloc.add(DashboardGetDefaultSummaryDashboard(
-      organizationId: 'KMK',
       startDate: range.startDate!.toYmdFormat,
       endDate: range.endDate!.toYmdFormat,
-      periodCategory: 'WEEK',
       userAccess: context.read<AuthBloc>().user.access,
     ));
   }
@@ -129,10 +125,8 @@ class _DashboardPageState extends State<DashboardPage>
       onRefresh: () async {
         context.read<DashboardBloc>().add(
               DashboardGetDefaultSummaryDashboard(
-                organizationId: 'KMK',
                 startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
                 endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
-                periodCategory: 'WEEK',
                 userAccess: context.read<AuthBloc>().user.access,
               ),
             );
@@ -176,10 +170,8 @@ class _DashboardPageState extends State<DashboardPage>
       onRefresh: () async {
         context.read<DashboardBloc>().add(
               DashboardGetDefaultSummaryDashboard(
-                organizationId: 'KMK',
                 startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
                 endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
-                periodCategory: 'WEEK',
                 userAccess: context.read<AuthBloc>().user.access,
               ),
             );
@@ -225,10 +217,8 @@ class _DashboardPageState extends State<DashboardPage>
       onRefresh: () async {
         context.read<DashboardBloc>().add(
               DashboardGetDefaultSummaryDashboard(
-                organizationId: 'KMK',
                 startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
                 endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
-                periodCategory: 'WEEK',
                 userAccess: context.read<AuthBloc>().user.access,
               ),
             );
