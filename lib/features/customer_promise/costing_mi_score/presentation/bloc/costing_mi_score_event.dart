@@ -7,16 +7,14 @@ sealed class CostingMiScoreEvent extends Equatable {
   List<Object> get props => [];
 }
 
-final class GetDataMiScoreEvent extends CostingMiScoreEvent {
-  final String organizationId;
-  final String startDate;
-  final String endDate;
-  final UserEntity user;
-
-  const GetDataMiScoreEvent({
-    required this.organizationId,
+final class GetDataMiScore extends CostingMiScoreEvent {
+  const GetDataMiScore({
     required this.startDate,
     required this.endDate,
     required this.user,
   });
+
+  final String startDate;
+  final String endDate;
+  final UserEntity user;
 }

@@ -328,6 +328,7 @@ void injectCostAndBudget() {
     () => CostBudgetBloc(
       getCostBudgetByOrganizationUseCase: injection(),
       getCostBudgetByCategoryUseCase: injection(),
+      getAccessTokenUseCase: injection(),
     ),
   );
 }
@@ -349,6 +350,7 @@ void injectAccidents() {
   injection.registerFactory(
     () => AccidentsBloc(
       getAccidentsByOrganizationUsecase: injection(),
+      getAccessTokenUseCase: injection(),
     ),
   );
 }
@@ -382,6 +384,7 @@ void injectSustainability() {
     () => SustainabilityBloc(
       getSustainabilityByOrganizationUseCase: injection(),
       reorderBucketsUsecase: injection(),
+      getAccessTokenUseCase: injection(),
     ),
   );
 }
@@ -412,17 +415,16 @@ void injectHealthAndSafety() {
         HealthSafetyRepositoriesImpl(
             healthSafetyRemoteDataSources: injection()))
     ..registerLazySingleton<HealthSafetyBloc>(() => HealthSafetyBloc(
-          fetchAuditComplianceUseCase:
-              FetchAuditComplianceUseCase(repositories: injection()),
-          fetchNearMissUseCase: FetchNearMissUseCase(repositories: injection()),
-          fetchNearMissDetailsUseCase:
-              FetchNearMissDetailsUseCase(repositories: injection()),
-          fetchHseThresholdsByThresholdNameUseCase:
-              FetchHseThresholdsByThresholdNameUseCase(
-                  repositories: injection()),
-          fetchAuditFindingsUseCase:
-              FetchAuditFindingsUseCase(repositories: injection()),
-        ));
+        fetchAuditComplianceUseCase:
+            FetchAuditComplianceUseCase(repositories: injection()),
+        fetchAuditFindingsUseCase:
+            FetchAuditFindingsUseCase(repositories: injection()),
+        fetchNearMissUseCase: FetchNearMissUseCase(repositories: injection()),
+        fetchNearMissDetailsUseCase:
+            FetchNearMissDetailsUseCase(repositories: injection()),
+        fetchHseThresholdsByThresholdNameUseCase:
+            FetchHseThresholdsByThresholdNameUseCase(
+                repositories: injection())));
 }
 
 void injectManufacturing() {

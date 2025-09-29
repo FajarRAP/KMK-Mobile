@@ -24,7 +24,7 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
   late final DateFilterBloc _dateFilterBloc;
   late final CostingMiScoreBloc _costingMiScoreBloc;
   late final String _startDate, _endDate;
-  late final GetDataMiScoreEvent _getDataMiScoreEvent;
+  late final GetDataMiScore _getDataMiScoreEvent;
 
   @override
   void initState() {
@@ -36,10 +36,10 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
     _startDate = _dateFilterBloc.state.startDate!.toYmdFormat;
     _endDate = _dateFilterBloc.state.endDate!.toYmdFormat;
 
-    _getDataMiScoreEvent = GetDataMiScoreEvent(
-      organizationId: 'K1',
+    _getDataMiScoreEvent = GetDataMiScore(
       startDate: _startDate,
       endDate: _endDate,
+      user: context.read<AuthBloc>().user,
     );
 
     _costingMiScoreBloc..add(_getDataMiScoreEvent);

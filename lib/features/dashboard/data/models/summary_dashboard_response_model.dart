@@ -1,6 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
 
-import '../../domain/entities/summary_dashboard_entity.dart';
 import 'summary_dashboard_model.dart';
 
 part 'summary_dashboard_response_model.g.dart';

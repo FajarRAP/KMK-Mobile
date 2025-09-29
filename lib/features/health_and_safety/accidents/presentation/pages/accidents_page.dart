@@ -36,7 +36,7 @@ class AccidentsPage extends StatelessWidget {
           AccidentsByOrganizationFetched(
             startDate: startDate,
             endDate: endDate,
-            user: context.read<AuthBloc>().user,
+            user: authBloc.user,
           ),
         ),
       child: Scaffold(

@@ -19,19 +19,19 @@ part 'health_safety_event.dart';
 part 'health_safety_state.dart';
 
 class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
-  HealthSafetyBloc(
-      {required FetchAuditComplianceUseCase fetchAuditComplianceUseCase,
-      required FetchNearMissUseCase fetchNearMissUseCase,
-      required FetchNearMissDetailsUseCase fetchNearMissDetailsUseCase,
-      required FetchHseThresholdsByThresholdNameUseCase
-          fetchHseThresholdsByThresholdNameUseCase,
-      required FetchAuditFindingsUseCase fetchAuditFindingsUseCase})
-      : _fetchAuditComplianceUseCase = fetchAuditComplianceUseCase,
+  HealthSafetyBloc({
+    required FetchAuditComplianceUseCase fetchAuditComplianceUseCase,
+    required FetchAuditFindingsUseCase fetchAuditFindingsUseCase,
+    required FetchNearMissUseCase fetchNearMissUseCase,
+    required FetchNearMissDetailsUseCase fetchNearMissDetailsUseCase,
+    required FetchHseThresholdsByThresholdNameUseCase
+        fetchHseThresholdsByThresholdNameUseCase,
+  })  : _fetchAuditComplianceUseCase = fetchAuditComplianceUseCase,
+        _fetchAuditFindingsUseCase = fetchAuditFindingsUseCase,
         _fetchNearMissUseCase = fetchNearMissUseCase,
         _fetchNearMissDetailsUseCase = fetchNearMissDetailsUseCase,
         _fetchHseThresholdsByThresholdNameUseCase =
             fetchHseThresholdsByThresholdNameUseCase,
-        _fetchAuditFindingsUseCase = fetchAuditFindingsUseCase,
         super(HealthSafetyInitial()) {
     on<FetchNearMissEvent>(_fetchNearMiss);
     on<FetchNearMissDetailsEvent>(_fetchNearMissDetails);
@@ -42,11 +42,11 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
   }
 
   final FetchAuditComplianceUseCase _fetchAuditComplianceUseCase;
+  final FetchAuditFindingsUseCase _fetchAuditFindingsUseCase;
   final FetchNearMissUseCase _fetchNearMissUseCase;
   final FetchNearMissDetailsUseCase _fetchNearMissDetailsUseCase;
   final FetchHseThresholdsByThresholdNameUseCase
       _fetchHseThresholdsByThresholdNameUseCase;
-  final FetchAuditFindingsUseCase _fetchAuditFindingsUseCase;
 
   NearMissEntity? _k1NearMiss;
   ThresholdEntity? _k1Threshold;

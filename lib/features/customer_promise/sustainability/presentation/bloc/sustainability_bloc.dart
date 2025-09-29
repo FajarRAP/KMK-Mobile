@@ -16,11 +16,13 @@ part 'sustainability_state.dart';
 
 class SustainabilityBloc
     extends Bloc<SustainabilityEvent, SustainabilityState> {
+  final GetAccessTokenUseCase getAccessTokenUseCase;
   final GetSustainabilityByOrganizationUseCase
       getSustainabilityByOrganizationUseCase;
   final ReorderBucketsUseCase reorderBucketsUsecase;
 
   SustainabilityBloc({
+    required this.getAccessTokenUseCase,
     required this.getSustainabilityByOrganizationUseCase,
     required this.reorderBucketsUsecase,
   }) : super(SustainabilityInitial()) {

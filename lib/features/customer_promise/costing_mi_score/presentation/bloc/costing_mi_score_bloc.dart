@@ -19,27 +19,23 @@ part 'costing_mi_score_state.dart';
 class CostingMiScoreBloc
     extends Bloc<CostingMiScoreEvent, CostingMiScoreState> {
   CostingMiScoreBloc() : super(CostingMiScoreInitial()) {
-    on<GetDataMiScoreEvent>(_onGetDataMiScoreEvent);
+    on<GetDataMiScore>(_onGetDataMiScoreEvent);
   }
 
   Future<void> _onGetDataMiScoreEvent(
-    GetDataMiScoreEvent event,
+    GetDataMiScore event,
     Emitter<CostingMiScoreState> emit,
   ) async {
+    String? accessToken;
     emit(CostingMiScoreLoading());
 
-    String? accessToken;
-
-    final accessTokenUseCase =
+    final accessTokenResult =
         await injection<GetAccessTokenUseCase>().call(NoParams());
 
-    accessTokenUseCase.fold(
-      (l) => null,
-      (r) => accessToken = r,
-    );
+    accessTokenResult.fold((_) => _, (result) => accessToken = result);
 
     final getDataParams = GetDataByOrganizationParams(
-      accessToken: accessToken!,
+      accessToken: accessToken,
       orgId: event.user.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
