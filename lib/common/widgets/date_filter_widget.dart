@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -6,6 +7,8 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../core/configs/assets/app_vectors.dart';
 import '../../core/configs/theme/app_colors.dart';
+import '../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../core/shared/shared_methods.dart';
 
 class DateFilterWidget extends StatefulWidget {
   final String startDate;
@@ -118,9 +121,8 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                 onSelectionChanged: (args) {
                   int getWeekNumber(DateTime date) {
                     final firstDayOfYear = DateTime(date.year, 1, 1);
-                    final daysDifference = date
-                        .difference(firstDayOfYear)
-                        .inDays;
+                    final daysDifference =
+                        date.difference(firstDayOfYear).inDays;
                     return ((daysDifference + firstDayOfYear.weekday) / 7)
                         .ceil();
                   }
@@ -383,14 +385,19 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 10,
         children: [
-          Text(
-            'Data displayed for ${widget.startDate} - ${widget.endDate}',
-            style: const TextStyle(
-              fontSize: 12,
-              color: AppColors.softGreyColor,
-              fontWeight: FontWeight.w400,
-              letterSpacing: -0.02,
-            ),
+          BlocBuilder<DateFilterBloc, DateFilterState>(
+            builder: (context, state) {
+              return Text(
+                // 'Data displayed for ${widget.startDate} - ${widget.endDate}',
+                'Data displayed for ${state.startDate?.toYmdFormat} - ${state.endDate?.toYmdFormat}',
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: AppColors.softGreyColor,
+                  fontWeight: FontWeight.w400,
+                  letterSpacing: -0.02,
+                ),
+              );
+            },
           ),
           Row(
             spacing: 10,

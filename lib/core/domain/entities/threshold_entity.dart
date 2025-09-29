@@ -1,13 +1,4 @@
 class ThresholdEntity {
-  final String orgId;
-  final String periodMonth;
-  final String category;
-  final String thresholdName;
-  final String thresholdType;
-  final int min;
-  final int mid;
-  final int max;
-
   ThresholdEntity({
     required this.orgId,
     required this.periodMonth,
@@ -18,4 +9,7 @@ class ThresholdEntity {
     required this.mid,
     required this.max,
   });
+
+  final String orgId, periodMonth, category, thresholdName, thresholdType;
+  final int min, mid, max;
 }

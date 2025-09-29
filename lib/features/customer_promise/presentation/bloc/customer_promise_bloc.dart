@@ -45,6 +45,7 @@ class CustomerPromiseBloc
 
   var startDate = DateTime.now();
   var endDate = DateTime.now();
+
   final _firstTimeThroughs = <FirstTimeThroughEntity>[];
   final _sustainabilities = <SustainabilityEntity>[];
 

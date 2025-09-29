@@ -14,16 +14,12 @@ class AccessLockedWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
           color: AppColors.blackKMK.withValues(alpha: 0.5),
         ),
-        child: Align(
-          alignment: Alignment.topRight,
-          child: Padding(
-            padding: EdgeInsets.only(top: 4.h, right: 12.w),
-            child: Icon(
-              Icons.lock_outline_rounded,
-              color: Colors.white,
-              size: 18.dg,
-            ),
-          ),
+        alignment: Alignment.topRight,
+        padding: EdgeInsets.only(right: 12.w, top: 3.h),
+        child: Icon(
+          Icons.lock_outline_rounded,
+          color: Colors.white,
+          size: 18.dg,
         ),
       ),
     );

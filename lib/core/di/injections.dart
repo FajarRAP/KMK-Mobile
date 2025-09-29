@@ -72,26 +72,28 @@ import '../../features/health_and_safety/domain/usecases/fetch_hse_thresholds_by
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_details_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_use_case.dart';
 import '../../features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
-import '../../features/manufacturing/assembly_setting_ratio/data/datasources/setting_ratio_remote_data_source.dart';
-import '../../features/manufacturing/assembly_setting_ratio/data/repositories/setting_ratio_repository_impl.dart';
-import '../../features/manufacturing/assembly_setting_ratio/domain/repositories/setting_ratio_repository.dart';
-import '../../features/manufacturing/assembly_setting_ratio/domain/usecases/get_setting_ratio_by_building_usecase.dart';
-import '../../features/manufacturing/assembly_setting_ratio/domain/usecases/get_setting_ratio_by_organization_usecase.dart';
-import '../../features/manufacturing/assembly_setting_ratio/presentation/bloc/setting_ratio_bloc.dart';
 import '../../features/manufacturing/cost_vs_budget/data/datasources/cost_budget_remote_data_source.dart';
 import '../../features/manufacturing/cost_vs_budget/data/repositories/cost_budget_repository_impl.dart';
 import '../../features/manufacturing/cost_vs_budget/domain/repositories/cost_budget_repository.dart';
 import '../../features/manufacturing/cost_vs_budget/domain/usecases/get_cost_budget_by_category.dart';
 import '../../features/manufacturing/cost_vs_budget/domain/usecases/get_cost_budget_by_organization_usecase.dart';
 import '../../features/manufacturing/cost_vs_budget/presentation/bloc/cost_budget_bloc.dart';
-import '../../features/manufacturing/production/data/datasources/production_remote_data_source.dart';
-import '../../features/manufacturing/production/data/repositories/production_repository_impl.dart';
-import '../../features/manufacturing/production/domain/repositories/production_repository.dart';
-import '../../features/manufacturing/production/domain/usecases/get_production_by_building_usecase.dart';
-import '../../features/manufacturing/production/domain/usecases/get_production_by_organization_usecase.dart';
-import '../../features/manufacturing/production/presentation/bloc/production_bloc.dart';
+import '../../features/manufacturing/data/datasources/remote/manufacturing_remote_data_source.dart';
+import '../../features/manufacturing/data/repositories/manufacturing_repository_impl.dart';
+import '../../features/manufacturing/domain/repositories/manufacturing_repository.dart';
+import '../../features/manufacturing/domain/usecases/get_production_by_building_use_case .dart';
+import '../../features/manufacturing/domain/usecases/get_production_by_organization_use_case.dart';
+import '../../features/manufacturing/domain/usecases/get_setting_ratio_by_building_use_case.dart';
+import '../../features/manufacturing/domain/usecases/get_setting_ratio_by_organization_use_case.dart';
+import '../../features/manufacturing/domain/usecases/get_setting_ratio_threshold_use_case.dart';
+import '../../features/manufacturing/presentation/bloc/manufacturing_bloc.dart';
 import '../configs/constants/api_endpoints.dart';
+import '../data/datasources/remote/threshold_remote_data_source.dart';
+import '../data/repositories/threshold_repository_impl.dart';
+import '../domain/repositories/threshold_repository.dart';
+import '../domain/usecases/get_threshold_by_category_use_case.dart';
 import '../network/interceptors.dart';
+import '../presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../services/firebase_messaging_service.dart';
 import '../services/local_notification_service.dart';
 
@@ -99,7 +101,6 @@ final injection = GetIt.instance;
 
 Future<void> initDependencies() async {
   /// General
-  // Hive
   injection.registerSingleton<HiveInterface>(Hive);
 
   injection.registerLazySingleton<Dio>(
@@ -112,14 +113,25 @@ Future<void> initDependencies() async {
     ),
   );
 
-  // FCM
   injection.registerLazySingleton<FirebaseMessagingService>(
     () => FirebaseMessagingService(),
   );
-  // Local notification
+
   injection.registerLazySingleton<LocalNotificationService>(
     () => LocalNotificationService(),
   );
+
+  injection.registerLazySingleton<DateFilterBloc>(
+    () => DateFilterBloc(),
+  );
+
+  injection
+    ..registerLazySingleton<ThresholdRemoteDataSource>(
+        () => ThresholdRemoteDataSourceImpl(client: injection()))
+    ..registerLazySingleton<ThresholdRepository>(
+        () => ThresholdRepositoryImpl(thresholdRemoteDataSource: injection()))
+    ..registerLazySingleton<GetThresholdByCategoryUseCase>(
+        () => GetThresholdByCategoryUseCase(thresholdRepository: injection()));
 
   /// Feature - Authentication
   injectAuthentication();
@@ -127,11 +139,9 @@ Future<void> initDependencies() async {
   /// Feature - Dashboard
   injectDashboard();
 
-  /// Feature - Production
-  injectProduction();
-
   /// Feature - Setting Ratio
-  injectSettingRatio();
+  // injectSettingRatio();
+  injectManufacturing();
 
   /// Feature - Cost and Buget
   injectCostAndBudget();
@@ -156,7 +166,6 @@ Future<void> initDependencies() async {
 
   /// Feature - Fotp
   injectFotp();
-
   injection<Dio>().interceptors.addAll([
     LoggerInterceptor(),
     AuthInterceptor(injection()),
@@ -278,76 +287,22 @@ void injectAuthentication() {
 
 void injectDashboard() {
   // Datasource
-  injection.registerSingleton<DashboardRemoteDataSource>(
-    DashboardRemoteDataSourcesImpl(client: injection()),
+  injection.registerLazySingleton<DashboardRemoteDataSource>(
+    () => DashboardRemoteDataSourceImpl(),
   );
   // Repository
-  injection.registerSingleton<DashboardRepository>(
-    DashboardRepositoryImpl(dashboardRemoteDataSource: injection()),
+  injection.registerLazySingleton<DashboardRepository>(
+    () => DashboardRepositoryImpl(dashboardRemoteDataSource: injection()),
   );
   // Usecase
-  injection.registerSingleton<GetCalculatedDashboard>(
-    GetCalculatedDashboard(dashboardRepository: injection()),
+  injection.registerLazySingleton<GetCalculatedDashboard>(
+    () => GetCalculatedDashboard(dashboardRepository: injection()),
   );
   // Bloc
-  injection.registerFactory(
+  injection.registerLazySingleton<DashboardBloc>(
     () => DashboardBloc(
-      // getAccessCredentialsFromLocalUseCase: injection(),
       getAccessTokenUseCase: injection(),
-      // getUserOrgId: injection(),
       getCalculatedDashboard: injection(),
-    ),
-  );
-}
-
-void injectProduction() {
-  // Datasource
-  injection.registerSingleton<ProductionRemoteDataSource>(
-    ProductionRemoteDataSourceImpl(),
-  );
-  // Repository
-  injection.registerSingleton<ProductionRepository>(
-    ProductionRepositoryImpl(productionRemoteDataSource: injection()),
-  );
-  // Usecase
-  injection.registerSingleton<GetProductionByOrganizationUseCase>(
-    GetProductionByOrganizationUseCase(productionRepository: injection()),
-  );
-  injection.registerSingleton<GetProductionByBuildingUseCase>(
-    GetProductionByBuildingUseCase(productionRepository: injection()),
-  );
-  // Bloc
-  injection.registerFactory(
-    () => ProductionBloc(
-      getProductionByOrganizationUseCase: injection(),
-      getProductionByBuildingUseCase: injection(),
-      getAccessTokenUseCase: injection(),
-    ),
-  );
-}
-
-void injectSettingRatio() {
-  // Datasource
-  injection.registerSingleton<SettingRatioRemoteDataSource>(
-    SettingRatioRemoteDataSourceImpl(),
-  );
-  // Repository
-  injection.registerSingleton<SettingRatioRepository>(
-    SettingRatioRepositoryImpl(settingRatioRemoteDataSource: injection()),
-  );
-  // Usecase
-  injection.registerSingleton<GetSettingRatioByOrganizationUseCase>(
-    GetSettingRatioByOrganizationUseCase(settingRatioRepository: injection()),
-  );
-  injection.registerSingleton<GetSettingRatioByBuildingUseCase>(
-    GetSettingRatioByBuildingUseCase(settingRatioRepository: injection()),
-  );
-  // Bloc
-  injection.registerFactory(
-    () => SettingRatioBloc(
-      getSettingRatioByOrganizationUseCase: injection(),
-      getSettingRatioByBuildingUseCase: injection(),
-      getAccessTokenUseCase: injection(),
     ),
   );
 }
@@ -470,4 +425,32 @@ void injectHealthAndSafety() {
         fetchHseThresholdsByThresholdNameUseCase:
             FetchHseThresholdsByThresholdNameUseCase(
                 repositories: injection())));
+}
+
+void injectManufacturing() {
+  injection
+    ..registerLazySingleton<ManufacturingRemoteDataSource>(
+        () => ManufacturingRemoteDataSourceImpl(client: injection()))
+    ..registerLazySingleton<ManufacturingRepository>(
+        () => ManufacturingRepositoryImpl(remoteDataSource: injection()))
+    ..registerLazySingleton<GetProductionByOrganizationUseCase>(() =>
+        GetProductionByOrganizationUseCase(
+            manufacturingRepository: injection()))
+    ..registerLazySingleton<GetProductionByBuildingUseCase>(() =>
+        GetProductionByBuildingUseCase(manufacturingRepository: injection()))
+    ..registerLazySingleton<GetSettingRatioByOrganizationUseCase>(
+        () => GetSettingRatioByOrganizationUseCase(repository: injection()))
+    ..registerLazySingleton<GetSettingRatioByBuildingUseCase>(
+        () => GetSettingRatioByBuildingUseCase(repository: injection()))
+    ..registerLazySingleton<GetSettingRatioThresholdUseCase>(
+        () => GetSettingRatioThresholdUseCase(repository: injection()))
+    ..registerLazySingleton<ManufacturingBloc>(
+      () => ManufacturingBloc(
+          getProductionByOrganizationUseCase: injection(),
+          getProductionByBuildingUseCase: injection(),
+          getThresholdByCategoryUseCase: injection(),
+          getSettingRatioByOrganizationUseCase: injection(),
+          getSettingRatioByBuildingUseCase: injection(),
+          getSettingRatioThresholdUseCase: injection()),
+    );
 }

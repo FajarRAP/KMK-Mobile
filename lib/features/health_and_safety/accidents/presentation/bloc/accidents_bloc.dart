@@ -11,6 +11,10 @@ import '../../../../../core/di/injections.dart';
 import '../../../../auth/domain/entities/user_entity.dart';
 import '../../../../auth/domain/usecases/get_access_token_use_case.dart';
 
+import '../../../../../core/di/injections.dart';
+import '../../../../auth/domain/entities/user_entity.dart';
+import '../../../../auth/domain/usecases/get_access_token_use_case.dart';
+
 part 'accidents_event.dart';
 part 'accidents_state.dart';
 

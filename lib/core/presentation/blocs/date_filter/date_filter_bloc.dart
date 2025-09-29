@@ -1,0 +1,23 @@
+import 'dart:async';
+
+import 'package:bloc/bloc.dart';
+import 'package:equatable/equatable.dart';
+
+part 'date_filter_event.dart';
+part 'date_filter_state.dart';
+
+class DateFilterBloc extends Bloc<DateFilterEvent, DateFilterState> {
+  DateFilterBloc() : super(DateFilterState.initial()) {
+    on<ChangeDate>(_onChangeDate);
+  }
+
+  FutureOr<void> _onChangeDate(
+    ChangeDate event,
+    Emitter<DateFilterState> emit,
+  ) {
+    emit(DateFilterState(
+      startDate: event.startDate,
+      endDate: event.endDate,
+    ));
+  }
+}
