@@ -9,9 +9,9 @@ import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/shared/shared_methods.dart';
-import '../widgets/audit_finding_card.dart';
 import '../../domain/entities/audit_finding_entity.dart';
 import '../bloc/health_safety_bloc.dart';
+import '../widgets/audit_finding_card.dart';
 
 class AuditComplianceDetailPage extends StatefulWidget {
   const AuditComplianceDetailPage({

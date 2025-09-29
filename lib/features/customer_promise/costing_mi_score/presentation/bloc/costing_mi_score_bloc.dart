@@ -34,8 +34,6 @@ class CostingMiScoreBloc
 
     accessTokenResult.fold((_) => _, (result) => accessToken = result);
 
-    // final orgId = injection<GetUserOrgId>().call();
-
     final getDataParams = GetDataByOrganizationParams(
       accessToken: accessToken,
       orgId: event.user.organizationId,

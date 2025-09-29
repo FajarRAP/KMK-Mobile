@@ -40,8 +40,7 @@ class CostingMiScorePage extends StatelessWidget {
       ),
       body: BlocProvider(
         create: (context) => injection<CostingMiScoreBloc>()
-          ..add(GetDataMiScore(
-              startDate: startDate, endDate: endDate, user: authBloc.user)),
+          ..add(GetDataMiScore(startDate: startDate, endDate: endDate, user: authBloc.user)),
         child: BlocConsumer<CostingMiScoreBloc, CostingMiScoreState>(
           listener: (context, state) {
             if (state is CostingMiScoreFailure) {

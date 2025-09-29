@@ -7,8 +7,9 @@ import 'package:kmk/features/customer_promise/sustainability/domain/entities/by_
 import 'package:kmk/features/customer_promise/sustainability/domain/usecases/get_sustainability_by_organization_usecase.dart';
 import 'package:kmk/features/customer_promise/sustainability/domain/usecases/reorder_buckets_usecase.dart';
 
+import '../../../../../core/di/injections.dart';
+import '../../../../auth/domain/entities/user_entity.dart';
 import '../../../../auth/domain/usecases/get_access_token_use_case.dart';
-// import '../../../../auth/domain/usecases/get_user_org_id.dart';
 
 part 'sustainability_event.dart';
 part 'sustainability_state.dart';
@@ -16,14 +17,12 @@ part 'sustainability_state.dart';
 class SustainabilityBloc
     extends Bloc<SustainabilityEvent, SustainabilityState> {
   final GetAccessTokenUseCase getAccessTokenUseCase;
-  // final GetUserOrgId getUserOrgId;
   final GetSustainabilityByOrganizationUseCase
       getSustainabilityByOrganizationUseCase;
   final ReorderBucketsUseCase reorderBucketsUsecase;
 
   SustainabilityBloc({
     required this.getAccessTokenUseCase,
-    // required this.getUserOrgId,
     required this.getSustainabilityByOrganizationUseCase,
     required this.reorderBucketsUsecase,
   }) : super(SustainabilityInitial()) {
@@ -38,7 +37,15 @@ class SustainabilityBloc
   ) async {
     emit(SustainabilityLoading());
 
-    final accessToken = getAccessTokenUseCase.call(NoParams());
+    String? accessToken;
+
+    final accessTokenUseCase =
+        await injection<GetAccessTokenUseCase>().call(NoParams());
+
+    accessTokenUseCase.fold(
+      (l) => null,
+      (r) => accessToken = r,
+    );
 
     final resultK1Either = await getSustainabilityByOrganizationUseCase.call(
       GetDataByOrganizationParams(

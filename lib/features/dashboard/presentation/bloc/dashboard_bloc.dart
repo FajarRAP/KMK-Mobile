@@ -30,9 +30,14 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
   ) async {
     emit(DashboardGetSummaryDashboardLoading());
 
-    final accessToken = getAccessTokenUseCase.call(NoParams());
+    String? accessToken;
 
-    // final orgId = getUserOrgId.call();
+    final accessTokenUseCase = await getAccessTokenUseCase.call(NoParams());
+
+    accessTokenUseCase.fold(
+      (l) => null,
+      (r) => accessToken = r,
+    );
 
     final dashboard = await getCalculatedDashboard.call(
       'accessToken!',
@@ -41,8 +46,6 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       event.organizationId,
       event.periodCategory,
     );
-
-    // final accessCredentials = getAccessCredentialsFromLocalUseCase.call();
 
     dashboard.fold(
       (failure) {

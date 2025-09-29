@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../../common/widgets/app_bar_widget.dart';
 import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/di/injections.dart';
 import '../../../../../core/enums/enums.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../../core/di/injections.dart';
