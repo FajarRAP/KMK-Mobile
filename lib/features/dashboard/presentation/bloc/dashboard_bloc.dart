@@ -31,8 +31,6 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
   ) async {
     emit(DashboardGetSummaryDashboardLoading());
 
-    String? accessToken;
-
     final accessTokenUseCase = await getAccessTokenUseCase.call(NoParams());
 
     accessTokenUseCase.fold(
@@ -41,13 +39,13 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
     );
 
     final dashboard = await getCalculatedDashboard.call(
-      accessToken!,
+      'accessToken!',
       event.startDate,
       event.endDate,
-      event.userAccessEntity.organizationId,
+      event.organizationId,
       event.periodCategory,
     );
-
+    
     dashboard.fold(
       (failure) {
         emit(
@@ -61,9 +59,22 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
         emit(
           DashboardGetSummaryDashboardSuccess(
             calculatedDashboard: calculatedDashboard,
-            accessCredentials: event.userAccessEntity.access,
+            accessCredentials: event.userAccess,
           ),
         );
+        // accessCredentials.fold(
+        //   (failure) => emit(
+        //     DashboardGetAccessCredentialsFailure(errorMessage: failure.message),
+        //   ),
+        //   (accessCredentials) {
+        //     emit(
+        //       DashboardGetSummaryDashboardSuccess(
+        //         calculatedDashboard: calculatedDashboard,
+        //         accessCredentials: accessCredentials,
+        //       ),
+        //     );
+        //   },
+        // );
       },
     );
   }

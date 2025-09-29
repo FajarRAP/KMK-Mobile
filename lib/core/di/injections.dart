@@ -35,6 +35,7 @@ import '../../features/customer_promise/data/repository/customer_promise_reposit
 import '../../features/customer_promise/domain/repositories/customer_promise_repository.dart';
 import '../../features/customer_promise/domain/usecases/fetch_first_time_through_categories_use_case.dart';
 import '../../features/customer_promise/domain/usecases/fetch_first_time_through_use_case.dart';
+import '../../features/customer_promise/domain/usecases/fetch_sustainability_detail_use_case.dart';
 import '../../features/customer_promise/domain/usecases/fetch_sustainability_use_case.dart';
 import '../../features/customer_promise/on_time_production/data/data_source/fotp_remote_data_source.dart';
 import '../../features/customer_promise/on_time_production/data/repositories/fotp_repository_impl.dart';
@@ -278,7 +279,7 @@ void injectAuthentication() {
 void injectDashboard() {
   // Datasource
   injection.registerSingleton<DashboardRemoteDataSource>(
-    DashboardRemoteDataSourceImpl(),
+    DashboardRemoteDataSourcesImpl(client: injection()),
   );
   // Repository
   injection.registerSingleton<DashboardRepository>(
@@ -441,7 +442,9 @@ void injectCustomerPromise() {
         fetchFirstTimeThroughCategoriesUseCase:
             FetchFirstTimeThroughCategoriesUseCase(repository: injection()),
         fetchSustainabilityUseCase:
-            FetchSustainabilityUseCase(repository: injection())));
+            FetchSustainabilityUseCase(repository: injection()),
+        fetchSustainabilityDetailUseCase:
+            FetchSustainabilityDetailUseCase(repository: injection())));
 }
 
 void injectHealthAndSafety() {

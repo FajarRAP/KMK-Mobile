@@ -24,6 +24,8 @@ class CostingMiScorePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final authBloc = context.read<AuthBloc>();
+
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(140),
@@ -38,11 +40,7 @@ class CostingMiScorePage extends StatelessWidget {
       ),
       body: BlocProvider(
         create: (context) => injection<CostingMiScoreBloc>()
-          ..add(GetDataMiScore(
-            startDate: startDate,
-            endDate: endDate,
-            userEntity: context.read<AuthBloc>().user,
-          )),
+          ..add(GetDataMiScore(startDate: startDate, endDate: endDate, user: authBloc.user)),
         child: BlocConsumer<CostingMiScoreBloc, CostingMiScoreState>(
           listener: (context, state) {
             if (state is CostingMiScoreFailure) {

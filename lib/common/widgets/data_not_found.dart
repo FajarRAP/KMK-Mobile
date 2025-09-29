@@ -17,6 +17,7 @@ class DataNotFound extends StatelessWidget {
           fontSize: 16,
           fontWeight: FontWeight.w500,
         ),
+        textAlign: TextAlign.center,
       ),
     );
   }

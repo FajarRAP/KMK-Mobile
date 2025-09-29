@@ -8,16 +8,18 @@ import '../../domain/entities/bucket_entity.dart';
 import 'sustainability_group_card.dart';
 
 class SustainabilityBucketCard extends StatelessWidget {
-  final BucketEntity bucket;
-  final bool isBucketsAppeared;
-  final bool showBucketName;
-
   const SustainabilityBucketCard({
     super.key,
+    required this.organizationId,
     required this.bucket,
     required this.isBucketsAppeared,
     this.showBucketName = true,
   });
+
+  final String organizationId;
+  final BucketEntity bucket;
+  final bool isBucketsAppeared;
+  final bool showBucketName;
 
   @override
   Widget build(BuildContext context) {
@@ -105,7 +107,11 @@ class SustainabilityBucketCard extends StatelessWidget {
               itemBuilder: (context, index) => SustainabilityGroupCard(
                 onTap: () => context.pushNamed(
                   'sustainability-detail',
-                  extra: bucket.groups[index].name,
+                  extra: {
+                    'organizationId': organizationId,
+                    'bucketName': bucket.name,
+                    'groupName': bucket.groups[index].name,
+                  },
                 ),
                 group: bucket.groups[index],
               ),

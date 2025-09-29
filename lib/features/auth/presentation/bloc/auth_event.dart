@@ -26,6 +26,10 @@ class LogoutEvent extends AuthEvent {
   const LogoutEvent();
 }
 
+class CheckAuthEvent extends AuthEvent {
+  const CheckAuthEvent();
+}
+
 class GetUserEvent extends AuthEvent {
   const GetUserEvent();
 }

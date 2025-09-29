@@ -1,0 +1,84 @@
+{
+    "kind": "sustainability#category",
+    "error": false,
+    "message": "K1-HRM PERFORMANCE-Absenteeism Rate-",
+    "code": 200,
+    "data": [
+        {
+            "PLANNED ABSENTEEISM RATE": {
+                "bucketName": "HRM PERFORMANCE",
+                "groupName": "Absenteeism Rate",
+                "categoryName": "PLANNED ABSENTEEISM RATE",
+                "total": "3.16",
+                "format": "%",
+                "totalyn": "Y",
+                "detail": [
+                    {
+                        "indexName": "Leave",
+                        "target": "3.16",
+                        "result": "1.88",
+                        "resultperpair": "33.33",
+                        "targetLabel": "Gold",
+                        "resultLabel": "",
+                        "achievement": "Under"
+                    },
+                    {
+                        "indexName": "Maternity",
+                        "target": "3.16",
+                        "result": "0.89",
+                        "resultperpair": "33.33",
+                        "targetLabel": "Gold",
+                        "resultLabel": "",
+                        "achievement": "Under"
+                    },
+                    {
+                        "indexName": "Permit",
+                        "target": "3.16",
+                        "result": "0.39",
+                        "resultperpair": "33.33",
+                        "targetLabel": "Gold",
+                        "resultLabel": "",
+                        "achievement": "Under"
+                    }
+                ]
+            },
+            "UNPLANNED ABSENTEEISM RATE": {
+                "bucketName": "HRM PERFORMANCE",
+                "groupName": "Absenteeism Rate",
+                "categoryName": "UNPLANNED ABSENTEEISM RATE",
+                "total": "1.83",
+                "format": "%",
+                "totalyn": "Y",
+                "detail": [
+                    {
+                        "indexName": "Alpa",
+                        "target": "1.83",
+                        "result": "0.07",
+                        "resultperpair": "33.33",
+                        "targetLabel": "Gold",
+                        "resultLabel": "",
+                        "achievement": "Under"
+                    },
+                    {
+                        "indexName": "PI",
+                        "target": "1.83",
+                        "result": "0.44",
+                        "resultperpair": "33.33",
+                        "targetLabel": "Gold",
+                        "resultLabel": "",
+                        "achievement": "Under"
+                    },
+                    {
+                        "indexName": "Sick",
+                        "target": "1.83",
+                        "result": "1.32",
+                        "resultperpair": "33.33",
+                        "targetLabel": "Gold",
+                        "resultLabel": "",
+                        "achievement": "Under"
+                    }
+                ]
+            }
+        }
+    ]
+}

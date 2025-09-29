@@ -6,9 +6,11 @@ import 'package:equatable/equatable.dart';
 import '../../../../core/error/failure.dart';
 import '../../domain/entities/first_time_through_category_entity.dart';
 import '../../domain/entities/first_time_through_entity.dart';
+import '../../domain/entities/sustainability_detail_entity.dart';
 import '../../domain/entities/sustainability_entity.dart';
 import '../../domain/usecases/fetch_first_time_through_categories_use_case.dart';
 import '../../domain/usecases/fetch_first_time_through_use_case.dart';
+import '../../domain/usecases/fetch_sustainability_detail_use_case.dart';
 import '../../domain/usecases/fetch_sustainability_use_case.dart';
 
 part 'customer_promise_event.dart';
@@ -21,21 +23,25 @@ class CustomerPromiseBloc
     required FetchFirstTimeThroughCategoriesUseCase
         fetchFirstTimeThroughCategoriesUseCase,
     required FetchSustainabilityUseCase fetchSustainabilityUseCase,
+    required FetchSustainabilityDetailUseCase fetchSustainabilityDetailUseCase,
   })  : _fetchFirstTimeThroughUseCase = fetchFirstTimeThroughUseCase,
         _fetchFirstTimeThroughCategoriesUseCase =
             fetchFirstTimeThroughCategoriesUseCase,
         _fetchSustainabilityUseCase = fetchSustainabilityUseCase,
+        _fetchSustainabilityDetailUseCase = fetchSustainabilityDetailUseCase,
         super(CustomerPromiseInitial()) {
     on<FetchFirstTimeThroughEvent>(_fetchFirstTimeThrough);
     on<FetchFirstTimeThroughCategoryEvent>(_fetchFirstTimeThroughCategory);
     on<TokenExpiredEvent>(_tokenExpired);
     on<FetchSustainabilityEvent>(_fetchSustainability);
+    on<FetchSustainabilityDetailEvent>(_fetchSustainabilityDetail);
   }
 
   final FetchFirstTimeThroughUseCase _fetchFirstTimeThroughUseCase;
   final FetchFirstTimeThroughCategoriesUseCase
       _fetchFirstTimeThroughCategoriesUseCase;
   final FetchSustainabilityUseCase _fetchSustainabilityUseCase;
+  final FetchSustainabilityDetailUseCase _fetchSustainabilityDetailUseCase;
 
   var startDate = DateTime.now();
   var endDate = DateTime.now();
@@ -117,6 +123,27 @@ class CustomerPromiseBloc
             ..add(sustainability);
         }
       },
+    );
+  }
+
+  FutureOr<void> _fetchSustainabilityDetail(
+      FetchSustainabilityDetailEvent event,
+      Emitter<CustomerPromiseState> emit) async {
+    emit(FetchSustainabilityDetailLoading());
+
+    final params = FetchSustainabilityDetailUseCaseParams(
+      organizationId: event.organizationId,
+      startDate: event.startDate,
+      endDate: event.endDate,
+      bucketName: event.bucketName,
+      groupName: event.groupName,
+    );
+    final result = await _fetchSustainabilityDetailUseCase(params);
+
+    result.fold(
+      (failure) => emit(FetchSustainabilityDetailError(failure)),
+      (sustainabilityDetail) =>
+          emit(FetchSustainabilityDetailLoaded(sustainabilityDetail)),
     );
   }
 

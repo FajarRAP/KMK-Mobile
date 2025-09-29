@@ -10,12 +10,12 @@ sealed class SettingRatioEvent extends Equatable {
 final class SettingRatioByOrganizationFetched extends SettingRatioEvent {
   final String startDate;
   final String endDate;
-  final UserEntity userEntity;
+  final UserEntity user;
 
   const SettingRatioByOrganizationFetched({
     required this.startDate,
     required this.endDate,
-    required this.userEntity,
+    required this.user,
   });
 
   @override

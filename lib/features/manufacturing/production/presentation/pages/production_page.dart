@@ -9,6 +9,7 @@ import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/di/injections.dart';
 import '../../../../../core/enums/enums.dart';
 import '../../../../../core/shared/shared_methods.dart';
+import '../../../../../core/di/injections.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../bloc/production_bloc.dart';
 import '../widgets/production_building_widget.dart';
@@ -25,13 +26,14 @@ class ProductionPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final authBloc = context.read<AuthBloc>();
     return BlocProvider(
       create: (context) => injection<ProductionBloc>()
         ..add(
           ProductionByOrganizationFetched(
             startDate: startDate,
             endDate: endDate,
-            userEntity: context.read<AuthBloc>().user,
+            user: authBloc.user,
           ),
         ),
       child: Scaffold(

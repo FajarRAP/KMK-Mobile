@@ -18,10 +18,12 @@ part 'production_state.dart';
 class ProductionBloc extends Bloc<ProductionEvent, ProductionState> {
   final GetProductionByOrganizationUseCase getProductionByOrganizationUseCase;
   final GetProductionByBuildingUseCase getProductionByBuildingUseCase;
+  final GetAccessTokenUseCase getAccessTokenUseCase;
 
   ProductionBloc({
     required this.getProductionByOrganizationUseCase,
     required this.getProductionByBuildingUseCase,
+    required this.getAccessTokenUseCase,
   }) : super(ProductionInitial()) {
     on<ProductionByOrganizationFetched>(_onProductionDataFetched);
     on<ProductionByBuildingFetched>(_onProductionByBuildingFetched);
@@ -31,21 +33,19 @@ class ProductionBloc extends Bloc<ProductionEvent, ProductionState> {
     ProductionByOrganizationFetched event,
     Emitter<ProductionState> emit,
   ) async {
+    String? accessToken;
     emit(ProductionByOrganizationLoading());
 
-    String? accessToken;
-
-    final accessTokenUseCase =
-        await injection<GetAccessTokenUseCase>().call(NoParams());
-
-    accessTokenUseCase.fold(
-      (l) => null,
-      (r) => accessToken = r,
+    final accessTokenResult = await getAccessTokenUseCase.call(NoParams());
+    accessTokenResult.fold(
+      (failure) =>
+          emit(ProductionByOrganizationFailure(errorMessage: failure.message)),
+      (token) => accessToken = token,
     );
 
     final result = await getProductionByOrganizationUseCase.call(
       accessToken!,
-      event.userEntity.organizationId,
+      event.user.organizationId,
       event.startDate,
       event.endDate,
     );
@@ -55,7 +55,7 @@ class ProductionBloc extends Bloc<ProductionEvent, ProductionState> {
           emit(ProductionByOrganizationFailure(errorMessage: failure.message)),
       (production) => emit(
         ProductionByOrganizationSuccess(
-            orgId: event.userEntity.organizationId, production: production),
+            orgId: event.user.organizationId, production: production),
       ),
     );
   }
@@ -64,16 +64,14 @@ class ProductionBloc extends Bloc<ProductionEvent, ProductionState> {
     ProductionByBuildingFetched event,
     Emitter<ProductionState> emit,
   ) async {
+    String? accessToken;
     emit(ProductionByBuildingLoading());
 
-    String? accessToken;
-
-    final accessTokenUseCase =
-        await injection<GetAccessTokenUseCase>().call(NoParams());
-
-    accessTokenUseCase.fold(
-      (l) => null,
-      (r) => accessToken = r,
+    final accessTokenResult = await getAccessTokenUseCase.call(NoParams());
+    accessTokenResult.fold(
+      (failure) =>
+          emit(ProductionByBuildingFailure(errorMessage: failure.message)),
+      (token) => accessToken = token,
     );
 
     final result = await getProductionByBuildingUseCase.call(

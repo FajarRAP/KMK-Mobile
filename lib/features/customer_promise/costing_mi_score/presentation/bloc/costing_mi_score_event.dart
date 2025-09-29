@@ -8,9 +8,15 @@ sealed class CostingMiScoreEvent extends Equatable {
 }
 
 final class GetDataMiScore extends CostingMiScoreEvent {
+  const GetDataMiScore({
+    required this.startDate,
+    required this.endDate,
+    required this.user,
+  });
+
   final String startDate;
   final String endDate;
-  final UserEntity userEntity;
+  final UserEntity user;
 
   const GetDataMiScore({
     required this.startDate,

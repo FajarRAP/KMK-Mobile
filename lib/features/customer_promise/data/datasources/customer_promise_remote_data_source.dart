@@ -6,13 +6,16 @@ import '../../domain/entities/bucket_entity.dart';
 import '../../domain/entities/first_time_through_category_entity.dart';
 import '../../domain/entities/first_time_through_entity.dart';
 import '../../domain/entities/group_entity.dart';
+import '../../domain/entities/sustainability_detail_entity.dart';
 import '../../domain/entities/sustainability_entity.dart';
 import '../../domain/usecases/fetch_first_time_through_categories_use_case.dart';
 import '../../domain/usecases/fetch_first_time_through_use_case.dart';
+import '../../domain/usecases/fetch_sustainability_detail_use_case.dart';
 import '../../domain/usecases/fetch_sustainability_use_case.dart';
 import '../models/bucket_model.dart';
 import '../models/first_time_through_category_model.dart';
 import '../models/first_time_through_model.dart';
+import '../models/sustainability_detail_model.dart';
 import '../models/sustainability_model.dart';
 
 abstract class CustomerPromiseRemoteDataSource {
@@ -22,6 +25,8 @@ abstract class CustomerPromiseRemoteDataSource {
       FetchFirstTimeThroughCategoriesUseCaseParams params);
   Future<SustainabilityEntity> fetchSustainability(
       FetchSustainabilityUseCaseParams params);
+  Future<List<SustainabilityDetailEntity>> fetchSustainabilityDetails(
+      FetchSustainabilityDetailUseCaseParams params);
 }
 
 class CustomerPromiseRemoteDataSourceImpl
@@ -124,6 +129,38 @@ class CustomerPromiseRemoteDataSourceImpl
         index: content['sustainabilityIndex'],
         buckets: _reorderBuckets(bucketEntities),
       ).toEntity();
+    } on DioException catch (de) {
+      throw handleDioException(de);
+    } on NotFoundException catch (_) {
+      rethrow;
+    } on ServerException catch (_) {
+      rethrow;
+    } catch (e) {
+      throw InternalException(message: '$e');
+    }
+  }
+
+  @override
+  Future<List<SustainabilityDetailEntity>> fetchSustainabilityDetails(
+      FetchSustainabilityDetailUseCaseParams params) async {
+    try {
+      final response = await client.post(
+        'sustainability/getDataByCategory',
+        data: {
+          'orgId': params.organizationId,
+          'startDate': params.startDate.toYmdFormat,
+          'endDate': params.endDate.toYmdFormat,
+          'bucketName': params.bucketName,
+          'groupName': params.groupName,
+        },
+      );
+
+      final contents = List<Map<String, dynamic>>.from(response.data['data']);
+      final cosma = contents.first;
+
+      return cosma.values
+          .map((e) => SustainabilityDetailModel.fromJson(e).toEntity())
+          .toList();
     } on DioException catch (de) {
       throw handleDioException(de);
     } on NotFoundException catch (_) {

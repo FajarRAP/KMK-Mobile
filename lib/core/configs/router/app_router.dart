@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../common/widgets/main_wrapper_widget.dart';
+import '../../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../../features/auth/presentation/pages/login_page.dart';
 import '../../../features/auth/presentation/pages/profile_page.dart';
 import '../../../features/customer_promise/cost_defect/presentation/bloc/cost_defect_bloc.dart';
@@ -320,9 +321,18 @@ class AppRouter {
           GoRoute(
             path: '/sustainability-detail',
             name: sustainabilityDetailRoute,
-            builder: (context, state) => SustainabilityDetailPage(
-              groupName: '${state.extra}',
-            ),
+            builder: (context, state) {
+              final extras = state.extra as Map<String, dynamic>;
+              final organizationId = extras['organizationId'] as String;
+              final bucketName = extras['bucketName'] as String;
+              final groupName = extras['groupName'] as String;
+
+              return SustainabilityDetailPage(
+                organizationId: organizationId,
+                bucketName: bucketName,
+                groupName: groupName,
+              );
+            },
           ),
         ],
       ),

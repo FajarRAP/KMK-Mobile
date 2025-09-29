@@ -26,28 +26,24 @@ class CostingMiScoreBloc
     GetDataMiScore event,
     Emitter<CostingMiScoreState> emit,
   ) async {
+    String? accessToken;
     emit(CostingMiScoreLoading());
 
-    String? accessToken;
-
-    final accessTokenUseCase =
+    final accessTokenResult =
         await injection<GetAccessTokenUseCase>().call(NoParams());
 
-    accessTokenUseCase.fold(
-      (l) => null,
-      (r) => accessToken = r,
-    );
+    accessTokenResult.fold((_) => _, (result) => accessToken = result);
 
     final getDataParams = GetDataByOrganizationParams(
-      accessToken: accessToken!,
-      orgId: event.userEntity.organizationId,
+      accessToken: accessToken,
+      orgId: event.user.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
     );
 
     final thresholdParams = ThresholdParams(
       accessToken: accessToken,
-      orgId: event.userEntity.organizationId,
+      orgId: event.user.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'mi score',

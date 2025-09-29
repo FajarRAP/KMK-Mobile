@@ -2,11 +2,14 @@ import 'dart:convert';
 import 'dart:developer';
 
 import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
 import 'package:http/http.dart' as http;
 import 'package:kmk/core/enums/enums.dart';
 import 'package:kmk/features/dashboard/data/models/treshold_response_model.dart';
 
 import '../../../../core/error/failure.dart';
+import '../../../../core/exceptions/exceptions.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../models/summary_dashboard_response_model.dart';
 
 abstract class DashboardRemoteDataSource {
@@ -118,6 +121,68 @@ class DashboardRemoteDataSourceImpl extends DashboardRemoteDataSource {
           code: response.statusCode,
         ),
       );
+    }
+  }
+}
+
+class DashboardRemoteDataSourcesImpl extends DashboardRemoteDataSource {
+  DashboardRemoteDataSourcesImpl({required this.client});
+
+  final Dio client;
+
+  @override
+  Future<Either<Failure, SummaryDashboardResponseModel>> getSummaryDashboard(
+      String accessToken,
+      String startDate,
+      String endDate,
+      String periodCategory) async {
+    try {
+      final response = await client.post(
+        'dashboard',
+        data: {
+          'startDate': startDate,
+          'endDate': endDate,
+          'periodCategory': periodCategory,
+        },
+      );
+
+      return Right(SummaryDashboardResponseModel.fromJson(response.data));
+    } on DioException catch (de) {
+      throw handleDioException(de);
+    } on NotFoundException catch (_) {
+      rethrow;
+    } on ServerException catch (_) {
+      rethrow;
+    } catch (e) {
+      throw InternalException(message: '$e');
+    }
+  }
+
+  @override
+  Future<Either<Failure, TresholdResponseModel>> getTresholdSettings(
+      String accessToken,
+      String orgId,
+      String startDate,
+      String endDate) async {
+    try {
+      final response = await client.post(
+        'basic/threshold',
+        data: {
+          'orgId': orgId,
+          'startDate': startDate,
+          'endDate': endDate,
+        },
+      );
+
+      return Right(TresholdResponseModel.fromJson(response.data));
+    } on DioException catch (de) {
+      throw handleDioException(de);
+    } on NotFoundException catch (_) {
+      rethrow;
+    } on ServerException catch (_) {
+      rethrow;
+    } catch (e) {
+      throw InternalException(message: '$e');
     }
   }
 }

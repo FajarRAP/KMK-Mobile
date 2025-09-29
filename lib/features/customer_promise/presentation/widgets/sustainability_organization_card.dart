@@ -78,12 +78,14 @@ class _SustainabilityOrganizationCardState
                 _buildSustainabilityRate(),
                 SizedBox(height: 20.h),
                 SustainabilityBucketCard(
+                  organizationId: widget.organizationId,
                   bucket: widget.sustainability.buckets[0],
                   isBucketsAppeared: _isBucketsAppeared,
                 ),
                 if (_isBucketsAppeared) ...[
                   SizedBox(height: 30.h),
                   SustainabilityBucketCard(
+                    organizationId: widget.organizationId,
                     bucket: widget.sustainability.buckets[1],
                     isBucketsAppeared: _isBucketsAppeared,
                   ),
@@ -97,6 +99,7 @@ class _SustainabilityOrganizationCardState
                     ),
                     child: ListView.builder(
                       itemBuilder: (context, index) => SustainabilityBucketCard(
+                        organizationId: widget.organizationId,
                         bucket: widget.sustainability.buckets[index + 2],
                         isBucketsAppeared: _isBucketsAppeared,
                         showBucketName: false,

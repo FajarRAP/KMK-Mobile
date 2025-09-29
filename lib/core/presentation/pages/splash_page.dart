@@ -31,14 +31,13 @@ class _SplashPageState extends State<SplashPage> {
     return Scaffold(
       body: BlocListener<AuthBloc, AuthState>(
         bloc: context.read<AuthBloc>()
-          ..add(const GetUserEvent())
-          ..add(const CheckRememberMeEvent()),
+          ..add(const CheckAuthEvent()),
         listener: (context, state) {
-          if (state is IsRemembered) {
+          if (state is Authenticated) {
             return context.goNamed(dashboardRoute);
           }
 
-          if (state is IsNotRemembered) {
+          if (state is Unauthenticated) {
             return context.goNamed(loginRoute);
           }
         },
