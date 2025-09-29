@@ -122,3 +122,4 @@ class DetailSliderIndexState extends NearMissDetailsAction {
 }
 
 class TokenExpiredHealthSafetyState extends HealthSafetyState {}
+

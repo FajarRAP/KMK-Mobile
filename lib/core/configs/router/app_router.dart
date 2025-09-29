@@ -2,12 +2,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../common/widgets/main_wrapper_widget.dart';
-import '../../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../../features/auth/presentation/pages/login_page.dart';
 import '../../../features/auth/presentation/pages/profile_page.dart';
 import '../../../features/customer_promise/cost_defect/presentation/bloc/cost_defect_bloc.dart';
 import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_detail_page.dart';
 import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_page.dart';
+import '../../../features/customer_promise/costing_mi_score/presentation/bloc/costing_mi_score_bloc.dart';
 import '../../../features/customer_promise/costing_mi_score/presentation/pages/costing_mi_score_page.dart';
 import '../../../features/customer_promise/on_time_production/presentation/bloc/fotp_bloc.dart';
 import '../../../features/customer_promise/on_time_production/presentation/pages/fotp_page.dart';
@@ -15,19 +15,18 @@ import '../../../features/customer_promise/presentation/pages/first_time_through
 import '../../../features/customer_promise/presentation/pages/first_time_through_page.dart';
 import '../../../features/customer_promise/presentation/pages/sustainability_detail_page.dart';
 import '../../../features/customer_promise/presentation/pages/sustainability_page.dart';
-import '../../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import '../../../features/dashboard/presentation/pages/dashboard_page.dart';
 import '../../../features/health_and_safety/accidents/presentation/pages/accidents_page.dart';
 import '../../../features/health_and_safety/presentation/pages/audit_compliance_detail_page.dart';
 import '../../../features/health_and_safety/presentation/pages/audit_compliance_page.dart';
 import '../../../features/health_and_safety/presentation/pages/critical_near_miss_detail_page.dart';
 import '../../../features/health_and_safety/presentation/pages/critical_near_miss_page.dart';
-import '../../../features/manufacturing/assembly_setting_ratio/presentation/pages/assembly_setting_ratio_detail_information_page.dart';
-import '../../../features/manufacturing/assembly_setting_ratio/presentation/pages/assembly_setting_ratio_page.dart';
 import '../../../features/manufacturing/cost_vs_budget/presentation/pages/cost_vs_budget_detail_information_page.dart';
 import '../../../features/manufacturing/cost_vs_budget/presentation/pages/cost_vs_budget_page.dart';
-import '../../../features/manufacturing/production/presentation/pages/production_detail_information.dart';
-import '../../../features/manufacturing/production/presentation/pages/production_page.dart';
+import '../../../features/manufacturing/presentation/pages/production_detail_page.dart';
+import '../../../features/manufacturing/presentation/pages/production_page.dart';
+import '../../../features/manufacturing/presentation/pages/setting_ratio_detail_page.dart';
+import '../../../features/manufacturing/presentation/pages/setting_ratio_page.dart';
 import '../../../features/notification/presentation/pages/notification_page.dart';
 import '../../di/injections.dart';
 import '../../presentation/pages/splash_page.dart';
@@ -61,12 +60,7 @@ class AppRouter {
       ),
       ShellRoute(
         builder: (context, state, child) {
-          return MultiBlocProvider(
-            providers: [
-              BlocProvider(create: (context) => injection<DashboardBloc>()),
-            ],
-            child: MainWrapperWidget(child: child),
-          );
+          return MainWrapperWidget(child: child);
         },
         routes: [
           GoRoute(
@@ -93,30 +87,36 @@ class AppRouter {
         path: '/production',
         name: 'production',
         builder: (context, state) {
-          final startDate = state.uri.queryParameters['startDate'] ?? '';
-          final endDate = state.uri.queryParameters['endDate'] ?? '';
-
-          return ProductionPage(startDate: startDate, endDate: endDate);
+          return const ProductionPage();
         },
-        routes: [
-          GoRoute(
-            path: '/production-detail',
-            name: 'production-detail',
-            builder: (context, state) {
-              final orgId = state.uri.queryParameters['orgId'] ?? '';
-              final building = state.uri.queryParameters['building'] ?? '';
-              final startDate = state.uri.queryParameters['startDate'] ?? '';
-              final endDate = state.uri.queryParameters['endDate'] ?? '';
+        // routes: [
+        //   GoRoute(
+        //     path: '/production-detail',
+        //     name: 'production-detail',
+        //     builder: (context, state) {
+        //       final orgId = state.uri.queryParameters['orgId'] ?? '';
+        //       final building = state.uri.queryParameters['building'] ?? '';
 
-              return ProductionDetailInformation(
-                orgId: orgId,
-                building: building,
-                startDate: startDate,
-                endDate: endDate,
-              );
-            },
-          ),
-        ],
+        //       return ProductionDetailPage(
+        //         orgId: orgId,
+        //         building: building,
+        //       );
+        //     },
+        //   ),
+        // ],
+      ),
+      GoRoute(
+        path: '/production-detail',
+        name: 'production-detail',
+        builder: (context, state) {
+          final orgId = state.uri.queryParameters['orgId'] ?? '';
+          final building = state.uri.queryParameters['building'] ?? '';
+
+          return ProductionDetailPage(
+            orgId: orgId,
+            building: building,
+          );
+        },
       ),
       GoRoute(
         path: '/setting-ratio',
@@ -125,30 +125,39 @@ class AppRouter {
           final startDate = state.uri.queryParameters['startDate'] ?? '';
           final endDate = state.uri.queryParameters['endDate'] ?? '';
 
-          return AssemblySettingRatioPage(
+          return SettingRatioPage(
             startDate: startDate,
             endDate: endDate,
           );
         },
-        routes: [
-          GoRoute(
-            path: '/setting-ratio-detail',
-            name: 'setting-ratio-detail',
-            builder: (context, state) {
-              final orgId = state.uri.queryParameters['orgId'] ?? '';
-              final building = state.uri.queryParameters['building'] ?? '';
-              final startDate = state.uri.queryParameters['startDate'] ?? '';
-              final endDate = state.uri.queryParameters['endDate'] ?? '';
+        // routes: [
+        //   GoRoute(
+        //     path: '/setting-ratio-detail',
+        //     name: 'setting-ratio-detail',
+        //     builder: (context, state) {
+        //       final orgId = state.uri.queryParameters['orgId'] ?? '';
+        //       final building = state.uri.queryParameters['building'] ?? '';
 
-              return AssemblySettingRatioDetailInformationPage(
-                orgId: orgId,
-                building: building,
-                startDate: startDate,
-                endDate: endDate,
-              );
-            },
-          ),
-        ],
+        //       return SettingRatioDetailPage(
+        //         orgId: orgId,
+        //         building: building,
+        //       );
+        //     },
+        //   ),
+        // ],
+      ),
+      GoRoute(
+        path: '/setting-ratio-detail',
+        name: 'setting-ratio-detail',
+        builder: (context, state) {
+          final orgId = state.uri.queryParameters['orgId'] ?? '';
+          final building = state.uri.queryParameters['building'] ?? '';
+
+          return SettingRatioDetailPage(
+            orgId: orgId,
+            building: building,
+          );
+        },
       ),
       GoRoute(
         path: '/cost-budget',
@@ -255,19 +264,9 @@ class AppRouter {
         path: '/fotp',
         name: 'fotp',
         builder: (context, state) {
-          final startDate = state.uri.queryParameters['startDate'] ?? '';
-          final endDate = state.uri.queryParameters['endDate'] ?? '';
-
           return BlocProvider(
-            create: (context) => injection<FotpBloc>()
-              ..add(GetFotpByOrg(
-                startDate: startDate,
-                endDate: endDate,
-              )),
-            child: FotpPage(
-              startDate: startDate,
-              endDate: endDate,
-            ),
+            create: (context) => injection<FotpBloc>(),
+            child: const FotpPage(),
           );
         },
       ),
@@ -275,43 +274,45 @@ class AppRouter {
         path: '/cost-of-defect',
         name: 'cost-of-defect',
         builder: (context, state) {
-          final startDate = state.uri.queryParameters['startDate'] ?? '';
-          final endDate = state.uri.queryParameters['endDate'] ?? '';
+          return BlocProvider(
+            create: (context) => injection<CostDefectBloc>(),
+            child: const CostDefectPage(),
+          );
+        },
+        // routes: [
+        //   GoRoute(
+        //     path: '/cost-of-defect-detail',
+        //     name: 'cost-of-defect-detail',
+        //     builder: (context, state) {
+        //       final orgId = state.uri.queryParameters['orgId'] ?? '';
+        //       final type = state.uri.queryParameters['type'] ?? '';
+
+        //       return BlocProvider(
+        //         create: (context) => injection<CostDefectBloc>(),
+        //         child: CostDefectDetailPage(
+        //           orgId: orgId,
+        //           type: type,
+        //         ),
+        //       );
+        //     },
+        //   ),
+        // ],
+      ),
+      GoRoute(
+        path: '/cost-of-defect-detail',
+        name: 'cost-of-defect-detail',
+        builder: (context, state) {
+          final orgId = state.uri.queryParameters['orgId'] ?? '';
+          final type = state.uri.queryParameters['type'] ?? '';
 
           return BlocProvider(
-            create: (context) => injection<CostDefectBloc>()
-              ..add(GetConcpByOrg(
-                startDate: startDate,
-                endDate: endDate,
-              )),
-            child: CostDefectPage(
-              startDate: startDate,
-              endDate: endDate,
+            create: (context) => injection<CostDefectBloc>(),
+            child: CostDefectDetailPage(
+              orgId: orgId,
+              type: type,
             ),
           );
         },
-        routes: [
-          GoRoute(
-            path: '/cost-of-defect-detail',
-            name: 'cost-of-defect-detail',
-            builder: (context, state) {
-              final orgId = state.uri.queryParameters['orgId'] ?? '';
-              final startDate = state.uri.queryParameters['startDate'] ?? '';
-              final endDate = state.uri.queryParameters['endDate'] ?? '';
-              final type = state.uri.queryParameters['type'] ?? '';
-
-              return BlocProvider(
-                create: (context) => injection<CostDefectBloc>(),
-                child: CostDefectDetailPage(
-                  orgId: orgId,
-                  startDate: startDate,
-                  endDate: endDate,
-                  type: type,
-                ),
-              );
-            },
-          ),
-        ],
       ),
       GoRoute(
         path: '/sustainability',
@@ -354,10 +355,10 @@ class AppRouter {
         path: '/costing-mi-score',
         name: 'costing-mi-score',
         builder: (context, state) {
-          final startDate = state.uri.queryParameters['startDate'] ?? '';
-          final endDate = state.uri.queryParameters['endDate'] ?? '';
-
-          return CostingMiScorePage(startDate: startDate, endDate: endDate);
+          return BlocProvider(
+            create: (context) => injection<CostingMiScoreBloc>(),
+            child: const CostingMiScorePage(),
+          );
         },
       ),
     ],

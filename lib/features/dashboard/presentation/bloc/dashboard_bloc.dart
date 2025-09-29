@@ -32,7 +32,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
 
     String? accessToken;
 
-    final accessTokenUseCase = await getAccessTokenUseCase.call(NoParams());
+    final accessTokenUseCase = await getAccessTokenUseCase(NoParams());
 
     accessTokenUseCase.fold(
       (l) => null,
@@ -40,11 +40,11 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
     );
 
     final dashboard = await getCalculatedDashboard.call(
-      'accessToken!',
+      accessToken!,
       event.startDate,
       event.endDate,
-      event.organizationId,
-      event.periodCategory,
+      'KMK',
+      'weekly',
     );
 
     dashboard.fold(

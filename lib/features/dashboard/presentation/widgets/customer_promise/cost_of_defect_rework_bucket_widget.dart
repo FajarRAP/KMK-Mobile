@@ -147,15 +147,8 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
           final concp = state.calculatedDashboard.concpBucket.concp;
 
           return GestureDetector(
-            onTap: () => canAcessConcp
-                ? context.pushNamed(
-                    'cost-of-defect',
-                    queryParameters: {
-                      'startDate': startDate,
-                      'endDate': endDate,
-                    },
-                  )
-                : null,
+            onTap: () =>
+                canAcessConcp ? context.goNamed('cost-of-defect') : null,
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,

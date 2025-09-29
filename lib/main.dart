@@ -44,7 +44,8 @@ void main() async {
 
   runApp(
     DevicePreview(
-      enabled: !kReleaseMode,
+      // enabled: !kReleaseMode,
+      enabled: false,
       builder: (context) => ScreenUtilInit(
         designSize: const Size(402, 875),
         minTextAdapt: true,

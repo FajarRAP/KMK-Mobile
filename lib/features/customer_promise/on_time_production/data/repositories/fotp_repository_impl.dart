@@ -31,7 +31,7 @@ class FotpRepositoryImpl implements FotpRepository {
     try {
       final result =
           await injection<FotpRemoteDataSource>().getConcpThresholds(params);
-      return Right(result.map((threshold) => threshold.toEntity()).toList());
+      return Right(result.map((threshold) => threshold).toList());
     } on ServerException catch (se) {
       return Left(ServerFailure(message: se.message, code: se.statusCode));
     } on InternalException catch (ie) {

@@ -19,10 +19,10 @@ part 'costing_mi_score_state.dart';
 class CostingMiScoreBloc
     extends Bloc<CostingMiScoreEvent, CostingMiScoreState> {
   CostingMiScoreBloc() : super(CostingMiScoreInitial()) {
-    on<GetDataMiScore>(_onGetDataMiScore);
+    on<GetDataMiScore>(_onGetDataMiScoreEvent);
   }
 
-  Future<void> _onGetDataMiScore(
+  Future<void> _onGetDataMiScoreEvent(
     GetDataMiScore event,
     Emitter<CostingMiScoreState> emit,
   ) async {

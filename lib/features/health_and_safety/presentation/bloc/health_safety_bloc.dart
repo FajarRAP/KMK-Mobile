@@ -38,6 +38,7 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
     on<FetchAuditComplianceEvent>(_fetchAuditComplianceSummary);
     on<FetchAuditFindingsEvent>(_fetchAuditFindings);
     on<TokenExpiredEvent>(_tokenExpired);
+    on<UpdateNearMissDetailSliderIndex>(_updateNearMissDetailSliderIndex);
   }
 
   final FetchAuditComplianceUseCase _fetchAuditComplianceUseCase;

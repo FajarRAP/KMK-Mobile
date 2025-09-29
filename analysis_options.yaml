@@ -1,3 +1,6 @@
+analyzer:
+  errors:
+    sort_constructors_first: ignore
 include: package:flutter_lints/flutter.yaml
 
 linter:
@@ -31,5 +34,5 @@ linter:
 
     # package_api_docs: true
     # public_member_api_docs: true
-    sort_constructors_first: true
+    # sort_constructors_first: true
     sort_child_properties_last: true

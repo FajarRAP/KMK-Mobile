@@ -172,7 +172,7 @@ class ProductionBucketWidget extends StatelessWidget {
 
           return GestureDetector(
             onTap: () => canAccessProduction
-                ? context.pushNamed(
+                ? context.goNamed(
                     'production',
                     queryParameters: {
                       'startDate': startDate,
@@ -274,10 +274,10 @@ class ProductionBucketWidget extends StatelessWidget {
                                     TextSpan(
                                       children: [
                                         TextSpan(
-                                          text:
-                                              NumberUtil.formatWithThousandsAndDecimal(
-                                                production.result,
-                                              ),
+                                          text: NumberUtil
+                                              .formatWithThousandsAndDecimal(
+                                            production.result,
+                                          ),
                                           style: const TextStyle(
                                             fontWeight: FontWeight.w600,
                                             color: AppColors.blackColor,
@@ -327,20 +327,15 @@ class ProductionBucketWidget extends StatelessWidget {
                                             valueColor: switch (bucketColor) {
                                               ThresholdColor.green =>
                                                 const AlwaysStoppedAnimation<
-                                                  Color
-                                                >(AppColors.greenKMK),
+                                                    Color>(AppColors.greenKMK),
                                               ThresholdColor.red =>
                                                 const AlwaysStoppedAnimation<
-                                                  Color
-                                                >(AppColors.redKMK),
+                                                    Color>(AppColors.redKMK),
                                               ThresholdColor.yellow =>
                                                 const AlwaysStoppedAnimation<
-                                                  Color
-                                                >(AppColors.yellowKMK),
-                                              _ =>
-                                                const AlwaysStoppedAnimation<
-                                                  Color
-                                                >(AppColors.greyKMK),
+                                                    Color>(AppColors.yellowKMK),
+                                              _ => const AlwaysStoppedAnimation<
+                                                  Color>(AppColors.greyKMK),
                                             },
                                           );
                                         },
