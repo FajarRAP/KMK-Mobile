@@ -9,8 +9,6 @@ import '../../../../../core/error/failure.dart';
 import '../../../../../core/params/params.dart';
 import '../../../../auth/domain/entities/user_entity.dart';
 import '../../../../auth/domain/usecases/get_access_token_use_case.dart';
-import '../../../../auth/domain/entities/user_entity.dart';
-import '../../../../auth/domain/usecases/get_access_token_use_case.dart';
 import '../../domain/entities/costing_mi_score_entity.dart';
 import '../../domain/usecases/get_costing_mi_score_bucket_color_usecase.dart';
 import '../../domain/usecases/get_costing_mi_score_usecase.dart';
@@ -42,14 +40,14 @@ class CostingMiScoreBloc
 
     final getDataParams = GetDataByOrganizationParams(
       accessToken: accessToken!,
-      orgId: event.userEntity.organizationId,
+      orgId: event.user.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
     );
 
     final thresholdParams = ThresholdParams(
       accessToken: accessToken,
-      orgId: event.userEntity.organizationId,
+      orgId: event.user.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'mi score',
