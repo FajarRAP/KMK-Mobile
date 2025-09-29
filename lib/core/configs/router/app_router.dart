@@ -7,6 +7,7 @@ import '../../../features/auth/presentation/pages/profile_page.dart';
 import '../../../features/customer_promise/cost_defect/presentation/bloc/cost_defect_bloc.dart';
 import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_detail_page.dart';
 import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_page.dart';
+import '../../../features/customer_promise/costing_mi_score/presentation/bloc/costing_mi_score_bloc.dart';
 import '../../../features/customer_promise/costing_mi_score/presentation/pages/costing_mi_score_page.dart';
 import '../../../features/customer_promise/on_time_production/presentation/bloc/fotp_bloc.dart';
 import '../../../features/customer_promise/on_time_production/presentation/pages/fotp_page.dart';
@@ -345,10 +346,10 @@ class AppRouter {
         path: '/costing-mi-score',
         name: 'costing-mi-score',
         builder: (context, state) {
-          final startDate = state.uri.queryParameters['startDate'] ?? '';
-          final endDate = state.uri.queryParameters['endDate'] ?? '';
-
-          return CostingMiScorePage(startDate: startDate, endDate: endDate);
+          return BlocProvider(
+            create: (context) => injection<CostingMiScoreBloc>(),
+            child: const CostingMiScorePage(),
+          );
         },
       ),
     ],
