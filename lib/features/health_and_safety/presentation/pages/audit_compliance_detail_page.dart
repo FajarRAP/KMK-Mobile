@@ -38,6 +38,7 @@ class _AuditComplianceDetailPageState extends State<AuditComplianceDetailPage> {
         organizationId: widget.organizationId,
         startDate: _healthSafetyBloc.startDate,
         endDate: _healthSafetyBloc.endDate);
+    _healthSafetyBloc.add(_event);
   }
 
   @override
