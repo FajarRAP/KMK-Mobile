@@ -23,12 +23,14 @@ class GetThresholdByCategoryUseCase
 }
 
 class GetThresholdByCategoryUseCaseParams extends BaseParams {
-  GetThresholdByCategoryUseCaseParams({
+  const GetThresholdByCategoryUseCaseParams({
     required super.organizationId,
     required super.startDate,
     required super.endDate,
-    required this.category,
+    this.category,
+    this.dataType,
   });
 
-  final String category;
+  final String? category;
+  final String? dataType;
 }
