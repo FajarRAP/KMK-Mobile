@@ -4,13 +4,16 @@ import 'dart:developer';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 import 'package:http/http.dart' as http;
-import 'package:kmk/core/enums/enums.dart';
-import 'package:kmk/features/dashboard/data/models/treshold_response_model.dart';
 
+import '../../../../core/enums/enums.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/exceptions/exceptions.dart';
 import '../../../../core/shared/shared_methods.dart';
+import '../../domain/entities/summary_entity.dart';
+import '../../domain/usecases/fetch_dashboard_summaries_use_case.dart';
 import '../models/summary_dashboard_response_model.dart';
+import '../models/summary_model.dart';
+import '../models/treshold_response_model.dart';
 
 abstract class DashboardRemoteDataSource {
   Future<Either<Failure, SummaryDashboardResponseModel>> getSummaryDashboard(
@@ -175,6 +178,49 @@ class DashboardRemoteDataSourcesImpl extends DashboardRemoteDataSource {
       );
 
       return Right(TresholdResponseModel.fromJson(response.data));
+    } on DioException catch (de) {
+      throw handleDioException(de);
+    } on NotFoundException catch (_) {
+      rethrow;
+    } on ServerException catch (_) {
+      rethrow;
+    } catch (e) {
+      throw InternalException(message: '$e');
+    }
+  }
+}
+
+abstract class DashboardRemoteDataSourcesV2 {
+  const DashboardRemoteDataSourcesV2();
+
+  Future<List<SummaryEntity>> fetchDashboardSummaries(
+      FetchDashboardSummariesUseCaseParams params);
+}
+
+class DashboardRemoteDataSourcesV2Impl extends DashboardRemoteDataSourcesV2 {
+  const DashboardRemoteDataSourcesV2Impl({required this.client});
+
+  final Dio client;
+
+  @override
+  Future<List<SummaryEntity>> fetchDashboardSummaries(
+      FetchDashboardSummariesUseCaseParams params) async {
+    try {
+      final response = await client.post(
+        'dashboard',
+        data: {
+          'startDate': params.startDate.toYmdFormat,
+          'endDate': params.endDate.toYmdFormat,
+          'periodCategory': params.periodCategory,
+        },
+      );
+
+      final contents = List.from(response.data['data']);
+      final content = Map.from(contents.first ?? {});
+
+      return content.entries
+          .map((e) => SummaryModel.fromJson(e.key, e.value).toEntity())
+          .toList();
     } on DioException catch (de) {
       throw handleDioException(de);
     } on NotFoundException catch (_) {

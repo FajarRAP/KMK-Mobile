@@ -56,6 +56,7 @@ import '../../features/customer_promise/sustainability/presentation/bloc/sustain
 import '../../features/dashboard/data/datasources/dashboard_remote_data_source.dart';
 import '../../features/dashboard/data/repositories/dashboard_repository_impl.dart';
 import '../../features/dashboard/domain/repositories/dashboard_repository.dart';
+import '../../features/dashboard/domain/usecases/fetch_dashboard_summaries_use_case.dart';
 import '../../features/dashboard/domain/usecases/get_calculated_dashboard.dart';
 import '../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import '../../features/health_and_safety/accidents/data/datasources/accidents_remote_data_source.dart';
@@ -275,7 +276,7 @@ void injectAuthentication() {
         GetUserFromLocalUseCase(authRepository: injection()));
 
   // Bloc
-  injection.registerFactory(
+  injection.registerLazySingleton(
     () => AuthBloc(
       getRememberMeUseCase: injection(),
       getUserFromLocalUseCase: injection(),
@@ -286,25 +287,25 @@ void injectAuthentication() {
 }
 
 void injectDashboard() {
-  // Datasource
-  injection.registerLazySingleton<DashboardRemoteDataSource>(
-    () => DashboardRemoteDataSourceImpl(),
-  );
-  // Repository
-  injection.registerLazySingleton<DashboardRepository>(
-    () => DashboardRepositoryImpl(dashboardRemoteDataSource: injection()),
-  );
-  // Usecase
-  injection.registerLazySingleton<GetCalculatedDashboard>(
-    () => GetCalculatedDashboard(dashboardRepository: injection()),
-  );
-  // Bloc
-  injection.registerLazySingleton<DashboardBloc>(
-    () => DashboardBloc(
-      getAccessTokenUseCase: injection(),
-      getCalculatedDashboard: injection(),
-    ),
-  );
+  injection
+    ..registerLazySingleton<DashboardRemoteDataSource>(
+        () => DashboardRemoteDataSourcesImpl(client: injection()))
+    ..registerLazySingleton<DashboardRepository>(
+        () => DashboardRepositoryImpl(dashboardRemoteDataSource: injection()))
+    ..registerLazySingleton<DashboardRemoteDataSourcesV2>(
+        () => DashboardRemoteDataSourcesV2Impl(client: injection()))
+    ..registerLazySingleton<DashboardRepositories>(
+        () => DashboardRepositoriesImpl(remoteDataSources: injection()))
+    ..registerSingleton(
+        FetchDashboardSummariesUseCase(dashboardRepositories: injection()))
+    ..registerSingleton(
+        GetCalculatedDashboard(dashboardRepository: injection()))
+    ..registerLazySingleton(
+      () => DashboardBloc(
+          getCalculatedDashboard: injection(),
+          fetchDashboardSummariesUseCase: injection(),
+          getThresholdByCategoryUseCase: injection()),
+    );
 }
 
 void injectCostAndBudget() {

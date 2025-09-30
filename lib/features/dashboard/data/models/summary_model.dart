@@ -1,0 +1,31 @@
+import '../../domain/entities/summary_entity.dart';
+
+class SummaryModel extends SummaryEntity {
+  const SummaryModel({
+    required super.name,
+    required super.rate,
+    required super.result,
+    required super.target,
+    required super.lastResult,
+  });
+
+  factory SummaryModel.fromJson(String name, Map<String, dynamic> json) {
+    return SummaryModel(
+      name: name,
+      rate: json['rate'],
+      result: json['result'],
+      target: json['target'],
+      lastResult: json['lastResult'],
+    );
+  }
+
+  SummaryEntity toEntity() {
+    return SummaryEntity(
+      name: name,
+      rate: rate,
+      result: result,
+      target: target,
+      lastResult: lastResult,
+    );
+  }
+}
