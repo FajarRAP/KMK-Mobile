@@ -7,8 +7,6 @@ import 'package:intl/intl.dart';
 
 import '../configs/assets/app_vectors.dart';
 import '../configs/theme/app_colors.dart';
-import '../domain/entities/threshold_entity.dart';
-import '../enums/enums.dart';
 import '../exceptions/exceptions.dart';
 
 Future<void> showCustomSnackbar(BuildContext context, String message) async {
@@ -112,59 +110,4 @@ extension StringExtensions on String {
       }).join(' ');
 
   double get toDouble => double.tryParse(this) ?? 0.0;
-}
-
-ThresholdColor determineThresholdColor(String rate, ThresholdEntity threshold) {
-  final rateDouble = rate.removePercentToDouble;
-
-  switch (threshold.thresholdType) {
-    case 'Under':
-      if (rateDouble == 0) {
-        return ThresholdColor.grey;
-      } else if (rateDouble >= threshold.max) {
-        return ThresholdColor.red;
-      } else if (rateDouble >= threshold.mid && rateDouble < threshold.max) {
-        return ThresholdColor.yellow;
-      } else if (rateDouble > threshold.min && rateDouble < threshold.mid) {
-        return ThresholdColor.green;
-      } else {
-        return ThresholdColor.grey;
-      }
-
-    case 'Over':
-      if (rateDouble == 0) {
-        return ThresholdColor.grey;
-      } else if (rateDouble >= threshold.max) {
-        return ThresholdColor.green;
-      } else if (rateDouble >= threshold.mid && rateDouble < threshold.max) {
-        if (threshold.thresholdName == 'MI Score') {
-          return ThresholdColor.red;
-        }
-        return ThresholdColor.yellow;
-      } else if (rateDouble > threshold.min && rateDouble < threshold.mid) {
-        if (threshold.thresholdName == 'MI Score') {
-          return ThresholdColor.yellow;
-        }
-        return ThresholdColor.red;
-      } else {
-        return ThresholdColor.grey;
-      }
-
-    case 'Exact':
-      return rateDouble != threshold.max
-          ? ThresholdColor.red
-          : ThresholdColor.green;
-
-    default:
-      return ThresholdColor.grey;
-  }
-}
-
-Color determineChartColor(ThresholdColor thresholdColor) {
-  return switch (thresholdColor) {
-    ThresholdColor.green => AppColors.greenKMK,
-    ThresholdColor.red => AppColors.redKMK,
-    ThresholdColor.yellow => AppColors.yellowKMK,
-    _ => AppColors.greyKMK,
-  };
 }
