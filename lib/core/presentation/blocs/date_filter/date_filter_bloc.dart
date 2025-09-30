@@ -11,6 +11,9 @@ class DateFilterBloc extends Bloc<DateFilterEvent, DateFilterState> {
     on<ChangeDate>(_onChangeDate);
   }
 
+  DateTime get startDate => state.startDate;
+  DateTime get endDate => state.endDate;
+
   FutureOr<void> _onChangeDate(
     ChangeDate event,
     Emitter<DateFilterState> emit,
