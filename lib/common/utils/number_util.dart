@@ -1,7 +1,7 @@
 import 'package:intl/intl.dart';
 
 class NumberUtil {
-  static final _formatter = NumberFormat("#,##0.###", "en_US");
+  static final _formatter = NumberFormat('#,##0.###', 'en_US');
 
   /// Format numbers with thousands separator (example: 1519479 → “1,519,479”)
   static String formatWithThousandsAndDecimal(String numberStr) {
@@ -11,20 +11,24 @@ class NumberUtil {
   }
 
   /// Calculate percent of result and target, 2 decimal places followed by % sign
-  /// (example: 1519479, 1534282 → "99.04%")
+  /// (example: 1519479, 1534282 → '99.04%')
   static String calculatePercentage(String resultStr, String targetStr) {
     final result = double.tryParse(resultStr) ?? 0;
     final target = double.tryParse(targetStr) ?? 0;
 
-    if (target == 0) return "0%";
-    double percentage = (result / target) * 100;
-    return "${percentage.toStringAsFixed(2)}%";
+    if (target == 0) return '0%';
+
+    final percentage = (result / target) * 100;
+
+    return '${percentage.toStringAsFixed(2)}%';
   }
 
   static double calculateDecimalRatio(String resultStr, String targetStr) {
     final result = double.tryParse(resultStr) ?? 0;
     final target = double.tryParse(targetStr) ?? 0;
+
     if (target == 0) return 0;
+
     return result / target;
   }
 
