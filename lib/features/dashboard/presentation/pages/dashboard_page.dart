@@ -249,13 +249,14 @@ class _DashboardPageState extends State<DashboardPage>
       top: false,
       child: BlocListener<DashboardBloc, DashboardState>(
         bloc: _dashboardBloc..add(_event),
-        listener: (context, state) async {
+        listener: (context, state) {
           if (state is FetchDashboardSummariesError) {
+            context.pop();
             dangerFlushbar(state.failure.message).show(context);
           }
 
           if (state is FetchDashboardSummariesLoading) {
-            await showDialog(
+            showDialog(
               context: context,
               barrierColor: AppColors.whiteGradientColor.withValues(alpha: 0.3),
               barrierDismissible: false,
@@ -271,32 +272,6 @@ class _DashboardPageState extends State<DashboardPage>
           if (state is FetchDashboardSummariesLoaded) {
             context.pop();
           }
-
-          // if (state is DashboardGetSummaryDashboardFailure) {
-          //   context.pop();
-          //   if (state.type == ErrorType.unauthorized) {
-          //     await showCustomSnackbar(context, 'Session Ended');
-          //     if (context.mounted) {
-          //       context.goNamed('login');
-          //     }
-          //   } else if (state.type == ErrorType.unexpected) {
-          //     await showCustomSnackbar(context, state.errorMessage);
-          //   }
-          // } else if (state is DashboardGetSummaryDashboardLoading) {
-          //   await showDialog(
-          //     context: context,
-          //     barrierColor: AppColors.whiteGradientColor.withValues(alpha: 0.3),
-          //     barrierDismissible: false,
-          //     builder: (context) => const Center(
-          //       child: CircularProgressIndicator(
-          //         strokeWidth: 5,
-          //         color: AppColors.primaryPurple,
-          //       ),
-          //     ),
-          //   );
-          // } else if (state is DashboardGetSummaryDashboardSuccess) {
-          //   context.pop();
-          // }
         },
         child: Scaffold(
           appBar: PreferredSize(
@@ -421,9 +396,9 @@ class _DashboardPageState extends State<DashboardPage>
       child: Container(
         color: Colors.white,
         child: ListView(
+          padding: const EdgeInsets.all(15),
           physics: const NeverScrollableScrollPhysics(),
           children: [
-            const SizedBox(height: 15),
             const ProductionBucketWidget(),
             const SizedBox(height: 10),
             const SettingRatioBucketWidget(),
@@ -432,7 +407,6 @@ class _DashboardPageState extends State<DashboardPage>
               startDate: _dateFilterBloc.startDate.toYmdFormat,
               endDate: _dateFilterBloc.endDate.toYmdFormat,
             ),
-            const SizedBox(height: 15),
           ],
         ),
       ),
