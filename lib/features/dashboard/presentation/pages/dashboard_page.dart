@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
+import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/enums/enums.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
@@ -32,30 +33,32 @@ class DashboardPage extends StatefulWidget {
 
 class _DashboardPageState extends State<DashboardPage>
     with TickerProviderStateMixin {
-  late final TabController tabController;
+  late final TabController _tabController;
   late final DateFilterBloc _dateFilterBloc;
   late final DashboardBloc _dashboardBloc;
   late final AuthBloc _authBloc;
+  late final FetchDashboardSummariesEvent _event;
 
   @override
   void initState() {
     super.initState();
     _authBloc = context.read<AuthBloc>();
-    tabController = TabController(length: 3, vsync: this);
+    _tabController = TabController(length: 3, vsync: this);
 
     _dateFilterBloc = context.read<DateFilterBloc>();
     _dashboardBloc = context.read<DashboardBloc>();
-
-    _dashboardBloc.add(DashboardGetDefaultSummaryDashboard(
-      startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
-      endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
-      userAccess: context.read<AuthBloc>().user.access,
-    ));
+    _event = FetchDashboardSummariesEvent(
+      organizationId: _authBloc.user.organizationId,
+      startDate: _dateFilterBloc.startDate,
+      endDate: _dateFilterBloc.endDate,
+      periodCategory: 'WEEKLY',
+    );
+    _dashboardBloc.add(_event);
   }
 
   @override
   void dispose() {
-    tabController.dispose();
+    _tabController.dispose();
     super.dispose();
   }
 
@@ -72,7 +75,7 @@ class _DashboardPageState extends State<DashboardPage>
     ));
   }
 
-  Widget buildSectionTabBar(TabController tabController) {
+  Widget buildSectionTabBar() {
     return Container(
       height: 40,
       margin: const EdgeInsets.symmetric(horizontal: 15),
@@ -80,17 +83,10 @@ class _DashboardPageState extends State<DashboardPage>
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          BoxShadow(
-              color: Colors.black.withValues(alpha: 0.2), blurRadius: 25.r),
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10.r,
-          ),
-        ],
+        boxShadow: cardBoxShadow,
       ),
       child: TabBar(
-        controller: tabController,
+        controller: _tabController,
         labelStyle: const TextStyle(
           color: Colors.white,
           fontSize: 12,
@@ -119,136 +115,232 @@ class _DashboardPageState extends State<DashboardPage>
     );
   }
 
-  Widget buildManufacturingGroup() {
-    return RefreshIndicator(
-      color: AppColors.primaryPurple,
-      onRefresh: () async {
-        context.read<DashboardBloc>().add(
-              DashboardGetDefaultSummaryDashboard(
-                startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
-                endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
-                userAccess: context.read<AuthBloc>().user.access,
-              ),
-            );
-      },
-      child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(
-          parent: ClampingScrollPhysics(),
-        ),
-        child: Container(
-          margin: const EdgeInsets.only(bottom: 28),
-          padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
-          color: Colors.white,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 15,
-            children: [
-              Column(
-                spacing: 10,
-                children: [
-                  ProductionBucketWidget(
-                    startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
-                    endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
-                  ),
-                  const SettingRatioBucketWidget(),
-                  CostVsBudgetBucketWidget(
-                    startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
-                    endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  // Widget buildManufacturingGroup() {
+  //   return RefreshIndicator(
+  //     color: AppColors.primaryPurple,
+  //     onRefresh: () async {
+  //       context.read<DashboardBloc>().add(
+  //             DashboardGetDefaultSummaryDashboard(
+  //               startDate: _dateFilterBloc.startDate.toYmdFormat,
+  //               endDate: _dateFilterBloc.endDate.toYmdFormat,
+  //               userAccess: context.read<AuthBloc>().user.access,
+  //             ),
+  //           );
+  //     },
+  //     child: SingleChildScrollView(
+  //       physics: const AlwaysScrollableScrollPhysics(
+  //         parent: ClampingScrollPhysics(),
+  //       ),
+  //       child: Container(
+  //         margin: const EdgeInsets.only(bottom: 28),
+  //         padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
+  //         color: Colors.white,
+  //         child: Column(
+  //           crossAxisAlignment: CrossAxisAlignment.start,
+  //           spacing: 15,
+  //           children: [
+  //             Column(
+  //               spacing: 10,
+  //               children: [
+  //                 ProductionBucketWidget(
+  //                   startDate: _dateFilterBloc.startDate.toYmdFormat,
+  //                   endDate: _dateFilterBloc.endDate.toYmdFormat,
+  //                 ),
+  //                 const SettingRatioBucketWidget(),
+  //                 CostVsBudgetBucketWidget(
+  //                   startDate: _dateFilterBloc.startDate.toYmdFormat,
+  //                   endDate: _dateFilterBloc.endDate.toYmdFormat,
+  //                 ),
+  //               ],
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
-  Widget buildCustomerPromiseGroup() {
-    return RefreshIndicator(
-      color: AppColors.primaryPurple,
-      onRefresh: () async {
-        context.read<DashboardBloc>().add(
-              DashboardGetDefaultSummaryDashboard(
-                startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
-                endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
-                userAccess: context.read<AuthBloc>().user.access,
-              ),
-            );
-      },
-      child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(
-          parent: ClampingScrollPhysics(),
-        ),
-        child: Container(
-          margin: const EdgeInsets.only(bottom: 28),
-          padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
-          color: Colors.white,
-          child: Column(
-            spacing: 10,
-            children: [
-              const FirstTimeThroughBucketWidget(),
-              OnTimeProductionBucketWidget(
-                startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
-                endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
-              ),
-              CostOfDefectReworkBucketWidget(
-                startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
-                endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
-              ),
-              SustainabilityBucketWidget(
-                startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
-                endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
-              ),
-              CostingMiScoreCardWidget(
-                startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
-                endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  // Widget buildCustomerPromiseGroup() {
+  //   return RefreshIndicator(
+  //     color: AppColors.primaryPurple,
+  //     onRefresh: () async {
+  //       context.read<DashboardBloc>().add(
+  //             DashboardGetDefaultSummaryDashboard(
+  //               startDate: _dateFilterBloc.startDate.toYmdFormat,
+  //               endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
+  //               userAccess: context.read<AuthBloc>().user.access,
+  //             ),
+  //           );
+  //     },
+  //     child: SingleChildScrollView(
+  //       physics: const AlwaysScrollableScrollPhysics(
+  //         parent: ClampingScrollPhysics(),
+  //       ),
+  //       child: Container(
+  //         margin: const EdgeInsets.only(bottom: 28),
+  //         padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
+  //         color: Colors.white,
+  //         child: Column(
+  //           spacing: 10,
+  //           children: [
+  //             const FirstTimeThroughBucketWidget(),
+  //             OnTimeProductionBucketWidget(
+  //               startDate: _dateFilterBloc.startDate.toYmdFormat,
+  //               endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
+  //             ),
+  //             CostOfDefectReworkBucketWidget(
+  //               startDate: _dateFilterBloc.startDate.toYmdFormat,
+  //               endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
+  //             ),
+  //             SustainabilityBucketWidget(
+  //               startDate: _dateFilterBloc.startDate.toYmdFormat,
+  //               endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
+  //             ),
+  //             CostingMiScoreCardWidget(
+  //               startDate: _dateFilterBloc.startDate.toYmdFormat,
+  //               endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
+  //             ),
+  //           ],
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
-  Widget buildHealthAndSafetyGroup() {
-    return RefreshIndicator(
-      color: AppColors.primaryPurple,
-      onRefresh: () async {
-        context.read<DashboardBloc>().add(
-              DashboardGetDefaultSummaryDashboard(
-                startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
-                endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
-                userAccess: context.read<AuthBloc>().user.access,
-              ),
-            );
-      },
-      child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(
-          parent: ClampingScrollPhysics(),
-        ),
-        child: Container(
-          margin: const EdgeInsets.only(bottom: 28),
-          padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
-          color: Colors.white,
-          child: Column(
-            spacing: 10,
-            children: [
-              AccidentsBucketWidget(
-                startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
-                endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
-              ),
-              const NearMissBucketWidget(),
-              const AuditComplianceBucketWidget(),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  // Widget buildHealthAndSafetyGroup() {
+  //   return RefreshIndicator(
+  //     color: AppColors.primaryPurple,
+  //     onRefresh: () async {
+  //       context.read<DashboardBloc>().add(
+  //             DashboardGetDefaultSummaryDashboard(
+  //               startDate: _dateFilterBloc.startDate.toYmdFormat,
+  //               endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
+  //               userAccess: context.read<AuthBloc>().user.access,
+  //             ),
+  //           );
+  //     },
+  //     child: SingleChildScrollView(
+  //       physics: const AlwaysScrollableScrollPhysics(
+  //         parent: ClampingScrollPhysics(),
+  //       ),
+  //       child: Container(
+  //         margin: const EdgeInsets.only(bottom: 28),
+  //         padding: const EdgeInsets.fromLTRB(15, 10, 15, 20),
+  //         color: Colors.white,
+  //         child: Column(
+  //           spacing: 10,
+  //           children: [
+  //             AccidentsBucketWidget(
+  //               startDate: _dateFilterBloc.startDate.toYmdFormat,
+  //               endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
+  //             ),
+  //             const NearMissBucketWidget(),
+  //             const AuditComplianceBucketWidget(),
+  //           ],
+  //         ),
+  //       ),
+  //     ),
+  //   );
+  // }
 
   @override
   Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      child: BlocListener<DashboardBloc, DashboardState>(
+        bloc: _dashboardBloc..add(_event),
+        listener: (context, state) async {
+          if (state is FetchDashboardSummariesError) {
+            dangerFlushbar(state.failure.message).show(context);
+          }
+
+          if (state is FetchDashboardSummariesLoading) {
+            await showDialog(
+              context: context,
+              barrierColor: AppColors.whiteGradientColor.withValues(alpha: 0.3),
+              barrierDismissible: false,
+              builder: (context) => const Center(
+                child: CircularProgressIndicator(
+                  strokeWidth: 5,
+                  color: AppColors.primaryPurple,
+                ),
+              ),
+            );
+          }
+
+          if (state is FetchDashboardSummariesLoaded) {
+            context.pop();
+          }
+
+          // if (state is DashboardGetSummaryDashboardFailure) {
+          //   context.pop();
+          //   if (state.type == ErrorType.unauthorized) {
+          //     await showCustomSnackbar(context, 'Session Ended');
+          //     if (context.mounted) {
+          //       context.goNamed('login');
+          //     }
+          //   } else if (state.type == ErrorType.unexpected) {
+          //     await showCustomSnackbar(context, state.errorMessage);
+          //   }
+          // } else if (state is DashboardGetSummaryDashboardLoading) {
+          //   await showDialog(
+          //     context: context,
+          //     barrierColor: AppColors.whiteGradientColor.withValues(alpha: 0.3),
+          //     barrierDismissible: false,
+          //     builder: (context) => const Center(
+          //       child: CircularProgressIndicator(
+          //         strokeWidth: 5,
+          //         color: AppColors.primaryPurple,
+          //       ),
+          //     ),
+          //   );
+          // } else if (state is DashboardGetSummaryDashboardSuccess) {
+          //   context.pop();
+          // }
+        },
+        child: Scaffold(
+          appBar: PreferredSize(
+            preferredSize: const Size.fromHeight(140),
+            child: AppBarWidget(
+              title: 'Dashboard',
+              fontSize: 22.sp,
+              startDate: _dateFilterBloc.startDate.toYmdFormat,
+              endDate: _dateFilterBloc.endDate.toYmdFormat,
+              onWeeklySubmit: _onRangePicked,
+              onMonthlySelectionChanged: _onRangePicked,
+              onCustomSubmit: _onRangePicked,
+            ),
+          ),
+          body: DefaultTabController(
+            initialIndex: 1,
+            length: 3,
+            child: NestedScrollView(
+              headerSliverBuilder: (context, innerBoxIsScrolled) => [
+                SliverToBoxAdapter(
+                  child: Column(
+                    children: [
+                      const SizedBox(height: 15),
+                      buildSectionTabBar(),
+                      const SizedBox(height: 15),
+                    ],
+                  ),
+                ),
+              ],
+              body: TabBarView(
+                controller: _tabController,
+                physics: const NeverScrollableScrollPhysics(),
+                children: [
+                  buildManufacturingGroup(),
+                  buildCustomerPromiseGroup(),
+                  buildHealthAndSafetyGroup(),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
     return SafeArea(
       top: false,
       child: BlocListener<DashboardBloc, DashboardState>(
@@ -301,14 +393,14 @@ class _DashboardPageState extends State<DashboardPage>
                   child: Column(
                     children: [
                       const SizedBox(height: 15),
-                      buildSectionTabBar(tabController),
+                      buildSectionTabBar(),
                       const SizedBox(height: 15),
                     ],
                   ),
                 ),
               ],
               body: TabBarView(
-                controller: tabController,
+                controller: _tabController,
                 physics: const NeverScrollableScrollPhysics(),
                 children: [
                   buildManufacturingGroup(),
@@ -318,6 +410,88 @@ class _DashboardPageState extends State<DashboardPage>
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget buildManufacturingGroup() {
+    return RefreshIndicator(
+      onRefresh: () async => _dashboardBloc.add(_event),
+      child: Container(
+        color: Colors.white,
+        child: ListView(
+          physics: const NeverScrollableScrollPhysics(),
+          children: [
+            const SizedBox(height: 15),
+            const ProductionBucketWidget(),
+            const SizedBox(height: 10),
+            const SettingRatioBucketWidget(),
+            const SizedBox(height: 10),
+            CostVsBudgetBucketWidget(
+              startDate: _dateFilterBloc.startDate.toYmdFormat,
+              endDate: _dateFilterBloc.endDate.toYmdFormat,
+            ),
+            const SizedBox(height: 15),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildCustomerPromiseGroup() {
+    return RefreshIndicator(
+      onRefresh: () async => _dashboardBloc.add(_event),
+      child: Container(
+        color: Colors.white,
+        padding: const EdgeInsets.all(15),
+        child: ListView(
+          physics: const NeverScrollableScrollPhysics(),
+          children: [
+            const FirstTimeThroughBucketWidget(),
+            const SizedBox(height: 10),
+            OnTimeProductionBucketWidget(
+              startDate: _dateFilterBloc.startDate.toYmdFormat,
+              endDate: _dateFilterBloc.endDate.toYmdFormat,
+            ),
+            const SizedBox(height: 10),
+            CostOfDefectReworkBucketWidget(
+              startDate: _dateFilterBloc.startDate.toYmdFormat,
+              endDate: _dateFilterBloc.endDate.toYmdFormat,
+            ),
+            const SizedBox(height: 10),
+            SustainabilityBucketWidget(
+              startDate: _dateFilterBloc.startDate.toYmdFormat,
+              endDate: _dateFilterBloc.endDate.toYmdFormat,
+            ),
+            const SizedBox(height: 10),
+            CostingMiScoreCardWidget(
+              startDate: _dateFilterBloc.startDate.toYmdFormat,
+              endDate: _dateFilterBloc.endDate.toYmdFormat,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildHealthAndSafetyGroup() {
+    return RefreshIndicator(
+      onRefresh: () async => _dashboardBloc.add(_event),
+      child: Container(
+        color: Colors.white,
+        padding: const EdgeInsets.all(15),
+        child: ListView(
+          children: [
+            AccidentsBucketWidget(
+              startDate: _dateFilterBloc.startDate.toYmdFormat,
+              endDate: _dateFilterBloc.endDate.toYmdFormat,
+            ),
+            const SizedBox(height: 10),
+            const NearMissBucketWidget(),
+            const SizedBox(height: 10),
+            const AuditComplianceBucketWidget(),
+          ],
         ),
       ),
     );
