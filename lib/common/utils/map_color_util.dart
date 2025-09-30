@@ -4,11 +4,12 @@ import 'package:flutter/material.dart';
 
 import '../../core/configs/theme/app_colors.dart';
 import '../../core/domain/entities/threshold_entity.dart';
+import '../../core/shared/shared_methods.dart';
 
 class MapColorUtil {
   /// Returns a color based on the given [value] and [threshold].
   static Color mapColor(String value, ThresholdEntity threshold) {
-    final parsedRate = double.tryParse(value.replaceAll('%', '')) ?? 0.0;
+    final parsedRate = value.removePercentToDouble;
     log('parsedRate: $parsedRate');
 
     switch (threshold.thresholdType) {
@@ -30,10 +31,14 @@ class MapColorUtil {
         } else if (parsedRate >= threshold.max) {
           return AppColors.greenKMK;
         } else if (parsedRate >= threshold.mid && parsedRate < threshold.max) {
-          return AppColors.yellowKMK;
+          return threshold.thresholdName == 'MI Score'
+              ? AppColors.redKMK
+              : AppColors.yellowKMK;
         } else if (parsedRate > threshold.min && parsedRate < threshold.mid ||
             parsedRate < 0) {
-          return AppColors.redKMK;
+          return threshold.thresholdName == 'MI Score'
+              ? AppColors.yellowKMK
+              : AppColors.redKMK;
         } else {
           return AppColors.greyKMK;
         }
