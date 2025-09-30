@@ -8,33 +8,31 @@ class AnimatedLinearProgressIndicator extends StatelessWidget {
     super.key,
     required this.result,
     required this.target,
-    required this.color,
+    this.color,
   });
 
   final String result;
   final String target;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
     return TweenAnimationBuilder<double>(
-      tween: Tween<double>(
-        begin: 0.0,
-        end: NumberUtil.calculateDecimalRatio(result, target),
-      ),
-      duration: const Duration(
-        milliseconds: 800,
-      ),
-      curve: Curves.easeOut,
       builder: (context, value, child) {
         return LinearProgressIndicator(
           backgroundColor: AppColors.linearProgressBgColor,
           borderRadius: BorderRadius.circular(20),
           minHeight: 14,
           value: value,
-          valueColor: AlwaysStoppedAnimation(color),
+          valueColor: AlwaysStoppedAnimation(color ?? AppColors.greyKMK),
         );
       },
+      curve: Curves.easeOut,
+      duration: const Duration(milliseconds: 800),
+      tween: Tween<double>(
+        begin: 0.0,
+        end: NumberUtil.calculateDecimalRatio(result, target),
+      ),
     );
   }
 }
