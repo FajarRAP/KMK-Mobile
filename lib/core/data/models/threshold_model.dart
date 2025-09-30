@@ -25,9 +25,22 @@ class ThresholdModel extends ThresholdEntity {
     );
   }
 
-  static List<ThresholdModel> fromJsonList(List data) {
+  static List<ThresholdEntity> fromJsonList(List data) {
     if (data.isEmpty) return [];
 
-    return data.map((e) => ThresholdModel.fromJson(e)).toList();
+    return data.map((e) => ThresholdModel.fromJson(e).toEntity()).toList();
+  }
+
+  ThresholdEntity toEntity() {
+    return ThresholdEntity(
+      orgId: orgId,
+      periodMonth: periodMonth,
+      category: category,
+      thresholdName: thresholdName,
+      thresholdType: thresholdType,
+      min: min,
+      mid: mid,
+      max: max,
+    );
   }
 }
