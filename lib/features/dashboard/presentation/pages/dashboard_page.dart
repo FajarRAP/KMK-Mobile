@@ -292,12 +292,9 @@ class _DashboardPageState extends State<DashboardPage>
             child: NestedScrollView(
               headerSliverBuilder: (context, innerBoxIsScrolled) => [
                 SliverToBoxAdapter(
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 15),
-                      buildSectionTabBar(),
-                      const SizedBox(height: 15),
-                    ],
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 15),
+                    child: buildSectionTabBar(),
                   ),
                 ),
               ],
@@ -403,10 +400,7 @@ class _DashboardPageState extends State<DashboardPage>
             const SizedBox(height: 10),
             const SettingRatioBucketWidget(),
             const SizedBox(height: 10),
-            CostVsBudgetBucketWidget(
-              startDate: _dateFilterBloc.startDate.toYmdFormat,
-              endDate: _dateFilterBloc.endDate.toYmdFormat,
-            ),
+            const CostVsBudgetBucketWidget(),
           ],
         ),
       ),
