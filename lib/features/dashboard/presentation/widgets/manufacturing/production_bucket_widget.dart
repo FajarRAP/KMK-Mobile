@@ -13,6 +13,7 @@ import '../../../domain/entities/summary_entity.dart';
 import '../../../domain/entities/target_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
+import '../bucket_header.dart';
 import '../percentage_rate_widget.dart';
 
 class ProductionBucketWidget extends StatelessWidget {
@@ -22,43 +23,39 @@ class ProductionBucketWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final authBloc = context.read<AuthBloc>();
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 15),
-      child: BlocBuilder<DashboardBloc, DashboardState>(
-        builder: (context, state) {
-          if (state is FetchDashboardSummariesLoading ||
-              state is FetchDashboardSummariesError) {
-            return const _BucketCard();
-          }
+    return BlocBuilder<DashboardBloc, DashboardState>(
+      builder: (context, state) {
+        if (state is FetchDashboardSummariesLoading ||
+            state is FetchDashboardSummariesError) {
+          return const _BucketCard();
+        }
 
-          if (state is FetchDashboardSummariesLoaded) {
-            final canAccessProduction = authBloc.user.access.production;
-            final threshold = state.thresholds
-                .firstWhere((e) => e.category.toLowerCase() == 'production');
-            final production = state.summaries
-                .firstWhere((e) => e.name.toLowerCase() == 'production');
-            final bucketColor = MapColorUtil.mapColor(production.rate, threshold);
-            
+        if (state is FetchDashboardSummariesLoaded) {
+          final canAccessProduction = authBloc.user.access.production;
+          final threshold = state.thresholds
+              .firstWhere((e) => e.category.toLowerCase() == 'production');
+          final production = state.summaries
+              .firstWhere((e) => e.name.toLowerCase() == 'production');
+          final bucketColor = MapColorUtil.mapColor(production.rate, threshold);
 
-            return GestureDetector(
-              onTap: !canAccessProduction
-                  ? null
-                  : () => context.pushNamed(productionRoute),
-              child: Stack(
-                children: [
-                  _BucketCard(
-                    bucketColor: bucketColor,
-                    summary: production,
-                  ),
-                  if (!canAccessProduction) const AccessLockedWidget(),
-                ],
-              ),
-            );
-          }
+          return GestureDetector(
+            onTap: !canAccessProduction
+                ? null
+                : () => context.pushNamed(productionRoute),
+            child: Stack(
+              children: [
+                _BucketCard(
+                  bucketColor: bucketColor,
+                  summary: production,
+                ),
+                if (!canAccessProduction) const AccessLockedWidget(),
+              ],
+            ),
+          );
+        }
 
-          return const SizedBox();
-        },
-      ),
+        return const SizedBox();
+      },
     );
   }
 }
@@ -90,26 +87,10 @@ class _BucketCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            alignment: Alignment.centerLeft,
-            padding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 6,
-            ),
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(8),
-              ),
-              color: bucketColor ?? AppColors.greyKMK,
-            ),
-            child: const Text(
-              'Production',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.white,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
+          // Header
+          BucketHeader(
+            title: 'Production',
+            bucketColor: bucketColor,
           ),
           Padding(
             padding: const EdgeInsets.symmetric(
@@ -205,7 +186,7 @@ class _BucketCard extends StatelessWidget {
                           AnimatedLinearProgressIndicator(
                             result: summary?.result ?? '0',
                             target: summary?.target ?? '0',
-                            color: bucketColor ?? AppColors.greyKMK,
+                            color: bucketColor,
                           ),
                           Text(
                             NumberUtil.calculatePercentage(
