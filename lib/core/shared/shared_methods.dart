@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 
+import '../../features/dashboard/domain/entities/summary_entity.dart';
 import '../configs/assets/app_vectors.dart';
 import '../configs/theme/app_colors.dart';
 import '../exceptions/exceptions.dart';
@@ -135,3 +136,6 @@ extension StringExtensions on String {
 
   double get toDouble => double.tryParse(this) ?? 0.0;
 }
+
+bool isOverBudget(SummaryEntity? summary) =>
+      (summary?.result.toDouble ?? 0.0) > (summary?.target.toDouble ?? 0.0);
