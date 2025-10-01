@@ -18,14 +18,7 @@ import '../bucket_header.dart';
 import '../percentage_rate_widget.dart';
 
 class OnTimeProductionBucketWidget extends StatelessWidget {
-  const OnTimeProductionBucketWidget({
-    super.key,
-    required this.startDate,
-    required this.endDate,
-  });
-
-  final String startDate;
-  final String endDate;
+  const OnTimeProductionBucketWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
