@@ -16,19 +16,20 @@ import '../bucket_header.dart';
 import '../percentage_rate_widget.dart';
 
 class CostVsBudgetBucketWidget extends StatelessWidget {
-  const CostVsBudgetBucketWidget({
-    super.key,
-  });
+  const CostVsBudgetBucketWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
     final authBloc = context.read<AuthBloc>();
+
     return BlocBuilder<DashboardBloc, DashboardState>(
       builder: (context, state) {
         if (state is FetchDashboardSummariesLoading ||
             state is FetchDashboardSummariesError) {
           return const _BucketCard();
-        } else if (state is FetchDashboardSummariesLoaded) {
+        }
+
+        if (state is FetchDashboardSummariesLoaded) {
           final canAccessCostBudget = authBloc.user.access.costBudget;
           final costLabor = state.summaries
               .firstWhere((e) => e.name.toLowerCase() == 'costlabor');
@@ -212,7 +213,4 @@ class _BucketItem extends StatelessWidget {
       ],
     );
   }
-
-  bool isOverBudget(SummaryEntity? summary) =>
-      (summary?.result.toDouble ?? 0.0) > (summary?.target.toDouble ?? 0.0);
 }
