@@ -117,6 +117,7 @@ class _BucketCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
             child: _BucketItem(
+              targetName: TargetName.labor,
               title: 'Labor',
               summary: costLabor,
             ),
@@ -125,6 +126,7 @@ class _BucketCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
             child: _BucketItem(
+              targetName: TargetName.material,
               title: 'Material',
               summary: costMaterial,
             ),
@@ -133,6 +135,7 @@ class _BucketCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
             child: _BucketItem(
+              targetName: TargetName.overhead,
               title: 'Overhead',
               summary: costOverhead,
             ),
@@ -146,9 +149,11 @@ class _BucketCard extends StatelessWidget {
 class _BucketItem extends StatelessWidget {
   const _BucketItem({
     this.summary,
+    required this.targetName,
     required this.title,
   });
 
+  final TargetName targetName;
   final String title;
   final SummaryEntity? summary;
 
@@ -174,7 +179,7 @@ class _BucketItem extends StatelessWidget {
                     ),
                   ),
                   PercentageRateWidget(
-                    targetName: TargetName.labor,
+                    targetName: targetName,
                     percentage: summary?.lastResult ?? '0',
                   ),
                 ],
