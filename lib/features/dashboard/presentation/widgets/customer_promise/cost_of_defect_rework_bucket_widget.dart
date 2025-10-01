@@ -154,7 +154,7 @@ class _BucketCard extends StatelessWidget {
                           ),
                         ),
                         TextSpan(
-                          text: '\$${costOfDefect?.result ?? '0.0000'}',
+                          text: '\$${costOfDefect?.target ?? '0.0000'}',
                           style: const TextStyle(
                             fontWeight: FontWeight.w400,
                             color: AppColors.softGreyColor,
