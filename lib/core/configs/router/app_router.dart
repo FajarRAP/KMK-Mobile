@@ -36,12 +36,30 @@ const loginRoute = 'login';
 const notificationRoute = 'notification';
 const profileRoute = 'profile';
 
+// manufacturing domain
+const productionRoute = 'production';
+const productionDetailRoute = 'production-detail';
+const settingRatioRoute = 'setting-ratio';
+const settingRatioDetailRoute = 'setting-ratio-detail';
+const costBudgetRoute = 'cost-budget';
+const costBudgetDetailRoute = 'cost-budget-detail';
+
 // customer promise domain
 const firstTimeThroughRoute = 'first-time-through';
-const auditComplianceRoute = 'audit-compliance';
-const auditFindingsRoute = 'audit-findings';
+const firstTimeThroughDetailRoute = 'ftt-detail';
+const onTimeProductionRoute = 'fotp';
+const costOfDefectRoute = 'cost-of-defect';
+const costOfDefectDetailRoute = 'cost-of-defect-detail';
 const sustainabilityRoute = 'sustainability';
 const sustainabilityDetailRoute = 'sustainability-detail';
+const costingMiScoreRoute = 'costing-mi-score';
+
+// health and safety domain
+const accidentsRoute = 'accidents';
+const nearMissRoute = 'near-miss';
+const nearMissDetailRoute = 'near-miss-detail';
+const auditComplianceRoute = 'audit-compliance';
+const auditFindingsRoute = 'audit-findings';
 
 class AppRouter {
   static final router = GoRouter(
@@ -83,95 +101,55 @@ class AppRouter {
           ),
         ],
       ),
+      // Manufacturing Routes
       GoRoute(
         path: '/production',
-        name: 'production',
-        builder: (context, state) {
-          return const ProductionPage();
-        },
-        // routes: [
-        //   GoRoute(
-        //     path: '/production-detail',
-        //     name: 'production-detail',
-        //     builder: (context, state) {
-        //       final orgId = state.uri.queryParameters['orgId'] ?? '';
-        //       final building = state.uri.queryParameters['building'] ?? '';
+        name: productionRoute,
+        builder: (context, state) => const ProductionPage(),
+        routes: [
+          GoRoute(
+            path: 'production-detail',
+            name: productionDetailRoute,
+            builder: (context, state) {
+              final orgId = state.uri.queryParameters['orgId'] ?? '';
+              final building = state.uri.queryParameters['building'] ?? '';
 
-        //       return ProductionDetailPage(
-        //         orgId: orgId,
-        //         building: building,
-        //       );
-        //     },
-        //   ),
-        // ],
-      ),
-      GoRoute(
-        path: '/production-detail',
-        name: 'production-detail',
-        builder: (context, state) {
-          final orgId = state.uri.queryParameters['orgId'] ?? '';
-          final building = state.uri.queryParameters['building'] ?? '';
-
-          return ProductionDetailPage(
-            orgId: orgId,
-            building: building,
-          );
-        },
+              return ProductionDetailPage(
+                orgId: orgId,
+                building: building,
+              );
+            },
+          ),
+        ],
       ),
       GoRoute(
         path: '/setting-ratio',
-        name: 'setting-ratio',
-        builder: (context, state) {
-          final startDate = state.uri.queryParameters['startDate'] ?? '';
-          final endDate = state.uri.queryParameters['endDate'] ?? '';
+        name: settingRatioRoute,
+        builder: (context, state) => const SettingRatioPage(),
+        routes: [
+          GoRoute(
+            path: 'setting-ratio-detail',
+            name: settingRatioDetailRoute,
+            builder: (context, state) {
+              final orgId = state.uri.queryParameters['orgId'] ?? '';
+              final building = state.uri.queryParameters['building'] ?? '';
 
-          return SettingRatioPage(
-            startDate: startDate,
-            endDate: endDate,
-          );
-        },
-        // routes: [
-        //   GoRoute(
-        //     path: '/setting-ratio-detail',
-        //     name: 'setting-ratio-detail',
-        //     builder: (context, state) {
-        //       final orgId = state.uri.queryParameters['orgId'] ?? '';
-        //       final building = state.uri.queryParameters['building'] ?? '';
-
-        //       return SettingRatioDetailPage(
-        //         orgId: orgId,
-        //         building: building,
-        //       );
-        //     },
-        //   ),
-        // ],
-      ),
-      GoRoute(
-        path: '/setting-ratio-detail',
-        name: 'setting-ratio-detail',
-        builder: (context, state) {
-          final orgId = state.uri.queryParameters['orgId'] ?? '';
-          final building = state.uri.queryParameters['building'] ?? '';
-
-          return SettingRatioDetailPage(
-            orgId: orgId,
-            building: building,
-          );
-        },
+              return SettingRatioDetailPage(
+                orgId: orgId,
+                building: building,
+              );
+            },
+          ),
+        ],
       ),
       GoRoute(
         path: '/cost-budget',
-        name: 'cost-budget',
-        builder: (context, state) {
-          final startDate = state.uri.queryParameters['startDate'] ?? '';
-          final endDate = state.uri.queryParameters['endDate'] ?? '';
-
-          return CostVsBudgetPage(startDate: startDate, endDate: endDate);
-        },
+        name: costBudgetRoute,
+        builder: (context, state) => const CostVsBudgetPage(),
         routes: [
           GoRoute(
             path: '/cost-budget-detail',
-            name: 'cost-budget-detail',
+            name: costBudgetDetailRoute,
             builder: (context, state) {
               final orgId = state.uri.queryParameters['orgId'] ?? '';
               final category = state.uri.queryParameters['category'] ?? '';
@@ -188,56 +166,8 @@ class AppRouter {
           ),
         ],
       ),
-      GoRoute(
-        path: '/accidents',
-        name: 'accidents',
-        builder: (context, state) {
-          final startDate = state.uri.queryParameters['startDate'] ?? '';
-          final endDate = state.uri.queryParameters['endDate'] ?? '';
 
-          return AccidentsPage(startDate: startDate, endDate: endDate);
-        },
-        // routes: [
-        //   GoRoute(
-        //     path: '/accidents-detail',
-        //     name: 'accidents-detail',
-        //     builder: (context, state) {
-        //       final orgId = state.uri.queryParameters['orgId'] ?? '';
-        //       final category = state.uri.queryParameters['category'] ?? '';
-        //       final startDate = state.uri.queryParameters['startDate'] ?? '';
-        //       final endDate = state.uri.queryParameters['endDate'] ?? '';
-
-        //       return CostVsBudgetDetailInformationPage(
-        //         orgId: orgId,
-        //         category: category,
-        //         startDate: startDate,
-        //         endDate: endDate,
-        //       );
-        //     },
-        //   ),
-        // ],
-      ),
-      GoRoute(
-        path: '/near-miss',
-        name: 'near-miss',
-        builder: (context, state) => const CriticalNearMissPage(),
-        routes: [
-          GoRoute(
-            path: '/near-miss-detail',
-            name: 'near-miss-detail',
-            builder: (context, state) {
-              final organizationId =
-                  state.uri.queryParameters['organizationId'] ?? '';
-              final location = state.uri.queryParameters['location'] ?? '';
-
-              return CriticalNearMissDetailPage(
-                organizationId: organizationId,
-                location: location,
-              );
-            },
-          ),
-        ],
-      ),
+      // Customer Promise Routes
       GoRoute(
         path: '/first-time-through',
         name: firstTimeThroughRoute,
@@ -245,7 +175,7 @@ class AppRouter {
         routes: [
           GoRoute(
             path: '/ftt-detail',
-            name: 'ftt-detail',
+            name: firstTimeThroughDetailRoute,
             builder: (context, state) {
               final map = state.extra as Map<String, String>;
               final organizationId = '${map['organizationId']}';
@@ -262,57 +192,39 @@ class AppRouter {
       ),
       GoRoute(
         path: '/fotp',
-        name: 'fotp',
-        builder: (context, state) {
-          return BlocProvider(
-            create: (context) => injection<FotpBloc>(),
-            child: const FotpPage(),
-          );
-        },
+        name: onTimeProductionRoute,
+        builder: (context, state) => BlocProvider(
+          create: (context) => injection<FotpBloc>(),
+          child: const FotpPage(),
+        ),
       ),
       GoRoute(
         path: '/cost-of-defect',
-        name: 'cost-of-defect',
+        name: costOfDefectRoute,
         builder: (context, state) {
           return BlocProvider(
             create: (context) => injection<CostDefectBloc>(),
             child: const CostDefectPage(),
           );
         },
-        // routes: [
-        //   GoRoute(
-        //     path: '/cost-of-defect-detail',
-        //     name: 'cost-of-defect-detail',
-        //     builder: (context, state) {
-        //       final orgId = state.uri.queryParameters['orgId'] ?? '';
-        //       final type = state.uri.queryParameters['type'] ?? '';
+        routes: [
+          GoRoute(
+            path: '/cost-of-defect-detail',
+            name: costOfDefectDetailRoute,
+            builder: (context, state) {
+              final orgId = state.uri.queryParameters['orgId'] ?? '';
+              final type = state.uri.queryParameters['type'] ?? '';
 
-        //       return BlocProvider(
-        //         create: (context) => injection<CostDefectBloc>(),
-        //         child: CostDefectDetailPage(
-        //           orgId: orgId,
-        //           type: type,
-        //         ),
-        //       );
-        //     },
-        //   ),
-        // ],
-      ),
-      GoRoute(
-        path: '/cost-of-defect-detail',
-        name: 'cost-of-defect-detail',
-        builder: (context, state) {
-          final orgId = state.uri.queryParameters['orgId'] ?? '';
-          final type = state.uri.queryParameters['type'] ?? '';
-
-          return BlocProvider(
-            create: (context) => injection<CostDefectBloc>(),
-            child: CostDefectDetailPage(
-              orgId: orgId,
-              type: type,
-            ),
-          );
-        },
+              return BlocProvider(
+                create: (context) => injection<CostDefectBloc>(),
+                child: CostDefectDetailPage(
+                  orgId: orgId,
+                  type: type,
+                ),
+              );
+            },
+          )
+        ],
       ),
       GoRoute(
         path: '/sustainability',
@@ -338,6 +250,63 @@ class AppRouter {
         ],
       ),
       GoRoute(
+        path: '/costing-mi-score',
+        name: costingMiScoreRoute,
+        builder: (context, state) {
+          return BlocProvider(
+            create: (context) => injection<CostingMiScoreBloc>(),
+            child: const CostingMiScorePage(),
+          );
+        },
+      ),
+
+      // Health and Safety Routes
+      GoRoute(
+        path: '/accidents',
+        name: accidentsRoute,
+        builder: (context, state) => const AccidentsPage(),
+        // routes: [
+        //   GoRoute(
+        //     path: '/accidents-detail',
+        //     name: 'accidents-detail',
+        //     builder: (context, state) {
+        //       final orgId = state.uri.queryParameters['orgId'] ?? '';
+        //       final category = state.uri.queryParameters['category'] ?? '';
+        //       final startDate = state.uri.queryParameters['startDate'] ?? '';
+        //       final endDate = state.uri.queryParameters['endDate'] ?? '';
+
+        //       return CostVsBudgetDetailInformationPage(
+        //         orgId: orgId,
+        //         category: category,
+        //         startDate: startDate,
+        //         endDate: endDate,
+        //       );
+        //     },
+        //   ),
+        // ],
+      ),
+      GoRoute(
+        path: '/near-miss',
+        name: nearMissRoute,
+        builder: (context, state) => const CriticalNearMissPage(),
+        routes: [
+          GoRoute(
+            path: '/near-miss-detail',
+            name: nearMissDetailRoute,
+            builder: (context, state) {
+              final organizationId =
+                  state.uri.queryParameters['organizationId'] ?? '';
+              final location = state.uri.queryParameters['location'] ?? '';
+
+              return CriticalNearMissDetailPage(
+                organizationId: organizationId,
+                location: location,
+              );
+            },
+          ),
+        ],
+      ),
+      GoRoute(
         path: '/audit-compliance',
         name: auditComplianceRoute,
         builder: (context, state) => const AuditCompliancePage(),
@@ -350,16 +319,6 @@ class AppRouter {
             ),
           ),
         ],
-      ),
-      GoRoute(
-        path: '/costing-mi-score',
-        name: 'costing-mi-score',
-        builder: (context, state) {
-          return BlocProvider(
-            create: (context) => injection<CostingMiScoreBloc>(),
-            child: const CostingMiScorePage(),
-          );
-        },
       ),
     ],
   );
