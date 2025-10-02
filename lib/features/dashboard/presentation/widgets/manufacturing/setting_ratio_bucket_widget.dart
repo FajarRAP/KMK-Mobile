@@ -59,6 +59,32 @@ class SettingRatioBucketWidget extends StatelessWidget {
           );
         }
 
+        if (state is FetchDashboardSummariesMapLoaded) {
+          final canAccessSettingRatio = authBloc.user.access.settingRatio;
+          final settingRatio = state.summaries['settingratio']!;
+          final spkAccuracy = state.summaries['spkaccuracy']!;
+          final threshold = state.thresholds
+              .firstWhere((e) => e.category.toLowerCase() == 'setting ratio');
+          final bucketColor =
+              MapColorUtil.mapColor(settingRatio.rate, threshold);
+
+          return GestureDetector(
+            onTap: !canAccessSettingRatio
+                ? null
+                : () => context.pushNamed(settingRatioRoute),
+            child: Stack(
+              children: [
+                _BucketCard(
+                  bucketColor: bucketColor,
+                  settingRatio: settingRatio,
+                  spkAccuracy: spkAccuracy,
+                ),
+                if (!canAccessSettingRatio) const AccessLockedWidget(),
+              ],
+            ),
+          );
+        }
+
         return const SizedBox();
       },
     );

@@ -50,6 +50,29 @@ class CostingMiScoreCardWidget extends StatelessWidget {
           );
         }
 
+        if (state is FetchDashboardSummariesMapLoaded) {
+          final canAccessMiScore = authBloc.user.access.miScore;
+          final miScore = state.summaries['miscore']!;
+          final threshold = state.thresholds
+              .firstWhere((e) => e.category.toLowerCase() == 'mi score');
+          final bucketColor = MapColorUtil.mapColor(miScore.rate, threshold);
+
+          return GestureDetector(
+            onTap: !canAccessMiScore
+                ? null
+                : () => context.pushNamed(costingMiScoreRoute),
+            child: Stack(
+              children: [
+                _BucketCard(
+                  bucketColor: bucketColor,
+                  miScore: miScore,
+                ),
+                if (!canAccessMiScore) const AccessLockedWidget(),
+              ],
+            ),
+          );
+        }
+
         return const SizedBox();
       },
     );

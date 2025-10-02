@@ -8,13 +8,14 @@ import '../repositories/dashboard_repository.dart';
 class FetchDashboardSummariesUseCase
     implements
         UseCase<List<SummaryEntity>, FetchDashboardSummariesUseCaseParams> {
-  const FetchDashboardSummariesUseCase({required this.dashboardRepositories});
+  const FetchDashboardSummariesUseCase({required this.dashboardRepository});
 
-  final DashboardRepositories dashboardRepositories;
+  final DashboardRepository dashboardRepository;
+
   @override
   Future<Either<Failure, List<SummaryEntity>>> call(
       FetchDashboardSummariesUseCaseParams params) async {
-    return await dashboardRepositories.fetchDashboardSummaries(params);
+    return await dashboardRepository.fetchDashboardSummaries(params);
   }
 }
 

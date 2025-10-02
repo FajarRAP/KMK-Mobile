@@ -52,6 +52,29 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
           );
         }
 
+        if (state is FetchDashboardSummariesMapLoaded) {
+          final canAcessConcp = authBloc.user.access.concp;
+          final concp = state.summaries['concp']!;
+          final threshold = state.thresholds.firstWhere(
+              (element) => element.category.toLowerCase() == 'concp');
+          final bucketColor = MapColorUtil.mapColor(concp.rate, threshold);
+
+          return GestureDetector(
+            onTap: !canAcessConcp
+                ? null
+                : () => context.goNamed(costOfDefectRoute),
+            child: Stack(
+              children: [
+                _BucketCard(
+                  bucketColor: bucketColor,
+                  costOfDefect: concp,
+                ),
+                if (!canAcessConcp) const AccessLockedWidget(),
+              ],
+            ),
+          );
+        }
+
         return const SizedBox();
       },
     );

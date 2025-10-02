@@ -58,6 +58,32 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
           );
         }
 
+        if (state is FetchDashboardSummariesMapLoaded) {
+          final canAccessFotp = authBloc.user.access.fotp;
+          final fotp = state.summaries['fotp']!;
+          final overtimeCost = state.summaries['costovertime']!;
+          final threshold = state.thresholds.firstWhere((e) =>
+              e.category.toLowerCase() == 'fotp' &&
+              e.thresholdName.toLowerCase() == 'fotp');
+          final bucketColor = MapColorUtil.mapColor(fotp.rate, threshold);
+
+          return GestureDetector(
+            onTap: !canAccessFotp
+                ? null
+                : () => context.goNamed(onTimeProductionRoute),
+            child: Stack(
+              children: [
+                _BucketCard(
+                  bucketColor: bucketColor,
+                  onTimeProduction: fotp,
+                  overtimeCost: overtimeCost,
+                ),
+                if (!canAccessFotp) const AccessLockedWidget(),
+              ],
+            ),
+          );
+        }
+
         return const SizedBox();
       },
     );

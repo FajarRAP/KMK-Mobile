@@ -56,6 +56,31 @@ class NearMissBucketWidget extends StatelessWidget {
           );
         }
 
+        if (state is FetchDashboardSummariesMapLoaded) {
+          final canAccessNearMiss = authBloc.user.access.nearmiss;
+          final criticalNearMiss = state.summaries['criticalnearmiss']!;
+          final threshold = state.thresholds.firstWhere((e) =>
+              e.category.toLowerCase() == 'hse' &&
+              e.thresholdName.toLowerCase() == 'nearmiss');
+          final bucketColor =
+              MapColorUtil.mapColor(criticalNearMiss.rate, threshold);
+
+          return GestureDetector(
+            onTap: !canAccessNearMiss
+                ? null
+                : () => context.pushNamed(nearMissRoute),
+            child: Stack(
+              children: [
+                _BucketCard(
+                  bucketColor: bucketColor,
+                  criticalNearMiss: criticalNearMiss,
+                ),
+                if (!canAccessNearMiss) const AccessLockedWidget(),
+              ],
+            ),
+          );
+        }
+
         return const SizedBox();
       },
     );

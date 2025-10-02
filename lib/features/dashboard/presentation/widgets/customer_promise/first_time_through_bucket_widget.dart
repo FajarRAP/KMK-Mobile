@@ -55,6 +55,30 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
           );
         }
 
+        if (state is FetchDashboardSummariesMapLoaded) {
+          final canAccessFtt = authBloc.user.access.ftt;
+          final firstTimeThrough = state.summaries['ftt']!;
+          final threshold = state.thresholds
+              .firstWhere((e) => e.thresholdName.toLowerCase() == 'ftt');
+          final bucketColor =
+              MapColorUtil.mapColor(firstTimeThrough.rate, threshold);
+
+          return GestureDetector(
+            onTap: !canAccessFtt
+                ? null
+                : () => context.pushNamed(firstTimeThroughRoute),
+            child: Stack(
+              children: [
+                _BucketCard(
+                  bucketColor: bucketColor,
+                  firstTimeThrough: firstTimeThrough,
+                ),
+                if (!canAccessFtt) const AccessLockedWidget(),
+              ],
+            ),
+          );
+        }
+
         return const SizedBox();
       },
     );

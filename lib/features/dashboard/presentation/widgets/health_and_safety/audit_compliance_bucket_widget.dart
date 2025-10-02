@@ -62,6 +62,35 @@ class AuditComplianceBucketWidget extends StatelessWidget {
           );
         }
 
+        if (state is FetchDashboardSummariesMapLoaded) {
+          final canAccessCompliance = authBloc.user.access.compliance;
+          final auditCompliance = state.summaries['auditcompliance']!;
+          final selfAssesment = state.summaries['selfassesment']!;
+          final majorFinding = state.summaries['majorfinding']!;
+          final threshold = state.thresholds.firstWhere((e) =>
+              e.category.toLowerCase() == 'compliance' &&
+              e.thresholdName.toLowerCase() == 'audit');
+          final bucketColor =
+              MapColorUtil.mapColor(auditCompliance.rate, threshold);
+
+          return GestureDetector(
+            onTap: !canAccessCompliance
+                ? null
+                : () => context.pushNamed(auditComplianceRoute),
+            child: Stack(
+              children: [
+                _BucketCard(
+                  bucketColor: bucketColor,
+                  auditCompliance: auditCompliance,
+                  selfAssessment: selfAssesment,
+                  majorFindings: majorFinding,
+                ),
+                if (!canAccessCompliance) const AccessLockedWidget()
+              ],
+            ),
+          );
+        }
+
         return const SizedBox();
       },
     );

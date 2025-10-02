@@ -70,6 +70,44 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
           );
         }
 
+        if (state is FetchDashboardSummariesMapLoaded) {
+          final canAccessCostBudget = authBloc.user.access.costBudget;
+          final costLabor = state.summaries['costlabor']!;
+          final costMaterial = state.summaries['costmaterial']!;
+          final costOverhead = state.summaries['costoverhead']!;
+          final threshold = state.thresholds
+              .firstWhere((e) => e.category.toLowerCase() == 'cost and budget');
+          final colors = [
+            MapColorUtil.mapColor(costLabor.rate, threshold),
+            MapColorUtil.mapColor(costMaterial.rate, threshold),
+            MapColorUtil.mapColor(costOverhead.rate, threshold)
+          ];
+          final bucketColor = colors.contains(AppColors.redKMK)
+              ? AppColors.redKMK
+              : colors.contains(AppColors.yellowKMK)
+                  ? AppColors.yellowKMK
+                  : colors.every((e) => e == AppColors.greenKMK)
+                      ? AppColors.greenKMK
+                      : AppColors.greyKMK;
+
+          return GestureDetector(
+            onTap: !canAccessCostBudget
+                ? null
+                : () => context.pushNamed(costBudgetRoute),
+            child: Stack(
+              children: [
+                _BucketCard(
+                  bucketColor: bucketColor,
+                  costLabor: costLabor,
+                  costMaterial: costMaterial,
+                  costOverhead: costOverhead,
+                ),
+                if (!canAccessCostBudget) const AccessLockedWidget()
+              ],
+            ),
+          );
+        }
+
         return const SizedBox();
       },
     );

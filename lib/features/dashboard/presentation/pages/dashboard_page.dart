@@ -34,7 +34,7 @@ class _DashboardPageState extends State<DashboardPage> {
   late final DateFilterBloc _dateFilterBloc;
   late final DashboardBloc _dashboardBloc;
   late final AuthBloc _authBloc;
-  late final FetchDashboardSummariesEvent _event;
+  late final FetchDashboardSummariesMapEvent _event;
 
   @override
   void initState() {
@@ -42,7 +42,7 @@ class _DashboardPageState extends State<DashboardPage> {
     _authBloc = context.read<AuthBloc>();
     _dateFilterBloc = context.read<DateFilterBloc>();
     _dashboardBloc = context.read<DashboardBloc>();
-    _event = FetchDashboardSummariesEvent(
+    _event = FetchDashboardSummariesMapEvent(
       organizationId: _authBloc.user.organizationId,
       startDate: _dateFilterBloc.startDate,
       endDate: _dateFilterBloc.endDate,
@@ -91,7 +91,8 @@ class _DashboardPageState extends State<DashboardPage> {
             );
           }
 
-          if (state is FetchDashboardSummariesLoaded) {
+          if (state is FetchDashboardSummariesLoaded ||
+              state is FetchDashboardSummariesMapLoaded) {
             context.pop();
           }
         },

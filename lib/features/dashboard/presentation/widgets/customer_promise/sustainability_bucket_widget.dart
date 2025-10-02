@@ -29,10 +29,34 @@ class SustainabilityBucketWidget extends StatelessWidget {
 
         if (state is FetchDashboardSummariesLoaded) {
           final canAccessSustainability = authBloc.user.access.sustainability;
-          final threshold = state.thresholds
-              .firstWhere((e) => e.category.toLowerCase() == 'sustainability');
           final sustainability = state.summaries
               .firstWhere((e) => e.name.toLowerCase() == 'sustainability');
+          final threshold = state.thresholds
+              .firstWhere((e) => e.category.toLowerCase() == 'sustainability');
+          final bucketColor =
+              MapColorUtil.mapColor(sustainability.rate, threshold);
+
+          return GestureDetector(
+            onTap: !canAccessSustainability
+                ? null
+                : () => context.pushNamed(sustainabilityRoute),
+            child: Stack(
+              children: [
+                _BucketCard(
+                  bucketColor: bucketColor,
+                  sustainability: sustainability,
+                ),
+                if (!canAccessSustainability) const AccessLockedWidget()
+              ],
+            ),
+          );
+        }
+
+        if (state is FetchDashboardSummariesMapLoaded) {
+          final canAccessSustainability = authBloc.user.access.sustainability;
+          final sustainability = state.summaries['sustainability']!;
+          final threshold = state.thresholds
+              .firstWhere((e) => e.category.toLowerCase() == 'sustainability');
           final bucketColor =
               MapColorUtil.mapColor(sustainability.rate, threshold);
 

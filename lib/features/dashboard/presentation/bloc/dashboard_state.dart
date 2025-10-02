@@ -28,24 +28,6 @@ final class DashboardGetSummaryDashboardFailure extends DashboardState {
   List<Object> get props => [errorMessage];
 }
 
-final class DashboardGetSummaryDashboardSuccess extends DashboardState {
-  // final SummaryDashboardEntity summaryDashboardEntity;
-  final CalculatedDashboardEntity calculatedDashboard;
-  final UserAccessEntity accessCredentials;
-
-  const DashboardGetSummaryDashboardSuccess({
-    // required this.summaryDashboardEntity,
-    required this.calculatedDashboard,
-    required this.accessCredentials,
-  });
-
-  @override
-  List<Object> get props => [
-        /* summaryDashboardEntity, accessCredentialsEntity */ calculatedDashboard,
-        accessCredentials,
-      ];
-}
-
 final class DashboardGetAccessCredentialsFailure extends DashboardState {
   final String errorMessage;
 
@@ -63,6 +45,19 @@ class FetchDashboardSummariesLoaded extends DashboardState {
   });
 
   final List<SummaryEntity> summaries;
+  final List<ThresholdEntity> thresholds;
+
+  @override
+  List<Object> get props => [summaries];
+}
+
+class FetchDashboardSummariesMapLoaded extends DashboardState {
+  const FetchDashboardSummariesMapLoaded({
+    required this.summaries,
+    required this.thresholds,
+  });
+
+  final Map<String, SummaryEntity> summaries;
   final List<ThresholdEntity> thresholds;
 
   @override

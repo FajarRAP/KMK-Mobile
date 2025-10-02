@@ -54,6 +54,29 @@ class ProductionBucketWidget extends StatelessWidget {
           );
         }
 
+        if (state is FetchDashboardSummariesMapLoaded) {
+          final canAccessProduction = authBloc.user.access.production;
+          final production = state.summaries['production']!;
+          final threshold = state.thresholds
+              .firstWhere((e) => e.category.toLowerCase() == 'production');
+          final bucketColor = MapColorUtil.mapColor(production.rate, threshold);
+
+          return GestureDetector(
+            onTap: !canAccessProduction
+                ? null
+                : () => context.pushNamed(productionRoute),
+            child: Stack(
+              children: [
+                _BucketCard(
+                  bucketColor: bucketColor,
+                  summary: production,
+                ),
+                if (!canAccessProduction) const AccessLockedWidget(),
+              ],
+            ),
+          );
+        }
+
         return const SizedBox();
       },
     );

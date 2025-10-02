@@ -73,6 +73,45 @@ class AccidentsBucketWidget extends StatelessWidget {
           );
         }
 
+        if (state is FetchDashboardSummariesMapLoaded) {
+          final canAccessAccidents = authBloc.user.access.accidents;
+          final mediumAccidents = state.summaries['mediumaccidents']!;
+          final seriousAccidents = state.summaries['seriousaccidents']!;
+          final fatalityAccidents = state.summaries['fatalityaccidents']!;
+          final threshold = state.thresholds.firstWhere((e) =>
+              e.category.toLowerCase() == 'hse' &&
+              e.thresholdName.toLowerCase() == 'accidents');
+          final colors = [
+            MapColorUtil.mapColor(mediumAccidents.rate, threshold),
+            MapColorUtil.mapColor(seriousAccidents.rate, threshold),
+            MapColorUtil.mapColor(fatalityAccidents.rate, threshold)
+          ];
+          final bucketColor = colors.contains(AppColors.redKMK)
+              ? AppColors.redKMK
+              : colors.contains(AppColors.yellowKMK)
+                  ? AppColors.yellowKMK
+                  : colors.every((e) => e == AppColors.greenKMK)
+                      ? AppColors.greenKMK
+                      : AppColors.greyKMK;
+
+          return GestureDetector(
+            onTap: !canAccessAccidents
+                ? null
+                : () => context.pushNamed(accidentsRoute),
+            child: Stack(
+              children: [
+                _BucketCard(
+                  bucketColor: bucketColor,
+                  mediumAccidents: mediumAccidents,
+                  seriousAccidents: seriousAccidents,
+                  fatalityAccidents: fatalityAccidents,
+                ),
+                if (!canAccessAccidents) const AccessLockedWidget()
+              ],
+            ),
+          );
+        }
+
         return const SizedBox();
       },
     );

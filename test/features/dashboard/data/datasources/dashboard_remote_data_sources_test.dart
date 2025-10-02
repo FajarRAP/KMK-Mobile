@@ -15,11 +15,11 @@ class MockDio extends Mock implements Dio {}
 
 void main() {
   late MockDio mockDio;
-  late DashboardRemoteDataSourcesV2Impl dataSource;
+  late DashboardRemoteDataSource dataSource;
 
   setUp(() {
     mockDio = MockDio();
-    dataSource = DashboardRemoteDataSourcesV2Impl(client: mockDio);
+    dataSource = DashboardRemoteDataSourceImpl(client: mockDio);
   });
 
   group('fetch dashboard summaries remote data sources test', () {
