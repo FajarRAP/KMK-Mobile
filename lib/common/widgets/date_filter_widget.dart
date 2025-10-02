@@ -11,20 +11,16 @@ import '../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../core/shared/shared_methods.dart';
 
 class DateFilterWidget extends StatefulWidget {
-  final String startDate;
-  final String endDate;
-  final void Function(PickerDateRange)? onWeeklySubmit;
-  final void Function(PickerDateRange)? onMonthlySelectionChanged;
-  final void Function(PickerDateRange)? onCustomSubmit;
-
   const DateFilterWidget({
     super.key,
-    required this.startDate,
-    required this.endDate,
     this.onWeeklySubmit,
     this.onMonthlySelectionChanged,
     this.onCustomSubmit,
   });
+
+  final void Function(PickerDateRange)? onWeeklySubmit;
+  final void Function(PickerDateRange)? onMonthlySelectionChanged;
+  final void Function(PickerDateRange)? onCustomSubmit;
 
   @override
   State<DateFilterWidget> createState() => _DateFilterWidgetState();
@@ -44,6 +40,64 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
     _monthlyController.dispose();
     _customController.dispose();
     super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.07),
+            blurRadius: 40,
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 10,
+        children: [
+          BlocBuilder<DateFilterBloc, DateFilterState>(
+            builder: (context, state) {
+              return Text(
+                'Data displayed for ${state.startDate.toYmdFormat} - ${state.endDate.toYmdFormat}',
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: AppColors.softGreyColor,
+                  fontWeight: FontWeight.w400,
+                  letterSpacing: -0.02,
+                ),
+              );
+            },
+          ),
+          Row(
+            spacing: 10,
+            children: [
+              Expanded(
+                child: GestureDetector(
+                  onTap: onWeeklyDateFilterTapped,
+                  child: const _DateTimeRangePicker(title: 'Weekly'),
+                ),
+              ),
+              Expanded(
+                child: GestureDetector(
+                  onTap: onMonthlyDateFilterTapped,
+                  child: const _DateTimeRangePicker(title: 'Monthly'),
+                ),
+              ),
+              Expanded(
+                child: GestureDetector(
+                  onTap: onCustomDateFilterTapped,
+                  child: const _DateTimeRangePicker(title: 'Custom'),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
   }
 
   void onWeeklyDateFilterTapped() {
@@ -367,142 +421,40 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
       },
     );
   }
+}
+
+class _DateTimeRangePicker extends StatelessWidget {
+  const _DateTimeRangePicker({required this.title});
+
+  final String title;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.datePickerBackgroundColor,
+        border: Border.all(color: AppColors.softGreyColor),
+        borderRadius: BorderRadius.circular(5),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.07),
-            blurRadius: 40,
+            color: Colors.black.withValues(alpha: 0.15),
+            offset: const Offset(2, 2),
+            blurRadius: 5,
           ),
         ],
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 10,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          BlocBuilder<DateFilterBloc, DateFilterState>(
-            builder: (context, state) {
-              return Text(
-                // 'Data displayed for ${widget.startDate} - ${widget.endDate}',
-                'Data displayed for ${state.startDate?.toYmdFormat} - ${state.endDate?.toYmdFormat}',
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: AppColors.softGreyColor,
-                  fontWeight: FontWeight.w400,
-                  letterSpacing: -0.02,
-                ),
-              );
-            },
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w400,
+            ),
           ),
-          Row(
-            spacing: 10,
-            children: [
-              Expanded(
-                child: GestureDetector(
-                  onTap: () => onWeeklyDateFilterTapped(),
-                  child: Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: AppColors.datePickerBackgroundColor,
-                      border: Border.all(color: AppColors.softGreyColor),
-                      borderRadius: BorderRadius.circular(5),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.15),
-                          offset: const Offset(2, 2),
-                          blurRadius: 5,
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text(
-                          'Weekly',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        SvgPicture.asset(AppVectors.calendarIcon),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: GestureDetector(
-                  onTap: () => onMonthlyDateFilterTapped(),
-                  child: Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: AppColors.datePickerBackgroundColor,
-                      border: Border.all(color: AppColors.softGreyColor),
-                      borderRadius: BorderRadius.circular(5),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.15),
-                          offset: const Offset(2, 2),
-                          blurRadius: 5,
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text(
-                          'Monthly',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        SvgPicture.asset(AppVectors.calendarIcon),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: GestureDetector(
-                  onTap: () => onCustomDateFilterTapped(),
-                  child: Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: AppColors.datePickerBackgroundColor,
-                      border: Border.all(color: AppColors.softGreyColor),
-                      borderRadius: BorderRadius.circular(5),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.15),
-                          offset: const Offset(2, 2),
-                          blurRadius: 5,
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text(
-                          'Custom',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        SvgPicture.asset(AppVectors.calendarIcon),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
+          SvgPicture.asset(AppVectors.calendarIcon),
         ],
       ),
     );
