@@ -8,6 +8,7 @@ import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/di/injections.dart';
 import '../../../../../core/enums/enums.dart';
+import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../../core/di/injections.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
@@ -15,25 +16,21 @@ import '../bloc/cost_budget_bloc.dart';
 import '../widgets/cost_budget_type_widget.dart';
 
 class CostVsBudgetPage extends StatelessWidget {
-  final String startDate;
-  final String endDate;
-
   const CostVsBudgetPage({
     super.key,
-    required this.startDate,
-    required this.endDate,
   });
 
   @override
   Widget build(BuildContext context) {
     final authBloc = context.read<AuthBloc>();
+    final dateBloc = context.read<DateFilterBloc>();
 
     return BlocProvider(
       create: (context) => injection<CostBudgetBloc>()
         ..add(
           CostBudgetByOrganizationFetched(
-            startDate: startDate,
-            endDate: endDate,
+            startDate: dateBloc.startDate.toYmdFormat,
+            endDate: dateBloc.endDate.toYmdFormat,
             user: authBloc.user,
           ),
         ),
@@ -44,8 +41,6 @@ class CostVsBudgetPage extends StatelessWidget {
             title: 'Cost vs Budget',
             hasSwitch: false,
             hasBackButton: true,
-            startDate: startDate,
-            endDate: endDate,
             onBackButtonPressed: () => context.pop(context),
           ),
         ),
@@ -144,8 +139,10 @@ class CostVsBudgetPage extends StatelessWidget {
                                           queryParameters: {
                                             'orgId': orgId,
                                             'category': type.type,
-                                            'startDate': startDate,
-                                            'endDate': endDate,
+                                            'startDate':
+                                                dateBloc.startDate.toYmdFormat,
+                                            'endDate':
+                                                dateBloc.endDate.toYmdFormat,
                                           },
                                         ),
                                       ),

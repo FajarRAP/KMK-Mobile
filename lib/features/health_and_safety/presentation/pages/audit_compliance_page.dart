@@ -51,8 +51,6 @@ class _AuditCompliancePageState extends State<AuditCompliancePage> {
           onWeeklySubmit: onRangePicked,
           onMonthlySelectionChanged: onRangePicked,
           onCustomSubmit: onRangePicked,
-          startDate: _healthSafetyBloc.startDate.toYmdFormat,
-          endDate: _healthSafetyBloc.endDate.toYmdFormat,
           title: 'Audit Compliance',
           hasSwitch: false,
           hasBackButton: true,

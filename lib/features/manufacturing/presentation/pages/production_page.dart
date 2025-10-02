@@ -83,8 +83,6 @@ class _ProductionPageState extends State<ProductionPage> {
           fontSize: 20.sp,
           hasSwitch: false,
           hasBackButton: true,
-          startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
-          endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
           onWeeklySubmit: _onRangePicked,
           onMonthlySelectionChanged: _onRangePicked,
           onCustomSubmit: _onRangePicked,

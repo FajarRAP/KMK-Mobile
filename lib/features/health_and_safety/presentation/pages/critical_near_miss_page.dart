@@ -51,8 +51,6 @@ class _CriticalNearMissPageState extends State<CriticalNearMissPage> {
           onWeeklySubmit: onRangePicked,
           onMonthlySelectionChanged: onRangePicked,
           onCustomSubmit: onRangePicked,
-          startDate: _healthSafetyBloc.startDate.toYmdFormat,
-          endDate: _healthSafetyBloc.endDate.toYmdFormat,
           title: 'Near Miss',
           hasSwitch: false,
           hasBackButton: true,

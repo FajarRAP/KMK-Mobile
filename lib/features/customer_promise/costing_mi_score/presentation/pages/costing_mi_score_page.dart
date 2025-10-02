@@ -69,8 +69,6 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
           title: 'Costing MI Score',
           hasSwitch: false,
           hasBackButton: true,
-          startDate: _startDate,
-          endDate: _endDate,
           onWeeklySubmit: _onRangePicked,
           onMonthlySelectionChanged: _onRangePicked,
           onCustomSubmit: _onRangePicked,

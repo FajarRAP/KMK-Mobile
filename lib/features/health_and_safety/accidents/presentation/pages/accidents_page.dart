@@ -2,34 +2,30 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kmk/common/widgets/app_bar_widget.dart';
-import 'package:kmk/common/widgets/custom_card_widget.dart';
-import 'package:kmk/common/widgets/footer_widget.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/core/di/injections.dart';
-import 'package:kmk/core/enums/enums.dart';
-import 'package:kmk/core/shared/shared_methods.dart';
-import 'package:kmk/features/health_and_safety/accidents/presentation/bloc/accidents_bloc.dart';
-import 'package:kmk/features/health_and_safety/accidents/presentation/widgets/severity_status_widget.dart';
-import 'package:kmk/features/health_and_safety/accidents/presentation/widgets/severity_table_widget.dart';
 
+import '../../../../../common/widgets/app_bar_widget.dart';
+import '../../../../../common/widgets/custom_card_widget.dart';
+import '../../../../../common/widgets/footer_widget.dart';
+import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/di/injections.dart';
+import '../../../../../core/enums/enums.dart';
+import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
-
-import '../../../../auth/presentation/bloc/auth_bloc.dart';
+import '../bloc/accidents_bloc.dart';
+import '../widgets/severity_status_widget.dart';
+import '../widgets/severity_table_widget.dart';
 
 class AccidentsPage extends StatelessWidget {
-  final String startDate;
-  final String endDate;
-
-  const AccidentsPage({
-    super.key,
-    required this.startDate,
-    required this.endDate,
-  });
+  const AccidentsPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     final authBloc = context.read<AuthBloc>();
+    final dateFilterBloc = context.read<DateFilterBloc>();
+    final startDate = dateFilterBloc.startDate.toYmdFormat;
+    final endDate = dateFilterBloc.endDate.toYmdFormat;
+
     return BlocProvider(
       create: (context) => injection<AccidentsBloc>()
         ..add(
@@ -46,8 +42,6 @@ class AccidentsPage extends StatelessWidget {
             title: 'Accidents',
             hasSwitch: false,
             hasBackButton: true,
-            startDate: startDate,
-            endDate: endDate,
             onBackButtonPressed: () => context.pop(context),
           ),
         ),

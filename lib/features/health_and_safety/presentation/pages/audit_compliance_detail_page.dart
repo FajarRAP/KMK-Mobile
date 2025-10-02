@@ -51,8 +51,6 @@ class _AuditComplianceDetailPageState extends State<AuditComplianceDetailPage> {
           onWeeklySubmit: onRangePicked,
           onMonthlySelectionChanged: onRangePicked,
           onCustomSubmit: onRangePicked,
-          startDate: _healthSafetyBloc.startDate.toYmdFormat,
-          endDate: _healthSafetyBloc.endDate.toYmdFormat,
           title: 'Detail Information',
           hasSwitch: false,
           hasBackButton: true,

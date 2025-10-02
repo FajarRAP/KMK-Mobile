@@ -61,8 +61,6 @@ class _CriticalNearMissDetailPageState
           onMonthlySelectionChanged: (dateRange) =>
               onRangePicked(context, dateRange),
           onCustomSubmit: (dateRange) => onRangePicked(context, dateRange),
-          startDate: _healthSafetyBloc.startDate.toYmdFormat,
-          endDate: _healthSafetyBloc.endDate.toYmdFormat,
           title: 'Detail Information',
           hasSwitch: false,
           hasBackButton: true,

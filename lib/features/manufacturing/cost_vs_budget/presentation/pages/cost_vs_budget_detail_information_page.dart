@@ -46,8 +46,6 @@ class CostVsBudgetDetailInformationPage extends StatelessWidget {
             title: 'Detail Information',
             hasSwitch: false,
             hasBackButton: true,
-            startDate: startDate,
-            endDate: endDate,
             onBackButtonPressed: () => context.pop(context),
           ),
         ),
