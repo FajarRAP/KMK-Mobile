@@ -101,6 +101,8 @@ extension StringExtensions on String {
   double get removePercentToDouble {
     if (this == '...' || isEmpty) return 0.0;
 
+    return double.tryParse(replaceAll('%', '')) ?? 0;
+
     final cleanedString =
         replaceAll('%', '').replaceAll('.', '').replaceAll(',', '.');
 
@@ -109,6 +111,8 @@ extension StringExtensions on String {
 
   /// Current is using comma (,) as thousand separator
   String get toThousandSeparator {
+    return NumberFormat('#,##0.###', 'en_US')
+        .format(double.tryParse(replaceAll(',', '.')) ?? 0);
     if (isEmpty) return '0';
 
     final cleanedString = replaceAll(RegExp(r'[^0-9,.]'), '');
@@ -138,4 +142,4 @@ extension StringExtensions on String {
 }
 
 bool isOverBudget(SummaryEntity? summary) =>
-      (summary?.result.toDouble ?? 0.0) > (summary?.target.toDouble ?? 0.0);
+    (summary?.result.toDouble ?? 0.0) > (summary?.target.toDouble ?? 0.0);
