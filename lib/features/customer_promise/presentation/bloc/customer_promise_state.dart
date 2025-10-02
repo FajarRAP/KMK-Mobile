@@ -9,7 +9,9 @@ sealed class CustomerPromiseState extends Equatable {
 
 final class CustomerPromiseInitial extends CustomerPromiseState {}
 
-class FetchFirstTimeThrough extends CustomerPromiseState {}
+class FetchFirstTimeThrough extends CustomerPromiseState {
+  const FetchFirstTimeThrough();
+}
 
 class FetchFirstTimeThroughCategory extends CustomerPromiseState {}
 
@@ -20,16 +22,17 @@ class FetchSustainabilityDetail extends CustomerPromiseState {}
 class FetchFirstTimeThroughLoading extends FetchFirstTimeThrough {}
 
 class FetchFirstTimeThroughLoaded extends FetchFirstTimeThrough {
-  FetchFirstTimeThroughLoaded(this.firstTimeThroughs);
+  const FetchFirstTimeThroughLoaded(this.firstTimeThroughs, this.thresholds);
 
   final List<FirstTimeThroughEntity> firstTimeThroughs;
+  final List<ThresholdEntity> thresholds;
 
   @override
-  List<Object> get props => [firstTimeThroughs];
+  List<Object> get props => [firstTimeThroughs, thresholds];
 }
 
 class FetchFirstTimeThroughError extends FetchFirstTimeThrough {
-  FetchFirstTimeThroughError(this.failure);
+  const FetchFirstTimeThroughError(this.failure);
 
   final Failure failure;
 

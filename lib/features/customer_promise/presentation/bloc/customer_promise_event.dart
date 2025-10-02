@@ -9,24 +9,20 @@ sealed class CustomerPromiseEvent extends Equatable {
 
 final class FetchFirstTimeThroughEvent extends CustomerPromiseEvent {
   const FetchFirstTimeThroughEvent({
-    required this.organizationId,
     required this.startDate,
     required this.endDate,
   });
 
   FetchFirstTimeThroughEvent copyWith({
-    String? organizationId,
     DateTime? startDate,
     DateTime? endDate,
   }) {
     return FetchFirstTimeThroughEvent(
-      organizationId: organizationId ?? this.organizationId,
       startDate: startDate ?? this.startDate,
       endDate: endDate ?? this.endDate,
     );
   }
 
-  final String organizationId;
   final DateTime startDate;
   final DateTime endDate;
 }

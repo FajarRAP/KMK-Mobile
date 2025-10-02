@@ -57,8 +57,6 @@ class _FirstTimeThroughDetailPageState
           onMonthlySelectionChanged: onRangePicked,
           onCustomSubmit: onRangePicked,
           title: 'Detail Information',
-          startDate: _customerPromiseBloc.startDate.toYmdFormat,
-          endDate: _customerPromiseBloc.endDate.toYmdFormat,
           hasSwitch: false,
           hasBackButton: true,
         ),

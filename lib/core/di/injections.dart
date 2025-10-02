@@ -401,7 +401,8 @@ void injectCustomerPromise() {
         fetchSustainabilityUseCase:
             FetchSustainabilityUseCase(repository: injection()),
         fetchSustainabilityDetailUseCase:
-            FetchSustainabilityDetailUseCase(repository: injection())));
+            FetchSustainabilityDetailUseCase(repository: injection()),
+        getThresholdByCategoryUseCase: injection()));
 }
 
 void injectHealthAndSafety() {
