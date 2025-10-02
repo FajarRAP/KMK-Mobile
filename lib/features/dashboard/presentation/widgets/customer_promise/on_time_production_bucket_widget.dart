@@ -198,7 +198,7 @@ class _BucketCard extends StatelessWidget {
                             color: bucketColor,
                           ),
                           Text(
-                            NumberUtil.calculateDays(
+                            NumberUtil.calculatePercentage(
                               onTimeProduction?.result ?? '0',
                               onTimeProduction?.target ?? '0',
                             ),
