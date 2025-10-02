@@ -7,6 +7,7 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/error/failure.dart';
+import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../bloc/customer_promise_bloc.dart';
 import '../widgets/first_time_through_detail_card_item_widget.dart';
 
@@ -29,19 +30,21 @@ class FirstTimeThroughDetailPage extends StatefulWidget {
 
 class _FirstTimeThroughDetailPageState
     extends State<FirstTimeThroughDetailPage> {
+  late final DateFilterBloc _dateFilterBloc;
   late final CustomerPromiseBloc _customerPromiseBloc;
   late final FetchFirstTimeThroughCategoryEvent event;
 
   @override
   void initState() {
     super.initState();
+    _dateFilterBloc = context.read<DateFilterBloc>();
     _customerPromiseBloc = context.read<CustomerPromiseBloc>();
     event = FetchFirstTimeThroughCategoryEvent(
         organizationId: widget.organizationId,
         category: widget.category,
         dataType: widget.dataType,
-        startDate: _customerPromiseBloc.startDate,
-        endDate: _customerPromiseBloc.endDate);
+        startDate: _dateFilterBloc.startDate,
+        endDate: _dateFilterBloc.endDate);
     _customerPromiseBloc.add(event);
   }
 
@@ -126,14 +129,14 @@ class _FirstTimeThroughDetailPageState
       return;
     }
 
-    setState(() {
-      _customerPromiseBloc.startDate = range.startDate!;
-      _customerPromiseBloc.endDate = range.endDate!;
-    });
+    _dateFilterBloc.add(ChangeDate(
+      startDate: range.startDate!,
+      endDate: range.endDate!,
+    ));
 
     _customerPromiseBloc.add(event.copyWith(
-      startDate: _customerPromiseBloc.startDate,
-      endDate: _customerPromiseBloc.endDate,
+      startDate: range.startDate,
+      endDate: range.endDate,
     ));
   }
 }
