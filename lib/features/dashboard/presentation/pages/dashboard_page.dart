@@ -60,8 +60,8 @@ class _DashboardPageState extends State<DashboardPage> {
     ));
 
     _dashboardBloc.add(_event.copyWith(
-      startDate: _dateFilterBloc.startDate,
-      endDate: _dateFilterBloc.endDate,
+      startDate: range.startDate,
+      endDate: range.endDate,
     ));
   }
 
@@ -102,8 +102,6 @@ class _DashboardPageState extends State<DashboardPage> {
             child: AppBarWidget(
               title: 'Dashboard',
               fontSize: 22.sp,
-              startDate: _dateFilterBloc.startDate.toYmdFormat,
-              endDate: _dateFilterBloc.endDate.toYmdFormat,
               onWeeklySubmit: _onRangePicked,
               onMonthlySelectionChanged: _onRangePicked,
               onCustomSubmit: _onRangePicked,
@@ -149,7 +147,7 @@ class _DashboardPageState extends State<DashboardPage> {
         ),
         physics: const ClampingScrollPhysics(),
         isScrollable: true,
-        tabAlignment: TabAlignment.start,
+        tabAlignment: TabAlignment.center,
         dividerHeight: 0,
         indicator: ShapeDecoration(
           color: AppColors.indicatorTabtColor,
