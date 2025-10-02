@@ -7,7 +7,6 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/error/failure.dart';
-import '../../../../core/shared/shared_methods.dart';
 import '../bloc/customer_promise_bloc.dart';
 import '../widgets/first_time_through_detail_card_item_widget.dart';
 

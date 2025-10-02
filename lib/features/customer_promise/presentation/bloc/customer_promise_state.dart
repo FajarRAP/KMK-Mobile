@@ -13,7 +13,9 @@ class FetchFirstTimeThrough extends CustomerPromiseState {
   const FetchFirstTimeThrough();
 }
 
-class FetchFirstTimeThroughCategory extends CustomerPromiseState {}
+class FetchFirstTimeThroughCategory extends CustomerPromiseState {
+  const FetchFirstTimeThroughCategory();
+}
 
 class FetchSustainability extends CustomerPromiseState {}
 
@@ -45,16 +47,17 @@ class FetchFirstTimeThroughCategoryLoading
 
 class FetchFirstTimeThroughCategoryLoaded
     extends FetchFirstTimeThroughCategory {
-  FetchFirstTimeThroughCategoryLoaded(this.categories);
+  const FetchFirstTimeThroughCategoryLoaded(this.categories, this.thresholds);
 
   final List<FirstTimeThroughCategoryEntity> categories;
+  final List<ThresholdEntity> thresholds;
 
   @override
   List<Object> get props => [categories];
 }
 
 class FetchFirstTimeThroughCategoryError extends FetchFirstTimeThroughCategory {
-  FetchFirstTimeThroughCategoryError(this.failure);
+  const FetchFirstTimeThroughCategoryError(this.failure);
 
   final Failure failure;
 

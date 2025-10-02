@@ -102,6 +102,12 @@ class CustomerPromiseBloc
       Emitter<CustomerPromiseState> emit) async {
     emit(FetchFirstTimeThroughCategoryLoading());
 
+    final thresholdParams = GetThresholdByCategoryUseCaseParams(
+      organizationId: event.organizationId,
+      startDate: event.startDate,
+      endDate: event.endDate,
+      category: 'FTT',
+    );
     final params = FetchFirstTimeThroughCategoriesUseCaseParams(
       organizationId: event.organizationId,
       startDate: event.startDate,
@@ -109,11 +115,20 @@ class CustomerPromiseBloc
       category: event.category,
       dataType: event.dataType,
     );
+
+    final thresholdResult =
+        await _getThresholdByCategoryUseCase(thresholdParams);
     final result = await _fetchFirstTimeThroughCategoriesUseCase(params);
+
+    final thresholds = thresholdResult
+        .getOrElse(() => [])
+        .where((e) => !e.thresholdName.toLowerCase().contains('index rate'))
+        .toList();
 
     result.fold(
       (failure) => emit(FetchFirstTimeThroughCategoryError(failure)),
-      (categories) => emit(FetchFirstTimeThroughCategoryLoaded(categories)),
+      (categories) =>
+          emit(FetchFirstTimeThroughCategoryLoaded(categories, thresholds)),
     );
   }
 

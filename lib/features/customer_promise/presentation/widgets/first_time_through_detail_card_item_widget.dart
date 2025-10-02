@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../common/utils/map_color_util.dart';
 import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../domain/entities/first_time_through_category_entity.dart';
 import '../../domain/entities/quality_report_detail_entity.dart';
-import 'ftt_detail_item_widget.dart';
+import '../bloc/customer_promise_bloc.dart';
+import 'ftt_detail_item.dart';
 
 class FirstTimeThroughDetailCardItemWidget extends StatefulWidget {
   const FirstTimeThroughDetailCardItemWidget({
@@ -38,22 +41,39 @@ class _FirstTimeThroughDetailCardItemWidgetState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-            decoration: const BoxDecoration(
-              color: AppColors.yellowKMK,
-              borderRadius: BorderRadius.vertical(
-                top: Radius.circular(10),
-              ),
-            ),
-            child: Text(
-              report.name,
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
+          BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
+            buildWhen: (previous, current) =>
+                current is FetchFirstTimeThroughCategory,
+            builder: (context, state) {
+              final color = switch (state) {
+                final FetchFirstTimeThroughCategoryLoaded s =>
+                  MapColorUtil.mapColor(
+                      report.rate,
+                      s.thresholds.firstWhere((e) =>
+                          e.category.toLowerCase() == 'ftt' &&
+                          e.thresholdName.toLowerCase() ==
+                              'type contribution')),
+                _ => AppColors.greyKMK,
+              };
+
+              return Container(
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(10),
+                  ),
+                  color: color,
+                ),
+                child: Text(
+                  report.name,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              );
+            },
           ),
           Padding(
             padding: EdgeInsets.fromLTRB(15.w, 10.h, 15.w, 10.h),
@@ -61,17 +81,15 @@ class _FirstTimeThroughDetailCardItemWidgetState
               spacing: 20.h,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                FttDetailItemWidget(
+                FTTDetailItem(
                   title: 'FTT',
                   rate: report.rate,
                   result: report.result,
                   plan: report.plan,
-                  hasCard: false,
-                  isInBuilding: true,
                 ),
                 if (_isTableAppeared) _buildTable(),
                 SizedBox(
-                  height: 32.h,
+                  height: 32,
                   child: OutlinedButton(
                     onPressed: () =>
                         setState(() => _isTableAppeared = !_isTableAppeared),
