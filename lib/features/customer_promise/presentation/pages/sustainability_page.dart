@@ -54,8 +54,6 @@ class _SustainabilityPageState extends State<SustainabilityPage> {
           title: 'Sustainability',
           hasSwitch: false,
           hasBackButton: true,
-          startDate: _customerPromiseBloc.startDate.toYmdFormat,
-          endDate: _customerPromiseBloc.endDate.toYmdFormat,
         ),
       ),
       body: BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(

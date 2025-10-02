@@ -59,8 +59,6 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
           onWeeklySubmit: onRangePicked,
           onMonthlySelectionChanged: onRangePicked,
           onCustomSubmit: onRangePicked,
-          startDate: _customerPromiseBloc.startDate.toYmdFormat,
-          endDate: _customerPromiseBloc.endDate.toYmdFormat,
           hasBackButton: true,
           hasSwitch: false,
           title: 'Detail Information',
