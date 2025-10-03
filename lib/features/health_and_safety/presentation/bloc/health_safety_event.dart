@@ -34,14 +34,9 @@ class FetchNearMissEvent extends HealthSafetyEvent {
 
 class FetchAuditComplianceEvent extends HealthSafetyEvent {
   const FetchAuditComplianceEvent({
-    required this.organizationId,
     required this.startDate,
     required this.endDate,
   });
-
-  final String organizationId;
-  final DateTime startDate;
-  final DateTime endDate;
 
   FetchAuditComplianceEvent copyWith({
     String? organizationId,
@@ -49,11 +44,13 @@ class FetchAuditComplianceEvent extends HealthSafetyEvent {
     DateTime? endDate,
   }) {
     return FetchAuditComplianceEvent(
-      organizationId: organizationId ?? this.organizationId,
       startDate: startDate ?? this.startDate,
       endDate: endDate ?? this.endDate,
     );
   }
+
+  final DateTime startDate;
+  final DateTime endDate;
 }
 
 class FetchNearMissDetailsEvent extends HealthSafetyEvent {
@@ -107,8 +104,6 @@ class FetchAuditFindingsEvent extends HealthSafetyEvent {
   final DateTime startDate;
   final DateTime endDate;
 }
-
-class TokenExpiredEvent extends HealthSafetyEvent {}
 
 class UpdateNearMissDetailSliderIndex extends HealthSafetyEvent {
   UpdateNearMissDetailSliderIndex({required this.newIndex});

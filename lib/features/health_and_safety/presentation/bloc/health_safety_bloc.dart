@@ -4,6 +4,7 @@ import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
 import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/domain/usecases/get_threshold_by_category_use_case.dart';
 import '../../../../core/error/failure.dart';
 import '../../domain/entities/audit_compliance_summary_entity.dart';
 import '../../domain/entities/audit_finding_entity.dart';
@@ -26,18 +27,19 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
     required FetchNearMissDetailsUseCase fetchNearMissDetailsUseCase,
     required FetchHseThresholdsByThresholdNameUseCase
         fetchHseThresholdsByThresholdNameUseCase,
+    required GetThresholdByCategoryUseCase getThresholdByCategoryUseCase,
   })  : _fetchAuditComplianceUseCase = fetchAuditComplianceUseCase,
         _fetchAuditFindingsUseCase = fetchAuditFindingsUseCase,
         _fetchNearMissUseCase = fetchNearMissUseCase,
         _fetchNearMissDetailsUseCase = fetchNearMissDetailsUseCase,
         _fetchHseThresholdsByThresholdNameUseCase =
             fetchHseThresholdsByThresholdNameUseCase,
+        _getThresholdByCategoryUseCase = getThresholdByCategoryUseCase,
         super(HealthSafetyInitial()) {
     on<FetchNearMissEvent>(_fetchNearMiss);
     on<FetchNearMissDetailsEvent>(_fetchNearMissDetails);
     on<FetchAuditComplianceEvent>(_fetchAuditComplianceSummary);
     on<FetchAuditFindingsEvent>(_fetchAuditFindings);
-    on<TokenExpiredEvent>(_tokenExpired);
     on<UpdateNearMissDetailSliderIndex>(_updateNearMissDetailSliderIndex);
   }
 
@@ -47,12 +49,12 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
   final FetchNearMissDetailsUseCase _fetchNearMissDetailsUseCase;
   final FetchHseThresholdsByThresholdNameUseCase
       _fetchHseThresholdsByThresholdNameUseCase;
+  final GetThresholdByCategoryUseCase _getThresholdByCategoryUseCase;
 
   NearMissEntity? _k1NearMiss;
   ThresholdEntity? _k1Threshold;
   NearMissEntity? _k6NearMiss;
   ThresholdEntity? _k6Threshold;
-  final _auditComplianceSummaries = <AuditComplianceSummaryEntity>[];
 
   var startDate = DateTime.now();
   var endDate = DateTime.now();
@@ -137,34 +139,48 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
       FetchAuditComplianceEvent event, Emitter<HealthSafetyState> emit) async {
     emit(FetchAuditComplianceLoading());
 
-    final params = FetchAuditComplianceUseCaseParams(
-      organizationId: event.organizationId,
+    final thresholdParams = GetThresholdByCategoryUseCaseParams(
+      organizationId: 'K1',
+      startDate: event.startDate,
+      endDate: event.endDate,
+    );
+    final k1Params = FetchAuditComplianceUseCaseParams(
+      organizationId: 'K1',
+      startDate: event.startDate,
+      endDate: event.endDate,
+    );
+    final k6Params = FetchAuditComplianceUseCaseParams(
+      organizationId: 'K6',
       startDate: event.startDate,
       endDate: event.endDate,
     );
 
-    final result = await _fetchAuditComplianceUseCase(params);
+    final (thresholdResult, k1Result, k6result) = await (
+      _getThresholdByCategoryUseCase(thresholdParams),
+      _fetchAuditComplianceUseCase(k1Params),
+      _fetchAuditComplianceUseCase(k6Params)
+    ).wait;
 
-    result.fold(
+    final thresholds = thresholdResult.getOrElse(() => []);
+
+    final auditCompliances = <AuditComplianceSummaryEntity>[];
+    k1Result.fold(
       (failure) => emit(FetchAuditComplianceError(failure)),
-      (auditComplianceSummary) {
-        if (_auditComplianceSummaries.length == 1) {
-          // After got either K1 or K6, fetch the other one
-          emit(FetchAuditComplianceLoaded(List.from(
-              _auditComplianceSummaries..add(auditComplianceSummary))));
-        } else {
-          // Fetch first organization, either K1 or K6
-          _auditComplianceSummaries
-            ..clear()
-            ..add(auditComplianceSummary);
-        }
-      },
+      (auditCompliance) => auditCompliances.add(auditCompliance),
     );
+    k6result.fold(
+      (failure) => emit(FetchAuditComplianceError(failure)),
+      (auditCompliance) => auditCompliances.add(auditCompliance),
+    );
+
+    if (auditCompliances.length == 2) {
+      emit(FetchAuditComplianceLoaded(auditCompliances, thresholds));
+    }
   }
 
   FutureOr<void> _fetchAuditFindings(
       FetchAuditFindingsEvent event, Emitter<HealthSafetyState> emit) async {
-    emit(FetchAuditFindingsLoading());
+    emit(const FetchAuditFindingsLoading());
 
     final params = FetchAuditFindingsUseCaseParams(
       organizationId: event.organizationId,
@@ -179,12 +195,6 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
       (auditFindings) => emit(FetchAuditFindingsLoaded(auditFindings)),
     );
   }
-
-  FutureOr<void> _tokenExpired(
-    TokenExpiredEvent event,
-    Emitter<HealthSafetyState> emit,
-  ) async =>
-      emit(TokenExpiredHealthSafetyState());
 
   FutureOr<void> _updateNearMissDetailSliderIndex(
     UpdateNearMissDetailSliderIndex event,

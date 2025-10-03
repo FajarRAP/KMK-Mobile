@@ -412,17 +412,19 @@ void injectHealthAndSafety() {
     ..registerLazySingleton<HealthSafetyRepositories>(() =>
         HealthSafetyRepositoriesImpl(
             healthSafetyRemoteDataSources: injection()))
+    ..registerSingleton(FetchAuditComplianceUseCase(repositories: injection()))
+    ..registerSingleton(FetchAuditFindingsUseCase(repositories: injection()))
+    ..registerSingleton(FetchNearMissUseCase(repositories: injection()))
+    ..registerSingleton(FetchNearMissDetailsUseCase(repositories: injection()))
+    ..registerSingleton(
+        FetchHseThresholdsByThresholdNameUseCase(repositories: injection()))
     ..registerLazySingleton<HealthSafetyBloc>(() => HealthSafetyBloc(
-        fetchAuditComplianceUseCase:
-            FetchAuditComplianceUseCase(repositories: injection()),
-        fetchAuditFindingsUseCase:
-            FetchAuditFindingsUseCase(repositories: injection()),
-        fetchNearMissUseCase: FetchNearMissUseCase(repositories: injection()),
-        fetchNearMissDetailsUseCase:
-            FetchNearMissDetailsUseCase(repositories: injection()),
-        fetchHseThresholdsByThresholdNameUseCase:
-            FetchHseThresholdsByThresholdNameUseCase(
-                repositories: injection())));
+        fetchAuditComplianceUseCase: injection(),
+        fetchAuditFindingsUseCase: injection(),
+        fetchNearMissUseCase: injection(),
+        fetchNearMissDetailsUseCase: injection(),
+        fetchHseThresholdsByThresholdNameUseCase: injection(),
+        getThresholdByCategoryUseCase: injection()));
 }
 
 void injectManufacturing() {

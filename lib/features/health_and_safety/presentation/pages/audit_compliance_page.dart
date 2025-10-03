@@ -4,9 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
+import '../../../../common/widgets/data_not_found.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/error/failure.dart';
-import '../../../../core/shared/shared_methods.dart';
+import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../bloc/health_safety_bloc.dart';
 import '../widgets/audit_compliance_organization_card.dart';
 
@@ -18,27 +19,20 @@ class AuditCompliancePage extends StatefulWidget {
 }
 
 class _AuditCompliancePageState extends State<AuditCompliancePage> {
+  late final DateFilterBloc _dateFilterBloc;
   late final HealthSafetyBloc _healthSafetyBloc;
-  late final FetchAuditComplianceEvent _eventK1;
-  late final FetchAuditComplianceEvent _eventK6;
+  late final FetchAuditComplianceEvent _event;
 
   @override
   void initState() {
     super.initState();
+    _dateFilterBloc = context.read<DateFilterBloc>();
     _healthSafetyBloc = context.read<HealthSafetyBloc>();
-    _eventK1 = FetchAuditComplianceEvent(
-      organizationId: 'K1',
-      startDate: DateTime(2025, 5, 1),
-      endDate: DateTime(2025, 5, 30),
+    _event = FetchAuditComplianceEvent(
+      startDate: _dateFilterBloc.startDate,
+      endDate: _dateFilterBloc.endDate,
     );
-    _eventK6 = FetchAuditComplianceEvent(
-      organizationId: 'K6',
-      startDate: DateTime(2025, 5, 1),
-      endDate: DateTime(2025, 5, 30),
-    );
-    _healthSafetyBloc
-      ..add(_eventK1)
-      ..add(_eventK6);
+    _healthSafetyBloc.add(_event);
   }
 
   @override
@@ -48,9 +42,9 @@ class _AuditCompliancePageState extends State<AuditCompliancePage> {
         preferredSize: const Size.fromHeight(140),
         child: AppBarWidget(
           onBackButtonPressed: context.pop,
-          onWeeklySubmit: onRangePicked,
-          onMonthlySelectionChanged: onRangePicked,
-          onCustomSubmit: onRangePicked,
+          onWeeklySubmit: _onRangePicked,
+          onMonthlySelectionChanged: _onRangePicked,
+          onCustomSubmit: _onRangePicked,
           title: 'Audit Compliance',
           hasSwitch: false,
           hasBackButton: true,
@@ -72,9 +66,7 @@ class _AuditCompliancePageState extends State<AuditCompliancePage> {
                 item1.organizationId == 'K1' ? (item1, item2) : (item2, item1);
 
             return RefreshIndicator(
-              onRefresh: () async => _healthSafetyBloc
-                ..add(_eventK1)
-                ..add(_eventK6),
+              onRefresh: () async => _healthSafetyBloc.add(_event),
               child: CustomScrollView(
                 slivers: [
                   SliverPadding(
@@ -109,15 +101,7 @@ class _AuditCompliancePageState extends State<AuditCompliancePage> {
 
           if (state is FetchAuditComplianceError &&
               state.failure is NotFoundFailure) {
-            return Center(
-              child: Text(
-                state.failure.message,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            );
+            return DataNotFound(message: state.failure.message);
           }
 
           return const SizedBox();
@@ -126,24 +110,17 @@ class _AuditCompliancePageState extends State<AuditCompliancePage> {
     );
   }
 
-  void onRangePicked(PickerDateRange range) {
-    if (range.startDate == null || range.endDate == null) {
-      return;
-    }
+  void _onRangePicked(PickerDateRange range) {
+    if (range.startDate == null || range.endDate == null) return;
 
-    setState(() {
-      _healthSafetyBloc.startDate = range.startDate!;
-      _healthSafetyBloc.endDate = range.endDate!;
-    });
+    _dateFilterBloc.add(ChangeDate(
+      startDate: range.startDate!,
+      endDate: range.endDate!,
+    ));
 
-    _healthSafetyBloc
-      ..add(_eventK1.copyWith(
-        startDate: _healthSafetyBloc.startDate,
-        endDate: _healthSafetyBloc.endDate,
-      ))
-      ..add(_eventK6.copyWith(
-        startDate: _healthSafetyBloc.startDate,
-        endDate: _healthSafetyBloc.endDate,
-      ));
+    _healthSafetyBloc.add(_event.copyWith(
+      startDate: range.startDate,
+      endDate: range.endDate,
+    ));
   }
 }

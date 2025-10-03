@@ -17,7 +17,7 @@ import '../../../features/customer_promise/presentation/pages/sustainability_det
 import '../../../features/customer_promise/presentation/pages/sustainability_page.dart';
 import '../../../features/dashboard/presentation/pages/dashboard_page.dart';
 import '../../../features/health_and_safety/accidents/presentation/pages/accidents_page.dart';
-import '../../../features/health_and_safety/presentation/pages/audit_compliance_detail_page.dart';
+import '../../../features/health_and_safety/presentation/pages/audit_findings_page.dart';
 import '../../../features/health_and_safety/presentation/pages/audit_compliance_page.dart';
 import '../../../features/health_and_safety/presentation/pages/critical_near_miss_detail_page.dart';
 import '../../../features/health_and_safety/presentation/pages/critical_near_miss_page.dart';
@@ -314,7 +314,7 @@ class AppRouter {
           GoRoute(
             path: '/audit-findings',
             name: auditFindingsRoute,
-            builder: (context, state) => AuditComplianceDetailPage(
+            builder: (context, state) => AuditFindingsPage(
               organizationId: '${state.extra}',
             ),
           ),
