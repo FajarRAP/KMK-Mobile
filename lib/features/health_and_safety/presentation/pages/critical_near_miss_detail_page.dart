@@ -66,12 +66,7 @@ class _CriticalNearMissDetailPageState
           hasBackButton: true,
         ),
       ),
-      body: BlocConsumer<HealthSafetyBloc, HealthSafetyState>(
-        listener: (context, state) {
-          if (state is TokenExpiredHealthSafetyState) {
-            context.goNamed('login');
-          }
-        },
+      body: BlocBuilder<HealthSafetyBloc, HealthSafetyState>(
         buildWhen: (previous, current) => current is FetchNearMissDetails,
         builder: (context, state) {
           if (state is FetchNearMissDetailsLoading) {
