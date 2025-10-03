@@ -5,8 +5,8 @@ import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/audit_finding_entity.dart';
 
-class AuditFindingCard extends StatelessWidget {
-  const AuditFindingCard({
+class AuditFindingsCard extends StatelessWidget {
+  const AuditFindingsCard({
     super.key,
     required this.auditFinding,
   });
