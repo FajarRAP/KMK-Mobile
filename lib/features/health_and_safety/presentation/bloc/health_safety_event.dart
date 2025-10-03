@@ -1,4 +1,3 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 part of 'health_safety_bloc.dart';
 
 sealed class HealthSafetyEvent extends Equatable {
@@ -10,7 +9,6 @@ sealed class HealthSafetyEvent extends Equatable {
 
 class FetchNearMissEvent extends HealthSafetyEvent {
   const FetchNearMissEvent({
-    required this.organizationId,
     required this.startDate,
     required this.endDate,
   });
@@ -21,13 +19,11 @@ class FetchNearMissEvent extends HealthSafetyEvent {
     DateTime? endDate,
   }) {
     return FetchNearMissEvent(
-      organizationId: organizationId ?? this.organizationId,
       startDate: startDate ?? this.startDate,
       endDate: endDate ?? this.endDate,
     );
   }
 
-  final String organizationId;
   final DateTime startDate;
   final DateTime endDate;
 }
