@@ -28,13 +28,13 @@ class FetchSustainabilityDetail extends CustomerPromiseState {
 class FetchFirstTimeThroughLoading extends FetchFirstTimeThrough {}
 
 class FetchFirstTimeThroughLoaded extends FetchFirstTimeThrough {
-  const FetchFirstTimeThroughLoaded(this.firstTimeThroughs, this.thresholds);
+  const FetchFirstTimeThroughLoaded(this.k1Datas, this.k6Datas);
 
-  final List<FirstTimeThroughEntity> firstTimeThroughs;
-  final List<ThresholdEntity> thresholds;
+  final (FirstTimeThroughEntity, List<ThresholdEntity>) k1Datas;
+  final (FirstTimeThroughEntity, List<ThresholdEntity>) k6Datas;
 
   @override
-  List<Object> get props => [firstTimeThroughs, thresholds];
+  List<Object> get props => [k1Datas, k6Datas];
 }
 
 class FetchFirstTimeThroughError extends FetchFirstTimeThrough {
@@ -72,13 +72,13 @@ class FetchFirstTimeThroughCategoryError extends FetchFirstTimeThroughCategory {
 class FetchSustainabilityLoading extends FetchSustainability {}
 
 class FetchSustainabilityLoaded extends FetchSustainability {
-  const FetchSustainabilityLoaded(this.sustainabilties, this.thresholds);
+  const FetchSustainabilityLoaded(this.k1Datas, this.k6Datas);
 
-  final List<SustainabilityEntity> sustainabilties;
-  final List<ThresholdEntity> thresholds;
+  final (SustainabilityEntity, List<ThresholdEntity>) k1Datas;
+  final (SustainabilityEntity, List<ThresholdEntity>) k6Datas;
 
   @override
-  List<Object> get props => [sustainabilties, thresholds];
+  List<Object> get props => [k1Datas, k6Datas];
 }
 
 class FetchSustainabilityError extends FetchSustainability {

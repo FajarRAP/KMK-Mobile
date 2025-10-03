@@ -50,9 +50,8 @@ class _FirstTimeThroughDetailCardItemWidgetState
                   MapColorUtil.mapColor(
                       report.rate,
                       s.thresholds.firstWhere((e) =>
-                          e.category.toLowerCase() == 'ftt' &&
                           e.thresholdName.toLowerCase() ==
-                              'type contribution')),
+                          'type contribution')),
                 _ => AppColors.greyKMK,
               };
 

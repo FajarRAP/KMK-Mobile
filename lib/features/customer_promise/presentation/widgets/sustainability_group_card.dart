@@ -16,10 +16,12 @@ class SustainabilityGroupCard extends StatefulWidget {
     super.key,
     this.onTap,
     required this.group,
+    required this.thresholds,
   });
 
   final void Function()? onTap;
   final GroupEntity group;
+  final List<ThresholdEntity> thresholds;
 
   @override
   State<SustainabilityGroupCard> createState() => _GroupCardState();
@@ -30,6 +32,10 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
 
   @override
   Widget build(BuildContext context) {
+    final groupName = widget.group.name.toLowerCase();
+    final bucketColor = MapColorUtil.mapColor(widget.group.actual,
+        widget.thresholds.firstWhere((e) => _condition(e, groupName)));
+
     return GestureDetector(
       onTap: widget.onTap,
       child: Container(
@@ -99,17 +105,6 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
                                 buildWhen: (previous, current) =>
                                     current is FetchSustainability,
                                 builder: (context, state) {
-                                  final groupName =
-                                      widget.group.name.toLowerCase();
-                                  final bucketColor = switch (state) {
-                                    final FetchSustainabilityLoaded s =>
-                                      MapColorUtil.mapColor(
-                                          widget.group.actual,
-                                          s.thresholds.firstWhere(
-                                              (e) => _condition(e, groupName))),
-                                    _ => AppColors.greyKMK,
-                                  };
-
                                   return Text(
                                     widget.group.actual,
                                     style: TextStyle(

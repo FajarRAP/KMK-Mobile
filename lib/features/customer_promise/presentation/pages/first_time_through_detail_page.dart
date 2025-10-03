@@ -33,20 +33,20 @@ class _FirstTimeThroughDetailPageState
     extends State<FirstTimeThroughDetailPage> {
   late final DateFilterBloc _dateFilterBloc;
   late final CustomerPromiseBloc _customerPromiseBloc;
-  late final FetchFirstTimeThroughCategoryEvent event;
+  late final FetchFirstTimeThroughCategoryEvent _event;
 
   @override
   void initState() {
     super.initState();
     _dateFilterBloc = context.read<DateFilterBloc>();
     _customerPromiseBloc = context.read<CustomerPromiseBloc>();
-    event = FetchFirstTimeThroughCategoryEvent(
+    _event = FetchFirstTimeThroughCategoryEvent(
         organizationId: widget.organizationId,
         category: widget.category,
         dataType: widget.dataType,
         startDate: _dateFilterBloc.startDate,
         endDate: _dateFilterBloc.endDate);
-    _customerPromiseBloc.add(event);
+    _customerPromiseBloc.add(_event);
   }
 
   @override
@@ -77,7 +77,7 @@ class _FirstTimeThroughDetailPageState
 
           if (state is FetchFirstTimeThroughCategoryLoaded) {
             return RefreshIndicator(
-              onRefresh: () async => _customerPromiseBloc.add(event),
+              onRefresh: () async => _customerPromiseBloc.add(_event),
               child: CustomScrollView(
                 slivers: [
                   SliverPadding(
@@ -127,7 +127,7 @@ class _FirstTimeThroughDetailPageState
       endDate: range.endDate!,
     ));
 
-    _customerPromiseBloc.add(event.copyWith(
+    _customerPromiseBloc.add(_event.copyWith(
       startDate: range.startDate,
       endDate: range.endDate,
     ));

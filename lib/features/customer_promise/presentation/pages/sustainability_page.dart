@@ -61,9 +61,9 @@ class _SustainabilityPageState extends State<SustainabilityPage> {
           }
 
           if (state is FetchSustainabilityLoaded) {
-            final [item1, item2] = state.sustainabilties;
-            final (k1Sustainability, k6Sustainability) =
-                item1.organizationId == 'K1' ? (item1, item2) : (item2, item1);
+            // final [item1, item2] = state.sustainabilties;
+            // final (k1Sustainability, k6Sustainability) =
+            //     item1.organizationId == 'K1' ? (item1, item2) : (item2, item1);
 
             return RefreshIndicator(
               onRefresh: () async => _customerPromiseBloc.add(_event),
@@ -75,12 +75,14 @@ class _SustainabilityPageState extends State<SustainabilityPage> {
                       children: [
                         SustainabilityOrganizationCard(
                           organizationId: 'K1',
-                          sustainability: k1Sustainability,
+                          sustainability: state.k1Datas.$1,
+                          thresholds: state.k1Datas.$2,
                         ),
                         const SizedBox(height: 20),
                         SustainabilityOrganizationCard(
                           organizationId: 'K6',
-                          sustainability: k6Sustainability,
+                          sustainability: state.k6Datas.$1,
+                          thresholds: state.k6Datas.$2,
                         ),
                       ],
                     ),

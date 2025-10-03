@@ -34,9 +34,8 @@ class FTTDetailItem extends StatelessWidget {
         final color = switch (state) {
           final FetchFirstTimeThroughCategoryLoaded s => MapColorUtil.mapColor(
               rate,
-              s.thresholds.firstWhere((e) =>
-                  e.category.toLowerCase() == 'ftt' &&
-                  e.thresholdName.toLowerCase() == 'line contribution')),
+              s.thresholds.firstWhere(
+                  (e) => e.thresholdName.toLowerCase() == 'line contribution')),
           _ => AppColors.greyKMK,
         };
 
