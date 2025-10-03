@@ -61,10 +61,6 @@ class _AuditCompliancePageState extends State<AuditCompliancePage> {
           }
 
           if (state is FetchAuditComplianceLoaded) {
-            final [item1, item2] = state.auditComplianceSummaries;
-            final (k1Audit, k6Audit) =
-                item1.organizationId == 'K1' ? (item1, item2) : (item2, item1);
-
             return RefreshIndicator(
               onRefresh: () async => _healthSafetyBloc.add(_event),
               child: CustomScrollView(
@@ -75,12 +71,14 @@ class _AuditCompliancePageState extends State<AuditCompliancePage> {
                       children: [
                         AuditComplianceOrganizationCard(
                           organizationId: 'K1',
-                          auditComplianceSummary: k1Audit,
+                          auditComplianceSummary: state.k1Datas.$1,
+                          thresholds: state.k1Datas.$2,
                         ),
                         const SizedBox(height: 20),
                         AuditComplianceOrganizationCard(
                           organizationId: 'K6',
-                          auditComplianceSummary: k6Audit,
+                          auditComplianceSummary: state.k6Datas.$1,
+                          thresholds: state.k6Datas.$2,
                         ),
                       ],
                     ),

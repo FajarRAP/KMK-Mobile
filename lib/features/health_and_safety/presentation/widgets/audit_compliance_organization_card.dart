@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../common/utils/map_color_util.dart';
 import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/audit_compliance_entity.dart';
 import '../../domain/entities/audit_compliance_summary_entity.dart';
 import '../../domain/entities/daily_audit_compliance_entity.dart';
-import '../bloc/health_safety_bloc.dart';
 import 'other_audit_card.dart';
 
 class AuditComplianceOrganizationCard extends StatelessWidget {
@@ -18,10 +17,12 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
     super.key,
     required this.organizationId,
     required this.auditComplianceSummary,
+    required this.thresholds,
   });
 
   final String organizationId;
   final AuditComplianceSummaryEntity auditComplianceSummary;
+  final List<ThresholdEntity> thresholds;
 
   @override
   Widget build(BuildContext context) {
@@ -70,6 +71,7 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
               _DailyCard(
                 organizationId: organizationId,
                 dailyAudits: auditComplianceSummary.dailyAudits,
+                thresholds: thresholds,
               ),
               const SizedBox(height: 10),
               // Monthly Card
@@ -268,14 +270,25 @@ class _DailyCard extends StatelessWidget {
   const _DailyCard({
     required this.dailyAudits,
     required this.organizationId,
+    required this.thresholds,
   });
 
   final String organizationId;
   final List<DailyAuditComplianceEntity> dailyAudits;
+  final List<ThresholdEntity> thresholds;
 
   @override
   Widget build(BuildContext context) {
     final [auditEvent, majorFindings] = dailyAudits;
+    final auditEventColor = MapColorUtil.mapColor(
+      auditEvent.achievement,
+      thresholds.firstWhere((e) => e.thresholdName.toLowerCase() == 'audit'),
+    );
+    final majorFindingsColor = MapColorUtil.mapColor(
+      majorFindings.achievement,
+      thresholds
+          .firstWhere((e) => e.thresholdName.toLowerCase() == 'internal audit'),
+    );
 
     return Container(
       decoration: BoxDecoration(
@@ -333,29 +346,13 @@ class _DailyCard extends StatelessWidget {
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      BlocBuilder<HealthSafetyBloc, HealthSafetyState>(
-                        buildWhen: (previous, current) =>
-                            current is FetchAuditCompliance,
-                        builder: (context, state) {
-                          final bucketColor = switch (state) {
-                            final FetchAuditComplianceLoaded s =>
-                              MapColorUtil.mapColor(
-                                auditEvent.achievement,
-                                s.thresholds.firstWhere((e) =>
-                                    e.thresholdName.toLowerCase() == 'audit'),
-                              ),
-                            _ => AppColors.greyKMK,
-                          };
-
-                          return Text(
-                            auditEvent.achievement,
-                            style: TextStyle(
-                              color: bucketColor,
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          );
-                        },
+                      Text(
+                        auditEvent.achievement,
+                        style: TextStyle(
+                          color: auditEventColor,
+                          fontSize: 20,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                       Text(
                         '${auditEvent.result.toThousandSeparator} / ${auditEvent.target.toThousandSeparator}',
@@ -384,30 +381,13 @@ class _DailyCard extends StatelessWidget {
                             fontWeight: FontWeight.w500,
                           ),
                         ),
-                        BlocBuilder<HealthSafetyBloc, HealthSafetyState>(
-                          buildWhen: (previous, current) =>
-                              current is FetchAuditCompliance,
-                          builder: (context, state) {
-                            final bucketColor = switch (state) {
-                              final FetchAuditComplianceLoaded s =>
-                                MapColorUtil.mapColor(
-                                  majorFindings.achievement,
-                                  s.thresholds.firstWhere((e) =>
-                                      e.thresholdName.toLowerCase() ==
-                                      'internal audit'),
-                                ),
-                              _ => AppColors.greyKMK,
-                            };
-
-                            return Text(
-                              '${int.tryParse(majorFindings.achievement) ?? 0}',
-                              style: TextStyle(
-                                color: bucketColor,
-                                fontSize: 20,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            );
-                          },
+                        Text(
+                          '${int.tryParse(majorFindings.achievement) ?? 0}',
+                          style: TextStyle(
+                            color: majorFindingsColor,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ],
                     ),

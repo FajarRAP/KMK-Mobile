@@ -130,8 +130,13 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
       FetchAuditComplianceEvent event, Emitter<HealthSafetyState> emit) async {
     emit(FetchAuditComplianceLoading());
 
-    final thresholdParams = GetThresholdByCategoryUseCaseParams(
+    final k1ThresholdParams = GetThresholdByCategoryUseCaseParams(
       organizationId: 'K1',
+      startDate: event.startDate,
+      endDate: event.endDate,
+    );
+    final k6ThresholdParams = GetThresholdByCategoryUseCaseParams(
+      organizationId: 'K6',
       startDate: event.startDate,
       endDate: event.endDate,
     );
@@ -146,26 +151,34 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
       endDate: event.endDate,
     );
 
-    final (thresholdResult, k1Result, k6result) = await (
-      _getThresholdByCategoryUseCase(thresholdParams),
+    final (k1ThresholdsResult, k6ThresholdsResult, k1Result, k6Result) = await (
+      _getThresholdByCategoryUseCase(k1ThresholdParams),
+      _getThresholdByCategoryUseCase(k6ThresholdParams),
       _fetchAuditComplianceUseCase(k1Params),
       _fetchAuditComplianceUseCase(k6Params)
     ).wait;
 
-    final thresholds = thresholdResult.getOrElse(() => []);
+    final k1Thresholds = k1ThresholdsResult.getOrElse(() => []);
+    final k6Thresholds = k6ThresholdsResult.getOrElse(() => []);
 
     final auditCompliances = <AuditComplianceSummaryEntity>[];
     k1Result.fold(
       (failure) => emit(FetchAuditComplianceError(failure)),
       (auditCompliance) => auditCompliances.add(auditCompliance),
     );
-    k6result.fold(
+    k6Result.fold(
       (failure) => emit(FetchAuditComplianceError(failure)),
       (auditCompliance) => auditCompliances.add(auditCompliance),
     );
 
     if (auditCompliances.length == 2) {
-      emit(FetchAuditComplianceLoaded(auditCompliances, thresholds));
+      emit(FetchAuditComplianceLoaded(
+        (auditCompliances.first, k1Thresholds),
+        (auditCompliances.last, k6Thresholds),
+      ));
+    } else {
+      emit(const FetchAuditComplianceError(
+          Failure(message: 'Unknown error occured')));
     }
   }
 

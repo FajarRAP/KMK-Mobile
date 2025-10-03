@@ -61,14 +61,13 @@ class FetchNearMissError extends FetchNearMiss {
 class FetchAuditComplianceLoading extends FetchAuditCompliance {}
 
 class FetchAuditComplianceLoaded extends FetchAuditCompliance {
-  const FetchAuditComplianceLoaded(
-      this.auditComplianceSummaries, this.thresholds);
+  const FetchAuditComplianceLoaded(this.k1Datas, this.k6Datas);
 
-  final List<AuditComplianceSummaryEntity> auditComplianceSummaries;
-  final List<ThresholdEntity> thresholds;
+  final (AuditComplianceSummaryEntity, List<ThresholdEntity>) k1Datas;
+  final (AuditComplianceSummaryEntity, List<ThresholdEntity>) k6Datas;
 
   @override
-  List<Object> get props => [auditComplianceSummaries, thresholds];
+  List<Object> get props => [k1Datas, k6Datas];
 }
 
 class FetchAuditComplianceError extends FetchAuditCompliance {
