@@ -51,8 +51,6 @@ class CustomerPromiseBloc
   var startDate = DateTime.now();
   var endDate = DateTime.now();
 
-  final _sustainabilities = <SustainabilityEntity>[];
-
   FutureOr<void> _fetchFirstTimeThrough(
     FetchFirstTimeThroughEvent event,
     Emitter<CustomerPromiseState> emit,
@@ -136,28 +134,42 @@ class CustomerPromiseBloc
       Emitter<CustomerPromiseState> emit) async {
     emit(FetchSustainabilityLoading());
 
-    final params = FetchSustainabilityUseCaseParams(
-      organizationId: event.organizationId,
+    final thresholdParams = GetThresholdByCategoryUseCaseParams(
+      organizationId: 'K1',
+      startDate: event.startDate,
+      endDate: event.endDate,
+      category: 'Sustainability',
+    );
+    final k1Params = FetchSustainabilityUseCaseParams(
+      organizationId: 'K1',
       startDate: event.startDate,
       endDate: event.endDate,
     );
-    final result = await _fetchSustainabilityUseCase(params);
-
-    result.fold(
-      (failure) => emit(FetchSustainabilityError(failure)),
-      (sustainability) {
-        if (_sustainabilities.length == 1) {
-          // After got either K1 or K6, fetch the other one
-          emit(FetchSustainabilityLoaded(
-              List.from(_sustainabilities..add(sustainability))));
-        } else {
-          // Fetch first organization, either K1 or K6
-          _sustainabilities
-            ..clear()
-            ..add(sustainability);
-        }
-      },
+    final k6Params = FetchSustainabilityUseCaseParams(
+      organizationId: 'K6',
+      startDate: event.startDate,
+      endDate: event.endDate,
     );
+    final (k1Result, k6Result, thresholdResult) = await (
+      _fetchSustainabilityUseCase(k1Params),
+      _fetchSustainabilityUseCase(k6Params),
+      _getThresholdByCategoryUseCase(thresholdParams)
+    ).wait;
+
+    final thresholds = thresholdResult
+        .getOrElse(() => [])
+        .where((e) => !e.thresholdName.toLowerCase().contains('index rate'))
+        .toList();
+
+    final sustainabilities = <SustainabilityEntity>[];
+    k1Result.fold((failure) => emit(FetchSustainabilityError(failure)),
+        (firstTimeThrough) => sustainabilities.add(firstTimeThrough));
+    k6Result.fold((failure) => emit(FetchSustainabilityError(failure)),
+        (firstTimeThrough) => sustainabilities.add(firstTimeThrough));
+
+    if (sustainabilities.length == 2) {
+      emit(FetchSustainabilityLoaded(sustainabilities, thresholds));
+    }
   }
 
   FutureOr<void> _fetchSustainabilityDetail(

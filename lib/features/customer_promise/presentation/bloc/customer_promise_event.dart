@@ -61,24 +61,20 @@ final class FetchFirstTimeThroughCategoryEvent extends CustomerPromiseEvent {
 
 final class FetchSustainabilityEvent extends CustomerPromiseEvent {
   const FetchSustainabilityEvent({
-    required this.organizationId,
     required this.startDate,
     required this.endDate,
   });
 
   FetchSustainabilityEvent copyWith({
-    String? organizationId,
     DateTime? startDate,
     DateTime? endDate,
   }) {
     return FetchSustainabilityEvent(
-      organizationId: organizationId ?? this.organizationId,
       startDate: startDate ?? this.startDate,
       endDate: endDate ?? this.endDate,
     );
   }
 
-  final String organizationId;
   final DateTime startDate;
   final DateTime endDate;
 }

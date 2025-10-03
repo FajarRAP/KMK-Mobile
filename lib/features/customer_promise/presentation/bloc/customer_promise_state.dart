@@ -17,7 +17,9 @@ class FetchFirstTimeThroughCategory extends CustomerPromiseState {
   const FetchFirstTimeThroughCategory();
 }
 
-class FetchSustainability extends CustomerPromiseState {}
+class FetchSustainability extends CustomerPromiseState {
+  const FetchSustainability();
+}
 
 class FetchSustainabilityDetail extends CustomerPromiseState {}
 
@@ -68,13 +70,14 @@ class FetchFirstTimeThroughCategoryError extends FetchFirstTimeThroughCategory {
 class FetchSustainabilityLoading extends FetchSustainability {}
 
 class FetchSustainabilityLoaded extends FetchSustainability {
-  FetchSustainabilityLoaded(this.sustainabilties);
+  const FetchSustainabilityLoaded(this.sustainabilties, this.thresholds);
 
   final List<SustainabilityEntity> sustainabilties;
+  final List<ThresholdEntity> thresholds;
 }
 
 class FetchSustainabilityError extends FetchSustainability {
-  FetchSustainabilityError(this.failure);
+  const FetchSustainabilityError(this.failure);
 
   final Failure failure;
 

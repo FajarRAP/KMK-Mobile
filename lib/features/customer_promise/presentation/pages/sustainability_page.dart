@@ -6,7 +6,7 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/error/failure.dart';
-import '../../../../core/shared/shared_methods.dart';
+import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../bloc/customer_promise_bloc.dart';
 import '../widgets/sustainability_organization_card.dart';
 
@@ -18,27 +18,20 @@ class SustainabilityPage extends StatefulWidget {
 }
 
 class _SustainabilityPageState extends State<SustainabilityPage> {
+  late final DateFilterBloc _dateFilterBloc;
   late final CustomerPromiseBloc _customerPromiseBloc;
-  late final FetchSustainabilityEvent _eventK1;
-  late final FetchSustainabilityEvent _eventK6;
+  late final FetchSustainabilityEvent _event;
 
   @override
   void initState() {
     super.initState();
+    _dateFilterBloc = context.read<DateFilterBloc>();
     _customerPromiseBloc = context.read<CustomerPromiseBloc>();
-    _eventK1 = FetchSustainabilityEvent(
-      organizationId: 'K1',
-      startDate: _customerPromiseBloc.startDate,
-      endDate: _customerPromiseBloc.endDate,
+    _event = FetchSustainabilityEvent(
+      startDate: _dateFilterBloc.startDate,
+      endDate: _dateFilterBloc.endDate,
     );
-    _eventK6 = FetchSustainabilityEvent(
-      organizationId: 'K6',
-      startDate: _customerPromiseBloc.startDate,
-      endDate: _customerPromiseBloc.endDate,
-    );
-    _customerPromiseBloc
-      ..add(_eventK1)
-      ..add(_eventK6);
+    _customerPromiseBloc.add(_event);
   }
 
   @override
@@ -72,9 +65,7 @@ class _SustainabilityPageState extends State<SustainabilityPage> {
                 item1.organizationId == 'K1' ? (item1, item2) : (item2, item1);
 
             return RefreshIndicator(
-              onRefresh: () async => _customerPromiseBloc
-                ..add(_eventK1)
-                ..add(_eventK6),
+              onRefresh: () async => _customerPromiseBloc.add(_event),
               child: CustomScrollView(
                 slivers: [
                   SliverPadding(
@@ -127,23 +118,16 @@ class _SustainabilityPageState extends State<SustainabilityPage> {
   }
 
   void _onRangePicked(PickerDateRange range) {
-    if (range.startDate == null || range.endDate == null) {
-      return;
-    }
+    if (range.startDate == null || range.endDate == null) return;
 
-    setState(() {
-      _customerPromiseBloc.startDate = range.startDate!;
-      _customerPromiseBloc.endDate = range.endDate!;
-    });
+    _dateFilterBloc.add(ChangeDate(
+      startDate: range.startDate!,
+      endDate: range.endDate!,
+    ));
 
-    _customerPromiseBloc
-      ..add(_eventK1.copyWith(
-        startDate: _customerPromiseBloc.startDate,
-        endDate: _customerPromiseBloc.endDate,
-      ))
-      ..add(_eventK6.copyWith(
-        startDate: _customerPromiseBloc.startDate,
-        endDate: _customerPromiseBloc.endDate,
-      ));
+    _customerPromiseBloc.add(_event.copyWith(
+      startDate: range.startDate!,
+      endDate: range.endDate!,
+    ));
   }
 }

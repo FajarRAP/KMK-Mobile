@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../common/utils/map_color_util.dart';
+import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/sustainability_entity.dart';
 import '../../sustainability/presentation/widgets/view_details_button_widget.dart';
+import '../bloc/customer_promise_bloc.dart';
 import 'sustainability_bucket_card.dart';
 
 class SustainabilityOrganizationCard extends StatefulWidget {
@@ -29,54 +35,55 @@ class _SustainabilityOrganizationCardState
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(horizontal: 10.w),
       decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        boxShadow: cardBoxShadow,
         color: Colors.white,
-        borderRadius: BorderRadius.circular(10.r),
-        boxShadow: [
-          BoxShadow(
-            blurRadius: 25.r,
-            color: Colors.black.withValues(alpha: 0.2),
-          ),
-          BoxShadow(
-            blurRadius: 10.r,
-            color: Colors.black.withValues(alpha: 0.05),
-          ),
-        ],
       ),
+      margin: const EdgeInsets.symmetric(horizontal: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 10.r, vertical: 4.h),
-            decoration: BoxDecoration(
-              color: AppColors.yellowKMK,
-              // color: switch (widget.data.color) {
-              //   'red' => AppColors.redKMK,
-              //   'yellow' => AppColors.yellowKMK,
-              //   'green' => AppColors.greenKMK,
-              //   _ => AppColors.greyKMK,
-              // },
-              borderRadius: BorderRadius.vertical(
-                top: Radius.circular(10.r),
-              ),
-            ),
-            child: Text(
-              widget.organizationId,
-              style: TextStyle(
-                fontSize: 14.sp,
-                fontWeight: FontWeight.w600,
-                color: Colors.white,
-              ),
-            ),
+          BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
+            buildWhen: (previous, current) => current is FetchSustainability,
+            builder: (context, state) {
+              final bucketColor = switch (state) {
+                final FetchSustainabilityLoaded s => MapColorUtil.mapColor(
+                    widget.sustainability.index,
+                    s.thresholds.firstWhere(_condition)),
+                _ => AppColors.greyKMK,
+              };
+
+              return Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 4,
+                ),
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(10),
+                  ),
+                  color: bucketColor,
+                ),
+                child: Text(
+                  widget.organizationId,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.white,
+                  ),
+                ),
+              );
+            },
           ),
           Padding(
-            padding: EdgeInsets.all(10.dg),
+            padding: const EdgeInsets.all(10),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 _buildSustainabilityRate(),
                 SizedBox(height: 20.h),
+                // Health & Safety Improvement
                 SustainabilityBucketCard(
                   organizationId: widget.organizationId,
                   bucket: widget.sustainability.buckets[0],
@@ -84,6 +91,7 @@ class _SustainabilityOrganizationCardState
                 ),
                 if (_isBucketsAppeared) ...[
                   SizedBox(height: 30.h),
+                  // HRM Performance
                   SustainabilityBucketCard(
                     organizationId: widget.organizationId,
                     bucket: widget.sustainability.buckets[1],
@@ -124,66 +132,56 @@ class _SustainabilityOrganizationCardState
     );
   }
 
-  Column _buildSustainabilityRate() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 17.h,
-      children: [
-        Text(
-          'Sustainability Rate',
-          style: TextStyle(
-            fontSize: 14.sp,
-            fontWeight: FontWeight.w600,
-            color: AppColors.blackKMK,
-          ),
-        ),
-        Row(
-          spacing: 17.w,
+  Widget _buildSustainabilityRate() {
+    final sustainabilityIndex = widget.sustainability.index;
+    return BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
+      buildWhen: (previous, current) => current is FetchSustainability,
+      builder: (context, state) {
+        final bucketColor = switch (state) {
+          final FetchSustainabilityLoaded s => MapColorUtil.mapColor(
+              widget.sustainability.index, s.thresholds.firstWhere(_condition)),
+          _ => AppColors.greyKMK,
+        };
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 17,
           children: [
-            Text(
-              widget.sustainability.index,
+            const Text(
+              'Sustainability Rate',
               style: TextStyle(
-                fontSize: 30.sp,
+                fontSize: 14,
                 fontWeight: FontWeight.w600,
-                color: AppColors.yellowKMK,
-                // color: switch (widget.data.color) {
-                //   'red' => AppColors.redKMK,
-                //   'yellow' => AppColors.yellowKMK,
-                //   'green' => AppColors.greenKMK,
-                //   _ => AppColors.greyKMK,
-                // },
+                color: AppColors.blackKMK,
               ),
             ),
-            Expanded(
-              child: TweenAnimationBuilder<double>(
-                tween: Tween<double>(
-                  begin: 0.0,
-                  end: widget.sustainability.index.removePercentToDouble / 100,
+            Row(
+              spacing: 17,
+              children: [
+                Text(
+                  sustainabilityIndex,
+                  style: TextStyle(
+                    fontSize: 30.sp,
+                    fontWeight: FontWeight.w600,
+                    color: bucketColor,
+                  ),
                 ),
-                duration: const Duration(milliseconds: 800),
-                curve: Curves.easeOut,
-                builder: (context, value, child) {
-                  return LinearProgressIndicator(
-                    backgroundColor: AppColors.linearProgressBgColor,
-                    minHeight: 14.h,
-                    borderRadius: BorderRadius.circular(20),
-                    value: value,
-                    valueColor: const AlwaysStoppedAnimation(
-                      AppColors.yellowKMK,
-                      // switch (widget.data.color) {
-                      //   'red' => AppColors.redKMK,
-                      //   'yellow' => AppColors.yellowKMK,
-                      //   'green' => AppColors.greenKMK,
-                      //   _ => AppColors.greyKMK,
-                      // },
-                    ),
-                  );
-                },
-              ),
+                Expanded(
+                  child: AnimatedLinearProgressIndicator(
+                    color: bucketColor,
+                    result: '${sustainabilityIndex.removePercentToDouble}',
+                    target: '100',
+                  ),
+                ),
+              ],
             ),
           ],
-        ),
-      ],
+        );
+      },
     );
   }
 }
+
+bool _condition(ThresholdEntity e) =>
+    e.category.toLowerCase() == 'sustainability' &&
+    e.thresholdName.toLowerCase() == 'sustainability';
