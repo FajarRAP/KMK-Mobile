@@ -229,7 +229,7 @@ class _BucketCard extends StatelessWidget {
                               onTimeProduction?.target ?? '0',
                             ),
                             style: const TextStyle(
-                              color: AppColors.blackKMK,
+                              color: Colors.white,
                               fontWeight: FontWeight.w500,
                               fontSize: 12,
                             ),
