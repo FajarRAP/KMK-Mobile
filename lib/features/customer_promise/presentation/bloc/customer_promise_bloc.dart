@@ -36,7 +36,6 @@ class CustomerPromiseBloc
         super(CustomerPromiseInitial()) {
     on<FetchFirstTimeThroughEvent>(_fetchFirstTimeThrough);
     on<FetchFirstTimeThroughCategoryEvent>(_fetchFirstTimeThroughCategory);
-    on<TokenExpiredEvent>(_tokenExpired);
     on<FetchSustainabilityEvent>(_fetchSustainability);
     on<FetchSustainabilityDetailEvent>(_fetchSustainabilityDetail);
   }
@@ -47,9 +46,6 @@ class CustomerPromiseBloc
   final FetchSustainabilityUseCase _fetchSustainabilityUseCase;
   final FetchSustainabilityDetailUseCase _fetchSustainabilityDetailUseCase;
   final GetThresholdByCategoryUseCase _getThresholdByCategoryUseCase;
-
-  var startDate = DateTime.now();
-  var endDate = DateTime.now();
 
   FutureOr<void> _fetchFirstTimeThrough(
     FetchFirstTimeThroughEvent event,
@@ -74,10 +70,11 @@ class CustomerPromiseBloc
       endDate: event.endDate,
     );
 
-    final thresholdResult =
-        await _getThresholdByCategoryUseCase(thresholdParams);
-    final k1Result = await _fetchFirstTimeThroughUseCase(k1params);
-    final k6Result = await _fetchFirstTimeThroughUseCase(k6params);
+    final (thresholdResult, k1Result, k6Result) = await (
+      _getThresholdByCategoryUseCase(thresholdParams),
+      _fetchFirstTimeThroughUseCase(k1params),
+      _fetchFirstTimeThroughUseCase(k6params)
+    ).wait;
 
     final thresholds = thresholdResult
         .getOrElse(() => [])
@@ -114,9 +111,10 @@ class CustomerPromiseBloc
       dataType: event.dataType,
     );
 
-    final thresholdResult =
-        await _getThresholdByCategoryUseCase(thresholdParams);
-    final result = await _fetchFirstTimeThroughCategoriesUseCase(params);
+    final (thresholdResult, result) = await (
+      _getThresholdByCategoryUseCase(thresholdParams),
+      _fetchFirstTimeThroughCategoriesUseCase(params)
+    ).wait;
 
     final thresholds = thresholdResult
         .getOrElse(() => [])
@@ -177,6 +175,12 @@ class CustomerPromiseBloc
       Emitter<CustomerPromiseState> emit) async {
     emit(FetchSustainabilityDetailLoading());
 
+    final thresholdParams = GetThresholdByCategoryUseCaseParams(
+      organizationId: event.organizationId,
+      startDate: event.startDate,
+      endDate: event.endDate,
+      category: 'Sustainability',
+    );
     final params = FetchSustainabilityDetailUseCaseParams(
       organizationId: event.organizationId,
       startDate: event.startDate,
@@ -184,16 +188,21 @@ class CustomerPromiseBloc
       bucketName: event.bucketName,
       groupName: event.groupName,
     );
-    final result = await _fetchSustainabilityDetailUseCase(params);
+
+    final (thresholdResult, result) = await (
+      _getThresholdByCategoryUseCase(thresholdParams),
+      _fetchSustainabilityDetailUseCase(params)
+    ).wait;
+
+    final thresholds = thresholdResult
+        .getOrElse(() => [])
+        .where((e) => !e.thresholdName.toLowerCase().contains('index rate'))
+        .toList();
 
     result.fold(
       (failure) => emit(FetchSustainabilityDetailError(failure)),
-      (sustainabilityDetail) =>
-          emit(FetchSustainabilityDetailLoaded(sustainabilityDetail)),
+      (sustainabilityDetail) => emit(
+          FetchSustainabilityDetailLoaded(sustainabilityDetail, thresholds)),
     );
   }
-
-  FutureOr<void> _tokenExpired(
-          TokenExpiredEvent event, Emitter<CustomerPromiseState> emit) async =>
-      emit(TokenExpiredCustomerPromiseState());
 }

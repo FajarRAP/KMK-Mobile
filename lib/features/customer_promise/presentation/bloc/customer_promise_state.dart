@@ -21,7 +21,9 @@ class FetchSustainability extends CustomerPromiseState {
   const FetchSustainability();
 }
 
-class FetchSustainabilityDetail extends CustomerPromiseState {}
+class FetchSustainabilityDetail extends CustomerPromiseState {
+  const FetchSustainabilityDetail();
+}
 
 class FetchFirstTimeThroughLoading extends FetchFirstTimeThrough {}
 
@@ -55,7 +57,7 @@ class FetchFirstTimeThroughCategoryLoaded
   final List<ThresholdEntity> thresholds;
 
   @override
-  List<Object> get props => [categories];
+  List<Object> get props => [categories, thresholds];
 }
 
 class FetchFirstTimeThroughCategoryError extends FetchFirstTimeThroughCategory {
@@ -74,6 +76,9 @@ class FetchSustainabilityLoaded extends FetchSustainability {
 
   final List<SustainabilityEntity> sustainabilties;
   final List<ThresholdEntity> thresholds;
+
+  @override
+  List<Object> get props => [sustainabilties, thresholds];
 }
 
 class FetchSustainabilityError extends FetchSustainability {
@@ -88,18 +93,21 @@ class FetchSustainabilityError extends FetchSustainability {
 class FetchSustainabilityDetailLoading extends FetchSustainabilityDetail {}
 
 class FetchSustainabilityDetailLoaded extends FetchSustainabilityDetail {
-  FetchSustainabilityDetailLoaded(this.sustainabilityDetails);
+  const FetchSustainabilityDetailLoaded(
+      this.sustainabilityDetails, this.thresholds);
 
   final List<SustainabilityDetailEntity> sustainabilityDetails;
+  final List<ThresholdEntity> thresholds;
+
+  @override
+  List<Object> get props => [sustainabilityDetails, thresholds];
 }
 
 class FetchSustainabilityDetailError extends FetchSustainabilityDetail {
-  FetchSustainabilityDetailError(this.failure);
+  const FetchSustainabilityDetailError(this.failure);
 
   final Failure failure;
 
   @override
   List<Object> get props => [failure];
 }
-
-class TokenExpiredCustomerPromiseState extends CustomerPromiseState {}

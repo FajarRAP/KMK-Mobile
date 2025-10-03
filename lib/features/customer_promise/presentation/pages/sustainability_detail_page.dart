@@ -8,7 +8,7 @@ import '../../../../common/widgets/data_not_found.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/error/failure.dart';
-import '../../../../core/shared/shared_methods.dart';
+import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../bloc/customer_promise_bloc.dart';
 import '../widgets/sustainability_detail/compliance_content.dart';
 import '../widgets/sustainability_detail/cosma_content.dart';
@@ -32,17 +32,19 @@ class SustainabilityDetailPage extends StatefulWidget {
 }
 
 class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
+  late final DateFilterBloc _dateFilterBloc;
   late final CustomerPromiseBloc _customerPromiseBloc;
   late final FetchSustainabilityDetailEvent _event;
 
   @override
   void initState() {
     super.initState();
+    _dateFilterBloc = context.read<DateFilterBloc>();
     _customerPromiseBloc = context.read<CustomerPromiseBloc>();
     _event = FetchSustainabilityDetailEvent(
       organizationId: widget.organizationId,
-      startDate: DateTime(2025, 5, 1),
-      endDate: DateTime(2025, 5, 31),
+      startDate: _dateFilterBloc.startDate,
+      endDate: _dateFilterBloc.endDate,
       bucketName: widget.bucketName,
       groupName: widget.groupName,
     );
@@ -56,9 +58,9 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
         preferredSize: const Size.fromHeight(140),
         child: AppBarWidget(
           onBackButtonPressed: context.pop,
-          onWeeklySubmit: onRangePicked,
-          onMonthlySelectionChanged: onRangePicked,
-          onCustomSubmit: onRangePicked,
+          onWeeklySubmit: _onRangePicked,
+          onMonthlySelectionChanged: _onRangePicked,
+          onCustomSubmit: _onRangePicked,
           hasBackButton: true,
           hasSwitch: false,
           title: 'Detail Information',
@@ -156,19 +158,17 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
     );
   }
 
-  void onRangePicked(PickerDateRange range) {
-    if (range.startDate == null || range.endDate == null) {
-      return;
-    }
+  void _onRangePicked(PickerDateRange range) {
+    if (range.startDate == null || range.endDate == null) return;
 
-    setState(() {
-      _customerPromiseBloc.startDate = range.startDate!;
-      _customerPromiseBloc.endDate = range.endDate!;
-    });
+    _dateFilterBloc.add(ChangeDate(
+      startDate: range.startDate!,
+      endDate: range.endDate!,
+    ));
 
     _customerPromiseBloc.add(_event.copyWith(
-      startDate: _customerPromiseBloc.startDate,
-      endDate: _customerPromiseBloc.endDate,
+      startDate: range.startDate,
+      endDate: range.endDate,
     ));
   }
 }

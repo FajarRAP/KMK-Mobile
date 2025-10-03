@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../common/utils/map_color_util.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/sustainability_detail_entity.dart';
 import '../../domain/entities/sustainability_detail_index_entity.dart';
+import '../bloc/customer_promise_bloc.dart';
 
 class SustainabilityDetailTable extends StatelessWidget {
   const SustainabilityDetailTable({
@@ -117,13 +120,29 @@ class SustainabilityDetailTable extends StatelessWidget {
                   ),
                   textAlign: TextAlign.center,
                 ),
-                Text(
-                  index.result,
-                  style: const TextStyle(
-                    color: AppColors.blackKMK,
-                    fontSize: 10,
-                  ),
-                  textAlign: TextAlign.center,
+                BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
+                  buildWhen: (previous, current) =>
+                      current is FetchSustainabilityDetailLoaded,
+                  builder: (context, state) {
+                    final bucketColor = switch (state) {
+                      final FetchSustainabilityDetailLoaded s =>
+                        MapColorUtil.mapColor(
+                            index.result,
+                            s.thresholds.firstWhere((e) =>
+                                e.thresholdName.toLowerCase() ==
+                                'gender equity index')),
+                      _ => AppColors.greyKMK,
+                    };
+
+                    return Text(
+                      index.result,
+                      style: TextStyle(
+                        color: bucketColor,
+                        fontSize: 10,
+                      ),
+                      textAlign: TextAlign.center,
+                    );
+                  },
                 )
               ],
             )
@@ -155,13 +174,29 @@ class SustainabilityDetailTable extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              Text(
-                '$totalRate',
-                style: const TextStyle(
-                  color: AppColors.blackKMK,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w600,
-                ),
+              BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
+                buildWhen: (previous, current) =>
+                    current is FetchSustainabilityDetail,
+                builder: (context, state) {
+                  final bucketColor = switch (state) {
+                    final FetchSustainabilityDetailLoaded s =>
+                      MapColorUtil.mapColor(
+                          '$totalRate',
+                          s.thresholds.firstWhere((e) =>
+                              e.thresholdName.toLowerCase() ==
+                              'gender equity index')),
+                    _ => AppColors.greyKMK,
+                  };
+
+                  return Text(
+                    '$totalRate',
+                    style: TextStyle(
+                      color: bucketColor,
+                      fontSize: 10,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  );
+                },
               ),
             ],
           ),

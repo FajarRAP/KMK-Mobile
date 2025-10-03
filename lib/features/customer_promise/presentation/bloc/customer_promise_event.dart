@@ -110,5 +110,3 @@ class FetchSustainabilityDetailEvent extends CustomerPromiseEvent {
   final String bucketName;
   final String groupName;
 }
-
-final class TokenExpiredEvent extends CustomerPromiseEvent {}
