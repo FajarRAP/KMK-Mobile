@@ -64,12 +64,11 @@ import '../../features/health_and_safety/accidents/data/repositories/accidents_r
 import '../../features/health_and_safety/accidents/domain/repositories/accidents_repository.dart';
 import '../../features/health_and_safety/accidents/domain/usecases/get_accidents_by_organization_usecase.dart';
 import '../../features/health_and_safety/accidents/presentation/bloc/accidents_bloc.dart';
-import '../../features/health_and_safety/data/datasources/health_safety_remote_data_sources.dart';
-import '../../features/health_and_safety/data/repositories/health_safety_repositories_impl.dart';
-import '../../features/health_and_safety/domain/repositories/health_safety_repositories.dart';
+import '../../features/health_and_safety/data/datasources/health_safety_remote_data_source.dart';
+import '../../features/health_and_safety/data/repositories/health_safety_repository_impl.dart';
+import '../../features/health_and_safety/domain/repositories/health_safety_repository.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_audit_compliance_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_audit_findings_use_case.dart';
-import '../../features/health_and_safety/domain/usecases/fetch_hse_thresholds_by_threshold_name_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_details_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_use_case.dart';
 import '../../features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
@@ -407,23 +406,19 @@ void injectCustomerPromise() {
 
 void injectHealthAndSafety() {
   injection
-    ..registerLazySingleton<HealthSafetyRemoteDataSources>(
-        () => HealthSafetyRemoteDataSourcesImpl(client: injection()))
-    ..registerLazySingleton<HealthSafetyRepositories>(() =>
-        HealthSafetyRepositoriesImpl(
-            healthSafetyRemoteDataSources: injection()))
-    ..registerSingleton(FetchAuditComplianceUseCase(repositories: injection()))
-    ..registerSingleton(FetchAuditFindingsUseCase(repositories: injection()))
-    ..registerSingleton(FetchNearMissUseCase(repositories: injection()))
-    ..registerSingleton(FetchNearMissDetailsUseCase(repositories: injection()))
-    ..registerSingleton(
-        FetchHseThresholdsByThresholdNameUseCase(repositories: injection()))
+    ..registerLazySingleton<HealthSafetyRemoteDataSource>(
+        () => HealthSafetyRemoteDataSourceImpl(client: injection()))
+    ..registerLazySingleton<HealthSafetyRepository>(() =>
+        HealthSafetyRepositoryImpl(healthSafetyRemoteDataSource: injection()))
+    ..registerSingleton(FetchAuditComplianceUseCase(repository: injection()))
+    ..registerSingleton(FetchAuditFindingsUseCase(repository: injection()))
+    ..registerSingleton(FetchNearMissUseCase(repository: injection()))
+    ..registerSingleton(FetchNearMissDetailsUseCase(repository: injection()))
     ..registerLazySingleton<HealthSafetyBloc>(() => HealthSafetyBloc(
         fetchAuditComplianceUseCase: injection(),
         fetchAuditFindingsUseCase: injection(),
         fetchNearMissUseCase: injection(),
         fetchNearMissDetailsUseCase: injection(),
-        fetchHseThresholdsByThresholdNameUseCase: injection(),
         getThresholdByCategoryUseCase: injection()));
 }
 
