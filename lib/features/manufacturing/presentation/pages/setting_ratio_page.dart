@@ -6,7 +6,6 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/footer_widget.dart';
-import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../bloc/manufacturing_bloc.dart';
@@ -98,9 +97,7 @@ class _SettingRatioPageState extends State<SettingRatioPage> {
         builder: (context, state) {
           if (state is SettingRatioByOrganizationLoading) {
             return const Center(
-              child: CircularProgressIndicator(
-                color: AppColors.primaryPurple,
-              ),
+              child: CircularProgressIndicator.adaptive(),
             );
           } else if (state is SettingRatioByOrganizationLoaded) {
             final [e1, e2] = state.settingRatioByOrganizations;
@@ -111,7 +108,6 @@ class _SettingRatioPageState extends State<SettingRatioPage> {
                 e3.orgId == 'K1' ? (e3, e4) : (e4, e3);
 
             return RefreshIndicator(
-              color: AppColors.primaryPurple,
               onRefresh: () async {
                 _manufacturingBloc
                   ..add(_getSettingRatioByK1Event)
