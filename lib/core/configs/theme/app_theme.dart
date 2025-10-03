@@ -1,15 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
+
+import 'app_colors.dart';
 
 class AppTheme {
   static final lightTheme = ThemeData(
-    // primaryColor: AppColors.primaryPurple,
-    colorSchemeSeed: AppColors.primaryPurple,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: AppColors.primaryPurple,
+      primary: AppColors.primaryPurple,
+      brightness: Brightness.light,
+    ),
     scaffoldBackgroundColor: AppColors.lightBackground,
     appBarTheme: _appBarTheme,
     fontFamily: 'Inter',
     brightness: Brightness.light,
     listTileTheme: const ListTileThemeData(horizontalTitleGap: 0),
+    progressIndicatorTheme: const ProgressIndicatorThemeData(
+      color: AppColors.primaryPurple,
+    ),
   );
 
   static final darkTheme = ThemeData(
@@ -18,6 +25,9 @@ class AppTheme {
     fontFamily: 'Inter',
     brightness: Brightness.dark,
     listTileTheme: const ListTileThemeData(horizontalTitleGap: 0),
+    progressIndicatorTheme: const ProgressIndicatorThemeData(
+      color: AppColors.primaryPurple,
+    ),
   );
 
   static const _appBarTheme = AppBarTheme(
