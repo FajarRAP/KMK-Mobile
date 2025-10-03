@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../common/utils/map_color_util.dart';
 import '../../../../common/utils/string_util.dart';
+import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../domain/entities/first_time_through_entity.dart';
 import '../bloc/customer_promise_bloc.dart';
@@ -91,7 +92,7 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
                       dataType: 'FTT',
                     );
 
-                    context.pushNamed('ftt-detail', extra: {
+                    context.pushNamed(firstTimeThroughDetailRoute, extra: {
                       'organizationId': organizationId,
                       'navigation': navigation,
                     });
@@ -109,7 +110,7 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
                         dataType: ftt.details[innerIndex].name,
                       );
 
-                      context.pushNamed('ftt-detail', extra: {
+                      context.pushNamed(firstTimeThroughDetailRoute, extra: {
                         'organizationId': organizationId,
                         'navigation': navigation,
                       });
@@ -135,7 +136,7 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
                       dataType: 'FTT',
                     );
 
-                    context.pushNamed('ftt-detail', extra: {
+                    context.pushNamed(firstTimeThroughDetailRoute, extra: {
                       'organizationId': organizationId,
                       'navigation': navigation,
                     });
@@ -153,7 +154,7 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
                         dataType: bottom.details[innerIndex].name,
                       );
 
-                      context.pushNamed('ftt-detail', extra: {
+                      context.pushNamed(firstTimeThroughDetailRoute, extra: {
                         'organizationId': organizationId,
                         'navigation': navigation,
                       });
