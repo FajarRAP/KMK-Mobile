@@ -14,6 +14,18 @@ final class GetDataMiScore extends CostingMiScoreEvent {
     required this.user,
   });
 
+  GetDataMiScore copyWith({
+    String? startDate,
+    String? endDate,
+    UserEntity? user,
+  }) {
+    return GetDataMiScore(
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      user: user ?? this.user,
+    );
+  }
+
   final String startDate;
   final String endDate;
   final UserEntity user;

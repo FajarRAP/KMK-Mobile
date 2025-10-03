@@ -21,47 +21,29 @@ class CostingMiScorePage extends StatefulWidget {
 }
 
 class _CostingMiScorePageState extends State<CostingMiScorePage> {
+  late final AuthBloc _authBloc;
   late final DateFilterBloc _dateFilterBloc;
   late final CostingMiScoreBloc _costingMiScoreBloc;
-  late final String _startDate, _endDate;
   late final GetDataMiScore _getDataMiScoreEvent;
 
   @override
   void initState() {
     super.initState();
-
+    _authBloc = context.read<AuthBloc>();
     _dateFilterBloc = context.read<DateFilterBloc>();
     _costingMiScoreBloc = context.read<CostingMiScoreBloc>();
 
-    _startDate = _dateFilterBloc.state.startDate!.toYmdFormat;
-    _endDate = _dateFilterBloc.state.endDate!.toYmdFormat;
-
     _getDataMiScoreEvent = GetDataMiScore(
-      startDate: _startDate,
-      endDate: _endDate,
-      user: context.read<AuthBloc>().user,
+      startDate: _dateFilterBloc.startDate.toYmdFormat,
+      endDate: _dateFilterBloc.startDate.toYmdFormat,
+      user: _authBloc.user,
     );
-
-    _costingMiScoreBloc..add(_getDataMiScoreEvent);
-  }
-
-  void _onRangePicked(PickerDateRange range) {
-    if (range.startDate == null || range.endDate == null) {
-      return;
-    }
-
-    _dateFilterBloc.add(ChangeDate(
-      startDate: range.startDate!,
-      endDate: range.endDate!,
-    ));
 
     _costingMiScoreBloc..add(_getDataMiScoreEvent);
   }
 
   @override
   Widget build(BuildContext context) {
-    final authBloc = context.read<AuthBloc>();
-
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(140),
@@ -72,7 +54,7 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
           onWeeklySubmit: _onRangePicked,
           onMonthlySelectionChanged: _onRangePicked,
           onCustomSubmit: _onRangePicked,
-          onBackButtonPressed: () => context.goNamed('dashboard'),
+          onBackButtonPressed: context.pop,
         ),
       ),
       body: BlocConsumer<CostingMiScoreBloc, CostingMiScoreState>(
@@ -84,9 +66,7 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
         builder: (context, state) {
           if (state is CostingMiScoreLoading) {
             return const Center(
-              child: CircularProgressIndicator(
-                color: AppColors.primaryPurple,
-              ),
+              child: CircularProgressIndicator.adaptive(),
             );
           } else if (state is CostingMiScoreSuccess) {
             final bucketColor = state.bucketColor;
@@ -95,9 +75,8 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
             return LayoutBuilder(
               builder: (context, constraints) {
                 return RefreshIndicator(
-                  color: AppColors.primaryPurple,
                   onRefresh: () async =>
-                      _costingMiScoreBloc..add(_getDataMiScoreEvent),
+                      _costingMiScoreBloc.add(_getDataMiScoreEvent),
                   child: SingleChildScrollView(
                     physics: const AlwaysScrollableScrollPhysics(),
                     child: ConstrainedBox(
@@ -330,5 +309,21 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
         ),
       ),
     );
+  }
+
+  void _onRangePicked(PickerDateRange range) {
+    if (range.startDate == null || range.endDate == null) {
+      return;
+    }
+
+    _dateFilterBloc.add(ChangeDate(
+      startDate: range.startDate!,
+      endDate: range.endDate!,
+    ));
+
+    _costingMiScoreBloc.add(_getDataMiScoreEvent.copyWith(
+      startDate: range.startDate!.toYmdFormat,
+      endDate: range.endDate!.toYmdFormat,
+    ));
   }
 }

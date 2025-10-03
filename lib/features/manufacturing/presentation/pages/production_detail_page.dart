@@ -14,14 +14,14 @@ import '../bloc/manufacturing_bloc.dart';
 import '../widgets/production_by_building_card_widget.dart';
 
 class ProductionDetailPage extends StatefulWidget {
-  final String orgId;
-  final String building;
-
   const ProductionDetailPage({
     super.key,
     required this.orgId,
     required this.building,
   });
+
+  final String orgId;
+  final String building;
 
   @override
   State<ProductionDetailPage> createState() => _ProductionDetailPageState();
@@ -41,29 +41,12 @@ class _ProductionDetailPageState extends State<ProductionDetailPage> {
 
     _getProductionByBuildingEvent = GetProductionByBuildingEvent(
       organizationId: widget.orgId,
-      startDate: _dateFilterBloc.state.startDate!,
-      endDate: _dateFilterBloc.state.endDate!,
+      startDate: _dateFilterBloc.startDate,
+      endDate: _dateFilterBloc.endDate,
       building: widget.building,
     );
 
     _manufacturingBloc.add(_getProductionByBuildingEvent);
-  }
-
-  void _onRangePicked(PickerDateRange range) {
-    if (range.startDate == null || range.endDate == null) {
-      return;
-    }
-
-    _dateFilterBloc.add(ChangeDate(
-      startDate: range.startDate!,
-      endDate: range.endDate!,
-    ));
-
-    _manufacturingBloc
-      ..add(_getProductionByBuildingEvent.copyWith(
-        startDate: range.startDate,
-        endDate: range.endDate,
-      ));
   }
 
   @override
@@ -78,7 +61,7 @@ class _ProductionDetailPageState extends State<ProductionDetailPage> {
           onWeeklySubmit: _onRangePicked,
           onMonthlySelectionChanged: _onRangePicked,
           onCustomSubmit: _onRangePicked,
-          onBackButtonPressed: () => context.goNamed('production'),
+          onBackButtonPressed: context.pop,
         ),
       ),
       body: BlocConsumer<ManufacturingBloc, ManufacturingState>(
@@ -87,19 +70,17 @@ class _ProductionDetailPageState extends State<ProductionDetailPage> {
             showCustomSnackbar(context, state.failure.message);
           }
         },
+        buildWhen: (previous, current) => current is ProductionByBuildingState,
         builder: (context, state) {
           if (state is ProductionByBuildingLoading) {
             return const Center(
-              child: CircularProgressIndicator(
-                color: AppColors.primaryPurple,
-              ),
+              child: CircularProgressIndicator.adaptive(),
             );
           } else if (state is ProductionByBuildingSuccess) {
             final productionByBuilding = state.productionByBuilding;
             final productionThreshold = state.productionThreshold;
 
             return RefreshIndicator(
-              color: AppColors.primaryPurple,
               onRefresh: () async {
                 _manufacturingBloc.add(_getProductionByBuildingEvent);
               },
@@ -195,5 +176,21 @@ class _ProductionDetailPageState extends State<ProductionDetailPage> {
         },
       ),
     );
+  }
+
+  void _onRangePicked(PickerDateRange range) {
+    if (range.startDate == null || range.endDate == null) {
+      return;
+    }
+
+    _dateFilterBloc.add(ChangeDate(
+      startDate: range.startDate!,
+      endDate: range.endDate!,
+    ));
+
+    _manufacturingBloc.add(_getProductionByBuildingEvent.copyWith(
+      startDate: range.startDate,
+      endDate: range.endDate,
+    ));
   }
 }

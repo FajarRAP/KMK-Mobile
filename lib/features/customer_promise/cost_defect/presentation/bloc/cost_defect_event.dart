@@ -8,47 +8,93 @@ sealed class CostDefectEvent extends Equatable {
 }
 
 final class GetConcpByOrg extends CostDefectEvent {
-  final String startDate;
-  final String endDate;
-
   const GetConcpByOrg({
     required this.startDate,
     required this.endDate,
   });
+
+  GetConcpByOrg copyWith({
+    String? startDate,
+    String? endDate,
+  }) {
+    return GetConcpByOrg(
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+    );
+  }
+
+  final String startDate;
+  final String endDate;
 }
 
 final class GetConcpDetails extends CostDefectEvent {
-  final String orgId;
-  final String startDate;
-  final String endDate;
-
   const GetConcpDetails({
     required this.orgId,
     required this.startDate,
     required this.endDate,
   });
-}
 
-final class GetConcpHfpaPassRate extends CostDefectEvent {
+  GetConcpDetails copyWith({
+    String? orgId,
+    String? startDate,
+    String? endDate,
+  }) {
+    return GetConcpDetails(
+      orgId: orgId ?? this.orgId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+    );
+  }
+
   final String orgId;
   final String startDate;
   final String endDate;
+}
 
+final class GetConcpHfpaPassRate extends CostDefectEvent {
   const GetConcpHfpaPassRate({
     required this.orgId,
     required this.startDate,
     required this.endDate,
   });
-}
 
-final class GetConcpQcDataAccuracy extends CostDefectEvent {
+  GetConcpHfpaPassRate copyWith({
+    String? orgId,
+    String? startDate,
+    String? endDate,
+  }) {
+    return GetConcpHfpaPassRate(
+      orgId: orgId ?? this.orgId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+    );
+  }
+
   final String orgId;
   final String startDate;
   final String endDate;
+}
 
+final class GetConcpQcDataAccuracy extends CostDefectEvent {
   const GetConcpQcDataAccuracy({
     required this.orgId,
     required this.startDate,
     required this.endDate,
   });
+
+  GetConcpQcDataAccuracy copyWith({
+    String? orgId,
+    String? startDate,
+    String? endDate,
+  }) {
+    return GetConcpQcDataAccuracy(
+      orgId: orgId ?? this.orgId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+    );
+  }
+
+  final String orgId;
+  final String startDate;
+  final String endDate;
 }

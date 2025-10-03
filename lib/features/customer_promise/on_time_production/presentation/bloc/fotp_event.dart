@@ -8,10 +8,20 @@ sealed class FotpEvent extends Equatable {
 }
 
 final class GetFotpByOrg extends FotpEvent {
-  GetFotpByOrg({
+  const GetFotpByOrg({
     required this.startDate,
     required this.endDate,
   });
+
+  GetFotpByOrg copyWith({
+    String? startDate,
+    String? endDate,
+  }) {
+    return GetFotpByOrg(
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+    );
+  }
 
   final String startDate;
   final String endDate;
