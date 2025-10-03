@@ -1,24 +1,21 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../common/widgets/main_wrapper_widget.dart';
 import '../../../features/auth/presentation/pages/login_page.dart';
 import '../../../features/auth/presentation/pages/profile_page.dart';
-import '../../../features/customer_promise/cost_defect/presentation/bloc/cost_defect_bloc.dart';
 import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_detail_page.dart';
 import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_page.dart';
-import '../../../features/customer_promise/costing_mi_score/presentation/bloc/costing_mi_score_bloc.dart';
 import '../../../features/customer_promise/costing_mi_score/presentation/pages/costing_mi_score_page.dart';
-import '../../../features/customer_promise/on_time_production/presentation/bloc/fotp_bloc.dart';
 import '../../../features/customer_promise/on_time_production/presentation/pages/fotp_page.dart';
 import '../../../features/customer_promise/presentation/pages/first_time_through_detail_page.dart';
 import '../../../features/customer_promise/presentation/pages/first_time_through_page.dart';
 import '../../../features/customer_promise/presentation/pages/sustainability_detail_page.dart';
 import '../../../features/customer_promise/presentation/pages/sustainability_page.dart';
 import '../../../features/dashboard/presentation/pages/dashboard_page.dart';
+import '../../../features/health_and_safety/accidents/presentation/pages/accidents_detail_information_page.dart';
 import '../../../features/health_and_safety/accidents/presentation/pages/accidents_page.dart';
-import '../../../features/health_and_safety/presentation/pages/audit_findings_page.dart';
 import '../../../features/health_and_safety/presentation/pages/audit_compliance_page.dart';
+import '../../../features/health_and_safety/presentation/pages/audit_findings_page.dart';
 import '../../../features/health_and_safety/presentation/pages/critical_near_miss_detail_page.dart';
 import '../../../features/health_and_safety/presentation/pages/critical_near_miss_page.dart';
 import '../../../features/manufacturing/cost_vs_budget/presentation/pages/cost_vs_budget_detail_information_page.dart';
@@ -28,7 +25,6 @@ import '../../../features/manufacturing/presentation/pages/production_page.dart'
 import '../../../features/manufacturing/presentation/pages/setting_ratio_detail_page.dart';
 import '../../../features/manufacturing/presentation/pages/setting_ratio_page.dart';
 import '../../../features/notification/presentation/pages/notification_page.dart';
-import '../../di/injections.dart';
 import '../../presentation/pages/splash_page.dart';
 
 const dashboardRoute = 'dashboard';
@@ -56,6 +52,7 @@ const costingMiScoreRoute = 'costing-mi-score';
 
 // health and safety domain
 const accidentsRoute = 'accidents';
+const accidentsDetailRoute = 'accidents-detail';
 const nearMissRoute = 'near-miss';
 const nearMissDetailRoute = 'near-miss-detail';
 const auditComplianceRoute = 'audit-compliance';
@@ -193,20 +190,12 @@ class AppRouter {
       GoRoute(
         path: '/fotp',
         name: onTimeProductionRoute,
-        builder: (context, state) => BlocProvider(
-          create: (context) => injection<FotpBloc>(),
-          child: const FotpPage(),
-        ),
+        builder: (context, state) => const FotpPage(),
       ),
       GoRoute(
         path: '/cost-of-defect',
         name: costOfDefectRoute,
-        builder: (context, state) {
-          return BlocProvider(
-            create: (context) => injection<CostDefectBloc>(),
-            child: const CostDefectPage(),
-          );
-        },
+        builder: (context, state) => const CostDefectPage(),
         routes: [
           GoRoute(
             path: '/cost-of-defect-detail',
@@ -215,12 +204,9 @@ class AppRouter {
               final orgId = state.uri.queryParameters['orgId'] ?? '';
               final type = state.uri.queryParameters['type'] ?? '';
 
-              return BlocProvider(
-                create: (context) => injection<CostDefectBloc>(),
-                child: CostDefectDetailPage(
-                  orgId: orgId,
-                  type: type,
-                ),
+              return CostDefectDetailPage(
+                orgId: orgId,
+                type: type,
               );
             },
           )
@@ -252,12 +238,7 @@ class AppRouter {
       GoRoute(
         path: '/costing-mi-score',
         name: costingMiScoreRoute,
-        builder: (context, state) {
-          return BlocProvider(
-            create: (context) => injection<CostingMiScoreBloc>(),
-            child: const CostingMiScorePage(),
-          );
-        },
+        builder: (context, state) => const CostingMiScorePage(),
       ),
 
       // Health and Safety Routes
@@ -265,25 +246,21 @@ class AppRouter {
         path: '/accidents',
         name: accidentsRoute,
         builder: (context, state) => const AccidentsPage(),
-        // routes: [
-        //   GoRoute(
-        //     path: '/accidents-detail',
-        //     name: 'accidents-detail',
-        //     builder: (context, state) {
-        //       final orgId = state.uri.queryParameters['orgId'] ?? '';
-        //       final category = state.uri.queryParameters['category'] ?? '';
-        //       final startDate = state.uri.queryParameters['startDate'] ?? '';
-        //       final endDate = state.uri.queryParameters['endDate'] ?? '';
+        routes: [
+          GoRoute(
+            path: '/accidents-detail',
+            name: accidentsDetailRoute,
+            builder: (context, state) {
+              final orgId = state.uri.queryParameters['orgId'] ?? '';
+              final location = state.uri.queryParameters['location'] ?? '';
 
-        //       return CostVsBudgetDetailInformationPage(
-        //         orgId: orgId,
-        //         category: category,
-        //         startDate: startDate,
-        //         endDate: endDate,
-        //       );
-        //     },
-        //   ),
-        // ],
+              return AccidentsDetailInformationPage(
+                organizationId: orgId,
+                location: location,
+              );
+            },
+          ),
+        ],
       ),
       GoRoute(
         path: '/near-miss',

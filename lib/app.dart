@@ -8,9 +8,14 @@ import 'core/configs/theme/app_theme.dart';
 import 'core/di/injections.dart';
 import 'core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
+import 'features/customer_promise/cost_defect/presentation/bloc/cost_defect_bloc.dart';
+import 'features/customer_promise/costing_mi_score/presentation/bloc/costing_mi_score_bloc.dart';
+import 'features/customer_promise/on_time_production/presentation/bloc/fotp_bloc.dart';
 import 'features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
 import 'features/dashboard/presentation/bloc/dashboard_bloc.dart';
+import 'features/health_and_safety/accidents/presentation/bloc/accidents_bloc.dart';
 import 'features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
+import 'features/manufacturing/cost_vs_budget/presentation/bloc/cost_budget_bloc.dart';
 import 'features/manufacturing/presentation/bloc/manufacturing_bloc.dart';
 
 class App extends StatelessWidget {
@@ -21,12 +26,23 @@ class App extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => ThemeModeSwitchCubit()),
-        BlocProvider(create: (context) => injection.get<AuthBloc>()),
-        BlocProvider(create: (context) => injection.get<DashboardBloc>()),
-        BlocProvider(create: (context) => injection.get<ManufacturingBloc>()),
-        BlocProvider(create: (context) => injection.get<CustomerPromiseBloc>()),
-        BlocProvider(create: (context) => injection.get<HealthSafetyBloc>()),
-        BlocProvider(create: (context) => injection.get<DateFilterBloc>()),
+        BlocProvider(create: (context) => injection<AuthBloc>()),
+        BlocProvider(create: (context) => injection<DashboardBloc>()),
+        BlocProvider(create: (context) => injection<ManufacturingBloc>()),
+        BlocProvider(create: (context) => injection<CustomerPromiseBloc>()),
+        BlocProvider(create: (context) => injection<HealthSafetyBloc>()),
+        BlocProvider(create: (context) => injection<DateFilterBloc>()),
+        // Not Yet Merged Features
+        // Manufacturing
+        BlocProvider(create: (context) => injection<CostBudgetBloc>()),
+        // Customer Promise
+        BlocProvider(create: (context) => injection<CostDefectBloc>()),
+        // Customer Promise
+        BlocProvider(create: (context) => injection<FotpBloc>()),
+        // Customer Promise
+        BlocProvider(create: (context) => injection<CostingMiScoreBloc>()),
+        // Health & Safety
+        BlocProvider(create: (context) => injection<AccidentsBloc>()),
       ],
       child: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
