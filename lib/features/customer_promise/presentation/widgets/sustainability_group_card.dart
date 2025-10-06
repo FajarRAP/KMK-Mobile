@@ -7,8 +7,8 @@ import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../domain/entities/group_entity.dart';
-import '../../sustainability/presentation/widgets/view_details_button_widget.dart';
 import '../bloc/customer_promise_bloc.dart';
+import 'show_details_button.dart';
 import 'sustainability_group_detail_row.dart';
 
 class SustainabilityGroupCard extends StatefulWidget {
@@ -156,7 +156,7 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
                   ],
 
                   if (widget.group.details.isNotEmpty) ...[
-                    ViewDetailsButtonWidget(
+                    ShowDetailsButton(
                       isButtonPressed: _showDetails,
                       onPressed: () =>
                           setState(() => _showDetails = !_showDetails),

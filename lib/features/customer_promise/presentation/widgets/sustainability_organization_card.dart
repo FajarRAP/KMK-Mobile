@@ -9,8 +9,8 @@ import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/sustainability_entity.dart';
-import '../../sustainability/presentation/widgets/view_details_button_widget.dart';
 import '../bloc/customer_promise_bloc.dart';
+import 'show_details_button.dart';
 import 'sustainability_bucket_card.dart';
 
 class SustainabilityOrganizationCard extends StatefulWidget {
@@ -120,7 +120,7 @@ class _SustainabilityOrganizationCardState
                   ),
                 ],
                 SizedBox(height: 10.h),
-                ViewDetailsButtonWidget(
+                ShowDetailsButton(
                   onPressed: () =>
                       setState(() => _isBucketsAppeared = !_isBucketsAppeared),
                   isButtonPressed: _isBucketsAppeared,

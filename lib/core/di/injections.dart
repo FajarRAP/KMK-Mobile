@@ -44,15 +44,6 @@ import '../../features/customer_promise/on_time_production/domain/use_case/get_f
 import '../../features/customer_promise/on_time_production/domain/use_case/get_fotp_thresholds_use_case.dart';
 import '../../features/customer_promise/on_time_production/presentation/bloc/fotp_bloc.dart';
 import '../../features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
-import '../../features/customer_promise/sustainability/data/datasources/remote/sustainability_remote_datasource.dart';
-import '../../features/customer_promise/sustainability/data/repositories/sustainability_repository_impl.dart';
-import '../../features/customer_promise/sustainability/domain/repositories/sustainability_repository.dart';
-import '../../features/customer_promise/sustainability/domain/usecases/assign_color_usecase.dart';
-import '../../features/customer_promise/sustainability/domain/usecases/get_sustainability_by_organization_usecase.dart';
-import '../../features/customer_promise/sustainability/domain/usecases/get_sustainability_thresholds_usecase.dart';
-import '../../features/customer_promise/sustainability/domain/usecases/reorder_buckets_usecase.dart';
-import '../../features/customer_promise/sustainability/domain/usecases/reorder_groups_usecase%20.dart';
-import '../../features/customer_promise/sustainability/presentation/bloc/sustainability_bloc.dart';
 import '../../features/dashboard/data/datasources/dashboard_remote_data_source.dart';
 import '../../features/dashboard/data/repositories/dashboard_repository_impl.dart';
 import '../../features/dashboard/domain/repositories/dashboard_repository.dart';
@@ -148,9 +139,6 @@ Future<void> initDependencies() async {
 
   /// Feature - Accidents
   injectAccidents();
-
-  /// Feature - Sustainability
-  injectSustainability();
 
   /// Feature - Costing Mi Score
   injectCostingMiScore();
@@ -346,40 +334,6 @@ void injectAccidents() {
   injection.registerFactory(
     () => AccidentsBloc(
       getAccidentsByOrganizationUsecase: injection(),
-      getAccessTokenUseCase: injection(),
-    ),
-  );
-}
-
-void injectSustainability() {
-  // Datasource
-  injection.registerSingleton<SustainabilityRemoteDataSource>(
-    SustainabilityRemoteDatasourceImpl(),
-  );
-  // Repository
-  injection.registerSingleton<SustainabilityRepository>(
-    SustainabilityRepositoryImpl(sustainabilityRemoteDatasource: injection()),
-  );
-  // Usecase
-  injection.registerSingleton<AssignColorUseCase>(AssignColorUseCase());
-  injection.registerSingleton<ReorderBucketsUseCase>(ReorderBucketsUseCase());
-  injection.registerSingleton<ReorderGroupsUseCase>(ReorderGroupsUseCase());
-  injection.registerSingleton<GetSustainabilityThresholdsUseCase>(
-    GetSustainabilityThresholdsUseCase(sustainabilityRepository: injection()),
-  );
-  injection.registerSingleton<GetSustainabilityByOrganizationUseCase>(
-    GetSustainabilityByOrganizationUseCase(
-      sustainabilityRepository: injection(),
-      assignColorUseCase: injection(),
-      reorderBucketsUseCase: injection(),
-      reorderGroupsUsecase: injection(),
-    ),
-  );
-  // Bloc
-  injection.registerFactory(
-    () => SustainabilityBloc(
-      getSustainabilityByOrganizationUseCase: injection(),
-      reorderBucketsUsecase: injection(),
       getAccessTokenUseCase: injection(),
     ),
   );

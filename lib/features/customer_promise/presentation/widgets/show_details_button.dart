@@ -1,35 +1,35 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
 
-class ViewDetailsButtonWidget extends StatelessWidget {
-  final bool isButtonPressed;
-  final VoidCallback onPressed;
+import '../../../../core/configs/theme/app_colors.dart';
 
-  const ViewDetailsButtonWidget({
+class ShowDetailsButton extends StatelessWidget {
+  const ShowDetailsButton({
     super.key,
     required this.isButtonPressed,
     required this.onPressed,
   });
 
+  final bool isButtonPressed;
+  final VoidCallback onPressed;
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 32.h,
+      height: 32,
       child: OutlinedButton(
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
           overlayColor: AppColors.borderColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadiusGeometry.circular(8.r),
+            borderRadius: BorderRadiusGeometry.circular(8),
           ),
-          side: BorderSide(color: AppColors.primaryIdeasBlue, width: 0.7.w),
+          side: const BorderSide(color: AppColors.primaryIdeasBlue, width: .7),
         ),
         child: Text(
           isButtonPressed ? 'Hide' : 'View Details',
-          style: TextStyle(
+          style: const TextStyle(
             color: AppColors.primaryIdeasBlue,
-            fontSize: 12.sp,
+            fontSize: 12,
             fontWeight: FontWeight.w500,
             letterSpacing: -0.02,
           ),
