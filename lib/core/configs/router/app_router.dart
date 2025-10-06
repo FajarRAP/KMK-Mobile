@@ -25,6 +25,7 @@ import '../../../features/manufacturing/presentation/pages/production_page.dart'
 import '../../../features/manufacturing/presentation/pages/setting_ratio_detail_page.dart';
 import '../../../features/manufacturing/presentation/pages/setting_ratio_page.dart';
 import '../../../features/notification/presentation/pages/notification_page.dart';
+import '../../observers/router_observer.dart';
 import '../../presentation/pages/splash_page.dart';
 
 const dashboardRoute = 'dashboard';
@@ -33,35 +34,35 @@ const notificationRoute = 'notification';
 const profileRoute = 'profile';
 
 // manufacturing domain
-const productionRoute = 'production';
-const productionDetailRoute = 'production-detail';
-const settingRatioRoute = 'setting-ratio';
-const settingRatioDetailRoute = 'setting-ratio-detail';
-const costBudgetRoute = 'cost-budget';
-const costBudgetDetailRoute = 'cost-budget-detail';
+const productionRoute = 'manufacturing.production.L1';
+const productionDetailRoute = 'manufacturing.production.L2';
+const settingRatioRoute = 'manufacturing.setting-ratio.L1';
+const settingRatioDetailRoute = 'manufacturing.setting-ratio.L2';
+const costBudgetRoute = 'manufacturing.cost-budget.L1';
+const costBudgetDetailRoute = 'manufacturing.cost-budget.L2';
 
 // customer promise domain
-const firstTimeThroughRoute = 'first-time-through';
-const firstTimeThroughDetailRoute = 'ftt-detail';
-const onTimeProductionRoute = 'fotp';
-const costOfDefectRoute = 'cost-of-defect';
-const costOfDefectDetailRoute = 'cost-of-defect-detail';
-const sustainabilityRoute = 'sustainability';
-const sustainabilityDetailRoute = 'sustainability-detail';
-const costingMiScoreRoute = 'costing-mi-score';
+const firstTimeThroughRoute = 'customer-promise.first-time-through.L1';
+const firstTimeThroughDetailRoute = 'customer-promise.first-time-through.L2';
+const onTimeProductionRoute = 'customer-promise.on-time-production.L1';
+const costOfDefectRoute = 'customer-promise.cost-of-defect.L1';
+const costOfDefectDetailRoute = 'customer-promise.cost-of-defect.L2';
+const sustainabilityRoute = 'customer-promise.sustainability.L1';
+const sustainabilityDetailRoute = 'customer-promise.sustainability.L2';
+const costingMiScoreRoute = 'customer-promise.costing-mi-score.L1';
 
 // health and safety domain
-const accidentsRoute = 'accidents';
-const accidentsDetailRoute = 'accidents-detail';
-const nearMissRoute = 'near-miss';
-const nearMissDetailRoute = 'near-miss-detail';
-const auditComplianceRoute = 'audit-compliance';
-const auditFindingsRoute = 'audit-findings';
+const accidentsRoute = 'health-safety.accidents.L1';
+const accidentsDetailRoute = 'health-safety.accidents.L2';
+const nearMissRoute = 'health-safety.near-miss.L1';
+const nearMissDetailRoute = 'health-safety.near-miss.L2';
+const auditComplianceRoute = 'health-safety.audit-compliance.L1';
+const auditFindingsRoute = 'health-safety.audit-findings.L2';
 
 class AppRouter {
   static final router = GoRouter(
     initialLocation: '/splash',
-    debugLogDiagnostics: true,
+    observers: [RouterObserver()],
     routes: [
       GoRoute(
         path: '/splash',
@@ -74,9 +75,7 @@ class AppRouter {
         builder: (context, state) => const LoginPage(),
       ),
       ShellRoute(
-        builder: (context, state, child) {
-          return MainWrapperWidget(child: child);
-        },
+        builder: (context, state, child) => MainWrapperWidget(child: child),
         routes: [
           GoRoute(
             path: '/dashboard',
