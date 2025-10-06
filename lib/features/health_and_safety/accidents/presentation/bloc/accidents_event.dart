@@ -14,6 +14,18 @@ final class AccidentsByOrganizationFetched extends AccidentsEvent {
     required this.user,
   });
 
+  AccidentsByOrganizationFetched copWith({
+    String? startDate,
+    String? endDate,
+    UserEntity? user,
+  }) {
+    return AccidentsByOrganizationFetched(
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      user: user ?? this.user,
+    );
+  }
+
   final String startDate;
   final String endDate;
   final UserEntity user;

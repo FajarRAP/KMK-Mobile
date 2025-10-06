@@ -53,8 +53,14 @@ class CustomerPromiseBloc
   ) async {
     emit(FetchFirstTimeThroughLoading());
 
-    final thresholdParams = GetThresholdByCategoryUseCaseParams(
+    final k1ThresholdParams = GetThresholdByCategoryUseCaseParams(
       organizationId: 'K1',
+      startDate: event.startDate,
+      endDate: event.endDate,
+      category: 'FTT',
+    );
+    final k6ThresholdParams = GetThresholdByCategoryUseCaseParams(
+      organizationId: 'K6',
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'FTT',
@@ -70,16 +76,15 @@ class CustomerPromiseBloc
       endDate: event.endDate,
     );
 
-    final (thresholdResult, k1Result, k6Result) = await (
-      _getThresholdByCategoryUseCase(thresholdParams),
+    final (k1ThresholdsResult, k6ThresholdsResult, k1Result, k6Result) = await (
+      _getThresholdByCategoryUseCase(k1ThresholdParams),
+      _getThresholdByCategoryUseCase(k6ThresholdParams),
       _fetchFirstTimeThroughUseCase(k1params),
       _fetchFirstTimeThroughUseCase(k6params)
     ).wait;
 
-    final thresholds = thresholdResult
-        .getOrElse(() => [])
-        .where((e) => !e.thresholdName.toLowerCase().contains('index rate'))
-        .toList();
+    final k1Thresholds = k1ThresholdsResult.getOrElse(() => []);
+    final k6Thresholds = k6ThresholdsResult.getOrElse(() => []);
 
     final firstTimeThroughs = <FirstTimeThroughEntity>[];
     k1Result.fold((failure) => emit(FetchFirstTimeThroughError(failure)),
@@ -88,7 +93,13 @@ class CustomerPromiseBloc
         (firstTimeThrough) => firstTimeThroughs.add(firstTimeThrough));
 
     if (firstTimeThroughs.length == 2) {
-      emit(FetchFirstTimeThroughLoaded(firstTimeThroughs, thresholds));
+      emit(FetchFirstTimeThroughLoaded(
+        (firstTimeThroughs.first, k1Thresholds),
+        (firstTimeThroughs.last, k6Thresholds),
+      ));
+    } else {
+      emit(const FetchFirstTimeThroughError(
+          Failure(message: 'An error occurred')));
     }
   }
 
@@ -116,10 +127,7 @@ class CustomerPromiseBloc
       _fetchFirstTimeThroughCategoriesUseCase(params)
     ).wait;
 
-    final thresholds = thresholdResult
-        .getOrElse(() => [])
-        .where((e) => !e.thresholdName.toLowerCase().contains('index rate'))
-        .toList();
+    final thresholds = thresholdResult.getOrElse(() => []);
 
     result.fold(
       (failure) => emit(FetchFirstTimeThroughCategoryError(failure)),
@@ -132,8 +140,14 @@ class CustomerPromiseBloc
       Emitter<CustomerPromiseState> emit) async {
     emit(FetchSustainabilityLoading());
 
-    final thresholdParams = GetThresholdByCategoryUseCaseParams(
+    final k1ThresholdParams = GetThresholdByCategoryUseCaseParams(
       organizationId: 'K1',
+      startDate: event.startDate,
+      endDate: event.endDate,
+      category: 'Sustainability',
+    );
+    final k6ThresholdParams = GetThresholdByCategoryUseCaseParams(
+      organizationId: 'K6',
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'Sustainability',
@@ -148,16 +162,15 @@ class CustomerPromiseBloc
       startDate: event.startDate,
       endDate: event.endDate,
     );
-    final (k1Result, k6Result, thresholdResult) = await (
+    final (k1ThresholdsResult, k6ThresholdsResult, k1Result, k6Result) = await (
+      _getThresholdByCategoryUseCase(k1ThresholdParams),
+      _getThresholdByCategoryUseCase(k6ThresholdParams),
       _fetchSustainabilityUseCase(k1Params),
       _fetchSustainabilityUseCase(k6Params),
-      _getThresholdByCategoryUseCase(thresholdParams)
     ).wait;
 
-    final thresholds = thresholdResult
-        .getOrElse(() => [])
-        .where((e) => !e.thresholdName.toLowerCase().contains('index rate'))
-        .toList();
+    final k1Thresholds = k1ThresholdsResult.getOrElse(() => []);
+    final k6Thresholds = k6ThresholdsResult.getOrElse(() => []);
 
     final sustainabilities = <SustainabilityEntity>[];
     k1Result.fold((failure) => emit(FetchSustainabilityError(failure)),
@@ -166,7 +179,13 @@ class CustomerPromiseBloc
         (firstTimeThrough) => sustainabilities.add(firstTimeThrough));
 
     if (sustainabilities.length == 2) {
-      emit(FetchSustainabilityLoaded(sustainabilities, thresholds));
+      emit(FetchSustainabilityLoaded(
+        (sustainabilities.first, k1Thresholds),
+        (sustainabilities.last, k6Thresholds),
+      ));
+    } else {
+      emit(const FetchSustainabilityError(
+          Failure(message: 'An error occurred')));
     }
   }
 

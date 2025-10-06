@@ -44,15 +44,6 @@ import '../../features/customer_promise/on_time_production/domain/use_case/get_f
 import '../../features/customer_promise/on_time_production/domain/use_case/get_fotp_thresholds_use_case.dart';
 import '../../features/customer_promise/on_time_production/presentation/bloc/fotp_bloc.dart';
 import '../../features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
-import '../../features/customer_promise/sustainability/data/datasources/remote/sustainability_remote_datasource.dart';
-import '../../features/customer_promise/sustainability/data/repositories/sustainability_repository_impl.dart';
-import '../../features/customer_promise/sustainability/domain/repositories/sustainability_repository.dart';
-import '../../features/customer_promise/sustainability/domain/usecases/assign_color_usecase.dart';
-import '../../features/customer_promise/sustainability/domain/usecases/get_sustainability_by_organization_usecase.dart';
-import '../../features/customer_promise/sustainability/domain/usecases/get_sustainability_thresholds_usecase.dart';
-import '../../features/customer_promise/sustainability/domain/usecases/reorder_buckets_usecase.dart';
-import '../../features/customer_promise/sustainability/domain/usecases/reorder_groups_usecase%20.dart';
-import '../../features/customer_promise/sustainability/presentation/bloc/sustainability_bloc.dart';
 import '../../features/dashboard/data/datasources/dashboard_remote_data_source.dart';
 import '../../features/dashboard/data/repositories/dashboard_repository_impl.dart';
 import '../../features/dashboard/domain/repositories/dashboard_repository.dart';
@@ -64,12 +55,11 @@ import '../../features/health_and_safety/accidents/data/repositories/accidents_r
 import '../../features/health_and_safety/accidents/domain/repositories/accidents_repository.dart';
 import '../../features/health_and_safety/accidents/domain/usecases/get_accidents_by_organization_usecase.dart';
 import '../../features/health_and_safety/accidents/presentation/bloc/accidents_bloc.dart';
-import '../../features/health_and_safety/data/datasources/health_safety_remote_data_sources.dart';
-import '../../features/health_and_safety/data/repositories/health_safety_repositories_impl.dart';
-import '../../features/health_and_safety/domain/repositories/health_safety_repositories.dart';
+import '../../features/health_and_safety/data/datasources/health_safety_remote_data_source.dart';
+import '../../features/health_and_safety/data/repositories/health_safety_repository_impl.dart';
+import '../../features/health_and_safety/domain/repositories/health_safety_repository.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_audit_compliance_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_audit_findings_use_case.dart';
-import '../../features/health_and_safety/domain/usecases/fetch_hse_thresholds_by_threshold_name_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_details_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_use_case.dart';
 import '../../features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
@@ -149,9 +139,6 @@ Future<void> initDependencies() async {
 
   /// Feature - Accidents
   injectAccidents();
-
-  /// Feature - Sustainability
-  injectSustainability();
 
   /// Feature - Costing Mi Score
   injectCostingMiScore();
@@ -352,40 +339,6 @@ void injectAccidents() {
   );
 }
 
-void injectSustainability() {
-  // Datasource
-  injection.registerSingleton<SustainabilityRemoteDataSource>(
-    SustainabilityRemoteDatasourceImpl(),
-  );
-  // Repository
-  injection.registerSingleton<SustainabilityRepository>(
-    SustainabilityRepositoryImpl(sustainabilityRemoteDatasource: injection()),
-  );
-  // Usecase
-  injection.registerSingleton<AssignColorUseCase>(AssignColorUseCase());
-  injection.registerSingleton<ReorderBucketsUseCase>(ReorderBucketsUseCase());
-  injection.registerSingleton<ReorderGroupsUseCase>(ReorderGroupsUseCase());
-  injection.registerSingleton<GetSustainabilityThresholdsUseCase>(
-    GetSustainabilityThresholdsUseCase(sustainabilityRepository: injection()),
-  );
-  injection.registerSingleton<GetSustainabilityByOrganizationUseCase>(
-    GetSustainabilityByOrganizationUseCase(
-      sustainabilityRepository: injection(),
-      assignColorUseCase: injection(),
-      reorderBucketsUseCase: injection(),
-      reorderGroupsUsecase: injection(),
-    ),
-  );
-  // Bloc
-  injection.registerFactory(
-    () => SustainabilityBloc(
-      getSustainabilityByOrganizationUseCase: injection(),
-      reorderBucketsUsecase: injection(),
-      getAccessTokenUseCase: injection(),
-    ),
-  );
-}
-
 void injectCustomerPromise() {
   injection
     ..registerLazySingleton<CustomerPromiseRemoteDataSource>(
@@ -407,23 +360,19 @@ void injectCustomerPromise() {
 
 void injectHealthAndSafety() {
   injection
-    ..registerLazySingleton<HealthSafetyRemoteDataSources>(
-        () => HealthSafetyRemoteDataSourcesImpl(client: injection()))
-    ..registerLazySingleton<HealthSafetyRepositories>(() =>
-        HealthSafetyRepositoriesImpl(
-            healthSafetyRemoteDataSources: injection()))
-    ..registerSingleton(FetchAuditComplianceUseCase(repositories: injection()))
-    ..registerSingleton(FetchAuditFindingsUseCase(repositories: injection()))
-    ..registerSingleton(FetchNearMissUseCase(repositories: injection()))
-    ..registerSingleton(FetchNearMissDetailsUseCase(repositories: injection()))
-    ..registerSingleton(
-        FetchHseThresholdsByThresholdNameUseCase(repositories: injection()))
+    ..registerLazySingleton<HealthSafetyRemoteDataSource>(
+        () => HealthSafetyRemoteDataSourceImpl(client: injection()))
+    ..registerLazySingleton<HealthSafetyRepository>(() =>
+        HealthSafetyRepositoryImpl(healthSafetyRemoteDataSource: injection()))
+    ..registerSingleton(FetchAuditComplianceUseCase(repository: injection()))
+    ..registerSingleton(FetchAuditFindingsUseCase(repository: injection()))
+    ..registerSingleton(FetchNearMissUseCase(repository: injection()))
+    ..registerSingleton(FetchNearMissDetailsUseCase(repository: injection()))
     ..registerLazySingleton<HealthSafetyBloc>(() => HealthSafetyBloc(
         fetchAuditComplianceUseCase: injection(),
         fetchAuditFindingsUseCase: injection(),
         fetchNearMissUseCase: injection(),
         fetchNearMissDetailsUseCase: injection(),
-        fetchHseThresholdsByThresholdNameUseCase: injection(),
         getThresholdByCategoryUseCase: injection()));
 }
 

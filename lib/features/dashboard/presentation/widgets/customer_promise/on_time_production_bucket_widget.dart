@@ -44,7 +44,7 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
           return GestureDetector(
             onTap: !canAccessFotp
                 ? null
-                : () => context.goNamed(onTimeProductionRoute),
+                : () => context.pushNamed(onTimeProductionRoute),
             child: Stack(
               children: [
                 _BucketCard(
@@ -70,7 +70,7 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
           return GestureDetector(
             onTap: !canAccessFotp
                 ? null
-                : () => context.goNamed(onTimeProductionRoute),
+                : () => context.pushNamed(onTimeProductionRoute),
             child: Stack(
               children: [
                 _BucketCard(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
+
+import '../../../../../core/configs/theme/app_colors.dart';
 
 class DetailWidget extends StatelessWidget {
   const DetailWidget({super.key});

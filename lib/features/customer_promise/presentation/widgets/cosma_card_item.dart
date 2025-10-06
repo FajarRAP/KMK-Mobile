@@ -7,8 +7,8 @@ import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/sustainability_detail_entity.dart';
 import '../../domain/entities/sustainability_detail_index_entity.dart';
-import '../../sustainability/presentation/widgets/view_details_button_widget.dart';
 import '../bloc/customer_promise_bloc.dart';
+import 'show_details_button.dart';
 
 class CosmaCardItem extends StatefulWidget {
   const CosmaCardItem({
@@ -175,7 +175,7 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
             ),
             const SizedBox(height: 15),
           ],
-          ViewDetailsButtonWidget(
+          ShowDetailsButton(
             onPressed: () => setState(() => _showDetails = !_showDetails),
             isButtonPressed: _showDetails,
           ),

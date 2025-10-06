@@ -12,7 +12,6 @@ import '../../domain/entities/near_miss_by_org/near_miss_entity.dart';
 import '../../domain/entities/near_miss_details/near_miss_detail_entity.dart';
 import '../../domain/usecases/fetch_audit_compliance_use_case.dart';
 import '../../domain/usecases/fetch_audit_findings_use_case.dart';
-import '../../domain/usecases/fetch_hse_thresholds_by_threshold_name_use_case.dart';
 import '../../domain/usecases/fetch_near_miss_details_use_case.dart';
 import '../../domain/usecases/fetch_near_miss_use_case.dart';
 
@@ -25,15 +24,11 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
     required FetchAuditFindingsUseCase fetchAuditFindingsUseCase,
     required FetchNearMissUseCase fetchNearMissUseCase,
     required FetchNearMissDetailsUseCase fetchNearMissDetailsUseCase,
-    required FetchHseThresholdsByThresholdNameUseCase
-        fetchHseThresholdsByThresholdNameUseCase,
     required GetThresholdByCategoryUseCase getThresholdByCategoryUseCase,
   })  : _fetchAuditComplianceUseCase = fetchAuditComplianceUseCase,
         _fetchAuditFindingsUseCase = fetchAuditFindingsUseCase,
         _fetchNearMissUseCase = fetchNearMissUseCase,
         _fetchNearMissDetailsUseCase = fetchNearMissDetailsUseCase,
-        _fetchHseThresholdsByThresholdNameUseCase =
-            fetchHseThresholdsByThresholdNameUseCase,
         _getThresholdByCategoryUseCase = getThresholdByCategoryUseCase,
         super(HealthSafetyInitial()) {
     on<FetchNearMissEvent>(_fetchNearMiss);
@@ -47,17 +42,7 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
   final FetchAuditFindingsUseCase _fetchAuditFindingsUseCase;
   final FetchNearMissUseCase _fetchNearMissUseCase;
   final FetchNearMissDetailsUseCase _fetchNearMissDetailsUseCase;
-  final FetchHseThresholdsByThresholdNameUseCase
-      _fetchHseThresholdsByThresholdNameUseCase;
   final GetThresholdByCategoryUseCase _getThresholdByCategoryUseCase;
-
-  NearMissEntity? _k1NearMiss;
-  ThresholdEntity? _k1Threshold;
-  NearMissEntity? _k6NearMiss;
-  ThresholdEntity? _k6Threshold;
-
-  var startDate = DateTime.now();
-  var endDate = DateTime.now();
 
   Future<void> _fetchNearMiss(
     FetchNearMissEvent event,
@@ -65,51 +50,57 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
   ) async {
     emit(FetchNearMissLoading());
 
-    final fetchNearMissParams = FetchNearMissUseCaseParams(
-      organizationId: event.organizationId,
+    final k1ThresholdParams = GetThresholdByCategoryUseCaseParams(
+      organizationId: 'K1',
       startDate: event.startDate,
       endDate: event.endDate,
     );
-
-    final fetchHseThresholdParams = FetchHseThresholdByThresholdsNameParams(
-      organizationId: event.organizationId,
+    final k6ThresholdParams = GetThresholdByCategoryUseCaseParams(
+      organizationId: 'K6',
       startDate: event.startDate,
       endDate: event.endDate,
-      category: 'HSE',
-      thresholdName: 'Nearmiss',
     );
-
-    final (fetchNearMissResult, fetchHseThresholdResult) = await (
-      _fetchNearMissUseCase(fetchNearMissParams),
-      _fetchHseThresholdsByThresholdNameUseCase(fetchHseThresholdParams)
+    final k1Params = FetchNearMissUseCaseParams(
+      organizationId: 'K1',
+      startDate: event.startDate,
+      endDate: event.endDate,
+    );
+    final k6Params = FetchNearMissUseCaseParams(
+      organizationId: 'K6',
+      startDate: event.startDate,
+      endDate: event.endDate,
+    );
+    final (k1Threshold, k6Threshold, k1Result, k6Result) = await (
+      _getThresholdByCategoryUseCase(k1ThresholdParams),
+      _getThresholdByCategoryUseCase(k6ThresholdParams),
+      _fetchNearMissUseCase(k1Params),
+      _fetchNearMissUseCase(k6Params),
     ).wait;
 
-    fetchNearMissResult.fold(
-      (failure) => emit(FetchNearMissError(failure)),
-      (nearMiss) {
-        fetchHseThresholdResult.fold(
-          (failure) => emit(FetchNearMissError(failure)),
-          (threshold) {
-            if (event.organizationId == 'K1') {
-              _k1NearMiss = nearMiss;
-              _k1Threshold = threshold;
-            } else if (event.organizationId == 'K6') {
-              _k6NearMiss = nearMiss;
-              _k6Threshold = threshold;
-            }
+    final thresholds = [
+      k1Threshold.getOrElse(() => []),
+      k6Threshold.getOrElse(() => [])
+    ];
+    final nearMisses = <NearMissEntity>[];
 
-            if (_k1NearMiss != null && _k6NearMiss != null) {
-              emit(FetchNearMissLoaded(
-                k1NearMiss: _k1NearMiss!,
-                k1Threshold: _k1Threshold!,
-                k6NearMiss: _k6NearMiss!,
-                k6Threshold: _k6Threshold!,
-              ));
-            }
-          },
-        );
-      },
+    k1Result.fold(
+      (failure) => emit(FetchNearMissError(failure)),
+      (nearMiss) => nearMisses.add(nearMiss),
     );
+    k6Result.fold(
+      (failure) => emit(FetchNearMissError(failure)),
+      (nearMiss) => nearMisses.add(nearMiss),
+    );
+
+    bool _condition(ThresholdEntity e) => e.thresholdName == 'Nearmiss';
+
+    if (nearMisses.length == 2) {
+      emit(FetchNearMissLoaded(
+          k1NearMiss: nearMisses.first,
+          k1Threshold: thresholds.first.singleWhere(_condition),
+          k6NearMiss: nearMisses.last,
+          k6Threshold: thresholds.last.singleWhere(_condition)));
+    }
   }
 
   Future<void> _fetchNearMissDetails(
@@ -139,8 +130,13 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
       FetchAuditComplianceEvent event, Emitter<HealthSafetyState> emit) async {
     emit(FetchAuditComplianceLoading());
 
-    final thresholdParams = GetThresholdByCategoryUseCaseParams(
+    final k1ThresholdParams = GetThresholdByCategoryUseCaseParams(
       organizationId: 'K1',
+      startDate: event.startDate,
+      endDate: event.endDate,
+    );
+    final k6ThresholdParams = GetThresholdByCategoryUseCaseParams(
+      organizationId: 'K6',
       startDate: event.startDate,
       endDate: event.endDate,
     );
@@ -155,26 +151,34 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
       endDate: event.endDate,
     );
 
-    final (thresholdResult, k1Result, k6result) = await (
-      _getThresholdByCategoryUseCase(thresholdParams),
+    final (k1ThresholdsResult, k6ThresholdsResult, k1Result, k6Result) = await (
+      _getThresholdByCategoryUseCase(k1ThresholdParams),
+      _getThresholdByCategoryUseCase(k6ThresholdParams),
       _fetchAuditComplianceUseCase(k1Params),
       _fetchAuditComplianceUseCase(k6Params)
     ).wait;
 
-    final thresholds = thresholdResult.getOrElse(() => []);
+    final k1Thresholds = k1ThresholdsResult.getOrElse(() => []);
+    final k6Thresholds = k6ThresholdsResult.getOrElse(() => []);
 
     final auditCompliances = <AuditComplianceSummaryEntity>[];
     k1Result.fold(
       (failure) => emit(FetchAuditComplianceError(failure)),
       (auditCompliance) => auditCompliances.add(auditCompliance),
     );
-    k6result.fold(
+    k6Result.fold(
       (failure) => emit(FetchAuditComplianceError(failure)),
       (auditCompliance) => auditCompliances.add(auditCompliance),
     );
 
     if (auditCompliances.length == 2) {
-      emit(FetchAuditComplianceLoaded(auditCompliances, thresholds));
+      emit(FetchAuditComplianceLoaded(
+        (auditCompliances.first, k1Thresholds),
+        (auditCompliances.last, k6Thresholds),
+      ));
+    } else {
+      emit(const FetchAuditComplianceError(
+          Failure(message: 'Unknown error occured')));
     }
   }
 

@@ -5,13 +5,13 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:kmk/core/services/firebase_messaging_service.dart';
-import 'package:kmk/core/services/local_notification_service.dart';
 
 import 'app.dart';
-import 'core/bloc_observer/observer.dart';
 import 'core/di/injections.dart';
+import 'core/observers/bloc_observer.dart';
+import 'core/services/firebase_messaging_service.dart';
 import 'core/services/hive_service.dart';
+import 'core/services/local_notification_service.dart';
 import 'firebase_options.dart';
 
 void main() async {

@@ -38,7 +38,6 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
         _getSettingRatioByBuildingUseCase = getSettingRatioByBuildingUseCase,
         _getSettingRatioThresholdUseCase = getSettingRatioThresholdUseCase,
         super(ManufacturingInitial()) {
-    on<TokenExpiredEvent>(_onTokenExpiredEvent);
     on<GetProductionByOrganizationEvent>(_onGetProductionByOrganizationEvent);
     on<GetProductionByBuildingEvent>(_onGetProductionByBuildingEvent);
     on<GetSettingRatioByOrganizationEvent>(
@@ -58,9 +57,6 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
   final _thresholdSummaries = <ThresholdEntity>[];
   final _settingRatioByOrganizationSummaries =
       <SettingRatioByOrganizationEntity>[];
-
-  DateTime? startDate;
-  DateTime? endDate;
 
   Future<void> _onGetProductionByOrganizationEvent(
     GetProductionByOrganizationEvent event,
@@ -283,12 +279,5 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
         );
       },
     );
-  }
-
-  FutureOr<void> _onTokenExpiredEvent(
-    TokenExpiredEvent event,
-    Emitter<ManufacturingState> emit,
-  ) {
-    emit(TokenExpiredState());
   }
 }

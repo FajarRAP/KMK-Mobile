@@ -1,24 +1,21 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../common/widgets/main_wrapper_widget.dart';
 import '../../../features/auth/presentation/pages/login_page.dart';
 import '../../../features/auth/presentation/pages/profile_page.dart';
-import '../../../features/customer_promise/cost_defect/presentation/bloc/cost_defect_bloc.dart';
 import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_detail_page.dart';
 import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_page.dart';
-import '../../../features/customer_promise/costing_mi_score/presentation/bloc/costing_mi_score_bloc.dart';
 import '../../../features/customer_promise/costing_mi_score/presentation/pages/costing_mi_score_page.dart';
-import '../../../features/customer_promise/on_time_production/presentation/bloc/fotp_bloc.dart';
 import '../../../features/customer_promise/on_time_production/presentation/pages/fotp_page.dart';
 import '../../../features/customer_promise/presentation/pages/first_time_through_detail_page.dart';
 import '../../../features/customer_promise/presentation/pages/first_time_through_page.dart';
 import '../../../features/customer_promise/presentation/pages/sustainability_detail_page.dart';
 import '../../../features/customer_promise/presentation/pages/sustainability_page.dart';
 import '../../../features/dashboard/presentation/pages/dashboard_page.dart';
+import '../../../features/health_and_safety/accidents/presentation/pages/accidents_detail_information_page.dart';
 import '../../../features/health_and_safety/accidents/presentation/pages/accidents_page.dart';
-import '../../../features/health_and_safety/presentation/pages/audit_findings_page.dart';
 import '../../../features/health_and_safety/presentation/pages/audit_compliance_page.dart';
+import '../../../features/health_and_safety/presentation/pages/audit_findings_page.dart';
 import '../../../features/health_and_safety/presentation/pages/critical_near_miss_detail_page.dart';
 import '../../../features/health_and_safety/presentation/pages/critical_near_miss_page.dart';
 import '../../../features/manufacturing/cost_vs_budget/presentation/pages/cost_vs_budget_detail_information_page.dart';
@@ -28,7 +25,7 @@ import '../../../features/manufacturing/presentation/pages/production_page.dart'
 import '../../../features/manufacturing/presentation/pages/setting_ratio_detail_page.dart';
 import '../../../features/manufacturing/presentation/pages/setting_ratio_page.dart';
 import '../../../features/notification/presentation/pages/notification_page.dart';
-import '../../di/injections.dart';
+import '../../observers/router_observer.dart';
 import '../../presentation/pages/splash_page.dart';
 
 const dashboardRoute = 'dashboard';
@@ -37,34 +34,35 @@ const notificationRoute = 'notification';
 const profileRoute = 'profile';
 
 // manufacturing domain
-const productionRoute = 'production';
-const productionDetailRoute = 'production-detail';
-const settingRatioRoute = 'setting-ratio';
-const settingRatioDetailRoute = 'setting-ratio-detail';
-const costBudgetRoute = 'cost-budget';
-const costBudgetDetailRoute = 'cost-budget-detail';
+const productionRoute = 'manufacturing.production.L1';
+const productionDetailRoute = 'manufacturing.production.L2';
+const settingRatioRoute = 'manufacturing.setting-ratio.L1';
+const settingRatioDetailRoute = 'manufacturing.setting-ratio.L2';
+const costBudgetRoute = 'manufacturing.cost-budget.L1';
+const costBudgetDetailRoute = 'manufacturing.cost-budget.L2';
 
 // customer promise domain
-const firstTimeThroughRoute = 'first-time-through';
-const firstTimeThroughDetailRoute = 'ftt-detail';
-const onTimeProductionRoute = 'fotp';
-const costOfDefectRoute = 'cost-of-defect';
-const costOfDefectDetailRoute = 'cost-of-defect-detail';
-const sustainabilityRoute = 'sustainability';
-const sustainabilityDetailRoute = 'sustainability-detail';
-const costingMiScoreRoute = 'costing-mi-score';
+const firstTimeThroughRoute = 'customer-promise.first-time-through.L1';
+const firstTimeThroughDetailRoute = 'customer-promise.first-time-through.L2';
+const onTimeProductionRoute = 'customer-promise.on-time-production.L1';
+const costOfDefectRoute = 'customer-promise.cost-of-defect.L1';
+const costOfDefectDetailRoute = 'customer-promise.cost-of-defect.L2';
+const sustainabilityRoute = 'customer-promise.sustainability.L1';
+const sustainabilityDetailRoute = 'customer-promise.sustainability.L2';
+const costingMiScoreRoute = 'customer-promise.costing-mi-score.L1';
 
 // health and safety domain
-const accidentsRoute = 'accidents';
-const nearMissRoute = 'near-miss';
-const nearMissDetailRoute = 'near-miss-detail';
-const auditComplianceRoute = 'audit-compliance';
-const auditFindingsRoute = 'audit-findings';
+const accidentsRoute = 'health-safety.accidents.L1';
+const accidentsDetailRoute = 'health-safety.accidents.L2';
+const nearMissRoute = 'health-safety.near-miss.L1';
+const nearMissDetailRoute = 'health-safety.near-miss.L2';
+const auditComplianceRoute = 'health-safety.audit-compliance.L1';
+const auditFindingsRoute = 'health-safety.audit-findings.L2';
 
 class AppRouter {
   static final router = GoRouter(
     initialLocation: '/splash',
-    debugLogDiagnostics: true,
+    observers: [RouterObserver()],
     routes: [
       GoRoute(
         path: '/splash',
@@ -77,9 +75,7 @@ class AppRouter {
         builder: (context, state) => const LoginPage(),
       ),
       ShellRoute(
-        builder: (context, state, child) {
-          return MainWrapperWidget(child: child);
-        },
+        builder: (context, state, child) => MainWrapperWidget(child: child),
         routes: [
           GoRoute(
             path: '/dashboard',
@@ -193,20 +189,12 @@ class AppRouter {
       GoRoute(
         path: '/fotp',
         name: onTimeProductionRoute,
-        builder: (context, state) => BlocProvider(
-          create: (context) => injection<FotpBloc>(),
-          child: const FotpPage(),
-        ),
+        builder: (context, state) => const FotpPage(),
       ),
       GoRoute(
         path: '/cost-of-defect',
         name: costOfDefectRoute,
-        builder: (context, state) {
-          return BlocProvider(
-            create: (context) => injection<CostDefectBloc>(),
-            child: const CostDefectPage(),
-          );
-        },
+        builder: (context, state) => const CostDefectPage(),
         routes: [
           GoRoute(
             path: '/cost-of-defect-detail',
@@ -215,12 +203,9 @@ class AppRouter {
               final orgId = state.uri.queryParameters['orgId'] ?? '';
               final type = state.uri.queryParameters['type'] ?? '';
 
-              return BlocProvider(
-                create: (context) => injection<CostDefectBloc>(),
-                child: CostDefectDetailPage(
-                  orgId: orgId,
-                  type: type,
-                ),
+              return CostDefectDetailPage(
+                orgId: orgId,
+                type: type,
               );
             },
           )
@@ -252,12 +237,7 @@ class AppRouter {
       GoRoute(
         path: '/costing-mi-score',
         name: costingMiScoreRoute,
-        builder: (context, state) {
-          return BlocProvider(
-            create: (context) => injection<CostingMiScoreBloc>(),
-            child: const CostingMiScorePage(),
-          );
-        },
+        builder: (context, state) => const CostingMiScorePage(),
       ),
 
       // Health and Safety Routes
@@ -265,25 +245,21 @@ class AppRouter {
         path: '/accidents',
         name: accidentsRoute,
         builder: (context, state) => const AccidentsPage(),
-        // routes: [
-        //   GoRoute(
-        //     path: '/accidents-detail',
-        //     name: 'accidents-detail',
-        //     builder: (context, state) {
-        //       final orgId = state.uri.queryParameters['orgId'] ?? '';
-        //       final category = state.uri.queryParameters['category'] ?? '';
-        //       final startDate = state.uri.queryParameters['startDate'] ?? '';
-        //       final endDate = state.uri.queryParameters['endDate'] ?? '';
+        routes: [
+          GoRoute(
+            path: '/accidents-detail',
+            name: accidentsDetailRoute,
+            builder: (context, state) {
+              final orgId = state.uri.queryParameters['orgId'] ?? '';
+              final location = state.uri.queryParameters['location'] ?? '';
 
-        //       return CostVsBudgetDetailInformationPage(
-        //         orgId: orgId,
-        //         category: category,
-        //         startDate: startDate,
-        //         endDate: endDate,
-        //       );
-        //     },
-        //   ),
-        // ],
+              return AccidentsDetailInformationPage(
+                organizationId: orgId,
+                location: location,
+              );
+            },
+          ),
+        ],
       ),
       GoRoute(
         path: '/near-miss',

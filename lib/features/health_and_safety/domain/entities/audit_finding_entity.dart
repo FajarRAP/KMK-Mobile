@@ -1,4 +1,6 @@
-class AuditFindingEntity {
+import 'package:equatable/equatable.dart';
+
+class AuditFindingEntity extends Equatable {
   const AuditFindingEntity({
     required this.order,
     required this.description,
@@ -18,4 +20,16 @@ class AuditFindingEntity {
   final String status;
   final DateTime date;
   final DateTime dueDate;
+
+  @override
+  List<Object?> get props => [
+        order,
+        description,
+        area,
+        actionPlan,
+        personInCharge,
+        status,
+        date,
+        dueDate
+      ];
 }

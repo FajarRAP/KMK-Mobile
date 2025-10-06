@@ -10,7 +10,7 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/configs/theme/app_colors.dart';
-import '../../../../core/shared/shared_methods.dart';
+import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../domain/entities/near_miss_details/near_miss_detail_entity.dart';
 import '../bloc/health_safety_bloc.dart';
 import '../widgets/near_miss_detail_item_widget.dart';
@@ -32,6 +32,7 @@ class CriticalNearMissDetailPage extends StatefulWidget {
 
 class _CriticalNearMissDetailPageState
     extends State<CriticalNearMissDetailPage> {
+  late final DateFilterBloc _dateFilterBloc;
   late final HealthSafetyBloc _healthSafetyBloc;
   late final FetchNearMissDetailsEvent _fetchNearMissDetailsEvent;
   final _carouselController = CarouselSliderController();
@@ -39,15 +40,15 @@ class _CriticalNearMissDetailPageState
   @override
   void initState() {
     super.initState();
+    _dateFilterBloc = context.read<DateFilterBloc>();
     _healthSafetyBloc = context.read<HealthSafetyBloc>();
     _fetchNearMissDetailsEvent = FetchNearMissDetailsEvent(
       organizationId: widget.organizationId,
-      startDate: _healthSafetyBloc.startDate,
-      endDate: _healthSafetyBloc.endDate,
+      startDate: _dateFilterBloc.startDate,
+      endDate: _dateFilterBloc.endDate,
       location: widget.location,
     );
-    ;
-    _healthSafetyBloc..add(_fetchNearMissDetailsEvent);
+    _healthSafetyBloc.add(_fetchNearMissDetailsEvent);
   }
 
   @override
@@ -57,10 +58,9 @@ class _CriticalNearMissDetailPageState
         preferredSize: const Size.fromHeight(140),
         child: AppBarWidget(
           onBackButtonPressed: context.pop,
-          onWeeklySubmit: (dateRange) => onRangePicked(context, dateRange),
-          onMonthlySelectionChanged: (dateRange) =>
-              onRangePicked(context, dateRange),
-          onCustomSubmit: (dateRange) => onRangePicked(context, dateRange),
+          onWeeklySubmit: _onRangePicked,
+          onMonthlySelectionChanged: _onRangePicked,
+          onCustomSubmit: _onRangePicked,
           title: 'Detail Information',
           hasSwitch: false,
           hasBackButton: true,
@@ -71,16 +71,16 @@ class _CriticalNearMissDetailPageState
         builder: (context, state) {
           if (state is FetchNearMissDetailsLoading) {
             return const Center(
-              child: CircularProgressIndicator.adaptive(
-                valueColor: AlwaysStoppedAnimation(AppColors.primaryPurple),
-              ),
+              child: CircularProgressIndicator.adaptive(),
             );
-          } else if (state is FetchNearMissDetailsLoaded) {
+          }
+
+          if (state is FetchNearMissDetailsLoaded) {
             final nearMissDetails = state.nearMissDetails;
 
             return RefreshIndicator(
               onRefresh: () async =>
-                  _healthSafetyBloc..add(_fetchNearMissDetailsEvent),
+                  _healthSafetyBloc.add(_fetchNearMissDetailsEvent),
               child: CustomScrollView(
                 slivers: [
                   SliverToBoxAdapter(
@@ -278,20 +278,17 @@ class _CriticalNearMissDetailPageState
     );
   }
 
-  void onRangePicked(BuildContext context, PickerDateRange range) {
-    if (range.startDate == null || range.endDate == null) {
-      return;
-    }
+  void _onRangePicked(PickerDateRange range) {
+    if (range.startDate == null || range.endDate == null) return;
 
-    setState(() {
-      _healthSafetyBloc.startDate = range.startDate!;
-      _healthSafetyBloc.endDate = range.endDate!;
-    });
+    _dateFilterBloc.add(ChangeDate(
+      startDate: range.startDate!,
+      endDate: range.endDate!,
+    ));
 
-    _healthSafetyBloc
-      ..add(_fetchNearMissDetailsEvent.copyWith(
-        startDate: _healthSafetyBloc.startDate,
-        endDate: _healthSafetyBloc.endDate,
-      ));
+    _healthSafetyBloc.add(_fetchNearMissDetailsEvent.copyWith(
+      startDate: _dateFilterBloc.startDate,
+      endDate: _dateFilterBloc.endDate,
+    ));
   }
 }

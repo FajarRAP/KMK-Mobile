@@ -2,15 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
 import '../../domain/entities/concp_by_org/concp_by_org_entity.dart';
 
 class TypeCardWidget extends StatefulWidget {
-  final int index;
-  final String orgId;
-  final ConcpByOrgEntity concpOrg;
-  final Color color;
-
   const TypeCardWidget({
     super.key,
     required this.index,
@@ -18,6 +14,11 @@ class TypeCardWidget extends StatefulWidget {
     required this.concpOrg,
     required this.color,
   });
+
+  final int index;
+  final String orgId;
+  final ConcpByOrgEntity concpOrg;
+  final Color color;
 
   @override
   State<TypeCardWidget> createState() => _TypeCardWidgetState();
@@ -46,8 +47,8 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
         ],
       ),
       child: GestureDetector(
-        onTap: () => context.goNamed(
-          'cost-of-defect-detail',
+        onTap: () => context.pushNamed(
+          costOfDefectDetailRoute,
           queryParameters: {
             'orgId': widget.orgId,
             'type': widget.concpOrg.type,
