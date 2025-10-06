@@ -56,7 +56,8 @@ import '../../features/customer_promise/sustainability/presentation/bloc/sustain
 import '../../features/dashboard/data/datasources/dashboard_remote_data_source.dart';
 import '../../features/dashboard/data/repositories/dashboard_repository_impl.dart';
 import '../../features/dashboard/domain/repositories/dashboard_repository.dart';
-import '../../features/dashboard/domain/usecases/get_calculated_dashboard.dart';
+import '../../features/dashboard/domain/usecases/fetch_dashboard_summaries_map_use_case.dart';
+import '../../features/dashboard/domain/usecases/fetch_dashboard_summaries_use_case.dart';
 import '../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import '../../features/health_and_safety/accidents/data/datasources/accidents_remote_data_source.dart';
 import '../../features/health_and_safety/accidents/data/repositories/accidents_repository_impl.dart';
@@ -275,7 +276,7 @@ void injectAuthentication() {
         GetUserFromLocalUseCase(authRepository: injection()));
 
   // Bloc
-  injection.registerFactory(
+  injection.registerLazySingleton(
     () => AuthBloc(
       getRememberMeUseCase: injection(),
       getUserFromLocalUseCase: injection(),
@@ -286,25 +287,21 @@ void injectAuthentication() {
 }
 
 void injectDashboard() {
-  // Datasource
-  injection.registerLazySingleton<DashboardRemoteDataSource>(
-    () => DashboardRemoteDataSourceImpl(),
-  );
-  // Repository
-  injection.registerLazySingleton<DashboardRepository>(
-    () => DashboardRepositoryImpl(dashboardRemoteDataSource: injection()),
-  );
-  // Usecase
-  injection.registerLazySingleton<GetCalculatedDashboard>(
-    () => GetCalculatedDashboard(dashboardRepository: injection()),
-  );
-  // Bloc
-  injection.registerLazySingleton<DashboardBloc>(
-    () => DashboardBloc(
-      getAccessTokenUseCase: injection(),
-      getCalculatedDashboard: injection(),
-    ),
-  );
+  injection
+    ..registerLazySingleton<DashboardRemoteDataSource>(
+        () => DashboardRemoteDataSourceImpl(client: injection()))
+    ..registerLazySingleton<DashboardRepository>(
+        () => DashboardRepositoryImpl(dashboardRemoteDataSource: injection()))
+    ..registerSingleton(
+        FetchDashboardSummariesUseCase(dashboardRepository: injection()))
+    ..registerSingleton(
+        FetchDashboardSummariesMapUseCase(dashboardRepository: injection()))
+    ..registerLazySingleton(
+      () => DashboardBloc(
+          fetchDashboardSummariesUseCase: injection(),
+          fetchDashboardSummariesMapUseCase: injection(),
+          getThresholdByCategoryUseCase: injection()),
+    );
 }
 
 void injectCostAndBudget() {
@@ -404,7 +401,8 @@ void injectCustomerPromise() {
         fetchSustainabilityUseCase:
             FetchSustainabilityUseCase(repository: injection()),
         fetchSustainabilityDetailUseCase:
-            FetchSustainabilityDetailUseCase(repository: injection())));
+            FetchSustainabilityDetailUseCase(repository: injection()),
+        getThresholdByCategoryUseCase: injection()));
 }
 
 void injectHealthAndSafety() {
@@ -414,17 +412,19 @@ void injectHealthAndSafety() {
     ..registerLazySingleton<HealthSafetyRepositories>(() =>
         HealthSafetyRepositoriesImpl(
             healthSafetyRemoteDataSources: injection()))
+    ..registerSingleton(FetchAuditComplianceUseCase(repositories: injection()))
+    ..registerSingleton(FetchAuditFindingsUseCase(repositories: injection()))
+    ..registerSingleton(FetchNearMissUseCase(repositories: injection()))
+    ..registerSingleton(FetchNearMissDetailsUseCase(repositories: injection()))
+    ..registerSingleton(
+        FetchHseThresholdsByThresholdNameUseCase(repositories: injection()))
     ..registerLazySingleton<HealthSafetyBloc>(() => HealthSafetyBloc(
-        fetchAuditComplianceUseCase:
-            FetchAuditComplianceUseCase(repositories: injection()),
-        fetchAuditFindingsUseCase:
-            FetchAuditFindingsUseCase(repositories: injection()),
-        fetchNearMissUseCase: FetchNearMissUseCase(repositories: injection()),
-        fetchNearMissDetailsUseCase:
-            FetchNearMissDetailsUseCase(repositories: injection()),
-        fetchHseThresholdsByThresholdNameUseCase:
-            FetchHseThresholdsByThresholdNameUseCase(
-                repositories: injection())));
+        fetchAuditComplianceUseCase: injection(),
+        fetchAuditFindingsUseCase: injection(),
+        fetchNearMissUseCase: injection(),
+        fetchNearMissDetailsUseCase: injection(),
+        fetchHseThresholdsByThresholdNameUseCase: injection(),
+        getThresholdByCategoryUseCase: injection()));
 }
 
 void injectManufacturing() {

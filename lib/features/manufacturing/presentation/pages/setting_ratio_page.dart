@@ -15,12 +15,7 @@ import '../widgets/setting_ratio_by_organization_item_widget.dart';
 class SettingRatioPage extends StatefulWidget {
   const SettingRatioPage({
     super.key,
-    required this.startDate,
-    required this.endDate,
   });
-
-  final String startDate;
-  final String endDate;
 
   @override
   State<SettingRatioPage> createState() => _SettingRatioPageState();
@@ -41,14 +36,14 @@ class _SettingRatioPageState extends State<SettingRatioPage> {
 
     _getSettingRatioByK1Event = GetSettingRatioByOrganizationEvent(
       organizationId: 'K1',
-      startDate: _dateFilterBloc.state.startDate!,
-      endDate: _dateFilterBloc.state.endDate!,
+      startDate: _dateFilterBloc.state.startDate,
+      endDate: _dateFilterBloc.state.endDate,
     );
 
     _getSettingRatioByK6Event = GetSettingRatioByOrganizationEvent(
       organizationId: 'K6',
-      startDate: _dateFilterBloc.state.startDate!,
-      endDate: _dateFilterBloc.state.endDate!,
+      startDate: _dateFilterBloc.state.startDate,
+      endDate: _dateFilterBloc.state.endDate,
     );
 
     _manufacturingBloc
@@ -89,8 +84,6 @@ class _SettingRatioPageState extends State<SettingRatioPage> {
             title: 'Assembly Setting Ratio',
             hasSwitch: false,
             hasBackButton: true,
-            startDate: _dateFilterBloc.state.startDate!.toYmdFormat,
-            endDate: _dateFilterBloc.state.endDate!.toYmdFormat,
             onWeeklySubmit: _onRangePicked,
             onMonthlySelectionChanged: _onRangePicked,
             onCustomSubmit: _onRangePicked,

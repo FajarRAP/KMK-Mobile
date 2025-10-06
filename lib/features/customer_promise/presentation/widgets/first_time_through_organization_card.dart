@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../common/utils/map_color_util.dart';
 import '../../../../common/utils/string_util.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../domain/entities/first_time_through_entity.dart';
+import '../bloc/customer_promise_bloc.dart';
 import 'first_time_through_item_card_widget.dart';
 import 'first_time_through_item_widget.dart';
 
@@ -44,25 +47,38 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // Header
-          Container(
-            decoration: const BoxDecoration(
-              borderRadius: BorderRadius.vertical(
-                top: Radius.circular(10),
-              ),
-              color: AppColors.yellowKMK,
-            ),
-            padding: EdgeInsets.symmetric(
-              horizontal: 12.w,
-              vertical: 8.h,
-            ),
-            child: Text(
-              organizationId,
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 16.sp,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
+          BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
+            buildWhen: (previous, current) => current is FetchFirstTimeThrough,
+            builder: (context, state) {
+              final color = switch (state) {
+                final FetchFirstTimeThroughLoaded s => MapColorUtil.mapColor(
+                    ftt.rate,
+                    s.thresholds.firstWhere((e) =>
+                        e.category.toLowerCase() == 'ftt' &&
+                        e.category.toLowerCase() == 'ftt')),
+                _ => AppColors.greyKMK,
+              };
+              return Container(
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(10),
+                  ),
+                  color: color,
+                ),
+                padding: EdgeInsets.symmetric(
+                  horizontal: 12.w,
+                  vertical: 8.h,
+                ),
+                child: Text(
+                  organizationId,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              );
+            },
           ),
           Padding(
             padding: EdgeInsets.fromLTRB(10.w, 20.h, 10.w, 10.h),
@@ -71,7 +87,9 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
                 FirstTimeThroughItemWidget(
                   onTap: () {
                     final navigation = StringUtil.parseFTTNavigation(
-                        category: 'FTT', dataType: 'FTT');
+                      category: 'FTT',
+                      dataType: 'FTT',
+                    );
 
                     context.pushNamed('ftt-detail', extra: {
                       'organizationId': organizationId,
@@ -85,17 +103,19 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
                 ListView.separated(
                   itemBuilder: (context, innerIndex) =>
                       FirstTimeThroughItemCardWidget(
-                          onTap: () {
-                            final navigation = StringUtil.parseFTTNavigation(
-                                category: 'FTT',
-                                dataType: ftt.details[innerIndex].name);
+                    onTap: () {
+                      final navigation = StringUtil.parseFTTNavigation(
+                        category: 'FTT',
+                        dataType: ftt.details[innerIndex].name,
+                      );
 
-                            context.pushNamed('ftt-detail', extra: {
-                              'organizationId': organizationId,
-                              'navigation': navigation,
-                            });
-                          },
-                          qualityReportDetail: ftt.details[innerIndex]),
+                      context.pushNamed('ftt-detail', extra: {
+                        'organizationId': organizationId,
+                        'navigation': navigation,
+                      });
+                    },
+                    qualityReportDetail: ftt.details[innerIndex],
+                  ),
                   separatorBuilder: (context, index) => SizedBox(height: 10.h),
                   itemCount: ftt.details.length,
                   physics: const NeverScrollableScrollPhysics(),
@@ -111,7 +131,9 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
                 FirstTimeThroughItemWidget(
                   onTap: () {
                     final navigation = StringUtil.parseFTTNavigation(
-                        category: 'Bottom', dataType: 'FTT');
+                      category: 'Bottom',
+                      dataType: 'FTT',
+                    );
 
                     context.pushNamed('ftt-detail', extra: {
                       'organizationId': organizationId,
@@ -125,17 +147,19 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
                 ListView.separated(
                   itemBuilder: (context, innerIndex) =>
                       FirstTimeThroughItemCardWidget(
-                          onTap: () {
-                            final navigation = StringUtil.parseFTTNavigation(
-                                category: 'Bottom',
-                                dataType: bottom.details[innerIndex].name);
+                    onTap: () {
+                      final navigation = StringUtil.parseFTTNavigation(
+                        category: 'Bottom',
+                        dataType: bottom.details[innerIndex].name,
+                      );
 
-                            context.pushNamed('ftt-detail', extra: {
-                              'organizationId': organizationId,
-                              'navigation': navigation,
-                            });
-                          },
-                          qualityReportDetail: bottom.details[innerIndex]),
+                      context.pushNamed('ftt-detail', extra: {
+                        'organizationId': organizationId,
+                        'navigation': navigation,
+                      });
+                    },
+                    qualityReportDetail: bottom.details[innerIndex],
+                  ),
                   separatorBuilder: (context, index) => SizedBox(height: 10.h),
                   itemCount: bottom.details.length,
                   physics: const NeverScrollableScrollPhysics(),

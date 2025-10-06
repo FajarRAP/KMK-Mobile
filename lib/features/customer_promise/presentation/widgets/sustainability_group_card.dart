@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../common/utils/map_color_util.dart';
+import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../domain/entities/group_entity.dart';
 import '../../sustainability/presentation/widgets/view_details_button_widget.dart';
+import '../bloc/customer_promise_bloc.dart';
 import 'sustainability_group_detail_row.dart';
 
 class SustainabilityGroupCard extends StatefulWidget {
@@ -33,16 +38,7 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
           color: Colors.white,
           border: Border.all(color: AppColors.borderColor, width: 0.7.dg),
           borderRadius: BorderRadius.circular(10.r),
-          boxShadow: [
-            BoxShadow(
-              blurRadius: 25.r,
-              color: Colors.black.withValues(alpha: 0.2),
-            ),
-            BoxShadow(
-              blurRadius: 10.r,
-              color: Colors.black.withValues(alpha: 0.05),
-            ),
-          ],
+          boxShadow: cardBoxShadow,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -52,8 +48,10 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
               padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
               decoration: BoxDecoration(
                 border: Border(
-                  bottom:
-                      BorderSide(color: AppColors.borderColor, width: 0.5.h),
+                  bottom: BorderSide(
+                    color: AppColors.borderColor,
+                    width: 0.5.h,
+                  ),
                 ),
               ),
               child: Text(
@@ -96,19 +94,31 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
                                   color: AppColors.blackKMK,
                                 ),
                               ),
-                              Text(
-                                widget.group.actual,
-                                style: TextStyle(
-                                    fontSize: 14.sp,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppColors.redKMK
-                                    // switch (widget.group.color) {
-                                    //   'red' => AppColors.redKMK,
-                                    //   'yellow' => AppColors.yellowKMK,
-                                    //   'green' => AppColors.greenKMK,
-                                    //   _ => AppColors.greyKMK,
-                                    // },
+                              BlocBuilder<CustomerPromiseBloc,
+                                  CustomerPromiseState>(
+                                buildWhen: (previous, current) =>
+                                    current is FetchSustainability,
+                                builder: (context, state) {
+                                  final groupName =
+                                      widget.group.name.toLowerCase();
+                                  final bucketColor = switch (state) {
+                                    final FetchSustainabilityLoaded s =>
+                                      MapColorUtil.mapColor(
+                                          widget.group.actual,
+                                          s.thresholds.firstWhere(
+                                              (e) => _condition(e, groupName))),
+                                    _ => AppColors.greyKMK,
+                                  };
+
+                                  return Text(
+                                    widget.group.actual,
+                                    style: TextStyle(
+                                      fontSize: 14.sp,
+                                      fontWeight: FontWeight.w600,
+                                      color: bucketColor,
                                     ),
+                                  );
+                                },
                               ),
                             ],
                           ),
@@ -214,3 +224,7 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
     }
   }
 }
+
+bool _condition(ThresholdEntity e, String thresholdName) =>
+    e.category.toLowerCase() == 'sustainability' &&
+    e.thresholdName.toLowerCase() == thresholdName;

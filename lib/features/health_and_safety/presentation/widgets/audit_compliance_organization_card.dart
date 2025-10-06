@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../common/utils/map_color_util.dart';
 import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/configs/theme/app_colors.dart';
@@ -8,6 +10,7 @@ import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/audit_compliance_entity.dart';
 import '../../domain/entities/audit_compliance_summary_entity.dart';
 import '../../domain/entities/daily_audit_compliance_entity.dart';
+import '../bloc/health_safety_bloc.dart';
 import 'other_audit_card.dart';
 
 class AuditComplianceOrganizationCard extends StatelessWidget {
@@ -309,6 +312,7 @@ class _DailyCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Expanded(
+                  flex: 2,
                   child: Text(
                     'High Risk Operation',
                     style: TextStyle(
@@ -317,8 +321,9 @@ class _DailyCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(width: 30),
+                const SizedBox(width: 12),
                 Expanded(
+                  flex: 2,
                   child: Column(
                     children: [
                       const Text(
@@ -328,13 +333,29 @@ class _DailyCard extends StatelessWidget {
                           fontWeight: FontWeight.w500,
                         ),
                       ),
-                      Text(
-                        auditEvent.achievement,
-                        style: const TextStyle(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.greenKMK,
-                        ),
+                      BlocBuilder<HealthSafetyBloc, HealthSafetyState>(
+                        buildWhen: (previous, current) =>
+                            current is FetchAuditCompliance,
+                        builder: (context, state) {
+                          final bucketColor = switch (state) {
+                            final FetchAuditComplianceLoaded s =>
+                              MapColorUtil.mapColor(
+                                auditEvent.achievement,
+                                s.thresholds.firstWhere((e) =>
+                                    e.thresholdName.toLowerCase() == 'audit'),
+                              ),
+                            _ => AppColors.greyKMK,
+                          };
+
+                          return Text(
+                            auditEvent.achievement,
+                            style: TextStyle(
+                              color: bucketColor,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          );
+                        },
                       ),
                       Text(
                         '${auditEvent.result.toThousandSeparator} / ${auditEvent.target.toThousandSeparator}',
@@ -346,8 +367,9 @@ class _DailyCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(width: 30),
+                const SizedBox(width: 12),
                 Expanded(
+                  flex: 3,
                   child: GestureDetector(
                     onTap: () => context.pushNamed(
                       auditFindingsRoute,
@@ -362,13 +384,30 @@ class _DailyCard extends StatelessWidget {
                             fontWeight: FontWeight.w500,
                           ),
                         ),
-                        Text(
-                          majorFindings.achievement,
-                          style: const TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.redKMK,
-                          ),
+                        BlocBuilder<HealthSafetyBloc, HealthSafetyState>(
+                          buildWhen: (previous, current) =>
+                              current is FetchAuditCompliance,
+                          builder: (context, state) {
+                            final bucketColor = switch (state) {
+                              final FetchAuditComplianceLoaded s =>
+                                MapColorUtil.mapColor(
+                                  majorFindings.achievement,
+                                  s.thresholds.firstWhere((e) =>
+                                      e.thresholdName.toLowerCase() ==
+                                      'internal audit'),
+                                ),
+                              _ => AppColors.greyKMK,
+                            };
+
+                            return Text(
+                              '${int.tryParse(majorFindings.achievement) ?? 0}',
+                              style: TextStyle(
+                                color: bucketColor,
+                                fontSize: 20,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            );
+                          },
                         ),
                       ],
                     ),

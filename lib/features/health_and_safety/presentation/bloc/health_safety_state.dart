@@ -9,9 +9,13 @@ sealed class HealthSafetyState extends Equatable {
 
 final class HealthSafetyInitial extends HealthSafetyState {}
 
-class FetchAuditCompliance extends HealthSafetyState {}
+class FetchAuditCompliance extends HealthSafetyState {
+  const FetchAuditCompliance();
+}
 
-class FetchAuditFindings extends HealthSafetyState {}
+class FetchAuditFindings extends HealthSafetyState {
+  const FetchAuditFindings();
+}
 
 class FetchNearMiss extends HealthSafetyState {}
 
@@ -51,16 +55,18 @@ class FetchNearMissError extends FetchNearMiss {
 class FetchAuditComplianceLoading extends FetchAuditCompliance {}
 
 class FetchAuditComplianceLoaded extends FetchAuditCompliance {
-  FetchAuditComplianceLoaded(this.auditComplianceSummaries);
+  const FetchAuditComplianceLoaded(
+      this.auditComplianceSummaries, this.thresholds);
 
   final List<AuditComplianceSummaryEntity> auditComplianceSummaries;
+  final List<ThresholdEntity> thresholds;
 
   @override
-  List<Object> get props => [auditComplianceSummaries];
+  List<Object> get props => [auditComplianceSummaries, thresholds];
 }
 
 class FetchAuditComplianceError extends FetchAuditCompliance {
-  FetchAuditComplianceError(this.failure);
+  const FetchAuditComplianceError(this.failure);
 
   final Failure failure;
 
@@ -68,10 +74,12 @@ class FetchAuditComplianceError extends FetchAuditCompliance {
   List<Object> get props => [failure];
 }
 
-class FetchAuditFindingsLoading extends FetchAuditFindings {}
+class FetchAuditFindingsLoading extends FetchAuditFindings {
+  const FetchAuditFindingsLoading();
+}
 
 class FetchAuditFindingsLoaded extends FetchAuditFindings {
-  FetchAuditFindingsLoaded(this.auditFindings);
+  const FetchAuditFindingsLoaded(this.auditFindings);
 
   final List<AuditFindingEntity> auditFindings;
 
@@ -80,14 +88,14 @@ class FetchAuditFindingsLoaded extends FetchAuditFindings {
 }
 
 class FetchAuditFindingsError extends FetchAuditFindings {
-  FetchAuditFindingsError(this.failure);
+  const FetchAuditFindingsError(this.failure);
 
   final Failure failure;
 
   @override
   List<Object> get props => [failure];
 }
-  
+
 class FetchNearMissDetails extends HealthSafetyState {}
 
 class FetchNearMissDetailsLoading extends FetchNearMissDetails {}
@@ -120,6 +128,3 @@ class DetailSliderIndexState extends NearMissDetailsAction {
   @override
   List<Object> get props => [index];
 }
-
-class TokenExpiredHealthSafetyState extends HealthSafetyState {}
-

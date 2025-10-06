@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 
+import '../../features/dashboard/domain/entities/summary_entity.dart';
 import '../configs/assets/app_vectors.dart';
 import '../configs/theme/app_colors.dart';
 import '../exceptions/exceptions.dart';
@@ -97,12 +98,40 @@ extension DateTimeFormatting on DateTime {
 }
 
 extension StringExtensions on String {
-  double get removePercentToDouble =>
-      this == '...' ? 0.0 : double.tryParse(replaceAll('%', '')) ?? 0.0;
+  double get removePercentToDouble {
+    if (this == '...' || isEmpty) return 0.0;
+
+    return double.tryParse(replaceAll('%', '')) ?? 0;
+
+    final cleanedString =
+        replaceAll('%', '').replaceAll('.', '').replaceAll(',', '.');
+
+    return double.tryParse(cleanedString) ?? 0.0;
+  }
 
   /// Current is using comma (,) as thousand separator
-  String get toThousandSeparator => NumberFormat('#,##0.###', 'en_US')
-      .format(double.tryParse(replaceAll(',', '.')) ?? 0);
+  String get toThousandSeparator {
+    return NumberFormat('#,##0.###', 'en_US')
+        .format(double.tryParse(replaceAll(',', '.')) ?? 0);
+    if (isEmpty) return '0';
+
+    final cleanedString = replaceAll(RegExp(r'[^0-9,.]'), '');
+
+    var parsableString = '';
+    if (cleanedString.contains(',') && cleanedString.contains('.')) {
+      if (cleanedString.lastIndexOf(',') > cleanedString.lastIndexOf('.')) {
+        parsableString = cleanedString.replaceAll('.', '').replaceAll(',', '.');
+      } else {
+        parsableString = cleanedString.replaceAll(',', '');
+      }
+    } else {
+      parsableString = cleanedString.replaceAll(',', '.');
+    }
+
+    final value = double.tryParse(parsableString) ?? 0.0;
+
+    return NumberFormat('#,##0.###', 'en_US').format(value);
+  }
 
   String get toTitleCase => toLowerCase().split(' ').map((word) {
         if (word.isEmpty) return word;
@@ -111,3 +140,6 @@ extension StringExtensions on String {
 
   double get toDouble => double.tryParse(this) ?? 0.0;
 }
+
+bool isOverBudget(SummaryEntity? summary) =>
+    (summary?.result.toDouble ?? 0.0) > (summary?.target.toDouble ?? 0.0);

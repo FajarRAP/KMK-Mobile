@@ -8,13 +8,13 @@ import '../../../../common/widgets/data_not_found.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/error/failure.dart';
-import '../../../../core/shared/shared_methods.dart';
+import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../domain/entities/audit_finding_entity.dart';
 import '../bloc/health_safety_bloc.dart';
-import '../widgets/audit_finding_card.dart';
+import '../widgets/audit_findings_card.dart';
 
-class AuditComplianceDetailPage extends StatefulWidget {
-  const AuditComplianceDetailPage({
+class AuditFindingsPage extends StatefulWidget {
+  const AuditFindingsPage({
     super.key,
     required this.organizationId,
   });
@@ -22,22 +22,23 @@ class AuditComplianceDetailPage extends StatefulWidget {
   final String organizationId;
 
   @override
-  State<AuditComplianceDetailPage> createState() =>
-      _AuditComplianceDetailPageState();
+  State<AuditFindingsPage> createState() => _AuditComplianceDetailPageState();
 }
 
-class _AuditComplianceDetailPageState extends State<AuditComplianceDetailPage> {
+class _AuditComplianceDetailPageState extends State<AuditFindingsPage> {
+  late final DateFilterBloc _dateFilterBloc;
   late final HealthSafetyBloc _healthSafetyBloc;
   late final FetchAuditFindingsEvent _event;
 
   @override
   void initState() {
     super.initState();
+    _dateFilterBloc = context.read<DateFilterBloc>();
     _healthSafetyBloc = context.read<HealthSafetyBloc>();
     _event = FetchAuditFindingsEvent(
         organizationId: widget.organizationId,
-        startDate: _healthSafetyBloc.startDate,
-        endDate: _healthSafetyBloc.endDate);
+        startDate: _dateFilterBloc.startDate,
+        endDate: _dateFilterBloc.endDate);
     _healthSafetyBloc.add(_event);
   }
 
@@ -48,11 +49,9 @@ class _AuditComplianceDetailPageState extends State<AuditComplianceDetailPage> {
         preferredSize: const Size.fromHeight(140),
         child: AppBarWidget(
           onBackButtonPressed: context.pop,
-          onWeeklySubmit: onRangePicked,
-          onMonthlySelectionChanged: onRangePicked,
-          onCustomSubmit: onRangePicked,
-          startDate: _healthSafetyBloc.startDate.toYmdFormat,
-          endDate: _healthSafetyBloc.endDate.toYmdFormat,
+          onWeeklySubmit: _onRangePicked,
+          onMonthlySelectionChanged: _onRangePicked,
+          onCustomSubmit: _onRangePicked,
           title: 'Detail Information',
           hasSwitch: false,
           hasBackButton: true,
@@ -102,21 +101,18 @@ class _AuditComplianceDetailPageState extends State<AuditComplianceDetailPage> {
     );
   }
 
-  void onRangePicked(PickerDateRange range) {
-    if (range.startDate == null || range.endDate == null) {
-      return;
-    }
+  void _onRangePicked(PickerDateRange range) {
+    if (range.startDate == null || range.endDate == null) return;
 
-    setState(() {
-      _healthSafetyBloc.startDate = range.startDate!;
-      _healthSafetyBloc.endDate = range.endDate!;
-    });
+    _dateFilterBloc.add(ChangeDate(
+      startDate: range.startDate!,
+      endDate: range.endDate!,
+    ));
 
-    _healthSafetyBloc
-      ..add(_event.copyWith(
-        startDate: _healthSafetyBloc.startDate,
-        endDate: _healthSafetyBloc.endDate,
-      ));
+    _healthSafetyBloc.add(_event.copyWith(
+      startDate: range.startDate,
+      endDate: range.endDate,
+    ));
   }
 }
 
@@ -169,7 +165,7 @@ class _MainCard extends StatelessWidget {
           const SizedBox(height: 15),
           ListView.separated(
             itemBuilder: (context, index) =>
-                AuditFindingCard(auditFinding: auditFindings[index]),
+                AuditFindingsCard(auditFinding: auditFindings[index]),
             separatorBuilder: (context, index) => const SizedBox(height: 15),
             itemCount: auditFindings.length,
             physics: const NeverScrollableScrollPhysics(),

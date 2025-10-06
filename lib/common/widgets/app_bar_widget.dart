@@ -8,17 +8,6 @@ import '../bloc/theme_mode_switch_cubit.dart';
 import 'date_filter_widget.dart';
 
 class AppBarWidget extends StatefulWidget {
-  final String title;
-  final double? fontSize;
-  final bool hasSwitch;
-  final bool hasBackButton;
-  final VoidCallback? onBackButtonPressed;
-  final String startDate;
-  final String endDate;
-  final void Function(PickerDateRange)? onWeeklySubmit;
-  final void Function(PickerDateRange)? onMonthlySelectionChanged;
-  final void Function(PickerDateRange)? onCustomSubmit;
-
   const AppBarWidget({
     super.key,
     required this.title,
@@ -26,12 +15,19 @@ class AppBarWidget extends StatefulWidget {
     this.hasSwitch = true,
     this.hasBackButton = false,
     this.onBackButtonPressed,
-    this.startDate = '',
-    this.endDate = '',
     this.onWeeklySubmit,
     this.onMonthlySelectionChanged,
     this.onCustomSubmit,
   });
+
+  final String title;
+  final double? fontSize;
+  final bool hasSwitch;
+  final bool hasBackButton;
+  final VoidCallback? onBackButtonPressed;
+  final void Function(PickerDateRange)? onWeeklySubmit;
+  final void Function(PickerDateRange)? onMonthlySelectionChanged;
+  final void Function(PickerDateRange)? onCustomSubmit;
 
   @override
   State<AppBarWidget> createState() => _AppBarWidgetState();
@@ -91,8 +87,6 @@ class _AppBarWidgetState extends State<AppBarWidget> {
       bottom: PreferredSize(
         preferredSize: Size.zero,
         child: DateFilterWidget(
-          startDate: widget.startDate,
-          endDate: widget.endDate,
           onWeeklySubmit: widget.onWeeklySubmit,
           onMonthlySelectionChanged: widget.onMonthlySelectionChanged,
           onCustomSubmit: widget.onCustomSubmit,

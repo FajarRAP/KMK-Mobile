@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../common/utils/map_color_util.dart';
 import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/sustainability_detail_entity.dart';
 import '../../domain/entities/sustainability_detail_index_entity.dart';
 import '../../sustainability/presentation/widgets/view_details_button_widget.dart';
+import '../bloc/customer_promise_bloc.dart';
 
 class CosmaCardItem extends StatefulWidget {
   const CosmaCardItem({
@@ -90,13 +93,28 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    Text(
-                      '${(totalResult / totalTarget * 100).toStringAsFixed(1)}%',
-                      style: const TextStyle(
-                        color: AppColors.blackKMK,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                      ),
+                    BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
+                      buildWhen: (previous, current) =>
+                          current is FetchSustainabilityDetail,
+                      builder: (context, state) {
+                        final bucketColor = switch (state) {
+                          final FetchSustainabilityDetailLoaded s =>
+                            MapColorUtil.mapColor(
+                                '${totalResult / totalTarget * 100}',
+                                s.thresholds.firstWhere((e) =>
+                                    e.thresholdName.toLowerCase() == 'cosma')),
+                          _ => AppColors.greyKMK,
+                        };
+
+                        return Text(
+                          '${(totalResult / totalTarget * 100).toStringAsFixed(1)}%',
+                          style: TextStyle(
+                            color: bucketColor,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        );
+                      },
                     ),
                   ],
                 ),
@@ -193,14 +211,27 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
           ),
           textAlign: TextAlign.center,
         ),
-        Text(
-          index.achievement,
-          style: const TextStyle(
-            color: AppColors.blackKMK,
-            fontSize: 10,
-            fontWeight: FontWeight.w500,
-          ),
-          textAlign: TextAlign.center,
+        BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
+          buildWhen: (previous, current) =>
+              current is FetchSustainabilityDetail,
+          builder: (context, state) {
+            final bucketColor = switch (state) {
+              final FetchSustainabilityDetailLoaded s => MapColorUtil.mapColor(
+                  '${index.achievement}',
+                  s.thresholds.firstWhere(
+                      (e) => e.thresholdName.toLowerCase() == 'cosma')),
+              _ => AppColors.greyKMK,
+            };
+            return Text(
+              index.achievement,
+              style: TextStyle(
+                color: bucketColor,
+                fontSize: 10,
+                fontWeight: FontWeight.w500,
+              ),
+              textAlign: TextAlign.center,
+            );
+          },
         ),
       ],
     );

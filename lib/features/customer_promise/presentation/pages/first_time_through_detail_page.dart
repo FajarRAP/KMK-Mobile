@@ -5,9 +5,10 @@ import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
+import '../../../../common/widgets/data_not_found.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/error/failure.dart';
-import '../../../../core/shared/shared_methods.dart';
+import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../bloc/customer_promise_bloc.dart';
 import '../widgets/first_time_through_detail_card_item_widget.dart';
 
@@ -30,19 +31,21 @@ class FirstTimeThroughDetailPage extends StatefulWidget {
 
 class _FirstTimeThroughDetailPageState
     extends State<FirstTimeThroughDetailPage> {
+  late final DateFilterBloc _dateFilterBloc;
   late final CustomerPromiseBloc _customerPromiseBloc;
   late final FetchFirstTimeThroughCategoryEvent event;
 
   @override
   void initState() {
     super.initState();
+    _dateFilterBloc = context.read<DateFilterBloc>();
     _customerPromiseBloc = context.read<CustomerPromiseBloc>();
     event = FetchFirstTimeThroughCategoryEvent(
         organizationId: widget.organizationId,
         category: widget.category,
         dataType: widget.dataType,
-        startDate: _customerPromiseBloc.startDate,
-        endDate: _customerPromiseBloc.endDate);
+        startDate: _dateFilterBloc.startDate,
+        endDate: _dateFilterBloc.endDate);
     _customerPromiseBloc.add(event);
   }
 
@@ -57,8 +60,6 @@ class _FirstTimeThroughDetailPageState
           onMonthlySelectionChanged: onRangePicked,
           onCustomSubmit: onRangePicked,
           title: 'Detail Information',
-          startDate: _customerPromiseBloc.startDate.toYmdFormat,
-          endDate: _customerPromiseBloc.endDate.toYmdFormat,
           hasSwitch: false,
           hasBackButton: true,
         ),
@@ -107,15 +108,7 @@ class _FirstTimeThroughDetailPageState
 
           if (state is FetchFirstTimeThroughCategoryError &&
               state.failure is NotFoundFailure) {
-            return Center(
-              child: Text(
-                state.failure.message,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            );
+            return DataNotFound(message: state.failure.message);
           }
 
           return const SizedBox();
@@ -129,14 +122,14 @@ class _FirstTimeThroughDetailPageState
       return;
     }
 
-    setState(() {
-      _customerPromiseBloc.startDate = range.startDate!;
-      _customerPromiseBloc.endDate = range.endDate!;
-    });
+    _dateFilterBloc.add(ChangeDate(
+      startDate: range.startDate!,
+      endDate: range.endDate!,
+    ));
 
     _customerPromiseBloc.add(event.copyWith(
-      startDate: _customerPromiseBloc.startDate,
-      endDate: _customerPromiseBloc.endDate,
+      startDate: range.startDate,
+      endDate: range.endDate,
     ));
   }
 }

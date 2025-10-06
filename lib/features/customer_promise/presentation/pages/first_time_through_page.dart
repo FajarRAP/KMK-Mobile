@@ -5,9 +5,10 @@ import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
+import '../../../../common/widgets/data_not_found.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/error/failure.dart';
-import '../../../../core/shared/shared_methods.dart';
+import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../bloc/customer_promise_bloc.dart';
 import '../widgets/first_time_through_organization_card.dart';
 
@@ -20,24 +21,19 @@ class FirstTimeThroughPage extends StatefulWidget {
 
 class _FirstTimeThroughPageState extends State<FirstTimeThroughPage> {
   late final CustomerPromiseBloc _customerPromiseBloc;
-  late final FetchFirstTimeThroughEvent _eventK1;
-  late final FetchFirstTimeThroughEvent _eventK6;
+  late final DateFilterBloc _dateFilterBloc;
+  late final FetchFirstTimeThroughEvent _event;
 
   @override
   void initState() {
     super.initState();
     _customerPromiseBloc = context.read<CustomerPromiseBloc>();
-    _eventK1 = FetchFirstTimeThroughEvent(
-        organizationId: 'K1',
-        startDate: _customerPromiseBloc.startDate,
-        endDate: _customerPromiseBloc.endDate);
-    _eventK6 = FetchFirstTimeThroughEvent(
-        organizationId: 'K6',
-        startDate: _customerPromiseBloc.startDate,
-        endDate: _customerPromiseBloc.endDate);
-    _customerPromiseBloc
-      ..add(_eventK1)
-      ..add(_eventK6);
+    _dateFilterBloc = context.read<DateFilterBloc>();
+    _event = FetchFirstTimeThroughEvent(
+      startDate: _dateFilterBloc.startDate,
+      endDate: _dateFilterBloc.endDate,
+    );
+    _customerPromiseBloc.add(_event);
   }
 
   @override
@@ -47,12 +43,10 @@ class _FirstTimeThroughPageState extends State<FirstTimeThroughPage> {
         preferredSize: const Size.fromHeight(140),
         child: AppBarWidget(
           onBackButtonPressed: context.pop,
-          onWeeklySubmit: onRangePicked,
-          onMonthlySelectionChanged: onRangePicked,
-          onCustomSubmit: onRangePicked,
+          onWeeklySubmit: _onRangePicked,
+          onMonthlySelectionChanged: _onRangePicked,
+          onCustomSubmit: _onRangePicked,
           title: 'First Time Through',
-          startDate: _customerPromiseBloc.startDate.toYmdFormat,
-          endDate: _customerPromiseBloc.endDate.toYmdFormat,
           hasSwitch: false,
           hasBackButton: true,
         ),
@@ -73,9 +67,7 @@ class _FirstTimeThroughPageState extends State<FirstTimeThroughPage> {
                 item1.organizationId == 'K1' ? (item1, item2) : (item2, item1);
 
             return RefreshIndicator(
-              onRefresh: () async => _customerPromiseBloc
-                ..add(_eventK1)
-                ..add(_eventK6),
+              onRefresh: () async => _customerPromiseBloc..add(_event),
               child: CustomScrollView(
                 slivers: [
                   SliverPadding(
@@ -99,7 +91,8 @@ class _FirstTimeThroughPageState extends State<FirstTimeThroughPage> {
                     child: Align(
                       alignment: Alignment.bottomCenter,
                       child: FooterWidget(
-                          text: 'KPI Master Plan Footer Information'),
+                        text: 'KPI Master Plan Footer Information',
+                      ),
                     ),
                   )
                 ],
@@ -109,15 +102,7 @@ class _FirstTimeThroughPageState extends State<FirstTimeThroughPage> {
 
           if (state is FetchFirstTimeThroughError &&
               state.failure is NotFoundFailure) {
-            return Center(
-              child: Text(
-                state.failure.message,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            );
+            return DataNotFound(message: state.failure.message);
           }
 
           return const SizedBox();
@@ -126,24 +111,17 @@ class _FirstTimeThroughPageState extends State<FirstTimeThroughPage> {
     );
   }
 
-  void onRangePicked(PickerDateRange range) {
-    if (range.startDate == null || range.endDate == null) {
-      return;
-    }
+  void _onRangePicked(PickerDateRange range) {
+    if (range.startDate == null || range.endDate == null) return;
 
-    setState(() {
-      _customerPromiseBloc.startDate = range.startDate!;
-      _customerPromiseBloc.endDate = range.endDate!;
-    });
+    _dateFilterBloc.add(ChangeDate(
+      startDate: range.startDate!,
+      endDate: range.endDate!,
+    ));
 
-    _customerPromiseBloc
-      ..add(_eventK1.copyWith(
-        startDate: _customerPromiseBloc.startDate,
-        endDate: _customerPromiseBloc.endDate,
-      ))
-      ..add(_eventK6.copyWith(
-        startDate: _customerPromiseBloc.startDate,
-        endDate: _customerPromiseBloc.endDate,
-      ));
+    _customerPromiseBloc.add(_event.copyWith(
+      startDate: range.startDate,
+      endDate: range.endDate,
+    ));
   }
 }

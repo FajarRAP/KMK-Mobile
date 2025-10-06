@@ -27,6 +27,7 @@ class ThresholdRemoteDataSourceImpl implements ThresholdRemoteDataSource {
           'startDate': params.startDate.toYmdFormat,
           'endDate': params.endDate.toYmdFormat,
           'category': params.category,
+          'dataType': params.dataType,
         },
       );
 

@@ -106,8 +106,6 @@ class _CostDefectDetailPageState extends State<CostDefectDetailPage> {
             title: widget.orgId,
             hasSwitch: false,
             hasBackButton: true,
-            startDate: _startDate,
-            endDate: _endDate,
             onWeeklySubmit: _onRangePicked,
             onMonthlySelectionChanged: _onRangePicked,
             onCustomSubmit: _onRangePicked,

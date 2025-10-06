@@ -61,19 +61,12 @@ class _CriticalNearMissDetailPageState
           onMonthlySelectionChanged: (dateRange) =>
               onRangePicked(context, dateRange),
           onCustomSubmit: (dateRange) => onRangePicked(context, dateRange),
-          startDate: _healthSafetyBloc.startDate.toYmdFormat,
-          endDate: _healthSafetyBloc.endDate.toYmdFormat,
           title: 'Detail Information',
           hasSwitch: false,
           hasBackButton: true,
         ),
       ),
-      body: BlocConsumer<HealthSafetyBloc, HealthSafetyState>(
-        listener: (context, state) {
-          if (state is TokenExpiredHealthSafetyState) {
-            context.goNamed('login');
-          }
-        },
+      body: BlocBuilder<HealthSafetyBloc, HealthSafetyState>(
         buildWhen: (previous, current) => current is FetchNearMissDetails,
         builder: (context, state) {
           if (state is FetchNearMissDetailsLoading) {

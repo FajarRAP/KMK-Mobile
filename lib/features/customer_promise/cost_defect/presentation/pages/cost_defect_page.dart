@@ -70,8 +70,6 @@ class _CostDefectPageState extends State<CostDefectPage> {
             title: 'Cost of Defect',
             hasSwitch: false,
             hasBackButton: true,
-            startDate: _startDate,
-            endDate: _endDate,
             onWeeklySubmit: _onRangePicked,
             onMonthlySelectionChanged: _onRangePicked,
             onCustomSubmit: _onRangePicked,
