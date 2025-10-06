@@ -25,6 +25,9 @@ final class FetchFirstTimeThroughEvent extends CustomerPromiseEvent {
 
   final DateTime startDate;
   final DateTime endDate;
+
+  @override
+  List<Object> get props => [startDate, endDate];
 }
 
 final class FetchFirstTimeThroughCategoryEvent extends CustomerPromiseEvent {
@@ -57,6 +60,10 @@ final class FetchFirstTimeThroughCategoryEvent extends CustomerPromiseEvent {
   final DateTime endDate;
   final String category;
   final String dataType;
+
+  @override
+  List<Object> get props =>
+      [organizationId, startDate, endDate, category, dataType];
 }
 
 final class FetchSustainabilityEvent extends CustomerPromiseEvent {
@@ -77,6 +84,9 @@ final class FetchSustainabilityEvent extends CustomerPromiseEvent {
 
   final DateTime startDate;
   final DateTime endDate;
+
+  @override
+  List<Object> get props => [startDate, endDate];
 }
 
 class FetchSustainabilityDetailEvent extends CustomerPromiseEvent {
@@ -109,4 +119,8 @@ class FetchSustainabilityDetailEvent extends CustomerPromiseEvent {
   final DateTime endDate;
   final String bucketName;
   final String groupName;
+
+  @override
+  List<Object> get props =>
+      [organizationId, startDate, endDate, bucketName, groupName];
 }

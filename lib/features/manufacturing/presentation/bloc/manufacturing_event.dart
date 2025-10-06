@@ -5,10 +5,7 @@ sealed class ManufacturingEvent {
 }
 
 final class GetProductionByOrganizationEvent extends ManufacturingEvent {
-  final String organizationId;
-  final DateTime startDate, endDate;
-
-  GetProductionByOrganizationEvent({
+  const GetProductionByOrganizationEvent({
     required this.organizationId,
     required this.startDate,
     required this.endDate,
@@ -25,13 +22,13 @@ final class GetProductionByOrganizationEvent extends ManufacturingEvent {
       endDate: endDate ?? this.endDate,
     );
   }
+
+  final String organizationId;
+  final DateTime startDate, endDate;
 }
 
 final class GetProductionByBuildingEvent extends ManufacturingEvent {
-  final String organizationId, building;
-  final DateTime startDate, endDate;
-
-  GetProductionByBuildingEvent({
+  const GetProductionByBuildingEvent({
     required this.organizationId,
     required this.startDate,
     required this.endDate,
@@ -51,6 +48,9 @@ final class GetProductionByBuildingEvent extends ManufacturingEvent {
       building: building ?? this.building,
     );
   }
+
+  final String organizationId, building;
+  final DateTime startDate, endDate;
 }
 
 final class GetSettingRatioByOrganizationEvent extends ManufacturingEvent {
@@ -104,5 +104,3 @@ final class GetSettingRatioByBuildingEvent extends ManufacturingEvent {
   final DateTime endDate;
   final String building;
 }
-
-class TokenExpiredEvent extends ManufacturingEvent {}

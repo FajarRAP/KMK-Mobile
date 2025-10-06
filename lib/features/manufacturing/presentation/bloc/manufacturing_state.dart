@@ -14,6 +14,9 @@ final class ManufacturingInitial extends ManufacturingState {}
 /// State for production
 sealed class ProductionState extends ManufacturingState {}
 
+/// State for production by building
+sealed class ProductionByBuildingState extends ManufacturingState {}
+
 /// State for assembly setting ratio
 sealed class AssemblySettingRatioState extends ManufacturingState {}
 
@@ -25,48 +28,46 @@ final class GetProductionByOrganizationState extends ProductionState {}
 final class ProductionByOrganizationLoading extends ProductionState {}
 
 final class ProductionByOrganizationSuccess extends ProductionState {
-  final List<ProductionByOrganizationEntity> productionByOrganization;
-  final List<ThresholdEntity> productionThreshold;
-
   ProductionByOrganizationSuccess({
     required this.productionByOrganization,
     required this.productionThreshold,
   });
+
+  final List<ProductionByOrganizationEntity> productionByOrganization;
+  final List<ThresholdEntity> productionThreshold;
 
   @override
   List<Object> get props => [productionByOrganization, productionThreshold];
 }
 
 final class ProductionByOrganizationFailure extends ProductionState {
-  final Failure failure;
-
   ProductionByOrganizationFailure({required this.failure});
+
+  final Failure failure;
 
   @override
   List<Object> get props => [failure];
 }
 
-final class GetProductionByBuildigState extends ProductionState {}
+final class ProductionByBuildingLoading extends ProductionByBuildingState {}
 
-final class ProductionByBuildingLoading extends ProductionState {}
-
-final class ProductionByBuildingSuccess extends ProductionState {
-  final List<ProductionByBuildingEntity> productionByBuilding;
-  final ThresholdEntity productionThreshold;
-
+final class ProductionByBuildingSuccess extends ProductionByBuildingState {
   ProductionByBuildingSuccess({
     required this.productionByBuilding,
     required this.productionThreshold,
   });
 
+  final List<ProductionByBuildingEntity> productionByBuilding;
+  final ThresholdEntity productionThreshold;
+
   @override
   List<Object> get props => [productionByBuilding, productionThreshold];
 }
 
-final class ProductionByBuildingFailure extends ProductionState {
-  final Failure failure;
-
+final class ProductionByBuildingFailure extends ProductionByBuildingState {
   ProductionByBuildingFailure({required this.failure});
+
+  final Failure failure;
 
   @override
   List<Object> get props => [failure];
@@ -140,10 +141,3 @@ final class SettingRatioByBuildingFailure
   List<Object> get props => [errorMessage];
 }
 
-/// -----------------------------
-/// Token Expired
-/// -----------------------------
-final class TokenExpiredState extends AssemblySettingRatioState {
-  @override
-  List<Object> get props => [];
-}

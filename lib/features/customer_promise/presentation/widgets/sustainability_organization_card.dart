@@ -9,8 +9,8 @@ import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/sustainability_entity.dart';
-import '../../sustainability/presentation/widgets/view_details_button_widget.dart';
 import '../bloc/customer_promise_bloc.dart';
+import 'show_details_button.dart';
 import 'sustainability_bucket_card.dart';
 
 class SustainabilityOrganizationCard extends StatefulWidget {
@@ -18,10 +18,12 @@ class SustainabilityOrganizationCard extends StatefulWidget {
     super.key,
     required this.organizationId,
     required this.sustainability,
+    required this.thresholds,
   });
 
   final String organizationId;
   final SustainabilityEntity sustainability;
+  final List<ThresholdEntity> thresholds;
 
   @override
   State<SustainabilityOrganizationCard> createState() =>
@@ -34,6 +36,9 @@ class _SustainabilityOrganizationCardState
 
   @override
   Widget build(BuildContext context) {
+    final bucketColor = MapColorUtil.mapColor(
+        widget.sustainability.index, widget.thresholds.firstWhere(_condition));
+
     return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
@@ -47,13 +52,6 @@ class _SustainabilityOrganizationCardState
           BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
             buildWhen: (previous, current) => current is FetchSustainability,
             builder: (context, state) {
-              final bucketColor = switch (state) {
-                final FetchSustainabilityLoaded s => MapColorUtil.mapColor(
-                    widget.sustainability.index,
-                    s.thresholds.firstWhere(_condition)),
-                _ => AppColors.greyKMK,
-              };
-
               return Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,
@@ -87,6 +85,7 @@ class _SustainabilityOrganizationCardState
                 SustainabilityBucketCard(
                   organizationId: widget.organizationId,
                   bucket: widget.sustainability.buckets[0],
+                  thresholds: widget.thresholds,
                   isBucketsAppeared: _isBucketsAppeared,
                 ),
                 if (_isBucketsAppeared) ...[
@@ -95,6 +94,7 @@ class _SustainabilityOrganizationCardState
                   SustainabilityBucketCard(
                     organizationId: widget.organizationId,
                     bucket: widget.sustainability.buckets[1],
+                    thresholds: widget.thresholds,
                     isBucketsAppeared: _isBucketsAppeared,
                   ),
                   SizedBox(height: 30.h),
@@ -109,6 +109,7 @@ class _SustainabilityOrganizationCardState
                       itemBuilder: (context, index) => SustainabilityBucketCard(
                         organizationId: widget.organizationId,
                         bucket: widget.sustainability.buckets[index + 2],
+                        thresholds: widget.thresholds,
                         isBucketsAppeared: _isBucketsAppeared,
                         showBucketName: false,
                       ),
@@ -119,7 +120,7 @@ class _SustainabilityOrganizationCardState
                   ),
                 ],
                 SizedBox(height: 10.h),
-                ViewDetailsButtonWidget(
+                ShowDetailsButton(
                   onPressed: () =>
                       setState(() => _isBucketsAppeared = !_isBucketsAppeared),
                   isButtonPressed: _isBucketsAppeared,
@@ -134,54 +135,45 @@ class _SustainabilityOrganizationCardState
 
   Widget _buildSustainabilityRate() {
     final sustainabilityIndex = widget.sustainability.index;
-    return BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
-      buildWhen: (previous, current) => current is FetchSustainability,
-      builder: (context, state) {
-        final bucketColor = switch (state) {
-          final FetchSustainabilityLoaded s => MapColorUtil.mapColor(
-              widget.sustainability.index, s.thresholds.firstWhere(_condition)),
-          _ => AppColors.greyKMK,
-        };
+    final bucketColor = MapColorUtil.mapColor(
+        sustainabilityIndex, widget.thresholds.firstWhere(_condition));
 
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: 17,
+      children: [
+        const Text(
+          'Sustainability Rate',
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            color: AppColors.blackKMK,
+          ),
+        ),
+        Row(
           spacing: 17,
           children: [
-            const Text(
-              'Sustainability Rate',
+            Text(
+              sustainabilityIndex,
               style: TextStyle(
-                fontSize: 14,
+                fontSize: 30.sp,
                 fontWeight: FontWeight.w600,
-                color: AppColors.blackKMK,
+                color: bucketColor,
               ),
             ),
-            Row(
-              spacing: 17,
-              children: [
-                Text(
-                  sustainabilityIndex,
-                  style: TextStyle(
-                    fontSize: 30.sp,
-                    fontWeight: FontWeight.w600,
-                    color: bucketColor,
-                  ),
-                ),
-                Expanded(
-                  child: AnimatedLinearProgressIndicator(
-                    color: bucketColor,
-                    result: '${sustainabilityIndex.removePercentToDouble}',
-                    target: '100',
-                  ),
-                ),
-              ],
+            Expanded(
+              child: AnimatedLinearProgressIndicator(
+                color: bucketColor,
+                result: '${sustainabilityIndex.removePercentToDouble}',
+                target: '100',
+              ),
             ),
           ],
-        );
-      },
+        ),
+      ],
     );
   }
 }
 
 bool _condition(ThresholdEntity e) =>
-    e.category.toLowerCase() == 'sustainability' &&
     e.thresholdName.toLowerCase() == 'sustainability';

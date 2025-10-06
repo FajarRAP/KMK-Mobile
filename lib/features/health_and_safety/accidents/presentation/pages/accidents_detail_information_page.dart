@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:kmk/common/utils/converter_util.dart';
-import 'package:kmk/common/widgets/app_bar_widget.dart';
-import 'package:kmk/common/widgets/footer_widget.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/common/widgets/custom_card_widget.dart';
-import 'package:kmk/features/health_and_safety/accidents/presentation/widgets/detail_widget.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../../common/widgets/app_bar_widget.dart';
+import '../../../../../common/widgets/custom_card_widget.dart';
+import '../../../../../common/widgets/footer_widget.dart';
+import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/shared/shared_methods.dart';
+import '../widgets/detail_widget.dart';
 
 class AccidentsDetailInformationPage extends StatelessWidget {
-  final String organizationId;
-  final String location;
-
   const AccidentsDetailInformationPage({
     super.key,
     required this.organizationId,
     required this.location,
   });
+
+  final String organizationId;
+  final String location;
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +27,7 @@ class AccidentsDetailInformationPage extends StatelessWidget {
           title: 'Detail Information',
           hasSwitch: false,
           hasBackButton: true,
-          onBackButtonPressed: () => Navigator.pop(context),
+          onBackButtonPressed: context.pop,
         ),
       ),
       body: Column(
@@ -36,7 +38,7 @@ class AccidentsDetailInformationPage extends StatelessWidget {
               children: [
                 CustomCardWidget(
                   title:
-                      '$organizationId - ${ConverterUtil.toTitleCase(location)} - Accidents',
+                      '$organizationId - ${location.toTitleCase} - Accidents',
                   color: AppColors.redKMK,
                   children: const [DetailWidget()],
                 ),

@@ -17,7 +17,13 @@ class FetchAuditFindings extends HealthSafetyState {
   const FetchAuditFindings();
 }
 
-class FetchNearMiss extends HealthSafetyState {}
+class FetchNearMiss extends HealthSafetyState {
+  const FetchNearMiss();
+}
+
+class FetchNearMissDetails extends HealthSafetyState {
+  const FetchNearMissDetails();
+}
 
 class FetchNearMissLoading extends FetchNearMiss {}
 
@@ -55,14 +61,13 @@ class FetchNearMissError extends FetchNearMiss {
 class FetchAuditComplianceLoading extends FetchAuditCompliance {}
 
 class FetchAuditComplianceLoaded extends FetchAuditCompliance {
-  const FetchAuditComplianceLoaded(
-      this.auditComplianceSummaries, this.thresholds);
+  const FetchAuditComplianceLoaded(this.k1Datas, this.k6Datas);
 
-  final List<AuditComplianceSummaryEntity> auditComplianceSummaries;
-  final List<ThresholdEntity> thresholds;
+  final (AuditComplianceSummaryEntity, List<ThresholdEntity>) k1Datas;
+  final (AuditComplianceSummaryEntity, List<ThresholdEntity>) k6Datas;
 
   @override
-  List<Object> get props => [auditComplianceSummaries, thresholds];
+  List<Object> get props => [k1Datas, k6Datas];
 }
 
 class FetchAuditComplianceError extends FetchAuditCompliance {
@@ -96,12 +101,10 @@ class FetchAuditFindingsError extends FetchAuditFindings {
   List<Object> get props => [failure];
 }
 
-class FetchNearMissDetails extends HealthSafetyState {}
-
 class FetchNearMissDetailsLoading extends FetchNearMissDetails {}
 
 class FetchNearMissDetailsLoaded extends FetchNearMissDetails {
-  FetchNearMissDetailsLoaded({required this.nearMissDetails});
+  const FetchNearMissDetailsLoaded({required this.nearMissDetails});
 
   final List<NearMissDetailEntity> nearMissDetails;
 
@@ -110,7 +113,7 @@ class FetchNearMissDetailsLoaded extends FetchNearMissDetails {
 }
 
 class FetchNearMissDetailsError extends FetchNearMissDetails {
-  FetchNearMissDetailsError({required this.message});
+  const FetchNearMissDetailsError({required this.message});
 
   final String message;
 
@@ -118,10 +121,12 @@ class FetchNearMissDetailsError extends FetchNearMissDetails {
   List<Object> get props => [message];
 }
 
-class NearMissDetailsAction extends HealthSafetyState {}
+class NearMissDetailsAction extends HealthSafetyState {
+  const NearMissDetailsAction();
+}
 
 class DetailSliderIndexState extends NearMissDetailsAction {
-  DetailSliderIndexState({required this.index});
+  const DetailSliderIndexState({required this.index});
 
   final int index;
 

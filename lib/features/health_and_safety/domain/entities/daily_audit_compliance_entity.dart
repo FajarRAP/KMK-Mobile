@@ -1,4 +1,6 @@
-class DailyAuditComplianceEntity {
+import 'package:equatable/equatable.dart';
+
+class DailyAuditComplianceEntity extends Equatable {
   const DailyAuditComplianceEntity({
     required this.category,
     required this.target,
@@ -10,4 +12,7 @@ class DailyAuditComplianceEntity {
   final String target;
   final String result;
   final String achievement;
+
+  @override
+  List<Object?> get props => [category, target, result, achievement];
 }

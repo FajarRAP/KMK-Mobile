@@ -39,7 +39,7 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
           return GestureDetector(
             onTap: !canAcessConcp
                 ? null
-                : () => context.goNamed(costOfDefectRoute),
+                : () => context.pushNamed(costOfDefectRoute),
             child: Stack(
               children: [
                 _BucketCard(
@@ -62,7 +62,7 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
           return GestureDetector(
             onTap: !canAcessConcp
                 ? null
-                : () => context.goNamed(costOfDefectRoute),
+                : () => context.pushNamed(costOfDefectRoute),
             child: Stack(
               children: [
                 _BucketCard(

@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kmk/core/exceptions/exceptions.dart';
-import 'package:kmk/features/health_and_safety/data/datasources/health_safety_remote_data_sources.dart';
+import 'package:kmk/features/health_and_safety/data/datasources/health_safety_remote_data_source.dart';
 import 'package:kmk/features/health_and_safety/data/models/audit_compliance_summary_model.dart';
 import 'package:kmk/features/health_and_safety/data/models/audit_finding_model.dart';
 import 'package:kmk/features/health_and_safety/data/models/near_miss_by_org/near_miss_model.dart';
@@ -21,11 +21,11 @@ class MockDio extends Mock implements Dio {}
 
 void main() {
   late MockDio mockDio;
-  late HealthSafetyRemoteDataSourcesImpl dataSource;
+  late HealthSafetyRemoteDataSourceImpl dataSource;
 
   setUp(() {
     mockDio = MockDio();
-    dataSource = HealthSafetyRemoteDataSourcesImpl(client: mockDio);
+    dataSource = HealthSafetyRemoteDataSourceImpl(client: mockDio);
   });
 
   group('fetch audit compliance summary data sources test', () {

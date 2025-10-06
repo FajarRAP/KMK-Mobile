@@ -1,7 +1,5 @@
 import 'package:dio/dio.dart';
 
-import '../../../../core/data/models/threshold_model.dart';
-import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/exceptions/exceptions.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/audit_compliance_summary_entity.dart';
@@ -10,7 +8,6 @@ import '../../domain/entities/near_miss_by_org/near_miss_entity.dart';
 import '../../domain/entities/near_miss_details/near_miss_detail_entity.dart';
 import '../../domain/usecases/fetch_audit_compliance_use_case.dart';
 import '../../domain/usecases/fetch_audit_findings_use_case.dart';
-import '../../domain/usecases/fetch_hse_thresholds_by_threshold_name_use_case.dart';
 import '../../domain/usecases/fetch_near_miss_details_use_case.dart';
 import '../../domain/usecases/fetch_near_miss_use_case.dart';
 import '../models/audit_compliance_summary_model.dart';
@@ -18,7 +15,7 @@ import '../models/audit_finding_model.dart';
 import '../models/near_miss_by_org/near_miss_model.dart';
 import '../models/near_miss_details/near_miss_detail_model.dart';
 
-abstract class HealthSafetyRemoteDataSources {
+abstract class HealthSafetyRemoteDataSource {
   Future<AuditComplianceSummaryEntity> fetchAuditCompliance(
       FetchAuditComplianceUseCaseParams params);
   Future<List<AuditFindingEntity>> fetchAuditFindings(
@@ -26,13 +23,10 @@ abstract class HealthSafetyRemoteDataSources {
   Future<NearMissEntity> fetchNearMiss(FetchNearMissUseCaseParams params);
   Future<List<NearMissDetailEntity>> fetchNearMissDetails(
       FetchNearMissDetailsUseCaseParams params);
-  Future<List<ThresholdEntity>> fetchHseThresholds(
-      FetchHseThresholdByThresholdsNameParams params);
 }
 
-class HealthSafetyRemoteDataSourcesImpl
-    implements HealthSafetyRemoteDataSources {
-  const HealthSafetyRemoteDataSourcesImpl({required this.client});
+class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
+  const HealthSafetyRemoteDataSourceImpl({required this.client});
 
   final Dio client;
 
@@ -145,32 +139,6 @@ class HealthSafetyRemoteDataSourcesImpl
       throw handleDioException(de);
     } on NotFoundException catch (_) {
       rethrow;
-    } on ServerException catch (_) {
-      rethrow;
-    } catch (e) {
-      throw InternalException(message: '$e');
-    }
-  }
-
-  @override
-  Future<List<ThresholdEntity>> fetchHseThresholds(
-      FetchHseThresholdByThresholdsNameParams params) async {
-    try {
-      final response = await client.post(
-        'basic/threshold',
-        data: {
-          'orgId': params.organizationId,
-          'startDate': params.startDate.toYmdFormat,
-          'endDate': params.endDate.toYmdFormat,
-          'category': params.category,
-        },
-      );
-
-      final contents = List.from(response.data['data']);
-
-      return contents.map((e) => ThresholdModel.fromJson(e)).toList();
-    } on DioException catch (de) {
-      throw handleDioException(de);
     } on ServerException catch (_) {
       rethrow;
     } catch (e) {

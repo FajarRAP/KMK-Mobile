@@ -62,10 +62,6 @@ class _FirstTimeThroughPageState extends State<FirstTimeThroughPage> {
           }
 
           if (state is FetchFirstTimeThroughLoaded) {
-            final [item1, item2] = state.firstTimeThroughs;
-            final (k1FTT, k6FTT) =
-                item1.organizationId == 'K1' ? (item1, item2) : (item2, item1);
-
             return RefreshIndicator(
               onRefresh: () async => _customerPromiseBloc..add(_event),
               child: CustomScrollView(
@@ -76,12 +72,14 @@ class _FirstTimeThroughPageState extends State<FirstTimeThroughPage> {
                       children: [
                         FirstTimeThroughOrganizationCard(
                           organizationId: 'K1',
-                          firstTimeThrough: k1FTT,
+                          firstTimeThrough: state.k1Datas.$1,
+                          thresholds: state.k1Datas.$2,
                         ),
                         SizedBox(height: 27.h),
                         FirstTimeThroughOrganizationCard(
                           organizationId: 'K6',
-                          firstTimeThrough: k6FTT,
+                          firstTimeThrough: state.k6Datas.$1,
+                          thresholds: state.k6Datas.$2,
                         ),
                       ],
                     ),

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/configs/assets/app_images.dart';
 import '../../../../core/configs/constants/constants.dart';
+import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../widgets/profile_picture.dart';
@@ -238,7 +239,7 @@ class _LogoutButton extends StatelessWidget {
           }
 
           if (state is LogoutLoaded) {
-            context.goNamed('login');
+            context.goNamed(loginRoute);
           }
         },
         child: FilledButton(

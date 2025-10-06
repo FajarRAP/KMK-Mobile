@@ -32,13 +32,13 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
   void _onItemTapped(BuildContext context, int index) {
     switch (index) {
       case 0:
-        context.goNamed('dashboard');
+        context.goNamed(dashboardRoute);
         break;
       case 1:
-        context.goNamed('notification');
+        context.goNamed(notificationRoute);
         break;
       case 2:
-        context.goNamed('profile');
+        context.goNamed(profileRoute);
         break;
     }
   }
