@@ -177,43 +177,6 @@ class _BucketCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      RichText(
-                        text: TextSpan(
-                          children: [
-                            TextSpan(
-                              text: settingRatio?.result.toThousandSeparator ??
-                                  '0',
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w600,
-                                color: AppColors.blackColor,
-                                fontSize: 14,
-                                letterSpacing: -0.02,
-                              ),
-                            ),
-                            const TextSpan(
-                              text: ' / ',
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.softGreyColor,
-                                fontSize: 14,
-                                letterSpacing: -0.02,
-                              ),
-                            ),
-                            TextSpan(
-                              text: settingRatio?.target.toThousandSeparator ??
-                                  '0',
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.softGreyColor,
-                                fontSize: 14,
-                                letterSpacing: -0.02,
-                              ),
-                            ),
-                          ],
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 10),
                       Stack(
                         alignment: Alignment.center,
                         children: [
