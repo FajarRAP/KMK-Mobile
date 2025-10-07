@@ -21,8 +21,8 @@ class RouterObserver extends NavigatorObserver {
 
     log('Navigated back to ${previousRoute?.settings.name} from ${route.settings.name}');
 
-    final [feature, name, level] = route.settings.name?.split('.') ??
-        ['unknown', 'unknown', 'unknown'];
+    final [feature, name, level] = (route.settings.name?.split('.').length ?? 0) < 3? 
+        ['unknown', 'unknown', 'unknown'] : route.settings.name!.split('.');
     final dateFilterBloc = injection<DateFilterBloc>();
 
     switch (feature) {
