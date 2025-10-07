@@ -19,3 +19,7 @@ class ServerFailure extends Failure {
 class CacheFailure extends Failure {
   const CacheFailure({required super.message, super.code});
 }
+
+class NetworkFailure extends Failure {
+  const NetworkFailure({required super.message, super.code});
+}
