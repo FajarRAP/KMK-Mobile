@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:another_flushbar/flushbar.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -85,6 +87,11 @@ Exception handleDioException(DioException de) {
       message: isMap ? data['message'] : null,
       statusCode: de.response?.statusCode,
     );
+  }
+
+  if (de.error is SocketException) {
+    return const SocketException(
+        'No internet connection found. Data may be outdated.');
   }
 
   return ServerException(
