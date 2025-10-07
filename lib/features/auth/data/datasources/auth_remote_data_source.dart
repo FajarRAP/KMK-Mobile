@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 
 import '../../../../core/exceptions/exceptions.dart';
@@ -29,6 +31,8 @@ class AuthRemoteDataSourcesImpl extends AuthRemoteDataSource {
       rethrow;
     } on ServerException catch (_) {
       rethrow;
+    } on SocketException catch (_) {
+      rethrow;
     } catch (e) {
       throw InternalException(message: '$e');
     }
@@ -52,6 +56,8 @@ class AuthRemoteDataSourcesImpl extends AuthRemoteDataSource {
     } on NotFoundException catch (_) {
       rethrow;
     } on ServerException catch (_) {
+      rethrow;
+    } on SocketException catch (_) {
       rethrow;
     } catch (e) {
       throw InternalException(message: '$e');
