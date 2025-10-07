@@ -7,6 +7,7 @@ import 'core/configs/router/app_router.dart';
 import 'core/configs/theme/app_theme.dart';
 import 'core/di/injections.dart';
 import 'core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import 'core/presentation/blocs/network_info/network_info_cubit.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
 import 'features/customer_promise/cost_defect/presentation/bloc/cost_defect_bloc.dart';
 import 'features/customer_promise/costing_mi_score/presentation/bloc/costing_mi_score_bloc.dart';
@@ -26,6 +27,7 @@ class App extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => ThemeModeSwitchCubit()),
+        BlocProvider(create: (context) => injection<NetworkInfoCubit>()),
         BlocProvider(create: (context) => injection<AuthBloc>()),
         BlocProvider(create: (context) => injection<DashboardBloc>()),
         BlocProvider(create: (context) => injection<ManufacturingBloc>()),

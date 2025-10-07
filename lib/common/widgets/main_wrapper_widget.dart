@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import '../../core/configs/assets/app_vectors.dart';
 import '../../core/configs/router/app_router.dart';
 import '../../core/configs/theme/app_colors.dart';
+import '../../core/presentation/blocs/network_info/network_info_cubit.dart';
+import '../../core/shared/shared_methods.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
 
 class MainWrapperWidget extends StatefulWidget {
@@ -47,14 +49,34 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
   Widget build(BuildContext context) {
     final selectedIndex = _calculateSelectedIndex(context);
 
-    return BlocListener<AuthBloc, AuthState>(
-      bloc: context.read<AuthBloc>(),
-      listenWhen: (previous, current) => current is TokenExpired,
-      listener: (context, state) {
-        if (state is TokenExpired) {
-          context.goNamed(loginRoute);
-        }
-      },
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<AuthBloc, AuthState>(
+          bloc: context.read<AuthBloc>(),
+          listenWhen: (previous, current) => current is TokenExpired,
+          listener: (context, state) {
+            if (state is TokenExpired) {
+              context.goNamed(loginRoute);
+            }
+          },
+        ),
+        BlocListener<NetworkInfoCubit, NetworkInfoState>(
+          bloc: context.read<NetworkInfoCubit>(),
+          listener: (context, state) {
+            if (state is HasInternetConnection) {
+              const message = 'Online now. Data synced.';
+              successFlushbar(message).show(context);
+            }
+
+            if (state is NoInternetConnection) {
+              const message =
+                  'No internet connection found. Data may be outdated.';
+              dangerFlushbar(message).show(context);
+            }
+          },
+          
+        )
+      ],
       child: Scaffold(
         bottomNavigationBar: buildNavBar(selectedIndex),
         body: widget.child,
