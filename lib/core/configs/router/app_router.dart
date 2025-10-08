@@ -18,8 +18,8 @@ import '../../../features/health_and_safety/presentation/pages/audit_compliance_
 import '../../../features/health_and_safety/presentation/pages/audit_findings_page.dart';
 import '../../../features/health_and_safety/presentation/pages/critical_near_miss_detail_page.dart';
 import '../../../features/health_and_safety/presentation/pages/critical_near_miss_page.dart';
-import '../../../features/manufacturing/cost_vs_budget/presentation/pages/cost_vs_budget_detail_information_page.dart';
-import '../../../features/manufacturing/cost_vs_budget/presentation/pages/cost_vs_budget_page.dart';
+import '../../../features/manufacturing/presentation/pages/cost_budget_detail_page.dart';
+import '../../../features/manufacturing/presentation/pages/cost_budget_page.dart';
 import '../../../features/manufacturing/presentation/pages/production_detail_page.dart';
 import '../../../features/manufacturing/presentation/pages/production_page.dart';
 import '../../../features/manufacturing/presentation/pages/setting_ratio_detail_page.dart';
@@ -141,7 +141,7 @@ class AppRouter {
       GoRoute(
         path: '/cost-budget',
         name: costBudgetRoute,
-        builder: (context, state) => const CostVsBudgetPage(),
+        builder: (context, state) => const CostBudgetPage(),
         routes: [
           GoRoute(
             path: '/cost-budget-detail',
@@ -152,8 +152,8 @@ class AppRouter {
               final startDate = state.uri.queryParameters['startDate'] ?? '';
               final endDate = state.uri.queryParameters['endDate'] ?? '';
 
-              return CostVsBudgetDetailInformationPage(
-                orgId: orgId,
+              return CostBudgetDetailPage(
+                organizationId: orgId,
                 category: category,
                 startDate: startDate,
                 endDate: endDate,
