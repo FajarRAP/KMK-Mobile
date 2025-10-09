@@ -11,34 +11,15 @@ final class DashboardInitial extends DashboardState {
   const DashboardInitial();
 }
 
-final class DashboardGetSummaryDashboardLoading extends DashboardState {
-  const DashboardGetSummaryDashboardLoading();
+class FetchDashboardSummaries extends DashboardState {
+  const FetchDashboardSummaries();
 }
 
-final class DashboardGetSummaryDashboardFailure extends DashboardState {
-  final ErrorType type;
-  final String errorMessage;
-
-  const DashboardGetSummaryDashboardFailure({
-    required this.type,
-    required this.errorMessage,
-  });
-
-  @override
-  List<Object> get props => [errorMessage];
-}
-
-final class DashboardGetAccessCredentialsFailure extends DashboardState {
-  final String errorMessage;
-
-  const DashboardGetAccessCredentialsFailure({required this.errorMessage});
-}
-
-class FetchDashboardSummariesLoading extends DashboardState {
+class FetchDashboardSummariesLoading extends FetchDashboardSummaries {
   const FetchDashboardSummariesLoading();
 }
 
-class FetchDashboardSummariesLoaded extends DashboardState {
+class FetchDashboardSummariesLoaded extends FetchDashboardSummaries {
   const FetchDashboardSummariesLoaded({
     required this.summaries,
     required this.thresholds,
@@ -51,7 +32,7 @@ class FetchDashboardSummariesLoaded extends DashboardState {
   List<Object> get props => [summaries];
 }
 
-class FetchDashboardSummariesMapLoaded extends DashboardState {
+class FetchDashboardSummariesMapLoaded extends FetchDashboardSummaries {
   const FetchDashboardSummariesMapLoaded({
     required this.summaries,
     required this.thresholds,
@@ -64,10 +45,10 @@ class FetchDashboardSummariesMapLoaded extends DashboardState {
   List<Object> get props => [summaries];
 }
 
-class FetchDashboardSummariesError extends DashboardState {
-  final Failure failure;
-
+class FetchDashboardSummariesError extends FetchDashboardSummaries {
   const FetchDashboardSummariesError({required this.failure});
+
+  final Failure failure;
 
   @override
   List<Object> get props => [failure];
