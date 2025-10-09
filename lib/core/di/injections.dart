@@ -63,15 +63,11 @@ import '../../features/health_and_safety/domain/usecases/fetch_audit_findings_us
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_details_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_use_case.dart';
 import '../../features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
-import '../../features/manufacturing/cost_vs_budget/data/datasources/cost_budget_remote_data_source.dart';
-import '../../features/manufacturing/cost_vs_budget/data/repositories/cost_budget_repository_impl.dart';
-import '../../features/manufacturing/cost_vs_budget/domain/repositories/cost_budget_repository.dart';
-import '../../features/manufacturing/cost_vs_budget/domain/usecases/get_cost_budget_by_category.dart';
-import '../../features/manufacturing/cost_vs_budget/domain/usecases/get_cost_budget_by_organization_usecase.dart';
-import '../../features/manufacturing/cost_vs_budget/presentation/bloc/cost_budget_bloc.dart';
 import '../../features/manufacturing/data/datasources/remote/manufacturing_remote_data_source.dart';
 import '../../features/manufacturing/data/repositories/manufacturing_repository_impl.dart';
 import '../../features/manufacturing/domain/repositories/manufacturing_repository.dart';
+import '../../features/manufacturing/domain/usecases/get_cost_budget_by_category_use_case.dart';
+import '../../features/manufacturing/domain/usecases/get_cost_budget_by_organization_use_case.dart';
 import '../../features/manufacturing/domain/usecases/get_production_by_building_use_case .dart';
 import '../../features/manufacturing/domain/usecases/get_production_by_organization_use_case.dart';
 import '../../features/manufacturing/domain/usecases/get_setting_ratio_by_building_use_case.dart';
@@ -133,9 +129,6 @@ Future<void> initDependencies() async {
   /// Feature - Setting Ratio
   // injectSettingRatio();
   injectManufacturing();
-
-  /// Feature - Cost and Buget
-  injectCostAndBudget();
 
   /// Feature - Accidents
   injectAccidents();
@@ -291,32 +284,6 @@ void injectDashboard() {
     );
 }
 
-void injectCostAndBudget() {
-  // Datasource
-  injection.registerSingleton<CostBudgetRemoteDataSource>(
-    CostBudgetRemoteDataSourceImpl(),
-  );
-  // Repository
-  injection.registerSingleton<CostBudgetRepository>(
-    CostBudgetRepositoryImpl(costBudgetRemoteDataSource: injection()),
-  );
-  // Usecase
-  injection.registerSingleton<GetCostBudgetByOrganizationUseCase>(
-    GetCostBudgetByOrganizationUseCase(costBudgetRepository: injection()),
-  );
-  injection.registerSingleton<GetCostBudgetByCategoryUseCase>(
-    GetCostBudgetByCategoryUseCase(costBudgetRepository: injection()),
-  );
-  // Bloc
-  injection.registerFactory(
-    () => CostBudgetBloc(
-      getCostBudgetByOrganizationUseCase: injection(),
-      getCostBudgetByCategoryUseCase: injection(),
-      getAccessTokenUseCase: injection(),
-    ),
-  );
-}
-
 void injectAccidents() {
   // Datasource
   injection.registerSingleton<AccidentsRemoteDataSource>(
@@ -393,13 +360,20 @@ void injectManufacturing() {
         () => GetSettingRatioByBuildingUseCase(repository: injection()))
     ..registerLazySingleton<GetSettingRatioThresholdUseCase>(
         () => GetSettingRatioThresholdUseCase(repository: injection()))
+    ..registerLazySingleton<GetCostBudgetByOrganizationUseCase>(
+        () => GetCostBudgetByOrganizationUseCase(repository: injection()))
+    ..registerLazySingleton<GetCostBudgetByCategoryUseCase>(
+        () => GetCostBudgetByCategoryUseCase(repository: injection()))
     ..registerLazySingleton<ManufacturingBloc>(
       () => ManufacturingBloc(
-          getProductionByOrganizationUseCase: injection(),
-          getProductionByBuildingUseCase: injection(),
-          getThresholdByCategoryUseCase: injection(),
-          getSettingRatioByOrganizationUseCase: injection(),
-          getSettingRatioByBuildingUseCase: injection(),
-          getSettingRatioThresholdUseCase: injection()),
+        getProductionByOrganizationUseCase: injection(),
+        getProductionByBuildingUseCase: injection(),
+        getThresholdByCategoryUseCase: injection(),
+        getSettingRatioByOrganizationUseCase: injection(),
+        getSettingRatioByBuildingUseCase: injection(),
+        getSettingRatioThresholdUseCase: injection(),
+        getCostBudgetByOrganizationUseCase: injection(),
+        getCostBudgetByCategoryUseCase: injection(),
+      ),
     );
 }

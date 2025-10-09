@@ -1,27 +1,36 @@
 import 'package:flutter/material.dart';
-import 'package:kmk/common/utils/formatter_util.dart';
-import 'package:kmk/common/utils/number_util.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/core/enums/enums.dart';
-import 'package:kmk/features/manufacturing/cost_vs_budget/domain/entities/cost_budget_type_entity.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class CostBudgetDetailTypeWidget extends StatelessWidget {
-  final CostBudgetTypeEntity type;
+import '../../../../common/utils/formatter_util.dart';
+import '../../../../common/utils/map_color_util.dart';
+import '../../../../common/utils/number_util.dart';
+import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../domain/entities/cost_budget_entity.dart';
 
-  const CostBudgetDetailTypeWidget({super.key, required this.type});
+class CostBudgetByCategoryItemWidget extends StatelessWidget {
+  const CostBudgetByCategoryItemWidget({
+    super.key,
+    required this.costBudget,
+    required this.threshold,
+  });
+
+  final CostBudgetEntity costBudget;
+  final ThresholdEntity threshold;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.fromLTRB(10, 10, 10, 0),
+      margin: EdgeInsets.fromLTRB(10.w, 10.h, 10.w, 0),
       decoration: BoxDecoration(
         color: Colors.white,
-        border: Border.all(color: AppColors.borderColor, width: 0.7),
-        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.borderColor, width: 0.7.w),
+        borderRadius: BorderRadius.circular(10.r),
         boxShadow: [
-          BoxShadow(blurRadius: 25, color: Colors.black.withValues(alpha: 0.2)),
           BoxShadow(
-            blurRadius: 10,
+              blurRadius: 25.r, color: Colors.black.withValues(alpha: 0.2)),
+          BoxShadow(
+            blurRadius: 10.r,
             color: Colors.black.withValues(alpha: 0.05),
           ),
         ],
@@ -30,21 +39,21 @@ class CostBudgetDetailTypeWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               border: Border(
-                bottom: BorderSide(color: AppColors.borderColor, width: 0.5),
+                bottom: BorderSide(color: AppColors.borderColor, width: 0.5.w),
               ),
               borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(10),
-                topRight: Radius.circular(10),
+                topLeft: Radius.circular(10.r),
+                topRight: Radius.circular(10.r),
               ),
             ),
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
               child: Text(
-                FormatterUtil.capitalizeFirstLetter(type.type),
-                style: const TextStyle(
-                  fontSize: 14,
+                FormatterUtil.capitalizeFirstLetter(costBudget.type),
+                style: TextStyle(
+                  fontSize: 14.sp,
                   fontWeight: FontWeight.w600,
                   color: AppColors.blackKMK,
                 ),
@@ -52,43 +61,43 @@ class CostBudgetDetailTypeWidget extends StatelessWidget {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(10),
+            padding: EdgeInsets.all(10.r),
             child: Column(
-              spacing: 12,
+              spacing: 12.h,
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 8,
+                      spacing: 8.h,
                       children: [
-                        const Text(
+                        Text(
                           'Actual (\$/Pair)',
                           style: TextStyle(
                             fontWeight: FontWeight.w500,
                             color: AppColors.blackKMK,
-                            fontSize: 12,
+                            fontSize: 12.sp,
                           ),
                         ),
                         Text.rich(
                           TextSpan(
                             children: [
                               TextSpan(
-                                text: type.result,
-                                style: const TextStyle(
+                                text: costBudget.result,
+                                style: TextStyle(
                                   fontWeight: FontWeight.w400,
                                   color: AppColors.blackColor,
-                                  fontSize: 20,
+                                  fontSize: 20.sp,
                                   letterSpacing: -0.03,
                                 ),
                               ),
                               TextSpan(
-                                text: '/ ${type.plan}',
-                                style: const TextStyle(
+                                text: '/ ${costBudget.plan}',
+                                style: TextStyle(
                                   fontWeight: FontWeight.w400,
                                   color: AppColors.softGreyColor,
-                                  fontSize: 12,
+                                  fontSize: 12.sp,
                                   letterSpacing: -0.03,
                                 ),
                               ),
@@ -98,19 +107,15 @@ class CostBudgetDetailTypeWidget extends StatelessWidget {
                       ],
                     ),
                     Text(
-                      NumberUtil.convertStringToDouble(type.result) >
-                              NumberUtil.convertStringToDouble(type.plan)
+                      NumberUtil.convertStringToDouble(costBudget.result) >
+                              NumberUtil.convertStringToDouble(costBudget.plan)
                           ? 'Over Budget'
                           : 'On Budget',
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
-                        color: switch (type.color) {
-                          ThresholdColor.green => AppColors.greenKMK,
-                          ThresholdColor.yellow => AppColors.yellowKMK,
-                          ThresholdColor.red => AppColors.redKMK,
-                          _ => AppColors.blackKMK,
-                        },
-                        fontSize: 14,
+                        color:
+                            MapColorUtil.mapColor(costBudget.rate, threshold),
+                        fontSize: 14.sp,
                         letterSpacing: -0.03,
                       ),
                     ),
@@ -123,44 +128,30 @@ class CostBudgetDetailTypeWidget extends StatelessWidget {
                       tween: Tween<double>(
                         begin: 0.0,
                         end: NumberUtil.calculateDecimalRatio(
-                          type.result.toString(),
-                          type.plan.toString(),
+                          costBudget.result.toString(),
+                          costBudget.plan.toString(),
                         ),
                       ),
-                      duration: const Duration(milliseconds: 800),
+                      duration: const Duration(seconds: 1),
                       curve: Curves.easeOut,
                       builder: (context, value, child) {
                         return LinearProgressIndicator(
                           backgroundColor: AppColors.linearProgressBgColor,
-                          minHeight: 14,
-                          borderRadius: BorderRadius.circular(20),
+                          minHeight: 14.sp,
+                          borderRadius: BorderRadius.circular(20.r),
                           value: value,
-                          valueColor: switch (type.color) {
-                            ThresholdColor.green =>
-                              const AlwaysStoppedAnimation<Color>(
-                                AppColors.greenKMK,
-                              ),
-                            ThresholdColor.red =>
-                              const AlwaysStoppedAnimation<Color>(
-                                AppColors.redKMK,
-                              ),
-                            ThresholdColor.yellow =>
-                              const AlwaysStoppedAnimation<Color>(
-                                AppColors.yellowKMK,
-                              ),
-                            _ => const AlwaysStoppedAnimation<Color>(
-                              AppColors.greyKMK,
-                            ),
-                          },
+                          valueColor: AlwaysStoppedAnimation(
+                            MapColorUtil.mapColor(costBudget.rate, threshold),
+                          ),
                         );
                       },
                     ),
                     Text(
-                      type.rate,
-                      style: const TextStyle(
+                      costBudget.rate,
+                      style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w500,
-                        fontSize: 12,
+                        fontSize: 12.sp,
                       ),
                     ),
                   ],

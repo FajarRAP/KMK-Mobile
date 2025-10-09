@@ -104,3 +104,48 @@ final class GetSettingRatioByBuildingEvent extends ManufacturingEvent {
   final DateTime endDate;
   final String building;
 }
+
+final class GetCostBudgetByOrganizationEvent extends ManufacturingEvent {
+  GetCostBudgetByOrganizationEvent({
+    required this.startDate,
+    required this.endDate,
+  });
+
+  final DateTime startDate, endDate;
+
+  GetCostBudgetByOrganizationEvent copyWith({
+    DateTime? startDate,
+    DateTime? endDate,
+  }) {
+    return GetCostBudgetByOrganizationEvent(
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+    );
+  }
+}
+
+final class GetCostBudgetByCategoryEvent extends ManufacturingEvent {
+  GetCostBudgetByCategoryEvent({
+    required this.organizationId,
+    required this.startDate,
+    required this.endDate,
+    required this.category,
+  });
+
+  final String organizationId, category;
+  final DateTime startDate, endDate;
+
+  GetCostBudgetByCategoryEvent copyWith({
+    String? organizationId,
+    DateTime? startDate,
+    DateTime? endDate,
+    String? category,
+  }) {
+    return GetCostBudgetByCategoryEvent(
+      organizationId: organizationId ?? this.organizationId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      category: category ?? this.category,
+    );
+  }
+}

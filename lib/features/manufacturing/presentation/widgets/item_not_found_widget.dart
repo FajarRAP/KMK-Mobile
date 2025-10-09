@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../../common/utils/formatter_util.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
 
 class ItemNotFoundWidget extends StatelessWidget {
@@ -45,7 +46,7 @@ class ItemNotFoundWidget extends StatelessWidget {
             ),
             width: double.infinity,
             child: Text(
-              '${organizationId} - ${category}',
+              '${organizationId} - ${FormatterUtil.capitalizeFirstLetter(category)}',
               style: const TextStyle(
                 color: Colors.white,
                 fontWeight: FontWeight.w600,

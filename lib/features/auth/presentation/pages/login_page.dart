@@ -193,11 +193,12 @@ class _LoginPageState extends State<LoginPage> {
           };
 
           return LoginButton(
-              onTap: _userIdController.text.isEmpty ||
-                      _passwordController.text.isEmpty
-                  ? null
-                  : onTap,
-              title: 'Login');
+            onTap: _userIdController.text.isEmpty ||
+                    _passwordController.text.isEmpty
+                ? null
+                : onTap,
+            title: 'Login',
+          );
         },
       ),
     );

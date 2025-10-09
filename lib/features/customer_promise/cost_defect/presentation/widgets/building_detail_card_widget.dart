@@ -479,7 +479,9 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                     tween: Tween<double>(
                       begin: 0.0,
                       end: building.achievement == '-' ||
-                              building.achievement == 'N/A'
+                              building.achievement == 'N/A' ||
+                              building.rework == '0' ||
+                              building.rework == '.00'
                           ? 0.0
                           : double.parse(
                                 building.aGrade,

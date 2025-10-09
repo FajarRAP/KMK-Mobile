@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,10 +7,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/domain/usecases/get_threshold_by_category_use_case.dart';
 import '../../../../core/error/failure.dart';
+import '../../domain/entities/cost_budget_entity.dart';
 import '../../domain/entities/production_by_building_entity.dart';
 import '../../domain/entities/production_by_organization_entity.dart';
 import '../../domain/entities/setting_ratio_by_building_entity.dart';
 import '../../domain/entities/setting_ratio_by_organization_entity.dart';
+import '../../domain/usecases/get_cost_budget_by_category_use_case.dart';
+import '../../domain/usecases/get_cost_budget_by_organization_use_case.dart';
 import '../../domain/usecases/get_production_by_building_use_case .dart';
 import '../../domain/usecases/get_production_by_organization_use_case.dart';
 import '../../domain/usecases/get_setting_ratio_by_building_use_case.dart';
@@ -29,6 +33,9 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
         getSettingRatioByOrganizationUseCase,
     required GetSettingRatioByBuildingUseCase getSettingRatioByBuildingUseCase,
     required GetSettingRatioThresholdUseCase getSettingRatioThresholdUseCase,
+    required GetCostBudgetByOrganizationUseCase
+        getCostBudgetByOrganizationUseCase,
+    required GetCostBudgetByCategoryUseCase getCostBudgetByCategoryUseCase,
   })  : _getProductionByOrganizationUseCase =
             getProductionByOrganizationUseCase,
         _getProductionByBuildingUseCase = getProductionByBuildingUseCase,
@@ -37,12 +44,17 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
             getSettingRatioByOrganizationUseCase,
         _getSettingRatioByBuildingUseCase = getSettingRatioByBuildingUseCase,
         _getSettingRatioThresholdUseCase = getSettingRatioThresholdUseCase,
+        _getCostBudgetByOrganizationUseCase =
+            getCostBudgetByOrganizationUseCase,
+        _getCostBudgetByCategoryUseCase = getCostBudgetByCategoryUseCase,
         super(ManufacturingInitial()) {
     on<GetProductionByOrganizationEvent>(_onGetProductionByOrganizationEvent);
     on<GetProductionByBuildingEvent>(_onGetProductionByBuildingEvent);
     on<GetSettingRatioByOrganizationEvent>(
         _onGetSettingRatioByOrganizationEvent);
     on<GetSettingRatioByBuildingEvent>(_onGetSettingRatioByBuildingEvent);
+    on<GetCostBudgetByOrganizationEvent>(_onGetCostBudgetByOrganizationEvent);
+    on<GetCostBudgetByCategoryEvent>(_onGetCostBudgetByCategoryEvent);
   }
 
   final GetProductionByOrganizationUseCase _getProductionByOrganizationUseCase;
@@ -52,6 +64,8 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
       _getSettingRatioByOrganizationUseCase;
   final GetSettingRatioByBuildingUseCase _getSettingRatioByBuildingUseCase;
   final GetSettingRatioThresholdUseCase _getSettingRatioThresholdUseCase;
+  final GetCostBudgetByOrganizationUseCase _getCostBudgetByOrganizationUseCase;
+  final GetCostBudgetByCategoryUseCase _getCostBudgetByCategoryUseCase;
 
   final _productionByOrganizationSummaries = <ProductionByOrganizationEntity>[];
   final _thresholdSummaries = <ThresholdEntity>[];
@@ -277,6 +291,120 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
             ));
           },
         );
+      },
+    );
+  }
+
+  Future<void> _onGetCostBudgetByOrganizationEvent(
+    GetCostBudgetByOrganizationEvent event,
+    Emitter<ManufacturingState> emit,
+  ) async {
+    emit(GetCostBudgetByOrganizationLoading());
+
+    final organizationIds = ['K1', 'K6'];
+
+    final Map<String, List<CostBudgetEntity>> allCostBudgets = {};
+    final Map<String, ThresholdEntity> allThresholds = {};
+
+    await Future.wait(organizationIds.map((organizationId) async {
+      final (costBudgetsResult, thresholdsResult) = await (
+        _getCostBudgetByOrganizationUseCase(
+          GetCostBudgetByOrganizationUseCaseParams(
+            organizationId: organizationId,
+            startDate: event.startDate,
+            endDate: event.endDate,
+          ),
+        ),
+        _getThresholdByCategoryUseCase(
+          GetThresholdByCategoryUseCaseParams(
+            organizationId: organizationId,
+            startDate: event.startDate,
+            endDate: event.endDate,
+            category: 'cost and budget',
+          ),
+        ),
+      ).wait;
+
+      thresholdsResult.fold(
+        (failure) {
+          emit(GetCostBudgetByOrganizationFailure(
+            failure: failure,
+          ));
+        },
+        (thresholds) {
+          allThresholds[organizationId] = thresholds.first;
+        },
+      );
+
+      costBudgetsResult.fold(
+        (failure) {
+          emit(GetCostBudgetByOrganizationFailure(
+            failure: failure,
+          ));
+        },
+        (costBudgets) {
+          allCostBudgets[organizationId] = costBudgets;
+        },
+      );
+    }));
+
+    log('allCostBudgets: $allCostBudgets');
+    log('allThresholds: $allThresholds');
+
+    if (allCostBudgets.isNotEmpty && allThresholds.isNotEmpty) {
+      emit(GetCostBudgetByOrganizationSuccess(
+        allCostBudgets: allCostBudgets,
+        allThresholds: allThresholds,
+      ));
+    }
+  }
+
+  Future<void> _onGetCostBudgetByCategoryEvent(
+    GetCostBudgetByCategoryEvent event,
+    Emitter<ManufacturingState> emit,
+  ) async {
+    emit(GetCostBudgetByCategoryLoading());
+
+    final (costBudgets, thresholds) = await (
+      _getCostBudgetByCategoryUseCase(
+        GetCostBudgetByCategoryUseCaseParams(
+          organizationId: event.organizationId,
+          startDate: event.startDate,
+          endDate: event.endDate,
+          category: event.category,
+        ),
+      ),
+      _getThresholdByCategoryUseCase(
+        GetThresholdByCategoryUseCaseParams(
+          organizationId: event.organizationId,
+          startDate: event.startDate,
+          endDate: event.endDate,
+          category: 'cost and budget',
+        ),
+      ),
+    ).wait;
+
+    ThresholdEntity? threshold;
+    thresholds.fold(
+      (failure) {
+        emit(GetCostBudgetByCategoryFailure(failure: failure));
+      },
+      (thresholds) {
+        threshold = thresholds.first;
+      },
+    );
+
+    costBudgets.fold(
+      (failure) {
+        emit(GetCostBudgetByCategoryFailure(failure: failure));
+      },
+      (costBudgets) {
+        if (threshold != null) {
+          emit(GetCostBudgetByCategorySuccess(
+            costBudgets: costBudgets,
+            threshold: threshold!,
+          ));
+        }
       },
     );
   }

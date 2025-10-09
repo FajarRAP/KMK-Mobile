@@ -4,15 +4,19 @@ import '../../../../../core/data/models/threshold_model.dart';
 import '../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../core/exceptions/exceptions.dart';
 import '../../../../../core/shared/shared_methods.dart';
+import '../../../domain/entities/cost_budget_entity.dart';
 import '../../../domain/entities/production_by_building_entity.dart';
 import '../../../domain/entities/production_by_organization_entity.dart';
 import '../../../domain/entities/setting_ratio_by_building_entity.dart';
 import '../../../domain/entities/setting_ratio_by_organization_entity.dart';
+import '../../../domain/usecases/get_cost_budget_by_category_use_case.dart';
+import '../../../domain/usecases/get_cost_budget_by_organization_use_case.dart';
 import '../../../domain/usecases/get_production_by_building_use_case .dart';
 import '../../../domain/usecases/get_production_by_organization_use_case.dart';
 import '../../../domain/usecases/get_setting_ratio_by_building_use_case.dart';
 import '../../../domain/usecases/get_setting_ratio_by_organization_use_case.dart';
 import '../../../domain/usecases/get_setting_ratio_threshold_use_case.dart';
+import '../../models/cost_budget_model.dart';
 import '../../models/production_building_model.dart';
 import '../../models/production_by_building_model.dart';
 import '../../models/production_by_organization_model.dart';
@@ -30,6 +34,10 @@ abstract class ManufacturingRemoteDataSource {
       GetSettingRatioByBuildingUseCaseParams params);
   Future<ThresholdEntity> getSettingRatioThreshold(
       GetSettingRatioThresholdUseCaseParams params);
+  Future<List<CostBudgetEntity>> getCostBudgetByOrganization(
+      GetCostBudgetByOrganizationUseCaseParams params);
+  Future<List<CostBudgetEntity>> getCostBudgetByCategory(
+      GetCostBudgetByCategoryUseCaseParams params);
 }
 
 class ManufacturingRemoteDataSourceImpl
@@ -178,6 +186,61 @@ class ManufacturingRemoteDataSourceImpl
           data.map((threshold) => ThresholdModel.fromJson(threshold)).toList();
 
       return thresholds.first;
+    } on DioException catch (de) {
+      throw handleDioException(de);
+    } on NotFoundException catch (_) {
+      rethrow;
+    } on ServerException catch (_) {
+      rethrow;
+    } catch (e) {
+      throw InternalException(message: '$e');
+    }
+  }
+
+  @override
+  Future<List<CostBudgetEntity>> getCostBudgetByOrganization(
+      GetCostBudgetByOrganizationUseCaseParams params) async {
+    try {
+      final response = await _client.post(
+        'costing/getDataByOrg',
+        data: {
+          'orgId': params.organizationId,
+          'startDate': params.startDate.toYmdFormat,
+          'endDate': params.endDate.toYmdFormat,
+        },
+      );
+
+      final data = List.from(response.data['data']);
+
+      return CostBudgetModel.fromList(data);
+    } on DioException catch (de) {
+      throw handleDioException(de);
+    } on NotFoundException catch (_) {
+      rethrow;
+    } on ServerException catch (_) {
+      rethrow;
+    } catch (e) {
+      throw InternalException(message: '$e');
+    }
+  }
+
+  @override
+  Future<List<CostBudgetEntity>> getCostBudgetByCategory(
+      GetCostBudgetByCategoryUseCaseParams params) async {
+    try {
+      final response = await _client.post(
+        'costing/getDataByCategory',
+        data: {
+          'orgId': params.organizationId,
+          'startDate': params.startDate.toYmdFormat,
+          'endDate': params.endDate.toYmdFormat,
+          'category': params.category,
+        },
+      );
+
+      final data = List.from(response.data['data']);
+
+      return CostBudgetModel.fromList(data);
     } on DioException catch (de) {
       throw handleDioException(de);
     } on NotFoundException catch (_) {
