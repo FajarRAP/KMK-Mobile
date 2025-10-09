@@ -1,3 +1,4 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 part of 'health_safety_bloc.dart';
 
 sealed class HealthSafetyState extends Equatable {
@@ -23,6 +24,52 @@ class FetchNearMiss extends HealthSafetyState {
 
 class FetchNearMissDetails extends HealthSafetyState {
   const FetchNearMissDetails();
+}
+
+class GetAccidentsByOrganization extends HealthSafetyState {
+  const GetAccidentsByOrganization();
+}
+
+class GetAccidentsDetails extends HealthSafetyState {
+  const GetAccidentsDetails();
+}
+
+class GetAccidentsByOrganizationLoading extends GetAccidentsByOrganization {}
+
+class GetAccidentsByOrganizationSuccess extends GetAccidentsByOrganization {
+  GetAccidentsByOrganizationSuccess({
+    required this.allAccidents,
+    required this.allThresholds,
+  });
+
+  final Map<String, AccidentsSummaryEntity> allAccidents;
+  final Map<String, ThresholdEntity> allThresholds;
+}
+
+class GetAccidentsByOrganizationFailure extends GetAccidentsByOrganization {
+  GetAccidentsByOrganizationFailure({required this.failure});
+
+  final Failure failure;
+
+  @override
+  List<Object> get props => [failure];
+}
+
+class GetAccidentsDetailsLoading extends GetAccidentsDetails {}
+
+class GetAccidentsDetailsSuccess extends GetAccidentsDetails {
+  GetAccidentsDetailsSuccess({required this.accidentsDetails});
+
+  final List<AccidentsDetailEntity> accidentsDetails;
+}
+
+class GetAccidentsDetailsFailure extends GetAccidentsDetails {
+  GetAccidentsDetailsFailure({required this.failure});
+
+  final Failure failure;
+
+  @override
+  List<Object> get props => [failure];
 }
 
 class FetchNearMissLoading extends FetchNearMiss {}

@@ -50,11 +50,6 @@ import '../../features/dashboard/domain/repositories/dashboard_repository.dart';
 import '../../features/dashboard/domain/usecases/fetch_dashboard_summaries_map_use_case.dart';
 import '../../features/dashboard/domain/usecases/fetch_dashboard_summaries_use_case.dart';
 import '../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
-import '../../features/health_and_safety/accidents/data/datasources/accidents_remote_data_source.dart';
-import '../../features/health_and_safety/accidents/data/repositories/accidents_repository_impl.dart';
-import '../../features/health_and_safety/accidents/domain/repositories/accidents_repository.dart';
-import '../../features/health_and_safety/accidents/domain/usecases/get_accidents_by_organization_usecase.dart';
-import '../../features/health_and_safety/accidents/presentation/bloc/accidents_bloc.dart';
 import '../../features/health_and_safety/data/datasources/health_safety_remote_data_source.dart';
 import '../../features/health_and_safety/data/repositories/health_safety_repository_impl.dart';
 import '../../features/health_and_safety/domain/repositories/health_safety_repository.dart';
@@ -62,6 +57,8 @@ import '../../features/health_and_safety/domain/usecases/fetch_audit_compliance_
 import '../../features/health_and_safety/domain/usecases/fetch_audit_findings_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_details_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_use_case.dart';
+import '../../features/health_and_safety/domain/usecases/get_accidents_by_organization_use_case.dart';
+import '../../features/health_and_safety/domain/usecases/get_accidents_details_use_case.dart';
 import '../../features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
 import '../../features/manufacturing/data/datasources/remote/manufacturing_remote_data_source.dart';
 import '../../features/manufacturing/data/repositories/manufacturing_repository_impl.dart';
@@ -129,9 +126,6 @@ Future<void> initDependencies() async {
   /// Feature - Setting Ratio
   // injectSettingRatio();
   injectManufacturing();
-
-  /// Feature - Accidents
-  injectAccidents();
 
   /// Feature - Costing Mi Score
   injectCostingMiScore();
@@ -284,28 +278,6 @@ void injectDashboard() {
     );
 }
 
-void injectAccidents() {
-  // Datasource
-  injection.registerSingleton<AccidentsRemoteDataSource>(
-    AccidentsRemoteDataSourceImpl(),
-  );
-  // Repository
-  injection.registerSingleton<AccidentsRepository>(
-    AccidentsRepositoryImpl(accidentsRemoteDataSource: injection()),
-  );
-  // Usecase
-  injection.registerSingleton<GetAccidentsByOrganizationUsecase>(
-    GetAccidentsByOrganizationUsecase(accidentsRepository: injection()),
-  );
-  // Bloc
-  injection.registerFactory(
-    () => AccidentsBloc(
-      getAccidentsByOrganizationUsecase: injection(),
-      getAccessTokenUseCase: injection(),
-    ),
-  );
-}
-
 void injectCustomerPromise() {
   injection
     ..registerLazySingleton<CustomerPromiseRemoteDataSource>(
@@ -335,12 +307,18 @@ void injectHealthAndSafety() {
     ..registerSingleton(FetchAuditFindingsUseCase(repository: injection()))
     ..registerSingleton(FetchNearMissUseCase(repository: injection()))
     ..registerSingleton(FetchNearMissDetailsUseCase(repository: injection()))
+    ..registerSingleton(
+        GetAccidentsByOrganizationUseCase(repository: injection()))
+    ..registerSingleton(GetAccidentsDetailsUseCase(repository: injection()))
     ..registerLazySingleton<HealthSafetyBloc>(() => HealthSafetyBloc(
-        fetchAuditComplianceUseCase: injection(),
-        fetchAuditFindingsUseCase: injection(),
-        fetchNearMissUseCase: injection(),
-        fetchNearMissDetailsUseCase: injection(),
-        getThresholdByCategoryUseCase: injection()));
+          fetchAuditComplianceUseCase: injection(),
+          fetchAuditFindingsUseCase: injection(),
+          fetchNearMissUseCase: injection(),
+          fetchNearMissDetailsUseCase: injection(),
+          getThresholdByCategoryUseCase: injection(),
+          getAccidentsByOrganizationUseCase: injection(),
+          getAccidentsDetailsUseCase: injection(),
+        ));
 }
 
 void injectManufacturing() {

@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:kmk/core/configs/assets/app_vectors.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
 
-class SeverityStatusWidget extends StatelessWidget {
-  final int medium;
-  final int serious;
-  final int fatality;
+import '../../../../core/configs/assets/app_vectors.dart';
+import '../../../../core/configs/theme/app_colors.dart';
 
-  const SeverityStatusWidget({
+class AccidentsSeverityStatusWidget extends StatelessWidget {
+  const AccidentsSeverityStatusWidget({
     super.key,
     required this.medium,
     required this.serious,
     required this.fatality,
   });
+
+  final int medium;
+  final int serious;
+  final int fatality;
 
   @override
   Widget build(BuildContext context) {
