@@ -358,7 +358,7 @@ void injectManufacturing() {
     ..registerLazySingleton<ManufacturingRemoteDataSource>(
         () => ManufacturingRemoteDataSourceImpl(client: injection()))
     ..registerLazySingleton<ManufacturingRepository>(
-        () => ManufacturingRepositoryImpl(remoteDataSource: injection()))
+        () => ManufacturingRepositoryImpl(manufacturingRemoteDataSource: injection()))
     ..registerLazySingleton<GetProductionByOrganizationUseCase>(() =>
         GetProductionByOrganizationUseCase(
             manufacturingRepository: injection()))
