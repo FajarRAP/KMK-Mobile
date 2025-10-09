@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../../auth/presentation/bloc/auth_bloc.dart';
@@ -71,26 +71,11 @@ class _DashboardPageState extends State<DashboardPage> {
       top: false,
       child: BlocListener<DashboardBloc, DashboardState>(
         bloc: _dashboardBloc,
+        listenWhen: (previous, current) => current is FetchDashboardSummaries,
         listener: (context, state) {
-          if (state is FetchDashboardSummariesError) {
-            context.pop();
+          if (state is FetchDashboardSummariesError &&
+              state.failure is! NetworkFailure) {
             dangerFlushbar(state.failure.message).show(context);
-          }
-
-          if (state is FetchDashboardSummariesLoading) {
-            showDialog(
-              context: context,
-              barrierColor: AppColors.whiteGradientColor.withValues(alpha: 0.3),
-              barrierDismissible: false,
-              builder: (context) => const Center(
-                child: CircularProgressIndicator(strokeWidth: 5),
-              ),
-            );
-          }
-
-          if (state is FetchDashboardSummariesLoaded ||
-              state is FetchDashboardSummariesMapLoaded) {
-            context.pop();
           }
         },
         child: Scaffold(
