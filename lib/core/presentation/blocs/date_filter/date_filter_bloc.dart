@@ -9,6 +9,7 @@ part 'date_filter_state.dart';
 class DateFilterBloc extends Bloc<DateFilterEvent, DateFilterState> {
   DateFilterBloc() : super(DateFilterState.initial()) {
     on<ChangeDate>(_onChangeDate);
+    on<ResetDateEvent>(_onResetDateEvent);
   }
 
   DateTime get startDate => state.startDate;
@@ -22,5 +23,12 @@ class DateFilterBloc extends Bloc<DateFilterEvent, DateFilterState> {
       startDate: event.startDate,
       endDate: event.endDate,
     ));
+  }
+
+  FutureOr<void> _onResetDateEvent(
+    ResetDateEvent event,
+    Emitter<DateFilterState> emit,
+  ) {
+    emit(DateFilterState.initial());
   }
 }

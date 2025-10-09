@@ -19,3 +19,5 @@ final class ChangeDate extends DateFilterEvent {
   @override
   List<Object> get props => [startDate, endDate];
 }
+
+final class ResetDateEvent extends DateFilterEvent {}
