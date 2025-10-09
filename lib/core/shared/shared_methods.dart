@@ -10,6 +10,7 @@ import 'package:intl/intl.dart';
 import '../../features/dashboard/domain/entities/summary_entity.dart';
 import '../configs/assets/app_vectors.dart';
 import '../configs/theme/app_colors.dart';
+import '../configs/theme/app_theme.dart';
 import '../exceptions/exceptions.dart';
 
 Future<void> showCustomSnackbar(BuildContext context, String message) async {
@@ -146,6 +147,11 @@ extension StringExtensions on String {
       }).join(' ');
 
   double get toDouble => double.tryParse(this) ?? 0.0;
+}
+
+extension ThemeContext on BuildContext {
+  AppColorExtension get colors =>
+      Theme.of(this).extension<AppColorExtension>()!;
 }
 
 bool isOverBudget(SummaryEntity? summary) =>
