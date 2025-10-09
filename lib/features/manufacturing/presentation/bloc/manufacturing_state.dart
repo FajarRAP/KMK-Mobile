@@ -1,6 +1,5 @@
 part of 'manufacturing_bloc.dart';
 
-/// Base state for ManufacturingBloc
 sealed class ManufacturingState extends Equatable {
   const ManufacturingState();
 
@@ -8,22 +7,17 @@ sealed class ManufacturingState extends Equatable {
   List<Object> get props => [];
 }
 
-/// Initial state
 final class ManufacturingInitial extends ManufacturingState {}
 
-/// State for production
-sealed class ProductionState extends ManufacturingState {}
+final class ProductionState extends ManufacturingState {}
 
-/// State for production by building
-sealed class ProductionByBuildingState extends ManufacturingState {}
+final class ProductionByBuildingState extends ManufacturingState {}
 
-/// State for assembly setting ratio
-sealed class AssemblySettingRatioState extends ManufacturingState {}
+final class AssemblySettingRatioState extends ManufacturingState {}
 
-/// State for cost budget
-sealed class CostBudgetState extends ManufacturingState {}
+final class CostBudgetState extends ManufacturingState {}
 
-final class GetProductionByOrganizationState extends ProductionState {}
+// final class GetProductionByOrganizationState extends ProductionState {}
 
 final class ProductionByOrganizationLoading extends ProductionState {}
 
@@ -73,10 +67,6 @@ final class ProductionByBuildingFailure extends ProductionByBuildingState {
   List<Object> get props => [failure];
 }
 
-/// -----------------------------
-/// Setting Ratio By Organization
-/// -----------------------------
-/// Base state for get setting ratio by organization
 final class GetSettingRatioByOrganizationState
     extends AssemblySettingRatioState {}
 
@@ -108,10 +98,6 @@ final class SettingRatioByOrganizationFailure
   List<Object> get props => [errorMessage];
 }
 
-/// -----------------------------
-/// Setting Ratio By Building
-/// -----------------------------
-/// Base state for get setting ratio by building
 final class GetSettingRatioByBuildingState extends AssemblySettingRatioState {}
 
 final class SettingRatioByBuildingLoading
@@ -141,3 +127,40 @@ final class SettingRatioByBuildingFailure
   List<Object> get props => [errorMessage];
 }
 
+final class GetCostBudgetByOrganizationLoading extends CostBudgetState {}
+
+final class GetCostBudgetByOrganizationSuccess extends CostBudgetState {
+  GetCostBudgetByOrganizationSuccess({
+    required this.allCostBudgets,
+    required this.allThresholds,
+  });
+
+  final Map<String, List<CostBudgetEntity>> allCostBudgets;
+  final Map<String, ThresholdEntity> allThresholds;
+}
+
+final class GetCostBudgetByOrganizationFailure extends CostBudgetState {
+  GetCostBudgetByOrganizationFailure({
+    required this.failure,
+  });
+
+  final Failure failure;
+}
+
+final class GetCostBudgetByCategoryLoading extends CostBudgetState {}
+
+final class GetCostBudgetByCategorySuccess extends CostBudgetState {
+  GetCostBudgetByCategorySuccess({
+    required this.costBudgets,
+    required this.threshold,
+  });
+
+  final List<CostBudgetEntity> costBudgets;
+  final ThresholdEntity threshold;
+}
+
+final class GetCostBudgetByCategoryFailure extends CostBudgetState {
+  GetCostBudgetByCategoryFailure({required this.failure});
+
+  final Failure failure;
+}

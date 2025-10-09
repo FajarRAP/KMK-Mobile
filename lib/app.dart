@@ -16,7 +16,6 @@ import 'features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
 import 'features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import 'features/health_and_safety/accidents/presentation/bloc/accidents_bloc.dart';
 import 'features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
-import 'features/manufacturing/cost_vs_budget/presentation/bloc/cost_budget_bloc.dart';
 import 'features/manufacturing/presentation/bloc/manufacturing_bloc.dart';
 
 class App extends StatelessWidget {
@@ -36,7 +35,6 @@ class App extends StatelessWidget {
         BlocProvider(create: (context) => injection<DateFilterBloc>()),
         // Not Yet Merged Features
         // Manufacturing
-        BlocProvider(create: (context) => injection<CostBudgetBloc>()),
         // Customer Promise
         BlocProvider(create: (context) => injection<CostDefectBloc>()),
         // Customer Promise
