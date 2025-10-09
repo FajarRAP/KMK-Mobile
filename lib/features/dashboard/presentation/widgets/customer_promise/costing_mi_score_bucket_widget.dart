@@ -55,7 +55,7 @@ class CostingMiScoreCardWidget extends StatelessWidget {
           final miScore = state.summaries['miscore']!;
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'mi score');
-          final bucketColor = MapColorUtil.mapColor(miScore.rate, threshold);
+          final bucketColor = MapColorUtil.mapColor(miScore.result, threshold);
 
           return GestureDetector(
             onTap: !canAccessMiScore
@@ -128,7 +128,7 @@ class _BucketCard extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  miScore?.result ?? '0%',
+                  miScore?.result ?? '0',
                   style: const TextStyle(
                     color: AppColors.blackKMK,
                     fontSize: 42,
