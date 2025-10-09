@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 
 import '../../../domain/entities/threshold_entity.dart';
@@ -39,6 +41,8 @@ class ThresholdRemoteDataSourceImpl implements ThresholdRemoteDataSource {
     } on NotFoundException catch (_) {
       rethrow;
     } on ServerException catch (_) {
+      rethrow;
+    } on SocketException catch (_) {
       rethrow;
     } catch (e) {
       throw InternalException(message: '$e');

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dartz/dartz.dart';
 
 import '../../domain/entities/threshold_entity.dart';
@@ -31,6 +33,11 @@ class ThresholdRepositoryImpl implements ThresholdRepository {
       return Left(ServerFailure(
         message: se.message,
         code: se.statusCode,
+      ));
+    } on SocketException catch (se) {
+      return Left(NetworkFailure(
+        message: se.message,
+        code: 500,
       ));
     } on InternalException catch (ie) {
       return Left(Failure(
