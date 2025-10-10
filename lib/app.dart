@@ -14,7 +14,6 @@ import 'features/customer_promise/costing_mi_score/presentation/bloc/costing_mi_
 import 'features/customer_promise/on_time_production/presentation/bloc/fotp_bloc.dart';
 import 'features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
 import 'features/dashboard/presentation/bloc/dashboard_bloc.dart';
-import 'features/health_and_safety/accidents/presentation/bloc/accidents_bloc.dart';
 import 'features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
 import 'features/manufacturing/presentation/bloc/manufacturing_bloc.dart';
 
@@ -42,8 +41,6 @@ class App extends StatelessWidget {
         BlocProvider(create: (context) => injection<FotpBloc>()),
         // Customer Promise
         BlocProvider(create: (context) => injection<CostingMiScoreBloc>()),
-        // Health & Safety
-        BlocProvider(create: (context) => injection<AccidentsBloc>()),
       ],
       child: BlocBuilder<ThemeBloc, ThemeData>(
         builder: (context, theme) {

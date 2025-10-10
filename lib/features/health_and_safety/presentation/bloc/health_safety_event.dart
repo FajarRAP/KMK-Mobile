@@ -106,3 +106,48 @@ class UpdateNearMissDetailSliderIndex extends HealthSafetyEvent {
 
   final int newIndex;
 }
+
+final class GetAccidentsByOrganizationEvent extends HealthSafetyEvent {
+  GetAccidentsByOrganizationEvent({
+    required this.startDate,
+    required this.endDate,
+  });
+
+  final DateTime startDate, endDate;
+
+  GetAccidentsByOrganizationEvent copyWith({
+    DateTime? startDate,
+    DateTime? endDate,
+  }) {
+    return GetAccidentsByOrganizationEvent(
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+    );
+  }
+}
+
+final class GetAccidentsDetailsEvent extends HealthSafetyEvent {
+  GetAccidentsDetailsEvent({
+    required this.organizationId,
+    required this.startDate,
+    required this.endDate,
+    required this.location,
+  });
+
+  final String organizationId, location;
+  final DateTime startDate, endDate;
+
+  GetAccidentsDetailsEvent copyWith({
+    String? organizationId,
+    DateTime? startDate,
+    DateTime? endDate,
+    String? location,
+  }) {
+    return GetAccidentsDetailsEvent(
+      organizationId: organizationId ?? this.organizationId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      location: location ?? this.location,
+    );
+  }
+}

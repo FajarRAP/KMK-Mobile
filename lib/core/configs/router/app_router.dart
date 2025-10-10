@@ -12,8 +12,8 @@ import '../../../features/customer_promise/presentation/pages/first_time_through
 import '../../../features/customer_promise/presentation/pages/sustainability_detail_page.dart';
 import '../../../features/customer_promise/presentation/pages/sustainability_page.dart';
 import '../../../features/dashboard/presentation/pages/dashboard_page.dart';
-import '../../../features/health_and_safety/accidents/presentation/pages/accidents_detail_information_page.dart';
-import '../../../features/health_and_safety/accidents/presentation/pages/accidents_page.dart';
+import '../../../features/health_and_safety/presentation/pages/accidents_detail_page.dart';
+import '../../../features/health_and_safety/presentation/pages/accidents_page.dart';
 import '../../../features/health_and_safety/presentation/pages/audit_compliance_page.dart';
 import '../../../features/health_and_safety/presentation/pages/audit_findings_page.dart';
 import '../../../features/health_and_safety/presentation/pages/critical_near_miss_detail_page.dart';
@@ -253,7 +253,7 @@ class AppRouter {
               final orgId = state.uri.queryParameters['orgId'] ?? '';
               final location = state.uri.queryParameters['location'] ?? '';
 
-              return AccidentsDetailInformationPage(
+              return AccidentsDetailPage(
                 organizationId: orgId,
                 location: location,
               );

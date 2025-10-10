@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
@@ -6,6 +7,8 @@ import 'package:equatable/equatable.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/domain/usecases/get_threshold_by_category_use_case.dart';
 import '../../../../core/error/failure.dart';
+import '../../domain/entities/accidents_by_organization/accidents_summary_entity.dart';
+import '../../domain/entities/accidents_details/accidents_detail_entity.dart';
 import '../../domain/entities/audit_compliance_summary_entity.dart';
 import '../../domain/entities/audit_finding_entity.dart';
 import '../../domain/entities/near_miss_by_org/near_miss_entity.dart';
@@ -14,6 +17,8 @@ import '../../domain/usecases/fetch_audit_compliance_use_case.dart';
 import '../../domain/usecases/fetch_audit_findings_use_case.dart';
 import '../../domain/usecases/fetch_near_miss_details_use_case.dart';
 import '../../domain/usecases/fetch_near_miss_use_case.dart';
+import '../../domain/usecases/get_accidents_by_organization_use_case.dart';
+import '../../domain/usecases/get_accidents_details_use_case.dart';
 
 part 'health_safety_event.dart';
 part 'health_safety_state.dart';
@@ -25,17 +30,24 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
     required FetchNearMissUseCase fetchNearMissUseCase,
     required FetchNearMissDetailsUseCase fetchNearMissDetailsUseCase,
     required GetThresholdByCategoryUseCase getThresholdByCategoryUseCase,
+    required GetAccidentsByOrganizationUseCase
+        getAccidentsByOrganizationUseCase,
+    required GetAccidentsDetailsUseCase getAccidentsDetailsUseCase,
   })  : _fetchAuditComplianceUseCase = fetchAuditComplianceUseCase,
         _fetchAuditFindingsUseCase = fetchAuditFindingsUseCase,
         _fetchNearMissUseCase = fetchNearMissUseCase,
         _fetchNearMissDetailsUseCase = fetchNearMissDetailsUseCase,
         _getThresholdByCategoryUseCase = getThresholdByCategoryUseCase,
+        _getAccidentsByOrganizationUseCase = getAccidentsByOrganizationUseCase,
+        _getAccidentsDetailsUseCase = getAccidentsDetailsUseCase,
         super(HealthSafetyInitial()) {
     on<FetchNearMissEvent>(_fetchNearMiss);
     on<FetchNearMissDetailsEvent>(_fetchNearMissDetails);
     on<FetchAuditComplianceEvent>(_fetchAuditComplianceSummary);
     on<FetchAuditFindingsEvent>(_fetchAuditFindings);
     on<UpdateNearMissDetailSliderIndex>(_updateNearMissDetailSliderIndex);
+    on<GetAccidentsByOrganizationEvent>(_onGetAccidentsByOrganizationEvent);
+    on<GetAccidentsDetailsEvent>(_onGetAccidentsDetailsEvent);
   }
 
   final FetchAuditComplianceUseCase _fetchAuditComplianceUseCase;
@@ -43,6 +55,8 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
   final FetchNearMissUseCase _fetchNearMissUseCase;
   final FetchNearMissDetailsUseCase _fetchNearMissDetailsUseCase;
   final GetThresholdByCategoryUseCase _getThresholdByCategoryUseCase;
+  final GetAccidentsByOrganizationUseCase _getAccidentsByOrganizationUseCase;
+  final GetAccidentsDetailsUseCase _getAccidentsDetailsUseCase;
 
   Future<void> _fetchNearMiss(
     FetchNearMissEvent event,
@@ -205,5 +219,117 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
     Emitter<HealthSafetyState> emit,
   ) {
     emit(DetailSliderIndexState(index: event.newIndex));
+  }
+
+  Future<void> _onGetAccidentsByOrganizationEvent(
+    GetAccidentsByOrganizationEvent event,
+    Emitter<HealthSafetyState> emit,
+  ) async {
+    emit(GetAccidentsByOrganizationLoading());
+    final organizationIds = ['K1', 'K6'];
+
+    final Map<String, AccidentsSummaryEntity> allAccidents = {};
+    final Map<String, ThresholdEntity> allThresholds = {};
+
+    await Future.wait(organizationIds.map((organizationId) async {
+      final (accidentsResult, thresholdsResult) = await (
+        _getAccidentsByOrganizationUseCase(
+          GetAccidentsByOrganizationUseCaseParams(
+            organizationId: organizationId,
+            startDate: event.startDate,
+            endDate: event.endDate,
+          ),
+        ),
+        _getThresholdByCategoryUseCase(
+          GetThresholdByCategoryUseCaseParams(
+            organizationId: organizationId,
+            startDate: event.startDate,
+            endDate: event.endDate,
+            category: 'hse',
+          ),
+        ),
+      ).wait;
+
+      thresholdsResult.fold(
+        (failure) {
+          emit(GetAccidentsByOrganizationFailure(
+            failure: failure,
+          ));
+        },
+        (thresholds) {
+          allThresholds[organizationId] = thresholds.singleWhere(
+            (threshold) => threshold.thresholdName == 'Accidents',
+          );
+        },
+      );
+
+      accidentsResult.fold(
+        (failure) {
+          emit(GetAccidentsByOrganizationFailure(
+            failure: failure,
+          ));
+        },
+        (accidents) {
+          allAccidents[organizationId] = accidents;
+        },
+      );
+    }));
+
+    log('allAccidents: $allAccidents');
+    log('allThresholds: $allThresholds');
+
+    if (allAccidents.isNotEmpty && allThresholds.isNotEmpty) {
+      emit(GetAccidentsByOrganizationSuccess(
+        allAccidents: allAccidents,
+        allThresholds: allThresholds,
+      ));
+    }
+  }
+
+  FutureOr<void> _onGetAccidentsDetailsEvent(
+    GetAccidentsDetailsEvent event,
+    Emitter<HealthSafetyState> emit,
+  ) async {
+    emit(GetAccidentsDetailsLoading());
+
+    final (accidentsDetailsResult, thresholdsResult) = await (
+      _getAccidentsDetailsUseCase(GetAccidentsDetailsUseCaseParams(
+        organizationId: event.organizationId,
+        startDate: event.startDate,
+        endDate: event.endDate,
+        location: event.location,
+      )),
+      _getThresholdByCategoryUseCase(
+        GetThresholdByCategoryUseCaseParams(
+          organizationId: event.organizationId,
+          startDate: event.startDate,
+          endDate: event.endDate,
+          category: 'hse',
+        ),
+      ),
+    ).wait;
+
+    ThresholdEntity? threshold;
+    thresholdsResult.fold(
+      (failure) {
+        emit(GetAccidentsDetailsFailure(failure: failure));
+      },
+      (thresholds) {
+        threshold = thresholds.singleWhere(
+          (threshold) => threshold.thresholdName == 'Accidents',
+        );
+      },
+    );
+
+    accidentsDetailsResult.fold(
+      (failure) {
+        emit(GetAccidentsDetailsFailure(failure: failure));
+      },
+      (accidentsDetails) {
+        if (threshold != null) {
+          emit(GetAccidentsDetailsSuccess(accidentsDetails: accidentsDetails));
+        }
+      },
+    );
   }
 }

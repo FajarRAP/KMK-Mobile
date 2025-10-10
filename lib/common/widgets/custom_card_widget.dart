@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 
 class CustomCardWidget extends StatelessWidget {
-  final String title;
-  final Color color;
-  final List<Widget> children;
-
   const CustomCardWidget({
     super.key,
     required this.title,
     required this.color,
     required this.children,
   });
+  
+  final String title;
+  final Color color;
+  final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
