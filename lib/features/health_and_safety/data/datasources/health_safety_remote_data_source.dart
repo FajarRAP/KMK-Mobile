@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 
 import '../../../../core/exceptions/exceptions.dart';
@@ -65,6 +67,8 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
       rethrow;
     } on ServerException catch (_) {
       rethrow;
+    } on SocketException catch (_) {
+      rethrow;
     } catch (e) {
       throw InternalException(message: '$e');
     }
@@ -94,6 +98,8 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
       rethrow;
     } on ServerException catch (_) {
       rethrow;
+    } on SocketException catch (_) {
+      rethrow;
     } catch (e) {
       throw InternalException(message: '$e');
     }
@@ -120,6 +126,8 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
     } on NotFoundException catch (_) {
       rethrow;
     } on ServerException catch (_) {
+      rethrow;
+    } on SocketException catch (_) {
       rethrow;
     } catch (e) {
       throw InternalException(message: '$e');
@@ -150,6 +158,8 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
     } on NotFoundException catch (_) {
       rethrow;
     } on ServerException catch (_) {
+      rethrow;
+    } on SocketException catch (_) {
       rethrow;
     } catch (e) {
       throw InternalException(message: '$e');

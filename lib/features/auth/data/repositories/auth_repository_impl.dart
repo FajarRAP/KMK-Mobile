@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/error/failure.dart';
@@ -9,20 +11,18 @@ import '../../domain/usecases/login_usecase.dart';
 import '../datasources/auth_local_data_source.dart';
 import '../datasources/auth_remote_data_source.dart';
 
-class AuthRepositoryImpl extends AuthRepository {
-  AuthRepositoryImpl({
-    required this.authRemoteDatasource,
+class AuthRepositoryImpl implements AuthRepository {
+  const AuthRepositoryImpl({
     required this.authLocalDataSource,
+    required this.authRemoteDatasource,
   });
 
-  final AuthRemoteDataSource authRemoteDatasource;
   final AuthLocalDataSource authLocalDataSource;
+  final AuthRemoteDataSource authRemoteDatasource;
 
   @override
   Future<Either<Failure, UserEntity>> login(LoginUseCaseParams params) async {
     try {
-      // final connectivityResult = await (Connectivity().checkConnectivity());
-
       final result = await authRemoteDatasource.login(params);
 
       await authLocalDataSource.saveUser(result.user);
@@ -46,6 +46,11 @@ class AuthRepositoryImpl extends AuthRepository {
       return Left(ServerFailure(
         message: se.message,
         code: se.statusCode,
+      ));
+    } on SocketException catch (se) {
+      return Left(NetworkFailure(
+        message: se.message,
+        code: 500,
       ));
     } on InternalException catch (ie) {
       return Left(Failure(
@@ -134,6 +139,11 @@ class AuthRepositoryImpl extends AuthRepository {
         message: se.message,
         code: se.statusCode,
       ));
+    } on SocketException catch (se) {
+      return Left(NetworkFailure(
+        message: se.message,
+        code: 500,
+      ));
     } on InternalException catch (ie) {
       return Left(Failure(
         message: ie.message,
@@ -199,65 +209,4 @@ class AuthRepositoryImpl extends AuthRepository {
       ));
     }
   }
-
-  // @override
-  // Future<Either<Failure, String>> getAccessCredentials(
-  //   String? accessToken,
-  // ) async {
-  //   // Check internet
-  //   final List<ConnectivityResult> connectivityResult =
-  //       await Connectivity().checkConnectivity();
-  //   log('connectivityResult: $connectivityResult');
-  //   if (connectivityResult.contains(ConnectivityResult.none)) {
-  //     // No available network
-  //     return const Left(Failure(message: 'No internet connection'));
-  //   } else {
-  //     // Available network
-  //     final result = await authRemoteDatasource.getAccessCredentials(
-  //       accessToken,
-  //     );
-  //     return result.fold(
-  //       (failure) async {
-  //         // Clear all boxes
-  //         authLocalDataSource.clearAllBoxes();
-  //         log('all boxes cleared');
-  //         return Left(Failure(message: failure.message, code: failure.code));
-  //       },
-  //       (authResponse) async {
-  //         // Check whether the login response return error or not
-  //         if (authResponse.error) {
-  //           return Left(
-  //             Failure(message: authResponse.message!, code: authResponse.code),
-  //           );
-  //         } else {
-  //           final accessList = authResponse.data!.first;
-  //           // Save access list to local storage
-  //           await authLocalDataSource.saveAcccessList(accessList);
-  //           return const Right('Auth Berhasil');
-  //         }
-  //       },
-  //     );
-  //   }
-  // }
-  // @override
-  // String? getAccessToken() {
-  //   return authLocalDataSource.getAccessToken();
-  // }
-  // @override
-  // Either<Failure, UserAccessEntity> getAccessCredentialsFromLocal() {
-  //   final accessCredentialsModel = authLocalDataSource.getAccessCridentials();
-  //   if (accessCredentialsModel == null) {
-  //     return const Left(Failure(message: ' acess credentials null'));
-  //   } else {
-  //     return Right(accessCredentialsModel.toEntity());
-  //   }
-  // }
-  // @override
-  // bool? getRememberMe() {
-  //   return authLocalDataSource.getRememberMe();
-  // }
-  // @override
-  // String? getOrganizationIdFromLocal() {
-  //   return authLocalDataSource.getOrganizationId();
-  // }
 }

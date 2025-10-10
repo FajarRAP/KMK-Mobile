@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/error/failure.dart';
@@ -7,8 +9,8 @@ import '../../domain/repositories/dashboard_repository.dart';
 import '../../domain/usecases/fetch_dashboard_summaries_use_case.dart';
 import '../datasources/dashboard_remote_data_source.dart';
 
-class DashboardRepositoryImpl extends DashboardRepository {
-  DashboardRepositoryImpl({required this.dashboardRemoteDataSource});
+class DashboardRepositoryImpl implements DashboardRepository {
+  const DashboardRepositoryImpl({required this.dashboardRemoteDataSource});
 
   final DashboardRemoteDataSource dashboardRemoteDataSource;
 
@@ -29,6 +31,11 @@ class DashboardRepositoryImpl extends DashboardRepository {
       return Left(ServerFailure(
         message: se.message,
         code: se.statusCode,
+      ));
+    } on SocketException catch (se) {
+      return Left(NetworkFailure(
+        message: se.message,
+        code: 500,
       ));
     } on InternalException catch (ie) {
       return Left(Failure(
@@ -56,6 +63,11 @@ class DashboardRepositoryImpl extends DashboardRepository {
       return Left(ServerFailure(
         message: se.message,
         code: se.statusCode,
+      ));
+    } on SocketException catch (se) {
+      return Left(NetworkFailure(
+        message: se.message,
+        code: 500,
       ));
     } on InternalException catch (ie) {
       return Left(Failure(

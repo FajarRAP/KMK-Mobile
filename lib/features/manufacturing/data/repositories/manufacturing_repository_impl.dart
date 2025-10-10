@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:dartz/dartz.dart';
 
@@ -21,42 +22,40 @@ import '../../domain/usecases/get_setting_ratio_threshold_use_case.dart';
 import '../datasources/remote/manufacturing_remote_data_source.dart';
 
 class ManufacturingRepositoryImpl implements ManufacturingRepository {
-  ManufacturingRepositoryImpl(
-      {required ManufacturingRemoteDataSource remoteDataSource})
-      : _remoteDataSource = remoteDataSource;
+  const ManufacturingRepositoryImpl(
+      {required this.manufacturingRemoteDataSource});
 
-  final ManufacturingRemoteDataSource _remoteDataSource;
+  final ManufacturingRemoteDataSource manufacturingRemoteDataSource;
 
   @override
   Future<Either<Failure, ProductionByOrganizationEntity>>
       getProductionByOrganization(
           GetProductionByOrganizationUseCaseParams params) async {
     try {
-      final result =
-          await _remoteDataSource.getProductionByOrganization(params);
+      final result = await manufacturingRemoteDataSource
+          .getProductionByOrganization(params);
 
       return Right(result);
     } on NotFoundException catch (ne) {
-      return Left(
-        NotFoundFailure(
-          message: ne.message,
-          code: ne.statusCode,
-        ),
-      );
+      return Left(NotFoundFailure(
+        message: ne.message,
+        code: ne.statusCode,
+      ));
     } on ServerException catch (se) {
-      return Left(
-        ServerFailure(
-          message: se.message,
-          code: se.statusCode,
-        ),
-      );
+      return Left(ServerFailure(
+        message: se.message,
+        code: se.statusCode,
+      ));
+    } on SocketException catch (se) {
+      return Left(NetworkFailure(
+        message: se.message,
+        code: 500,
+      ));
     } on InternalException catch (ie) {
-      return Left(
-        Failure(
-          message: ie.message,
-          code: ie.code,
-        ),
-      );
+      return Left(Failure(
+        message: ie.message,
+        code: ie.code,
+      ));
     }
   }
 
@@ -65,30 +64,30 @@ class ManufacturingRepositoryImpl implements ManufacturingRepository {
       getProductionByBuilding(
           GetProductionByBuildingUseCaseParams params) async {
     try {
-      final result = await _remoteDataSource.getProductionByBuilding(params);
+      final result =
+          await manufacturingRemoteDataSource.getProductionByBuilding(params);
 
       return Right(result);
     } on NotFoundException catch (ne) {
-      return Left(
-        NotFoundFailure(
-          message: ne.message,
-          code: ne.statusCode,
-        ),
-      );
+      return Left(NotFoundFailure(
+        message: ne.message,
+        code: ne.statusCode,
+      ));
     } on ServerException catch (se) {
-      return Left(
-        ServerFailure(
-          message: se.message,
-          code: se.statusCode,
-        ),
-      );
+      return Left(ServerFailure(
+        message: se.message,
+        code: se.statusCode,
+      ));
+    } on SocketException catch (se) {
+      return Left(NetworkFailure(
+        message: se.message,
+        code: 500,
+      ));
     } on InternalException catch (ie) {
-      return Left(
-        Failure(
-          message: ie.message,
-          code: ie.code,
-        ),
-      );
+      return Left(Failure(
+        message: ie.message,
+        code: ie.code,
+      ));
     }
   }
 
@@ -97,31 +96,30 @@ class ManufacturingRepositoryImpl implements ManufacturingRepository {
       getSettingRatioByOrganization(
           GetSettingRatioByOrganizationUseCaseParams params) async {
     try {
-      final result =
-          await _remoteDataSource.getSettingRatioByOrganization(params);
+      final result = await manufacturingRemoteDataSource
+          .getSettingRatioByOrganization(params);
 
       return Right(result);
     } on NotFoundException catch (ne) {
-      return Left(
-        NotFoundFailure(
-          message: ne.message,
-          code: ne.statusCode,
-        ),
-      );
+      return Left(NotFoundFailure(
+        message: ne.message,
+        code: ne.statusCode,
+      ));
     } on ServerException catch (se) {
-      return Left(
-        ServerFailure(
-          message: se.message,
-          code: se.statusCode,
-        ),
-      );
+      return Left(ServerFailure(
+        message: se.message,
+        code: se.statusCode,
+      ));
+    } on SocketException catch (se) {
+      return Left(NetworkFailure(
+        message: se.message,
+        code: 500,
+      ));
     } on InternalException catch (ie) {
-      return Left(
-        Failure(
-          message: ie.message,
-          code: ie.code,
-        ),
-      );
+      return Left(Failure(
+        message: ie.message,
+        code: ie.code,
+      ));
     }
   }
 
@@ -130,30 +128,30 @@ class ManufacturingRepositoryImpl implements ManufacturingRepository {
       getSettingRatioByBuilding(
           GetSettingRatioByBuildingUseCaseParams params) async {
     try {
-      final result = await _remoteDataSource.getSettingRatioByBuilding(params);
+      final result =
+          await manufacturingRemoteDataSource.getSettingRatioByBuilding(params);
 
       return Right(result);
     } on NotFoundException catch (ne) {
-      return Left(
-        NotFoundFailure(
-          message: ne.message,
-          code: ne.statusCode,
-        ),
-      );
+      return Left(NotFoundFailure(
+        message: ne.message,
+        code: ne.statusCode,
+      ));
     } on ServerException catch (se) {
-      return Left(
-        ServerFailure(
-          message: se.message,
-          code: se.statusCode,
-        ),
-      );
+      return Left(ServerFailure(
+        message: se.message,
+        code: se.statusCode,
+      ));
+    } on SocketException catch (se) {
+      return Left(NetworkFailure(
+        message: se.message,
+        code: 500,
+      ));
     } on InternalException catch (ie) {
-      return Left(
-        Failure(
-          message: ie.message,
-          code: ie.code,
-        ),
-      );
+      return Left(Failure(
+        message: ie.message,
+        code: ie.code,
+      ));
     }
   }
 
@@ -161,31 +159,31 @@ class ManufacturingRepositoryImpl implements ManufacturingRepository {
   Future<Either<Failure, ThresholdEntity>> getSettingRatioThreshold(
       GetSettingRatioThresholdUseCaseParams params) async {
     try {
-      final result = await _remoteDataSource.getSettingRatioThreshold(params);
+      final result =
+          await manufacturingRemoteDataSource.getSettingRatioThreshold(params);
       log('result setting ratio threshold: ${result}');
 
       return Right(result);
     } on NotFoundException catch (ne) {
-      return Left(
-        NotFoundFailure(
-          message: ne.message,
-          code: ne.statusCode,
-        ),
-      );
+      return Left(NotFoundFailure(
+        message: ne.message,
+        code: ne.statusCode,
+      ));
     } on ServerException catch (se) {
-      return Left(
-        ServerFailure(
-          message: se.message,
-          code: se.statusCode,
-        ),
-      );
+      return Left(ServerFailure(
+        message: se.message,
+        code: se.statusCode,
+      ));
+    } on SocketException catch (se) {
+      return Left(NetworkFailure(
+        message: se.message,
+        code: 500,
+      ));
     } on InternalException catch (ie) {
-      return Left(
-        Failure(
-          message: ie.message,
-          code: ie.code,
-        ),
-      );
+      return Left(Failure(
+        message: ie.message,
+        code: ie.code,
+      ));
     }
   }
 
@@ -193,8 +191,8 @@ class ManufacturingRepositoryImpl implements ManufacturingRepository {
   Future<Either<Failure, List<CostBudgetEntity>>> getCostBudgetByOrganization(
       GetCostBudgetByOrganizationUseCaseParams params) async {
     try {
-      final result =
-          await _remoteDataSource.getCostBudgetByOrganization(params);
+      final result = await manufacturingRemoteDataSource
+          .getCostBudgetByOrganization(params);
 
       return Right(result);
     } on NotFoundException catch (ne) {
@@ -225,7 +223,8 @@ class ManufacturingRepositoryImpl implements ManufacturingRepository {
   Future<Either<Failure, List<CostBudgetEntity>>> getCostBudgetByCategory(
       GetCostBudgetByCategoryUseCaseParams params) async {
     try {
-      final result = await _remoteDataSource.getCostBudgetByCategory(params);
+      final result =
+          await manufacturingRemoteDataSource.getCostBudgetByCategory(params);
 
       return Right(result);
     } on NotFoundException catch (ne) {

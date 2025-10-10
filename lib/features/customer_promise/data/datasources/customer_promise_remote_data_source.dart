@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 
 import '../../../../core/exceptions/exceptions.dart';
@@ -60,6 +62,8 @@ class CustomerPromiseRemoteDataSourceImpl
       rethrow;
     } on ServerException catch (_) {
       rethrow;
+    } on SocketException catch (_) {
+      rethrow;
     } catch (e) {
       throw InternalException(message: '$e');
     }
@@ -90,6 +94,8 @@ class CustomerPromiseRemoteDataSourceImpl
     } on NotFoundException catch (_) {
       rethrow;
     } on ServerException catch (_) {
+      rethrow;
+    } on SocketException catch (_) {
       rethrow;
     } catch (e) {
       throw InternalException(message: '$e');
@@ -135,6 +141,8 @@ class CustomerPromiseRemoteDataSourceImpl
       rethrow;
     } on ServerException catch (_) {
       rethrow;
+    } on SocketException catch (_) {
+      rethrow;
     } catch (e) {
       throw InternalException(message: '$e');
     }
@@ -166,6 +174,8 @@ class CustomerPromiseRemoteDataSourceImpl
     } on NotFoundException catch (_) {
       rethrow;
     } on ServerException catch (_) {
+      rethrow;
+    } on SocketException catch (_) {
       rethrow;
     } catch (e) {
       throw InternalException(message: '$e');

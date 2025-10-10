@@ -6,7 +6,10 @@ import 'package:go_router/go_router.dart';
 import '../../core/configs/assets/app_vectors.dart';
 import '../../core/configs/router/app_router.dart';
 import '../../core/configs/theme/app_colors.dart';
+import '../../core/presentation/blocs/network_info/network_info_cubit.dart';
+import '../../core/shared/shared_methods.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
+import '../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
 
 class MainWrapperWidget extends StatefulWidget {
   const MainWrapperWidget({
@@ -47,17 +50,51 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
   Widget build(BuildContext context) {
     final selectedIndex = _calculateSelectedIndex(context);
 
-    return BlocListener<AuthBloc, AuthState>(
-      bloc: context.read<AuthBloc>(),
-      listenWhen: (previous, current) => current is TokenExpired,
-      listener: (context, state) {
-        if (state is TokenExpired) {
-          context.goNamed(loginRoute);
-        }
-      },
-      child: Scaffold(
-        bottomNavigationBar: buildNavBar(selectedIndex),
-        body: widget.child,
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<AuthBloc, AuthState>(
+          bloc: context.read<AuthBloc>(),
+          listenWhen: (previous, current) => current is TokenExpired,
+          listener: (context, state) {
+            if (state is TokenExpired) {
+              context.goNamed(loginRoute);
+            }
+          },
+        ),
+        BlocListener<NetworkInfoCubit, NetworkInfoState>(
+          bloc: context.read<NetworkInfoCubit>(),
+          listener: (context, state) {
+            if (state is HasInternetConnection) {
+              const message = 'Online now. Data synced.';
+              successFlushbar(message).show(context);
+            }
+
+            if (state is NoInternetConnection) {
+              const message =
+                  'No internet connection found. Data may be outdated.';
+              dangerFlushbar(message).show(context);
+            }
+          },
+        )
+      ],
+      child: BlocBuilder<DashboardBloc, DashboardState>(
+        buildWhen: (previous, current) => current is FetchDashboardSummaries,
+        builder: (context, state) {
+          return Stack(
+            children: [
+              Scaffold(
+                bottomNavigationBar: buildNavBar(selectedIndex),
+                body: widget.child,
+              ),
+              if (state is FetchDashboardSummariesLoading)
+                Container(
+                  alignment: Alignment.center,
+                  color: AppColors.whiteGradientColor.withValues(alpha: 0.3),
+                  child: const CircularProgressIndicator(strokeWidth: 5),
+                ),
+            ],
+          );
+        },
       ),
     );
   }

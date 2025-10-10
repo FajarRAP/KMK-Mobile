@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive_ce/hive.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 import '../../features/auth/data/datasources/auth_local_data_source.dart';
 import '../../features/auth/data/datasources/auth_remote_data_source.dart';
@@ -78,8 +79,10 @@ import '../domain/repositories/threshold_repository.dart';
 import '../domain/usecases/get_threshold_by_category_use_case.dart';
 import '../network/interceptors.dart';
 import '../presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../presentation/blocs/network_info/network_info_cubit.dart';
 import '../services/firebase_messaging_service.dart';
 import '../services/local_notification_service.dart';
+import '../services/network_info_service.dart';
 
 final injection = GetIt.instance;
 
@@ -141,6 +144,13 @@ Future<void> initDependencies() async {
 
   /// Feature - Fotp
   injectFotp();
+
+  // Network Info
+  injection
+    ..registerLazySingleton<NetworkInfoService>(() => NetworkInfoServiceImpl(
+        internetConnectionChecker: InternetConnectionChecker.instance))
+    ..registerLazySingleton(() => NetworkInfoCubit(injection()));
+
   injection<Dio>().interceptors.addAll([
     LoggerInterceptor(),
     AuthInterceptor(injection()),
@@ -326,7 +336,7 @@ void injectManufacturing() {
     ..registerLazySingleton<ManufacturingRemoteDataSource>(
         () => ManufacturingRemoteDataSourceImpl(client: injection()))
     ..registerLazySingleton<ManufacturingRepository>(
-        () => ManufacturingRepositoryImpl(remoteDataSource: injection()))
+        () => ManufacturingRepositoryImpl(manufacturingRemoteDataSource: injection()))
     ..registerLazySingleton<GetProductionByOrganizationUseCase>(() =>
         GetProductionByOrganizationUseCase(
             manufacturingRepository: injection()))

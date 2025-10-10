@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../common/utils/map_color_util.dart';
+import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
@@ -102,7 +103,7 @@ class SustainabilityBucketCard extends StatelessWidget {
                   'Safe Machine Rate' => null,
                   'Safety Facilitator Rate' => null,
                   _ => () => context.pushNamed(
-                        'sustainability-detail',
+                        sustainabilityDetailRoute,
                         extra: {
                           'organizationId': organizationId,
                           'bucketName': bucket.name,

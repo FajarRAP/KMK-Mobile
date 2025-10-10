@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 
 import '../../../../../core/data/models/threshold_model.dart';
@@ -42,7 +44,8 @@ abstract class ManufacturingRemoteDataSource {
 
 class ManufacturingRemoteDataSourceImpl
     implements ManufacturingRemoteDataSource {
-  ManufacturingRemoteDataSourceImpl({required Dio client}) : _client = client;
+  const ManufacturingRemoteDataSourceImpl({required Dio client})
+      : _client = client;
 
   final Dio _client;
 
@@ -74,6 +77,8 @@ class ManufacturingRemoteDataSourceImpl
       rethrow;
     } on ServerException catch (_) {
       rethrow;
+    } on SocketException catch (_) {
+      rethrow;
     } catch (e) {
       throw InternalException(message: '$e');
     }
@@ -104,6 +109,8 @@ class ManufacturingRemoteDataSourceImpl
       rethrow;
     } on ServerException catch (_) {
       rethrow;
+    } on SocketException catch (_) {
+      rethrow;
     } catch (e) {
       throw InternalException(message: '$e');
     }
@@ -130,6 +137,8 @@ class ManufacturingRemoteDataSourceImpl
     } on NotFoundException catch (_) {
       rethrow;
     } on ServerException catch (_) {
+      rethrow;
+    } on SocketException catch (_) {
       rethrow;
     } catch (e) {
       throw InternalException(message: '$e');
@@ -160,6 +169,8 @@ class ManufacturingRemoteDataSourceImpl
     } on NotFoundException catch (_) {
       rethrow;
     } on ServerException catch (_) {
+      rethrow;
+    } on SocketException catch (_) {
       rethrow;
     } catch (e) {
       throw InternalException(message: '$e');
@@ -192,6 +203,8 @@ class ManufacturingRemoteDataSourceImpl
       rethrow;
     } on ServerException catch (_) {
       rethrow;
+    } on SocketException catch (_) {
+      rethrow;
     } catch (e) {
       throw InternalException(message: '$e');
     }
@@ -218,6 +231,8 @@ class ManufacturingRemoteDataSourceImpl
     } on NotFoundException catch (_) {
       rethrow;
     } on ServerException catch (_) {
+      rethrow;
+    } on SocketException catch (_) {
       rethrow;
     } catch (e) {
       throw InternalException(message: '$e');
@@ -246,6 +261,8 @@ class ManufacturingRemoteDataSourceImpl
     } on NotFoundException catch (_) {
       rethrow;
     } on ServerException catch (_) {
+      rethrow;
+    } on SocketException catch (_) {
       rethrow;
     } catch (e) {
       throw InternalException(message: '$e');

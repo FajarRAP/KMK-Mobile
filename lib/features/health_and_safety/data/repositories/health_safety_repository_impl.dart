@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/error/failure.dart';
@@ -17,8 +19,9 @@ import '../../domain/usecases/get_accidents_by_organization_use_case.dart';
 import '../../domain/usecases/get_accidents_details_use_case.dart';
 import '../datasources/health_safety_remote_data_source.dart';
 
-class HealthSafetyRepositoryImpl extends HealthSafetyRepository {
-  HealthSafetyRepositoryImpl({required this.healthSafetyRemoteDataSource});
+class HealthSafetyRepositoryImpl implements HealthSafetyRepository {
+  const HealthSafetyRepositoryImpl(
+      {required this.healthSafetyRemoteDataSource});
 
   final HealthSafetyRemoteDataSource healthSafetyRemoteDataSource;
 
@@ -39,6 +42,11 @@ class HealthSafetyRepositoryImpl extends HealthSafetyRepository {
       return Left(ServerFailure(
         message: se.message,
         code: se.statusCode,
+      ));
+    } on SocketException catch (se) {
+      return Left(NetworkFailure(
+        message: se.message,
+        code: 500,
       ));
     } on InternalException catch (ie) {
       return Left(Failure(
@@ -65,6 +73,11 @@ class HealthSafetyRepositoryImpl extends HealthSafetyRepository {
       return Left(ServerFailure(
         message: se.message,
         code: se.statusCode,
+      ));
+    } on SocketException catch (se) {
+      return Left(NetworkFailure(
+        message: se.message,
+        code: 500,
       ));
     } on InternalException catch (ie) {
       return Left(Failure(
@@ -93,6 +106,11 @@ class HealthSafetyRepositoryImpl extends HealthSafetyRepository {
           code: se.statusCode,
         ),
       );
+    } on SocketException catch (se) {
+      return Left(NetworkFailure(
+        message: se.message,
+        code: 500,
+      ));
     } on InternalException catch (ie) {
       return Left(Failure(
         message: ie.message,
@@ -121,6 +139,11 @@ class HealthSafetyRepositoryImpl extends HealthSafetyRepository {
           code: se.statusCode,
         ),
       );
+    } on SocketException catch (se) {
+      return Left(NetworkFailure(
+        message: se.message,
+        code: 500,
+      ));
     } on InternalException catch (ie) {
       return Left(Failure(
         message: ie.message,

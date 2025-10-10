@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/error/failure.dart';
@@ -13,8 +15,8 @@ import '../../domain/usecases/fetch_sustainability_detail_use_case.dart';
 import '../../domain/usecases/fetch_sustainability_use_case.dart';
 import '../datasources/customer_promise_remote_data_source.dart';
 
-class CustomerPromiseRepositoryImpl extends CustomerPromiseRepository {
-  CustomerPromiseRepositoryImpl(
+class CustomerPromiseRepositoryImpl implements CustomerPromiseRepository {
+  const CustomerPromiseRepositoryImpl(
       {required this.customerPromiseRemoteDataSource});
 
   final CustomerPromiseRemoteDataSource customerPromiseRemoteDataSource;
@@ -36,6 +38,11 @@ class CustomerPromiseRepositoryImpl extends CustomerPromiseRepository {
       return Left(ServerFailure(
         message: se.message,
         code: se.statusCode,
+      ));
+    } on SocketException catch (se) {
+      return Left(NetworkFailure(
+        message: se.message,
+        code: 500,
       ));
     } on InternalException catch (ie) {
       return Left(Failure(
@@ -64,6 +71,11 @@ class CustomerPromiseRepositoryImpl extends CustomerPromiseRepository {
         message: se.message,
         code: se.statusCode,
       ));
+    } on SocketException catch (se) {
+      return Left(NetworkFailure(
+        message: se.message,
+        code: 500,
+      ));
     } on InternalException catch (ie) {
       return Left(Failure(
         message: ie.message,
@@ -89,6 +101,11 @@ class CustomerPromiseRepositoryImpl extends CustomerPromiseRepository {
       return Left(ServerFailure(
         message: se.message,
         code: se.statusCode,
+      ));
+    } on SocketException catch (se) {
+      return Left(NetworkFailure(
+        message: se.message,
+        code: 500,
       ));
     } on InternalException catch (ie) {
       return Left(Failure(
@@ -116,6 +133,11 @@ class CustomerPromiseRepositoryImpl extends CustomerPromiseRepository {
       return Left(ServerFailure(
         message: se.message,
         code: se.statusCode,
+      ));
+    } on SocketException catch (se) {
+      return Left(NetworkFailure(
+        message: se.message,
+        code: 500,
       ));
     } on InternalException catch (ie) {
       return Left(Failure(
