@@ -83,7 +83,10 @@ class _DashboardPageState extends State<DashboardPage> {
               barrierColor: AppColors.whiteGradientColor.withValues(alpha: 0.3),
               barrierDismissible: false,
               builder: (context) => const Center(
-                child: CircularProgressIndicator(strokeWidth: 5),
+                child: PopScope(
+                  canPop: false,
+                  child: CircularProgressIndicator(strokeWidth: 5),
+                ),
               ),
             );
           }

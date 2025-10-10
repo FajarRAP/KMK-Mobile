@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../../core/configs/theme/app_colors.dart';
 
-class DetailWidget extends StatelessWidget {
-  const DetailWidget({super.key});
+class AccidentsDetailEmptyWidget extends StatelessWidget {
+  const AccidentsDetailEmptyWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +39,7 @@ class DetailWidget extends StatelessWidget {
                 ),
               ),
               Text(
-                '06/11/2025',
+                '-',
                 style: TextStyle(
                   color: AppColors.blackKMK,
                   fontSize: 14,
@@ -66,7 +66,7 @@ class DetailWidget extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Cutting IM Line 1',
+                      '-',
                       style: TextStyle(
                         color: AppColors.blackKMK,
                         fontSize: 14,
@@ -90,7 +90,7 @@ class DetailWidget extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Medium',
+                      '-',
                       style: TextStyle(
                         color: AppColors.blackKMK,
                         fontSize: 14,
@@ -117,7 +117,7 @@ class DetailWidget extends StatelessWidget {
                 ),
               ),
               Text(
-                'Karyawan merupakan operator mesin Cutting TH IM, Sebelum kejadian operator sedang mengerjakan proses cutting material, saat bersamaan operator akan mengatur cutting dies.  Dikarenakan tidak berkonsetrasi ibu jari tangan kanan terkena cutting dies dan menyebabkan luka sobek/luka dalam.',
+                '-',
                 style: TextStyle(
                   color: AppColors.blackKMK,
                   fontSize: 14,
@@ -146,7 +146,7 @@ class DetailWidget extends StatelessWidget {
                 width: 78,
                 height: 33,
                 decoration: BoxDecoration(
-                  color: AppColors.redKMK,
+                  color: AppColors.greyKMK,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: const Center(
@@ -252,7 +252,7 @@ class DetailWidget extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            '06/11/2025',
+                            '-',
                             style: TextStyle(
                               color: AppColors.blackKMK,
                               fontSize: 14,
@@ -279,7 +279,7 @@ class DetailWidget extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  'Cutting IM Line 1',
+                                  '-',
                                   style: TextStyle(
                                     color: AppColors.blackKMK,
                                     fontSize: 14,
@@ -303,7 +303,7 @@ class DetailWidget extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  'Medium',
+                                  '-',
                                   style: TextStyle(
                                     color: AppColors.blackKMK,
                                     fontSize: 14,
@@ -330,7 +330,7 @@ class DetailWidget extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            'Karyawan merupakan operator mesin Cutting TH IM, Sebelum kejadian operator sedang mengerjakan proses cutting material, saat bersamaan operator akan mengatur cutting dies.  Dikarenakan tidak berkonsetrasi ibu jari tangan kanan terkena cutting dies dan menyebabkan luka sobek/luka dalam.',
+                            '-',
                             style: TextStyle(
                               color: AppColors.blackKMK,
                               fontSize: 14,
@@ -359,7 +359,7 @@ class DetailWidget extends StatelessWidget {
                             width: 78,
                             height: 33,
                             decoration: BoxDecoration(
-                              color: AppColors.redKMK,
+                              color: AppColors.greyKMK,
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: const Center(
@@ -389,75 +389,12 @@ class DetailWidget extends StatelessWidget {
                             ),
                           ),
                           SizedBox(height: 4),
-                          Text.rich(
-                            TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: '[02/27/2025] - ',
-                                  style: TextStyle(
-                                    color: AppColors.blackKMK,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                                TextSpan(
-                                  text:
-                                      'Karyawan dibawa ke klinik menggunakan ambulance dan dilakukan penanganan di IGD Klinik Selalu Cinta. Jari tangan dijahit sebanyak 8 jahitan dan diberikan SDR 1 hari untuk tanggal 28 Februari 2025',
-                                  style: TextStyle(
-                                    color: AppColors.blackKMK,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(height: 12),
-                          Text.rich(
-                            TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: '[02/27/2025] - ',
-                                  style: TextStyle(
-                                    color: AppColors.blackKMK,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                                TextSpan(
-                                  text:
-                                      'Melakukan investigasi kecelakaan tim HS dengan Production (Leader, Sec Head) dan team mekanik. Dari hasil pengecekan mesin normal (AM-PM) terisi dan karyawan Ber-SIO. Kecelakaan diakibatkan human error kurang fokus sehingga salah memprediksi gerakan mesin',
-                                  style: TextStyle(
-                                    color: AppColors.blackKMK,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(height: 12),
-                          Text.rich(
-                            TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: '[02/27/2025] - ',
-                                  style: TextStyle(
-                                    color: AppColors.blackKMK,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                                TextSpan(
-                                  text:
-                                      'Karyawan datang ke klinik untuk kontrol. Luka sudah membaik dan bisa bekerja. Surat kembali bekerja (RTW) dibuatkan oleh dr OH.',
-                                  style: TextStyle(
-                                    color: AppColors.blackKMK,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                              ],
+                          Text(
+                            '-',
+                            style: TextStyle(
+                              color: AppColors.blackKMK,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
                             ),
                           ),
                         ],

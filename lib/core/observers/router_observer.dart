@@ -250,10 +250,10 @@ class RouterObserver extends NavigatorObserver {
                 );
                 break;
               case 'L2':
-                injection<CostingMiScoreBloc>().add(
-                  GetDataMiScore(
-                    startDate: dateFilterBloc.startDate.toString(),
-                    endDate: dateFilterBloc.endDate.toString(),
+                healthSafetyBloc.add(
+                  GetAccidentsByOrganizationEvent(
+                    startDate: dateFilterBloc.startDate,
+                    endDate: dateFilterBloc.endDate,
                   ),
                 );
                 break;

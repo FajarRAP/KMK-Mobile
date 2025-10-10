@@ -9,7 +9,6 @@ import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
-import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../domain/entities/costing_mi_score_entity.dart';
 import '../bloc/costing_mi_score_bloc.dart';
 
@@ -21,7 +20,6 @@ class CostingMiScorePage extends StatefulWidget {
 }
 
 class _CostingMiScorePageState extends State<CostingMiScorePage> {
-  late final AuthBloc _authBloc;
   late final DateFilterBloc _dateFilterBloc;
   late final CostingMiScoreBloc _costingMiScoreBloc;
   late final GetDataMiScore _getDataMiScoreEvent;
@@ -29,14 +27,12 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
   @override
   void initState() {
     super.initState();
-    _authBloc = context.read<AuthBloc>();
     _dateFilterBloc = context.read<DateFilterBloc>();
     _costingMiScoreBloc = context.read<CostingMiScoreBloc>();
 
     _getDataMiScoreEvent = GetDataMiScore(
       startDate: _dateFilterBloc.startDate.toYmdFormat,
       endDate: _dateFilterBloc.startDate.toYmdFormat,
-      user: _authBloc.user,
     );
 
     _costingMiScoreBloc..add(_getDataMiScoreEvent);

@@ -1,18 +1,27 @@
 import 'package:flutter/material.dart';
-import 'package:kmk/common/utils/converter_util.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/features/health_and_safety/accidents/domain/entities/accidents_summary_entity.dart';
-import 'package:kmk/features/health_and_safety/accidents/presentation/pages/accidents_detail_information_page.dart';
+import 'package:go_router/go_router.dart';
 
-class SeverityTableWidget extends StatelessWidget {
-  final String orgId;
-  final List<AccidentsSummaryEntity> details;
+import '../../../../common/utils/converter_util.dart';
+import '../../../../core/configs/router/app_router.dart';
+import '../../../../core/configs/theme/app_colors.dart';
+import '../../domain/entities/accidents_by_organization/accidents_detail_entity.dart';
 
-  const SeverityTableWidget({
+class AccidentsSeverityTableWidget extends StatelessWidget {
+  const AccidentsSeverityTableWidget({
     super.key,
     required this.orgId,
     required this.details,
   });
+
+  final String orgId;
+  final List<AccidentsDetailEntity> details;
+
+  void _navigateToDetailPage(BuildContext context, String location) {
+    context.pushNamed(accidentsDetailRoute, queryParameters: {
+      'orgId': orgId,
+      'location': location,
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -147,15 +156,7 @@ class SeverityTableWidget extends StatelessWidget {
           Expanded(
             flex: 3,
             child: GestureDetector(
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => AccidentsDetailInformationPage(
-                    organizationId: orgId,
-                    location: location,
-                  ),
-                ),
-              ),
+              onTap: () => _navigateToDetailPage(context, location),
               child: Container(
                 margin: EdgeInsets.zero,
                 padding: const EdgeInsets.symmetric(vertical: 8),
@@ -177,15 +178,7 @@ class SeverityTableWidget extends StatelessWidget {
           Expanded(
             flex: 3,
             child: GestureDetector(
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => AccidentsDetailInformationPage(
-                    organizationId: orgId,
-                    location: location,
-                  ),
-                ),
-              ),
+              onTap: () => _navigateToDetailPage(context, location),
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 color: AppColors.cellBgColor,
@@ -206,15 +199,7 @@ class SeverityTableWidget extends StatelessWidget {
           Expanded(
             flex: 3,
             child: GestureDetector(
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => AccidentsDetailInformationPage(
-                    organizationId: orgId,
-                    location: location,
-                  ),
-                ),
-              ),
+              onTap: () => _navigateToDetailPage(context, location),
               child: Container(
                 padding: const EdgeInsets.symmetric(vertical: 8),
                 decoration: const BoxDecoration(

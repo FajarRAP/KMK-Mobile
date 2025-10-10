@@ -8,10 +8,11 @@ import '../../../../core/configs/assets/app_images.dart';
 import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../core/shared/shared_methods.dart';
-import '../widgets/profile_picture.dart';
 import '../../domain/entities/user_entity.dart';
 import '../bloc/auth_bloc.dart';
+import '../widgets/profile_picture.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -243,7 +244,10 @@ class _LogoutButton extends StatelessWidget {
           }
         },
         child: FilledButton(
-          onPressed: () => context.read<AuthBloc>().add(const LogoutEvent()),
+          onPressed: () {
+            context.read<AuthBloc>().add(const LogoutEvent());
+            context.read<DateFilterBloc>().add(ResetDateEvent());
+          },
           style: FilledButton.styleFrom(
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(5.r),
