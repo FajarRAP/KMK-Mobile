@@ -9,9 +9,6 @@ import 'core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import 'core/presentation/blocs/network_info/network_info_cubit.dart';
 import 'core/presentation/blocs/theme/theme_bloc.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
-import 'features/customer_promise/cost_defect/presentation/bloc/cost_defect_bloc.dart';
-import 'features/customer_promise/costing_mi_score/presentation/bloc/costing_mi_score_bloc.dart';
-import 'features/customer_promise/on_time_production/presentation/bloc/fotp_bloc.dart';
 import 'features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
 import 'features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import 'features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
@@ -33,14 +30,6 @@ class App extends StatelessWidget {
         BlocProvider(create: (context) => injection<CustomerPromiseBloc>()),
         BlocProvider(create: (context) => injection<HealthSafetyBloc>()),
         BlocProvider(create: (context) => injection<DateFilterBloc>()),
-        // Not Yet Merged Features
-        // Manufacturing
-        // Customer Promise
-        BlocProvider(create: (context) => injection<CostDefectBloc>()),
-        // Customer Promise
-        BlocProvider(create: (context) => injection<FotpBloc>()),
-        // Customer Promise
-        BlocProvider(create: (context) => injection<CostingMiScoreBloc>()),
       ],
       child: BlocBuilder<ThemeBloc, ThemeData>(
         builder: (context, theme) {

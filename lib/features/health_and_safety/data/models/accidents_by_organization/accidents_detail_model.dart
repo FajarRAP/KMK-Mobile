@@ -10,10 +10,10 @@ class AccidentsDetailModel extends AccidentsDetailEntity {
 
   factory AccidentsDetailModel.fromJson(Map<String, dynamic> json) {
     return AccidentsDetailModel(
-      medium: json['name'] as int? ?? 0,
+      location: json['location'] as String? ?? '',
+      medium: json['medium'] as int? ?? 0,
       serious: json['serious'] as int? ?? 0,
       fatality: json['fatality'] as int? ?? 0,
-      location: json['location'] as String? ?? '',
     );
   }
 }
