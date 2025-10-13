@@ -6,9 +6,10 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/data_not_found.dart';
 import '../../../../common/widgets/footer_widget.dart';
-import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/audit_finding_entity.dart';
 import '../bloc/health_safety_bloc.dart';
 import '../widgets/audit_findings_card.dart';
@@ -129,16 +130,13 @@ class _MainCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(width: 0.7, color: AppColors.borderColor),
+        border: Border.all(
+          color: context.colors.borderColor,
+          width: 0.7,
+        ),
         borderRadius: BorderRadius.circular(10),
-        boxShadow: [
-          BoxShadow(
-            offset: const Offset(0, 4),
-            blurRadius: 50,
-            color: Colors.black.withValues(alpha: 0.07),
-          ),
-        ],
+        boxShadow: cardBoxShadow50,
+        color: Colors.white,
       ),
       margin: const EdgeInsets.symmetric(
         horizontal: 10,
@@ -154,14 +152,17 @@ class _MainCard extends StatelessWidget {
             ),
             child: Text(
               '$organizationId - Information',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
-                color: AppColors.blackKMK,
+                color: context.colors.onSurface,
               ),
             ),
           ),
-          const Divider(height: 1, color: AppColors.borderColor),
+          Divider(
+            color: context.colors.borderColor,
+            height: 1,
+          ),
           const SizedBox(height: 15),
           ListView.separated(
             itemBuilder: (context, index) =>

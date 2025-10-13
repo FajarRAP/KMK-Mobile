@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/shared/shared_methods.dart';
 
 class NearMissCountCard extends StatelessWidget {
   const NearMissCountCard({
@@ -17,7 +17,7 @@ class NearMissCountCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         border: Border.all(
-          color: AppColors.borderColor,
+          color: context.colors.borderColor,
           width: .7,
         ),
         borderRadius: BorderRadius.circular(5),
@@ -29,14 +29,14 @@ class NearMissCountCard extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(5),
-              color: AppColors.neutral100KMKColor,
+              color: context.colors.neutral100KMKColor,
             ),
             height: 37,
             width: 37,
             child: Text(
               '${value}',
-              style: const TextStyle(
-                color: AppColors.blackKMK,
+              style: TextStyle(
+                color: context.colors.onSurface,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -44,15 +44,15 @@ class NearMissCountCard extends StatelessWidget {
           const SizedBox(width: 10),
           Text(
             text,
-            style: const TextStyle(
-              color: AppColors.blackKMK,
+            style: TextStyle(
+              color: context.colors.onSurface,
               fontWeight: FontWeight.w500,
             ),
           ),
           const Spacer(),
           Container(
-            decoration: const BoxDecoration(
-              color: AppColors.greenKMK,
+            decoration: BoxDecoration(
+              color: context.colors.greenKMK,
               shape: BoxShape.circle,
             ),
             padding: const EdgeInsets.all(2),

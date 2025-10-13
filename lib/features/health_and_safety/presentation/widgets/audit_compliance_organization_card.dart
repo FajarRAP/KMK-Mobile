@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../common/utils/map_color_util.dart';
 import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/router/app_router.dart';
-import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/audit_compliance_entity.dart';
@@ -28,18 +27,24 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final [monthlyAudit, quarterlyAudit, yearlyAudit] =
         auditComplianceSummary.otherAudits;
+    final [auditEvent, majorFindings] = auditComplianceSummary.dailyAudits;
+    final majorFindingsColor = MapColorUtil.instance.mapColor(
+      majorFindings.achievement,
+      thresholds
+          .firstWhere((e) => e.thresholdName.toLowerCase() == 'internal audit'),
+    );
 
     return Column(
       children: [
         Container(
           decoration: BoxDecoration(
             border: Border.all(
-              color: AppColors.borderColor,
+              color: context.colors.borderColor,
               width: .7,
             ),
             borderRadius: BorderRadius.circular(10),
             boxShadow: cardBoxShadow,
-            color: Colors.white,
+            color: context.colors.cardSurface,
           ),
           margin: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
@@ -47,11 +52,11 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
             children: [
               // Organization ID Header
               Container(
-                decoration: const BoxDecoration(
-                  borderRadius: BorderRadius.vertical(
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.vertical(
                     top: Radius.circular(10),
                   ),
-                  color: AppColors.greenKMK,
+                  color: majorFindingsColor,
                 ),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,
@@ -75,173 +80,29 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               // Monthly Card
-              _buildMonthlyCard(monthlyAudit),
+              _MonthlyCard(
+                itemBuilder: (context, index) =>
+                    _itemBuilder(index, monthlyAudit),
+                monthlyAudit: monthlyAudit,
+              ),
               const SizedBox(height: 10),
               // Quarterly Card
-              _buildQuarterlyCard(quarterlyAudit),
+              _QuarterlyCard(
+                itemBuilder: (context, index) =>
+                    _itemBuilder(index, quarterlyAudit),
+                quarterlyAudit: quarterlyAudit,
+              ),
               const SizedBox(height: 10),
             ],
           ),
         ),
         const SizedBox(height: 10),
         // Yearly Card
-        _buildYearlyCard(yearlyAudit),
-      ],
-    );
-  }
-
-  Widget _buildMonthlyCard(AuditComplianceEntity monthlyAudit) {
-    return Container(
-      decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderColor),
-        borderRadius: BorderRadius.circular(5),
-        color: Colors.white,
-      ),
-      margin: const EdgeInsets.symmetric(horizontal: 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 5,
-            ),
-            child: Text(
-              'Monthly',
-              style: const TextStyle(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-          const Divider(
-            color: AppColors.borderColor,
-            height: 1,
-          ),
-          Padding(
-            padding: const EdgeInsets.all(10),
-            child: ListView.separated(
-              itemBuilder: (context, index) =>
-                  _itemBuilder(index, monthlyAudit),
-              separatorBuilder: (context, index) => const SizedBox(height: 15),
-              itemCount: (monthlyAudit.details.length / 2).ceil(),
-              physics: const NeverScrollableScrollPhysics(),
-              shrinkWrap: true,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildQuarterlyCard(AuditComplianceEntity quarterlyAudit) {
-    return Container(
-      decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderColor),
-        borderRadius: BorderRadius.circular(5),
-        color: Colors.white,
-      ),
-      margin: const EdgeInsets.symmetric(horizontal: 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 5,
-            ),
-            child: Text(
-              'Quarterly',
-              style: const TextStyle(
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-          const Divider(
-            color: AppColors.borderColor,
-            height: 1,
-          ),
-          Container(
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: AppColors.borderColor,
-              ),
-              borderRadius: BorderRadius.circular(5),
-            ),
-            margin: const EdgeInsets.all(10),
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 5,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  quarterlyAudit.category,
-                  style: const TextStyle(
-                    color: AppColors.blackKMK,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                ListView.separated(
-                  itemBuilder: (context, index) =>
-                      _itemBuilder(index, quarterlyAudit),
-                  separatorBuilder: (context, index) =>
-                      const SizedBox(height: 15),
-                  itemCount: (quarterlyAudit.details.length / 2).ceil(),
-                  physics: const NeverScrollableScrollPhysics(),
-                  shrinkWrap: true,
-                ),
-              ],
-            ),
-          )
-        ],
-      ),
-    );
-  }
-
-  Widget _buildYearlyCard(AuditComplianceEntity yearlyAudit) {
-    return Container(
-      decoration: BoxDecoration(
-        border: Border.all(
-          color: AppColors.borderColor,
-          width: .7,
+        _YearlyCard(
+          itemBuilder: (context, index) => _itemBuilder(index, yearlyAudit),
+          yearlyAudit: yearlyAudit,
         ),
-        borderRadius: BorderRadius.circular(10),
-        boxShadow: cardBoxShadow,
-        color: Colors.white,
-      ),
-      margin: const EdgeInsets.symmetric(horizontal: 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 5,
-            ),
-            child: Text(
-              'Yearly',
-              style: TextStyle(
-                color: AppColors.blackKMK,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-          const Divider(color: AppColors.borderColor, height: 1),
-          ListView.separated(
-            itemBuilder: (context, index) => _itemBuilder(index, yearlyAudit),
-            separatorBuilder: (context, index) => const SizedBox(height: 15),
-            itemCount: (yearlyAudit.details.length / 2).ceil(),
-            padding: const EdgeInsets.symmetric(
-              horizontal: 20,
-              vertical: 14,
-            ),
-            physics: const NeverScrollableScrollPhysics(),
-            shrinkWrap: true,
-          ),
-        ],
-      ),
+      ],
     );
   }
 
@@ -280,11 +141,11 @@ class _DailyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final [auditEvent, majorFindings] = dailyAudits;
-    final auditEventColor = MapColorUtil.mapColor(
+    final auditEventColor = MapColorUtil.instance.mapColor(
       auditEvent.achievement,
       thresholds.firstWhere((e) => e.thresholdName.toLowerCase() == 'audit'),
     );
-    final majorFindingsColor = MapColorUtil.mapColor(
+    final majorFindingsColor = MapColorUtil.instance.mapColor(
       majorFindings.achievement,
       thresholds
           .firstWhere((e) => e.thresholdName.toLowerCase() == 'internal audit'),
@@ -292,28 +153,29 @@ class _DailyCard extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderColor),
+        border: Border.all(color: context.colors.borderColor),
         borderRadius: BorderRadius.circular(5),
-        color: Colors.white,
+        color: context.colors.cardSurfaceSoft,
       ),
       margin: const EdgeInsets.symmetric(horizontal: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Padding(
+          Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: 10,
               vertical: 5,
             ),
             child: Text(
               'Daily',
-              style: const TextStyle(
+              style: TextStyle(
+                color: context.colors.onSurface,
                 fontWeight: FontWeight.w600,
               ),
             ),
           ),
-          const Divider(
-            color: AppColors.borderColor,
+          Divider(
+            color: context.colors.borderColor,
             height: 1,
           ),
           Padding(
@@ -324,11 +186,12 @@ class _DailyCard extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Expanded(
+                Expanded(
                   flex: 2,
                   child: Text(
                     'High Risk Operation',
                     style: TextStyle(
+                      color: context.colors.onSurface,
                       fontSize: 12,
                       fontWeight: FontWeight.w500,
                     ),
@@ -339,9 +202,10 @@ class _DailyCard extends StatelessWidget {
                   flex: 2,
                   child: Column(
                     children: [
-                      const Text(
+                      Text(
                         'Audit Event',
                         style: TextStyle(
+                          color: context.colors.onSurface,
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
                         ),
@@ -356,8 +220,8 @@ class _DailyCard extends StatelessWidget {
                       ),
                       Text(
                         '${auditEvent.result.toThousandSeparator} / ${auditEvent.target.toThousandSeparator}',
-                        style: const TextStyle(
-                          color: AppColors.softGreyColor,
+                        style: TextStyle(
+                          color: context.colors.softGreyColor,
                           fontSize: 12,
                         ),
                       )
@@ -374,9 +238,10 @@ class _DailyCard extends StatelessWidget {
                     ),
                     child: Column(
                       children: [
-                        const Text(
+                        Text(
                           'Major Findings',
                           style: TextStyle(
+                            color: context.colors.onSurface,
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
                           ),
@@ -396,6 +261,197 @@ class _DailyCard extends StatelessWidget {
               ],
             ),
           )
+        ],
+      ),
+    );
+  }
+}
+
+class _MonthlyCard extends StatelessWidget {
+  const _MonthlyCard({
+    required this.itemBuilder,
+    required this.monthlyAudit,
+  });
+
+  final Widget Function(BuildContext, int) itemBuilder;
+  final AuditComplianceEntity monthlyAudit;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(color: context.colors.borderColor),
+        borderRadius: BorderRadius.circular(5),
+        color: context.colors.cardSurfaceSoft,
+      ),
+      margin: const EdgeInsets.symmetric(horizontal: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 5,
+            ),
+            child: Text(
+              'Monthly',
+              style: TextStyle(
+                color: context.colors.onSurface,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          Divider(
+            color: context.colors.borderColor,
+            height: 1,
+          ),
+          Padding(
+            padding: const EdgeInsets.all(10),
+            child: ListView.separated(
+              itemBuilder: itemBuilder,
+              separatorBuilder: (context, index) => const SizedBox(height: 15),
+              itemCount: (monthlyAudit.details.length / 2).ceil(),
+              physics: const NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _QuarterlyCard extends StatelessWidget {
+  const _QuarterlyCard({
+    required this.itemBuilder,
+    required this.quarterlyAudit,
+  });
+
+  final Widget Function(BuildContext, int) itemBuilder;
+  final AuditComplianceEntity quarterlyAudit;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(color: context.colors.borderColor),
+        borderRadius: BorderRadius.circular(5),
+        color: context.colors.cardSurfaceSoft,
+      ),
+      margin: const EdgeInsets.symmetric(horizontal: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 5,
+            ),
+            child: Text(
+              'Quarterly',
+              style: TextStyle(
+                color: context.colors.onSurface,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          Divider(
+            color: context.colors.borderColor,
+            height: 1,
+          ),
+          Container(
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: context.colors.borderColor,
+              ),
+              borderRadius: BorderRadius.circular(5),
+            ),
+            margin: const EdgeInsets.all(10),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 5,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  quarterlyAudit.category,
+                  style: TextStyle(
+                    color: context.colors.onSurface,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                ListView.separated(
+                  itemBuilder: itemBuilder,
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: 15),
+                  itemCount: (quarterlyAudit.details.length / 2).ceil(),
+                  physics: const NeverScrollableScrollPhysics(),
+                  shrinkWrap: true,
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}
+
+class _YearlyCard extends StatelessWidget {
+  const _YearlyCard({
+    required this.itemBuilder,
+    required this.yearlyAudit,
+  });
+
+  final Widget Function(BuildContext, int) itemBuilder;
+  final AuditComplianceEntity yearlyAudit;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: context.colors.borderColor,
+          width: .7,
+        ),
+        borderRadius: BorderRadius.circular(10),
+        boxShadow: cardBoxShadow,
+        color: context.colors.cardSurfaceSoft,
+      ),
+      margin: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 5,
+            ),
+            child: Text(
+              'Yearly',
+              style: TextStyle(
+                color: context.colors.onSurface,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          Divider(
+            color: context.colors.borderColor,
+            height: 1,
+          ),
+          ListView.separated(
+            itemBuilder: itemBuilder,
+            separatorBuilder: (context, index) => const SizedBox(height: 15),
+            itemCount: (yearlyAudit.details.length / 2).ceil(),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 20,
+              vertical: 14,
+            ),
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+          ),
         ],
       ),
     );
