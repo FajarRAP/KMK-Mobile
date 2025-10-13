@@ -175,6 +175,7 @@ void injectAuthentication() {
       getUserFromLocalUseCase: injection(),
       loginUseCase: injection(),
       logoutUseCase: injection(),
+      fetchUserAccessUseCase: injection(),
     ),
   );
 }

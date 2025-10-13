@@ -27,7 +27,10 @@ class CostingMiScoreCardWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesLoaded) {
-          final canAccessMiScore = authBloc.user.access.miScore;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessMiScore = isUserAccessNull
+              ? authBloc.user.access.miScore
+              : authBloc.userAccess!.miScore;
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'mi score');
           final miScore = state.summaries
@@ -52,7 +55,10 @@ class CostingMiScoreCardWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesMapLoaded) {
-          final canAccessMiScore = authBloc.user.access.miScore;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessMiScore = isUserAccessNull
+              ? authBloc.user.access.miScore
+              : authBloc.userAccess!.miScore;
           final miScore = state.summaries['miscore']!;
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'mi score');

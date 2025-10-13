@@ -5,7 +5,9 @@ import 'package:equatable/equatable.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/params/params.dart';
+import '../../domain/entities/user_access_entity.dart';
 import '../../domain/entities/user_entity.dart';
+import '../../domain/usecases/fetch_user_access_use_case.dart';
 import '../../domain/usecases/get_remember_me_use_case.dart';
 import '../../domain/usecases/get_user_from_local_use_case.dart';
 import '../../domain/usecases/login_usecase.dart';
@@ -16,15 +18,18 @@ part 'auth_state.dart';
 
 class AuthBloc extends Bloc<AuthEvent, AuthState> {
   AuthBloc({
+    required FetchUserAccessUseCase fetchUserAccessUseCase,
     required GetRememberMeUseCase getRememberMeUseCase,
     required GetUserFromLocalUseCase getUserFromLocalUseCase,
     required LoginUseCase loginUseCase,
     required LogoutUseCase logoutUseCase,
-  })  : _getRememberMeUseCase = getRememberMeUseCase,
+  })  : _fetchUserAccessUseCase = fetchUserAccessUseCase,
+        _getRememberMeUseCase = getRememberMeUseCase,
         _getUserFromLocalUseCase = getUserFromLocalUseCase,
         _loginUseCase = loginUseCase,
         _logoutUseCase = logoutUseCase,
         super(AuthInitial()) {
+    on<FetchUserAccessEvent>(_fetchUserAccessEvent);
     on<CheckAuthEvent>(_checkAuth);
     on<GetUserEvent>(_getUserFromLocal);
     on<LoginEvent>(_login);
@@ -32,12 +37,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<TokenExpiredEvent>(_tokenExpired);
   }
 
+  final FetchUserAccessUseCase _fetchUserAccessUseCase;
   final GetRememberMeUseCase _getRememberMeUseCase;
   final GetUserFromLocalUseCase _getUserFromLocalUseCase;
   final LoginUseCase _loginUseCase;
   final LogoutUseCase _logoutUseCase;
 
   late UserEntity user;
+  UserAccessEntity? userAccess;
 
   FutureOr<void> _checkAuth(
       CheckAuthEvent event, Emitter<AuthState> emit) async {
@@ -105,4 +112,20 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   FutureOr<void> _tokenExpired(
           TokenExpiredEvent event, Emitter<AuthState> emit) async =>
       emit(TokenExpired());
+
+  Future<void> _fetchUserAccessEvent(
+    FetchUserAccessEvent event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(FetchUserAccessLoading());
+
+    final result = await _fetchUserAccessUseCase(NoParams());
+
+    result.fold(
+      (failure) => emit(FetchUserAccessFailure()),
+      (userAccess) => emit(FetchUserAccessSuccess(
+        this.userAccess = userAccess,
+      )),
+    );
+  }
 }

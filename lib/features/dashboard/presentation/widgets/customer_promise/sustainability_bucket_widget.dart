@@ -28,7 +28,10 @@ class SustainabilityBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesLoaded) {
-          final canAccessSustainability = authBloc.user.access.sustainability;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessSustainability = isUserAccessNull
+              ? authBloc.user.access.sustainability
+              : authBloc.userAccess!.sustainability;
           final sustainability = state.summaries
               .firstWhere((e) => e.name.toLowerCase() == 'sustainability');
           final threshold = state.thresholds
@@ -53,7 +56,10 @@ class SustainabilityBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesMapLoaded) {
-          final canAccessSustainability = authBloc.user.access.sustainability;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessSustainability = isUserAccessNull
+              ? authBloc.user.access.sustainability
+              : authBloc.userAccess!.sustainability;
           final sustainability = state.summaries['sustainability']!;
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'sustainability');

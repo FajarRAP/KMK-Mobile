@@ -33,7 +33,10 @@ class SettingRatioBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesLoaded) {
-          final canAccessSettingRatio = authBloc.user.access.settingRatio;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessSettingRatio = isUserAccessNull
+              ? authBloc.user.access.settingRatio
+              : authBloc.userAccess!.settingRatio;
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'setting ratio');
           final settingRatio = state.summaries
@@ -59,7 +62,10 @@ class SettingRatioBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesMapLoaded) {
-          final canAccessSettingRatio = authBloc.user.access.settingRatio;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessSettingRatio = isUserAccessNull
+              ? authBloc.user.access.settingRatio
+              : authBloc.userAccess!.settingRatio;
           final settingRatio = state.summaries['settingratio']!;
           final spkAccuracy = state.summaries['spkaccuracy']!;
           final threshold = state.thresholds

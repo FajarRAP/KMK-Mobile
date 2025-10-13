@@ -32,7 +32,10 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesLoaded) {
-          final canAccessFotp = authBloc.user.access.fotp;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessFotp = isUserAccessNull
+              ? authBloc.user.access.fotp
+              : authBloc.userAccess!.fotp;
           final fotp = state.summaries.firstWhere((e) => e.name == 'fotp');
           final overtimeCost = state.summaries
               .firstWhere((e) => e.name.toLowerCase() == 'costovertime');
@@ -60,7 +63,10 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesMapLoaded) {
-          final canAccessFotp = authBloc.user.access.fotp;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessFotp = isUserAccessNull
+              ? authBloc.user.access.fotp
+              : authBloc.userAccess!.fotp;
           final fotp = state.summaries['fotp']!;
           final overtimeCost = state.summaries['costovertime']!;
           final threshold = state.thresholds.firstWhere((e) =>

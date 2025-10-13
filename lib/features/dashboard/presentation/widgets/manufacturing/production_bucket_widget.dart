@@ -32,7 +32,10 @@ class ProductionBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesLoaded) {
-          final canAccessProduction = authBloc.user.access.production;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessProduction = isUserAccessNull
+              ? authBloc.user.access.production
+              : authBloc.userAccess!.production;
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'production');
           final production = state.summaries
@@ -55,7 +58,10 @@ class ProductionBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesMapLoaded) {
-          final canAccessProduction = authBloc.user.access.production;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessProduction = isUserAccessNull
+              ? authBloc.user.access.production
+              : authBloc.userAccess!.production;
           final production = state.summaries['production']!;
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'production');

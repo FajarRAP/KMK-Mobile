@@ -257,6 +257,7 @@ class _LogoutButton extends StatelessWidget {
           onPressed: () {
             context.read<AuthBloc>().add(const LogoutEvent());
             context.read<DateFilterBloc>().add(ResetDateEvent());
+            context.read<AuthBloc>().userAccess = null;
           },
           style: FilledButton.styleFrom(
             shape: RoundedRectangleBorder(

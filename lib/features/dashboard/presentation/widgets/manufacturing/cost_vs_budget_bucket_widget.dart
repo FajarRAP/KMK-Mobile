@@ -31,7 +31,10 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesLoaded) {
-          final canAccessCostBudget = authBloc.user.access.costBudget;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessCostBudget = isUserAccessNull
+              ? authBloc.user.access.costBudget
+              : authBloc.userAccess!.costBudget;
           final costLabor = state.summaries
               .firstWhere((e) => e.name.toLowerCase() == 'costlabor');
           final costMaterial = state.summaries
@@ -73,7 +76,10 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesMapLoaded) {
-          final canAccessCostBudget = authBloc.user.access.costBudget;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessCostBudget = isUserAccessNull
+              ? authBloc.user.access.costBudget
+              : authBloc.userAccess!.costBudget;
           final costLabor = state.summaries['costlabor']!;
           final costMaterial = state.summaries['costmaterial']!;
           final costOverhead = state.summaries['costoverhead']!;
