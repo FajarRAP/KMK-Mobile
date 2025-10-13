@@ -8,13 +8,13 @@ import 'package:kmk/features/customer_promise/domain/entities/first_time_through
 import '../../../../fixtures/fixture_reader.dart';
 
 void main() {
-  const tQualityReportDetailModel = QualityReportDetailModel(
+  final tQualityReportDetailModel = QualityReportDetailModel(
     name: 'name',
     rate: 'rate',
     result: 0,
     plan: 0,
   );
-  const tFirstTimeThroughModel = FirstTimeThroughCategoryModel(
+  final tFirstTimeThroughModel = FirstTimeThroughCategoryModel(
     report: tQualityReportDetailModel,
     details: [],
   );
