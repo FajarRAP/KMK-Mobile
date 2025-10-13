@@ -61,10 +61,6 @@ class _SustainabilityPageState extends State<SustainabilityPage> {
           }
 
           if (state is FetchSustainabilityLoaded) {
-            // final [item1, item2] = state.sustainabilties;
-            // final (k1Sustainability, k6Sustainability) =
-            //     item1.organizationId == 'K1' ? (item1, item2) : (item2, item1);
-
             return RefreshIndicator(
               onRefresh: () async => _customerPromiseBloc.add(_event),
               child: CustomScrollView(

@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../common/utils/map_color_util.dart';
 import '../../../../core/configs/constants/constants.dart';
-import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
 import '../../../../core/shared/shared_methods.dart';
@@ -36,14 +35,20 @@ class _SustainabilityOrganizationCardState
 
   @override
   Widget build(BuildContext context) {
-    final bucketColor = MapColorUtil.mapColor(
-        widget.sustainability.index, widget.thresholds.firstWhere(_condition));
+    final bucketColor = MapColorUtil.instance.mapColor(
+      widget.sustainability.index,
+      widget.thresholds.firstWhere(_condition),
+    );
 
     return Container(
       decoration: BoxDecoration(
+        border: Border.all(
+          color: context.colors.borderColor,
+          width: .7,
+        ),
         borderRadius: BorderRadius.circular(10),
         boxShadow: cardBoxShadow,
-        color: Colors.white,
+        color: context.colors.cardSurface,
       ),
       margin: const EdgeInsets.symmetric(horizontal: 10),
       child: Column(
@@ -99,13 +104,12 @@ class _SustainabilityOrganizationCardState
                   ),
                   SizedBox(height: 30.h),
                   Container(
-                    padding: EdgeInsets.only(top: 10.h),
                     decoration: BoxDecoration(
-                      color: Colors.white,
-                      border: Border.all(color: AppColors.borderColor),
-                      borderRadius: BorderRadius.circular(10.r),
+                      border: Border.all(color: context.colors.borderColor),
+                      borderRadius: BorderRadius.circular(10),
+                      color: context.colors.cardSurfaceSoft,
                     ),
-                    child: ListView.builder(
+                    child: ListView.separated(
                       itemBuilder: (context, index) => SustainabilityBucketCard(
                         organizationId: widget.organizationId,
                         bucket: widget.sustainability.buckets[index + 2],
@@ -113,13 +117,15 @@ class _SustainabilityOrganizationCardState
                         isBucketsAppeared: _isBucketsAppeared,
                         showBucketName: false,
                       ),
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: 10),
                       itemCount: widget.sustainability.buckets.length - 2,
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
                     ),
                   ),
                 ],
-                SizedBox(height: 10.h),
+                const SizedBox(height: 10),
                 ShowDetailsButton(
                   onPressed: () =>
                       setState(() => _isBucketsAppeared = !_isBucketsAppeared),
@@ -135,19 +141,19 @@ class _SustainabilityOrganizationCardState
 
   Widget _buildSustainabilityRate() {
     final sustainabilityIndex = widget.sustainability.index;
-    final bucketColor = MapColorUtil.mapColor(
+    final bucketColor = MapColorUtil.instance.mapColor(
         sustainabilityIndex, widget.thresholds.firstWhere(_condition));
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 17,
       children: [
-        const Text(
+        Text(
           'Sustainability Rate',
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
-            color: AppColors.blackKMK,
+            color: context.colors.onSurface,
           ),
         ),
         Row(

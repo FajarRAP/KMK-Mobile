@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../common/utils/map_color_util.dart';
 import '../../../../core/configs/constants/constants.dart';
-import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/sustainability_detail_entity.dart';
 import '../../domain/entities/sustainability_detail_index_entity.dart';
@@ -34,10 +33,10 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
 
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderColor),
+        border: Border.all(color: context.colors.borderColor),
         borderRadius: BorderRadius.circular(10),
         boxShadow: cardBoxShadow,
-        color: Colors.white,
+        color: context.colors.cardSurfaceSoft,
       ),
       margin: const EdgeInsets.symmetric(horizontal: 10),
       padding: const EdgeInsets.all(10),
@@ -50,8 +49,8 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
                 flex: 3,
                 child: Text(
                   widget.sustainabilityDetail.categoryName,
-                  style: const TextStyle(
-                    color: AppColors.blackKMK,
+                  style: TextStyle(
+                    color: context.colors.onSurface,
                     fontSize: 10,
                   ),
                 ),
@@ -61,18 +60,18 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
                 flex: 4,
                 child: Column(
                   children: [
-                    const Text(
+                    Text(
                       'Actual / Maximum Score',
                       style: TextStyle(
-                        color: AppColors.softGreyColor,
+                        color: context.colors.softGreyColor,
                         fontSize: 10,
                         fontWeight: FontWeight.w500,
                       ),
                     ),
                     Text(
                       '$totalResult / $totalTarget',
-                      style: const TextStyle(
-                        color: AppColors.blackKMK,
+                      style: TextStyle(
+                        color: context.colors.onSurface,
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
@@ -85,10 +84,10 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
                 flex: 2,
                 child: Column(
                   children: [
-                    const Text(
+                    Text(
                       'Achievement',
                       style: TextStyle(
-                        color: AppColors.softGreyColor,
+                        color: context.colors.softGreyColor,
                         fontSize: 10,
                         fontWeight: FontWeight.w500,
                       ),
@@ -99,11 +98,11 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
                       builder: (context, state) {
                         final bucketColor = switch (state) {
                           final FetchSustainabilityDetailLoaded s =>
-                            MapColorUtil.mapColor(
+                            MapColorUtil.instance.mapColor(
                                 '${totalResult / totalTarget * 100}',
                                 s.thresholds.firstWhere((e) =>
                                     e.thresholdName.toLowerCase() == 'cosma')),
-                          _ => AppColors.greyKMK,
+                          _ => context.colors.greyKMK,
                         };
 
                         return Text(
@@ -125,22 +124,22 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
           if (_showDetails) ...[
             Table(
               defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-              border: TableBorder.all(color: AppColors.borderColor),
+              border: TableBorder.all(color: context.colors.borderColor),
               columnWidths: const {
                 0: FlexColumnWidth(3),
                 1: FlexColumnWidth(2),
                 2: FlexColumnWidth(1.5),
               },
               children: [
-                const TableRow(
+                TableRow(
                   decoration: BoxDecoration(
-                    color: AppColors.greyF2F5F6,
+                    color: context.colors.greyF2F5F6,
                   ),
                   children: [
                     Text(
                       'Sustainability Index Name',
                       style: TextStyle(
-                        color: AppColors.blackKMK,
+                        color: context.colors.onSurface,
                         fontSize: 10,
                         fontWeight: FontWeight.w500,
                       ),
@@ -149,7 +148,7 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
                     Text(
                       'Actual / Maximum Score',
                       style: TextStyle(
-                        color: AppColors.blackKMK,
+                        color: context.colors.onSurface,
                         fontSize: 10,
                         fontWeight: FontWeight.w500,
                       ),
@@ -158,7 +157,7 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
                     Text(
                       'Achievement',
                       style: TextStyle(
-                        color: AppColors.blackKMK,
+                        color: context.colors.onSurface,
                         fontSize: 10,
                         fontWeight: FontWeight.w500,
                       ),
@@ -194,8 +193,8 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
           ),
           child: Text(
             index.indexName,
-            style: const TextStyle(
-              color: AppColors.blackKMK,
+            style: TextStyle(
+              color: context.colors.onSurface,
               fontSize: 10,
               fontWeight: FontWeight.w500,
             ),
@@ -204,8 +203,8 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
         ),
         Text(
           '${index.result} / ${index.target}',
-          style: const TextStyle(
-            color: AppColors.blackKMK,
+          style: TextStyle(
+            color: context.colors.onSurface,
             fontSize: 10,
             fontWeight: FontWeight.w500,
           ),
@@ -216,11 +215,12 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
               current is FetchSustainabilityDetail,
           builder: (context, state) {
             final bucketColor = switch (state) {
-              final FetchSustainabilityDetailLoaded s => MapColorUtil.mapColor(
-                  '${index.achievement}',
-                  s.thresholds.firstWhere(
-                      (e) => e.thresholdName.toLowerCase() == 'cosma')),
-              _ => AppColors.greyKMK,
+              final FetchSustainabilityDetailLoaded s => MapColorUtil.instance
+                  .mapColor(
+                      '${index.achievement}',
+                      s.thresholds.firstWhere(
+                          (e) => e.thresholdName.toLowerCase() == 'cosma')),
+              _ => context.colors.greyKMK,
             };
             return Text(
               index.achievement,
