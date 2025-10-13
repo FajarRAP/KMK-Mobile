@@ -2,9 +2,6 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 
-import '../../features/auth/presentation/bloc/auth_bloc.dart';
-import '../../features/customer_promise/cost_defect/presentation/bloc/cost_defect_bloc.dart';
-import '../../features/customer_promise/costing_mi_score/presentation/bloc/costing_mi_score_bloc.dart';
 import '../../features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
 import '../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import '../../features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
@@ -181,10 +178,10 @@ class RouterObserver extends NavigatorObserver {
                 );
                 break;
               case 'L2':
-                injection<CostDefectBloc>().add(
-                  GetConcpByOrg(
-                    startDate: dateFilterBloc.startDate.toString(),
-                    endDate: dateFilterBloc.endDate.toString(),
+                customerPromiseBloc.add(
+                  FetchCostDefectByOrganizationEvent(
+                    startDate: dateFilterBloc.startDate,
+                    endDate: dateFilterBloc.endDate,
                   ),
                 );
                 break;
@@ -221,15 +218,6 @@ class RouterObserver extends NavigatorObserver {
                     startDate: dateFilterBloc.startDate,
                     endDate: dateFilterBloc.endDate,
                     periodCategory: 'WEEKLY',
-                  ),
-                );
-                break;
-              case 'L2':
-                injection<CostingMiScoreBloc>().add(
-                  GetDataMiScore(
-                    user: injection<AuthBloc>().user,
-                    startDate: dateFilterBloc.startDate.toString(),
-                    endDate: dateFilterBloc.endDate.toString(),
                   ),
                 );
                 break;
@@ -270,15 +258,6 @@ class RouterObserver extends NavigatorObserver {
                     startDate: dateFilterBloc.startDate,
                     endDate: dateFilterBloc.endDate,
                     periodCategory: 'WEEKLY',
-                  ),
-                );
-                break;
-              case 'L2':
-                injection<CostingMiScoreBloc>().add(
-                  GetDataMiScore(
-                    user: injection<AuthBloc>().user,
-                    startDate: dateFilterBloc.startDate.toString(),
-                    endDate: dateFilterBloc.endDate.toString(),
                   ),
                 );
                 break;

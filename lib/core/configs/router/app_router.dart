@@ -3,12 +3,12 @@ import 'package:go_router/go_router.dart';
 import '../../../common/widgets/main_wrapper_widget.dart';
 import '../../../features/auth/presentation/pages/login_page.dart';
 import '../../../features/auth/presentation/pages/profile_page.dart';
-import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_detail_page.dart';
-import '../../../features/customer_promise/cost_defect/presentation/pages/cost_defect_page.dart';
-import '../../../features/customer_promise/costing_mi_score/presentation/pages/costing_mi_score_page.dart';
-import '../../../features/customer_promise/on_time_production/presentation/pages/fotp_page.dart';
+import '../../../features/customer_promise/presentation/pages/cost_defect_detail_page.dart';
+import '../../../features/customer_promise/presentation/pages/cost_defect_page.dart';
+import '../../../features/customer_promise/presentation/pages/costing_mi_score_page.dart';
 import '../../../features/customer_promise/presentation/pages/first_time_through_detail_page.dart';
 import '../../../features/customer_promise/presentation/pages/first_time_through_page.dart';
+import '../../../features/customer_promise/presentation/pages/on_time_production_page.dart';
 import '../../../features/customer_promise/presentation/pages/sustainability_detail_page.dart';
 import '../../../features/customer_promise/presentation/pages/sustainability_page.dart';
 import '../../../features/dashboard/presentation/pages/dashboard_page.dart';
@@ -189,7 +189,7 @@ class AppRouter {
       GoRoute(
         path: '/fotp',
         name: onTimeProductionRoute,
-        builder: (context, state) => const FotpPage(),
+        builder: (context, state) => const OnTimeProductionPage(),
       ),
       GoRoute(
         path: '/cost-of-defect',
@@ -204,7 +204,7 @@ class AppRouter {
               final type = state.uri.queryParameters['type'] ?? '';
 
               return CostDefectDetailPage(
-                orgId: orgId,
+                organizationId: orgId,
                 type: type,
               );
             },

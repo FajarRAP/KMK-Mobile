@@ -14,36 +14,19 @@ import '../../features/auth/domain/usecases/get_user_from_local_use_case.dart';
 import '../../features/auth/domain/usecases/login_usecase.dart';
 import '../../features/auth/domain/usecases/logout_usecase.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
-import '../../features/customer_promise/cost_defect/data/data_sources/cost_defect_remote_data_source.dart';
-import '../../features/customer_promise/cost_defect/data/repositories/cost_defect_repository_impl.dart';
-import '../../features/customer_promise/cost_defect/domain/repositories/cost_defect_repository.dart';
-import '../../features/customer_promise/cost_defect/domain/use_cases/get_concp_by_org_use_case.dart';
-import '../../features/customer_promise/cost_defect/domain/use_cases/get_concp_detail_use_case.dart';
-import '../../features/customer_promise/cost_defect/domain/use_cases/get_concp_hfpa_pass_rate_use_case.dart';
-import '../../features/customer_promise/cost_defect/domain/use_cases/get_concp_qc_accuracy_use_case.dart';
-import '../../features/customer_promise/cost_defect/domain/use_cases/get_concp_threshold_by_threshold_name_use_case.dart';
-import '../../features/customer_promise/cost_defect/domain/use_cases/get_concp_thresholds_use_case.dart';
-import '../../features/customer_promise/cost_defect/presentation/bloc/cost_defect_bloc.dart';
-import '../../features/customer_promise/costing_mi_score/data/datasources/remote/costing_mi_score_remote_datasource.dart';
-import '../../features/customer_promise/costing_mi_score/data/repositories/costing_mi_score_repository_impl.dart';
-import '../../features/customer_promise/costing_mi_score/domain/repositories/costing_mi_score_repository.dart';
-import '../../features/customer_promise/costing_mi_score/domain/usecases/assign_costing_mi_score_color_usecase.dart';
-import '../../features/customer_promise/costing_mi_score/domain/usecases/get_costing_mi_score_bucket_color_usecase.dart';
-import '../../features/customer_promise/costing_mi_score/domain/usecases/get_costing_mi_score_usecase.dart';
-import '../../features/customer_promise/costing_mi_score/presentation/bloc/costing_mi_score_bloc.dart';
 import '../../features/customer_promise/data/datasources/customer_promise_remote_data_source.dart';
 import '../../features/customer_promise/data/repository/customer_promise_repository_impl.dart';
 import '../../features/customer_promise/domain/repositories/customer_promise_repository.dart';
+import '../../features/customer_promise/domain/usecases/fetch_cost_defect_by_organization_use_case.dart';
+import '../../features/customer_promise/domain/usecases/fetch_cost_defect_details_use_case.dart';
+import '../../features/customer_promise/domain/usecases/fetch_cost_defect_qc_accuracy_use_case.dart';
+import '../../features/customer_promise/domain/usecases/fetch_cost_defect_qc_detection_use_case.dart';
+import '../../features/customer_promise/domain/usecases/fetch_costing_mi_score_use_case.dart';
 import '../../features/customer_promise/domain/usecases/fetch_first_time_through_categories_use_case.dart';
 import '../../features/customer_promise/domain/usecases/fetch_first_time_through_use_case.dart';
+import '../../features/customer_promise/domain/usecases/fetch_on_time_production_use_case.dart';
 import '../../features/customer_promise/domain/usecases/fetch_sustainability_detail_use_case.dart';
 import '../../features/customer_promise/domain/usecases/fetch_sustainability_use_case.dart';
-import '../../features/customer_promise/on_time_production/data/data_source/fotp_remote_data_source.dart';
-import '../../features/customer_promise/on_time_production/data/repositories/fotp_repository_impl.dart';
-import '../../features/customer_promise/on_time_production/domain/repositories/fotp_repository.dart';
-import '../../features/customer_promise/on_time_production/domain/use_case/get_fotp_by_org_use_case.dart';
-import '../../features/customer_promise/on_time_production/domain/use_case/get_fotp_thresholds_use_case.dart';
-import '../../features/customer_promise/on_time_production/presentation/bloc/fotp_bloc.dart';
 import '../../features/customer_promise/presentation/bloc/customer_promise_bloc.dart';
 import '../../features/dashboard/data/datasources/dashboard_remote_data_source.dart';
 import '../../features/dashboard/data/repositories/dashboard_repository_impl.dart';
@@ -130,20 +113,11 @@ Future<void> initDependencies() async {
   // injectSettingRatio();
   injectManufacturing();
 
-  /// Feature - Costing Mi Score
-  injectCostingMiScore();
-
   /// Feature - Customer Promise
   injectCustomerPromise();
 
   /// Feature - Health and Safety
   injectHealthAndSafety();
-
-  /// Feature - Cost Defect
-  injectCostDefect();
-
-  /// Feature - Fotp
-  injectFotp();
 
   // Network Info
   injection
@@ -156,76 +130,6 @@ Future<void> initDependencies() async {
     AuthInterceptor(injection()),
     const CustomErrorInterceptor(),
   ]);
-}
-
-void injectFotp() {
-  injection
-    ..registerLazySingleton<FotpRemoteDataSource>(
-      () => FotpRemoteDataSourceImpl(),
-    )
-    ..registerLazySingleton<FotpRepository>(
-      () => FotpRepositoryImpl(),
-    )
-    ..registerLazySingleton<GetFotpByOrgUseCase>(
-      () => GetFotpByOrgUseCase(),
-    )
-    ..registerLazySingleton<GetFotpThresholdsUseCase>(
-      () => GetFotpThresholdsUseCase(),
-    )
-    ..registerFactory(
-      () => FotpBloc(),
-    );
-}
-
-void injectCostDefect() {
-  injection
-    ..registerLazySingleton<CostDefectRemoteDataSource>(
-      () => CostDefectRemoteDataSourceImpl(),
-    )
-    ..registerLazySingleton<CostDefectRepository>(
-      () => CostDefectRepositoryImpl(),
-    )
-    ..registerLazySingleton<GetConcpByOrgUseCase>(
-      () => GetConcpByOrgUseCase(),
-    )
-    ..registerLazySingleton<GetConcpDetailUseCase>(
-      () => GetConcpDetailUseCase(),
-    )
-    ..registerLazySingleton<GetConcpHfpaPassRateUseCase>(
-      () => GetConcpHfpaPassRateUseCase(),
-    )
-    ..registerLazySingleton<GetConcpQcAccuracyUseCase>(
-      () => GetConcpQcAccuracyUseCase(),
-    )
-    ..registerLazySingleton<GetConcpThresholdsUseCase>(
-      () => GetConcpThresholdsUseCase(),
-    )
-    ..registerLazySingleton<GetConcpThresholdByThresholdNameUseCase>(
-      () => GetConcpThresholdByThresholdNameUseCase(),
-    )
-    ..registerFactory(
-      () => CostDefectBloc(),
-    );
-}
-
-void injectCostingMiScore() {
-  // Datasource
-  injection.registerLazySingleton<CostingMiScoreRemoteDataSource>(
-    () => CostingMiScoreRemoteDataSourceImpl(),
-  );
-  // Repository
-  injection.registerLazySingleton<CostingMiScoreRepository>(
-    () => CostingMiScoreRepositoryImpl(),
-  );
-  // Usecase
-  injection.registerLazySingleton<AssignCostingMiScoreColorUsecase>(
-      () => AssignCostingMiScoreColorUsecase());
-  injection.registerLazySingleton<GetCostingMiScoreUseCase>(
-      () => GetCostingMiScoreUseCase());
-  injection.registerLazySingleton<GetCostingMiScoreBucketColorUsecCase>(
-      () => GetCostingMiScoreBucketColorUsecCase());
-  // Bloc
-  injection.registerFactory(() => CostingMiScoreBloc());
 }
 
 void injectAuthentication() {
@@ -295,7 +199,8 @@ void injectCustomerPromise() {
     ..registerLazySingleton<CustomerPromiseRepository>(() =>
         CustomerPromiseRepositoryImpl(
             customerPromiseRemoteDataSource: injection()))
-    ..registerLazySingleton<CustomerPromiseBloc>(() => CustomerPromiseBloc(
+    ..registerLazySingleton<CustomerPromiseBloc>(
+      () => CustomerPromiseBloc(
         fetchFirstTimeThroughUseCase:
             FetchFirstTimeThroughUseCase(repository: injection()),
         fetchFirstTimeThroughCategoriesUseCase:
@@ -304,7 +209,22 @@ void injectCustomerPromise() {
             FetchSustainabilityUseCase(repository: injection()),
         fetchSustainabilityDetailUseCase:
             FetchSustainabilityDetailUseCase(repository: injection()),
-        getThresholdByCategoryUseCase: injection()));
+        getThresholdByCategoryUseCase:
+            GetThresholdByCategoryUseCase(thresholdRepository: injection()),
+        fetchOnTimeProductionUseCase:
+            FetchOnTimeProductionUseCase(repository: injection()),
+        fetchCostDefectByOrganizationUseCase:
+            FetchCostDefectByOrganizationUseCase(repository: injection()),
+        fetchCostDefectDetailsUseCase:
+            FetchCostDefectDetailsUseCase(repository: injection()),
+        fetchCostDefectQcDetectionUseCase:
+            FetchCostDefectQcDetectionUseCase(repository: injection()),
+        fetchCostDefectQcAccuracyUseCase:
+            FetchCostDefectQcAccuracyUseCase(repository: injection()),
+        fetchCostingMiScoreUseCase:
+            FetchCostingMiScoreUseCase(repository: injection()),
+      ),
+    );
 }
 
 void injectHealthAndSafety() {
@@ -335,8 +255,8 @@ void injectManufacturing() {
   injection
     ..registerLazySingleton<ManufacturingRemoteDataSource>(
         () => ManufacturingRemoteDataSourceImpl(client: injection()))
-    ..registerLazySingleton<ManufacturingRepository>(
-        () => ManufacturingRepositoryImpl(manufacturingRemoteDataSource: injection()))
+    ..registerLazySingleton<ManufacturingRepository>(() =>
+        ManufacturingRepositoryImpl(manufacturingRemoteDataSource: injection()))
     ..registerLazySingleton<GetProductionByOrganizationUseCase>(() =>
         GetProductionByOrganizationUseCase(
             manufacturingRepository: injection()))

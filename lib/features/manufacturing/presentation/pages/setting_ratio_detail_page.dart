@@ -82,7 +82,11 @@ class _SettingRatioDetailPageState extends State<SettingRatioDetailPage> {
 
             return RefreshIndicator(
               onRefresh: () async {
-                _manufacturingBloc..add(_getSettingRatioByBuildingEvent);
+                _manufacturingBloc
+                  ..add(_getSettingRatioByBuildingEvent.copyWith(
+                    startDate: _dateFilterBloc.startDate,
+                    endDate: _dateFilterBloc.endDate,
+                  ));
               },
               child: CustomScrollView(
                 slivers: [

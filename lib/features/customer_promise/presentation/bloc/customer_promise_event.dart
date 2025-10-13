@@ -1,3 +1,4 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 part of 'customer_promise_bloc.dart';
 
 sealed class CustomerPromiseEvent extends Equatable {
@@ -123,4 +124,140 @@ class FetchSustainabilityDetailEvent extends CustomerPromiseEvent {
   @override
   List<Object> get props =>
       [organizationId, startDate, endDate, bucketName, groupName];
+}
+
+class FetchOnTimeProductionEvent extends CustomerPromiseEvent {
+  final DateTime startDate;
+  final DateTime endDate;
+
+  FetchOnTimeProductionEvent({
+    required this.startDate,
+    required this.endDate,
+  });
+
+  FetchOnTimeProductionEvent copyWith({
+    DateTime? startDate,
+    DateTime? endDate,
+  }) {
+    return FetchOnTimeProductionEvent(
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+    );
+  }
+}
+
+class FetchCostDefectByOrganizationEvent extends CustomerPromiseEvent {
+  final DateTime startDate;
+  final DateTime endDate;
+
+  FetchCostDefectByOrganizationEvent({
+    required this.startDate,
+    required this.endDate,
+  });
+
+  FetchCostDefectByOrganizationEvent copyWith({
+    DateTime? startDate,
+    DateTime? endDate,
+  }) {
+    return FetchCostDefectByOrganizationEvent(
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+    );
+  }
+}
+
+class FetchCostDefectDetailsEvent extends CustomerPromiseEvent {
+  final String organizationId;
+  final DateTime startDate;
+  final DateTime endDate;
+
+  FetchCostDefectDetailsEvent({
+    required this.organizationId,
+    required this.startDate,
+    required this.endDate,
+  });
+
+  FetchCostDefectDetailsEvent copyWith({
+    String? organizationId,
+    DateTime? startDate,
+    DateTime? endDate,
+  }) {
+    return FetchCostDefectDetailsEvent(
+      organizationId: organizationId ?? this.organizationId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+    );
+  }
+}
+
+class FetchCostDefectQcDetectionEvent extends CustomerPromiseEvent {
+  final String organizationId;
+  final DateTime startDate;
+  final DateTime endDate;
+
+  FetchCostDefectQcDetectionEvent({
+    required this.organizationId,
+    required this.startDate,
+    required this.endDate,
+  });
+
+  FetchCostDefectQcDetectionEvent copyWith({
+    String? organizationId,
+    DateTime? startDate,
+    DateTime? endDate,
+  }) {
+    return FetchCostDefectQcDetectionEvent(
+      organizationId: organizationId ?? this.organizationId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+    );
+  }
+}
+
+class FetchCostDefectQcAccuracyEvent extends CustomerPromiseEvent {
+  final String organizationId;
+  final DateTime startDate;
+  final DateTime endDate;
+
+  FetchCostDefectQcAccuracyEvent({
+    required this.organizationId,
+    required this.startDate,
+    required this.endDate,
+  });
+
+  FetchCostDefectQcAccuracyEvent copyWith({
+    String? organizationId,
+    DateTime? startDate,
+    DateTime? endDate,
+  }) {
+    return FetchCostDefectQcAccuracyEvent(
+      organizationId: organizationId ?? this.organizationId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+    );
+  }
+}
+
+class FetchCostingMiScoreEvent extends CustomerPromiseEvent {
+  final String organizationId;
+  final DateTime startDate;
+  final DateTime endDate;
+
+  FetchCostingMiScoreEvent({
+    required this.organizationId,
+    required this.startDate,
+    required this.endDate,
+  });
+
+  FetchCostingMiScoreEvent copyWith({
+    String? organizationId,
+    DateTime? startDate,
+    DateTime? endDate,
+  }) {
+    return FetchCostingMiScoreEvent(
+      organizationId: organizationId ?? this.organizationId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+    );
+  }
 }
