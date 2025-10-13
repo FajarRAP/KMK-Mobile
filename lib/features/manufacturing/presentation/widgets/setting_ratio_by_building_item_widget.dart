@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../common/utils/map_color_util.dart';
-import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/setting_ratio_by_building_entity.dart';
 import 'setting_ratio_line_item_widget.dart';
 
@@ -24,9 +24,9 @@ class SettingRatioByBuildingItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.primaryBackgroundColor,
         border: Border.all(
-          color: AppColors.borderColor,
+          color: context.colors.borderColor,
           width: 0.7.w,
         ),
         borderRadius: BorderRadius.circular(8),
@@ -46,6 +46,7 @@ class SettingRatioByBuildingItemWidget extends StatelessWidget {
             padding: EdgeInsets.only(left: 12.w),
             decoration: BoxDecoration(
               color: MapColorUtil.mapColor(
+                context,
                 settingRatioByBuildings.first.rate,
                 threshold,
               ),

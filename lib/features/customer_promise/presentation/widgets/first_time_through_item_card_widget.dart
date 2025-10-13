@@ -25,7 +25,7 @@ class FirstTimeThroughItemCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final resultStr = '${qualityReportDetail.result}';
     final planStr = '${qualityReportDetail.plan}';
-    final color = MapColorUtil.mapColor(qualityReportDetail.rate,
+    final color = MapColorUtil.mapColor(context, qualityReportDetail.rate,
         thresholds.firstWhere((e) => e.thresholdName.toLowerCase() == 'ftt'));
 
     return GestureDetector(

@@ -37,7 +37,7 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
           final threshold = state.thresholds
               .firstWhere((e) => e.thresholdName.toLowerCase() == 'ftt');
           final bucketColor =
-              MapColorUtil.mapColor(firstTimeThrough.rate, threshold);
+              MapColorUtil.mapColor(context, firstTimeThrough.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessFtt
@@ -61,7 +61,7 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
           final threshold = state.thresholds
               .firstWhere((e) => e.thresholdName.toLowerCase() == 'ftt');
           final bucketColor =
-              MapColorUtil.mapColor(firstTimeThrough.rate, threshold);
+              MapColorUtil.mapColor(context, firstTimeThrough.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessFtt

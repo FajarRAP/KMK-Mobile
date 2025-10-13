@@ -7,6 +7,7 @@ import '../../../../../common/utils/number_util.dart';
 import '../../../../../common/widgets/divider_widget.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
@@ -39,8 +40,6 @@ class SettingRatioBucketWidget extends StatelessWidget {
               .firstWhere((e) => e.name.toLowerCase() == 'settingratio');
           final spkAccuracy = state.summaries
               .firstWhere((e) => e.name.toLowerCase() == 'spkaccuracy');
-          final bucketColor =
-              MapColorUtil.mapColor(settingRatio.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessSettingRatio
@@ -49,9 +48,9 @@ class SettingRatioBucketWidget extends StatelessWidget {
             child: Stack(
               children: [
                 _BucketCard(
-                  bucketColor: bucketColor,
                   settingRatio: settingRatio,
                   spkAccuracy: spkAccuracy,
+                  threshold: threshold,
                 ),
                 if (!canAccessSettingRatio) const AccessLockedWidget(),
               ],
@@ -65,8 +64,6 @@ class SettingRatioBucketWidget extends StatelessWidget {
           final spkAccuracy = state.summaries['spkaccuracy']!;
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'setting ratio');
-          final bucketColor =
-              MapColorUtil.mapColor(settingRatio.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessSettingRatio
@@ -75,9 +72,9 @@ class SettingRatioBucketWidget extends StatelessWidget {
             child: Stack(
               children: [
                 _BucketCard(
-                  bucketColor: bucketColor,
                   settingRatio: settingRatio,
                   spkAccuracy: spkAccuracy,
+                  threshold: threshold,
                 ),
                 if (!canAccessSettingRatio) const AccessLockedWidget(),
               ],
@@ -93,28 +90,37 @@ class SettingRatioBucketWidget extends StatelessWidget {
 
 class _BucketCard extends StatelessWidget {
   const _BucketCard({
-    this.bucketColor,
     this.settingRatio,
     this.spkAccuracy,
+    this.threshold,
   });
 
-  final Color? bucketColor;
   final SummaryEntity? settingRatio;
   final SummaryEntity? spkAccuracy;
+  final ThresholdEntity? threshold;
 
   @override
   Widget build(BuildContext context) {
+    final isDataNull =
+        settingRatio == null && spkAccuracy == null && threshold == null;
+    final settingRatioColor = !isDataNull
+        ? MapColorUtil.mapColor(context, settingRatio!.rate, threshold!)
+        : context.colors.greyKMK;
+    final spkAccuracyColor = !isDataNull
+        ? MapColorUtil.mapColor(context, spkAccuracy!.rate, threshold!)
+        : context.colors.greyKMK;
+
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: AppColors.borderColor, width: 0.8),
+        color: context.colors.cardColor,
+        border: Border.all(color: context.colors.borderColor, width: 0.8),
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
-          BoxShadow(
-            offset: const Offset(0, 5),
-            color: AppColors.greyShadow1Color.withValues(alpha: 0.2),
-            blurRadius: 30,
-          ),
+          // BoxShadow(
+          //   offset: const Offset(0, 5),
+          //   color: AppColors.greyShadow1Color.withValues(alpha: 0.2),
+          //   blurRadius: 30,
+          // ),
           BoxShadow(
             color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
             blurRadius: 20,
@@ -126,7 +132,7 @@ class _BucketCard extends StatelessWidget {
         children: [
           BucketHeader(
             title: 'Assembly Setting Ratio',
-            bucketColor: bucketColor,
+            bucketColor: settingRatioColor,
           ),
           // Setting Ratio
           Padding(
@@ -145,10 +151,10 @@ class _BucketCard extends StatelessWidget {
                       Row(
                         spacing: 3,
                         children: [
-                          const Text(
+                          Text(
                             'Rate',
                             style: TextStyle(
-                              color: AppColors.softGreyColor,
+                              color: context.colors.titleTextColor,
                               fontSize: 12,
                               fontWeight: FontWeight.w400,
                               letterSpacing: -0.02,
@@ -162,8 +168,8 @@ class _BucketCard extends StatelessWidget {
                       ),
                       Text(
                         settingRatio?.rate ?? 'N/A',
-                        style: const TextStyle(
-                          color: AppColors.blackKMK,
+                        style: TextStyle(
+                          color: settingRatioColor,
                           fontSize: 36,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.02,
@@ -183,7 +189,7 @@ class _BucketCard extends StatelessWidget {
                           AnimatedLinearProgressIndicator(
                             result: settingRatio?.result ?? '0',
                             target: settingRatio?.target ?? '0',
-                            color: bucketColor,
+                            color: settingRatioColor,
                           ),
                           Text(
                             NumberUtil.calculateDays(
@@ -220,10 +226,10 @@ class _BucketCard extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   spacing: 3,
                   children: [
-                    const Text(
+                    Text(
                       'SPK Accuracy',
                       style: TextStyle(
-                        color: AppColors.softGreyColor,
+                        color: context.colors.titleTextColor,
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
                         letterSpacing: -0.02,
@@ -239,8 +245,8 @@ class _BucketCard extends StatelessWidget {
                   spkAccuracy?.rate == '0.00%'
                       ? 'N/A'
                       : spkAccuracy?.rate ?? 'N/A',
-                  style: const TextStyle(
-                    color: AppColors.blackKMK,
+                  style: TextStyle(
+                    color: spkAccuracyColor,
                     fontSize: 36,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.02,

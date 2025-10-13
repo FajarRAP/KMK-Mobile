@@ -47,7 +47,7 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.titleColor,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.07),
@@ -433,8 +433,8 @@ class _DateTimeRangePicker extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: AppColors.datePickerBackgroundColor,
-        border: Border.all(color: AppColors.softGreyColor),
+        color: context.colors.datePickerBackgroundColor,
+        border: Border.all(color: context.colors.dateBorderColor),
         borderRadius: BorderRadius.circular(5),
         boxShadow: [
           BoxShadow(
@@ -454,7 +454,13 @@ class _DateTimeRangePicker extends StatelessWidget {
               fontWeight: FontWeight.w400,
             ),
           ),
-          SvgPicture.asset(AppVectors.calendarIcon),
+          SvgPicture.asset(
+            AppVectors.calendarIcon,
+            colorFilter: ColorFilter.mode(
+              context.colors.calendarIconColor,
+              BlendMode.srcIn,
+            ),
+          ),
         ],
       ),
     );

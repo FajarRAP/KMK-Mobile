@@ -36,7 +36,7 @@ class _SustainabilityOrganizationCardState
 
   @override
   Widget build(BuildContext context) {
-    final bucketColor = MapColorUtil.mapColor(
+    final bucketColor = MapColorUtil.mapColor(context,
         widget.sustainability.index, widget.thresholds.firstWhere(_condition));
 
     return Container(
@@ -136,7 +136,7 @@ class _SustainabilityOrganizationCardState
   Widget _buildSustainabilityRate() {
     final sustainabilityIndex = widget.sustainability.index;
     final bucketColor = MapColorUtil.mapColor(
-        sustainabilityIndex, widget.thresholds.firstWhere(_condition));
+        context, sustainabilityIndex, widget.thresholds.firstWhere(_condition));
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

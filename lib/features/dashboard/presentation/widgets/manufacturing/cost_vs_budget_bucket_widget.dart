@@ -6,6 +6,7 @@ import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../common/widgets/divider_widget.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../domain/entities/summary_entity.dart';
@@ -40,17 +41,17 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'cost and budget');
           final colors = [
-            MapColorUtil.mapColor(costLabor.rate, threshold),
-            MapColorUtil.mapColor(costMaterial.rate, threshold),
-            MapColorUtil.mapColor(costOverhead.rate, threshold)
+            MapColorUtil.mapColor(context, costLabor.rate, threshold),
+            MapColorUtil.mapColor(context, costMaterial.rate, threshold),
+            MapColorUtil.mapColor(context, costOverhead.rate, threshold)
           ];
-          final bucketColor = colors.contains(AppColors.redKMK)
-              ? AppColors.redKMK
-              : colors.contains(AppColors.yellowKMK)
-                  ? AppColors.yellowKMK
-                  : colors.every((e) => e == AppColors.greenKMK)
-                      ? AppColors.greenKMK
-                      : AppColors.greyKMK;
+          final bucketColor = colors.contains(context.colors.redKMK)
+              ? context.colors.redKMK
+              : colors.contains(context.colors.yellowKMK)
+                  ? context.colors.yellowKMK
+                  : colors.every((e) => e == context.colors.greenKMK)
+                      ? context.colors.greenKMK
+                      : context.colors.greyKMK;
 
           return GestureDetector(
             onTap: !canAccessCostBudget
@@ -63,6 +64,7 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
                   costLabor: costLabor,
                   costMaterial: costMaterial,
                   costOverhead: costOverhead,
+                  threshold: threshold,
                 ),
                 if (!canAccessCostBudget) const AccessLockedWidget()
               ],
@@ -78,17 +80,17 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'cost and budget');
           final colors = [
-            MapColorUtil.mapColor(costLabor.rate, threshold),
-            MapColorUtil.mapColor(costMaterial.rate, threshold),
-            MapColorUtil.mapColor(costOverhead.rate, threshold)
+            MapColorUtil.mapColor(context, costLabor.rate, threshold),
+            MapColorUtil.mapColor(context, costMaterial.rate, threshold),
+            MapColorUtil.mapColor(context, costOverhead.rate, threshold)
           ];
-          final bucketColor = colors.contains(AppColors.redKMK)
-              ? AppColors.redKMK
-              : colors.contains(AppColors.yellowKMK)
-                  ? AppColors.yellowKMK
-                  : colors.every((e) => e == AppColors.greenKMK)
-                      ? AppColors.greenKMK
-                      : AppColors.greyKMK;
+          final bucketColor = colors.contains(context.colors.redKMK)
+              ? context.colors.redKMK
+              : colors.contains(context.colors.yellowKMK)
+                  ? context.colors.yellowKMK
+                  : colors.every((e) => e == context.colors.greenKMK)
+                      ? context.colors.greenKMK
+                      : context.colors.greyKMK;
 
           return GestureDetector(
             onTap: !canAccessCostBudget
@@ -101,6 +103,7 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
                   costLabor: costLabor,
                   costMaterial: costMaterial,
                   costOverhead: costOverhead,
+                  threshold: threshold,
                 ),
                 if (!canAccessCostBudget) const AccessLockedWidget()
               ],
@@ -120,26 +123,42 @@ class _BucketCard extends StatelessWidget {
     this.costLabor,
     this.costMaterial,
     this.costOverhead,
+    this.threshold,
   });
 
   final Color? bucketColor;
   final SummaryEntity? costLabor;
   final SummaryEntity? costMaterial;
   final SummaryEntity? costOverhead;
+  final ThresholdEntity? threshold;
 
   @override
   Widget build(BuildContext context) {
+    final isDataNull = costLabor == null &&
+        costMaterial == null &&
+        costOverhead == null &&
+        threshold == null;
+    final costLaborColor = !isDataNull
+        ? MapColorUtil.mapColor(context, costLabor!.rate, threshold!)
+        : context.colors.greyKMK;
+    final costMaterialColor = !isDataNull
+        ? MapColorUtil.mapColor(context, costMaterial!.rate, threshold!)
+        : context.colors.greyKMK;
+    final costOverheadColor = !isDataNull
+        ? MapColorUtil.mapColor(context, costOverhead!.rate, threshold!)
+        : context.colors.greyKMK;
+
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: AppColors.borderColor, width: 0.7),
+        color: context.colors.cardColor,
+        border: Border.all(color: context.colors.borderColor, width: 0.7),
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
-          BoxShadow(
-            offset: const Offset(0, 5),
-            color: AppColors.greyShadow1Color.withValues(alpha: 0.2),
-            blurRadius: 30,
-          ),
+          // BoxShadow(
+          //   offset: const Offset(0, 5),
+          //   color: AppColors.greyShadow1Color.withValues(alpha: 0.2),
+          //   blurRadius: 30,
+          // ),
           BoxShadow(
             color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
             blurRadius: 20,
@@ -149,8 +168,8 @@ class _BucketCard extends StatelessWidget {
       child: Column(
         children: [
           BucketHeader(
-            bucketColor: bucketColor,
             title: 'Cost vs Budget (\$/Pr)',
+            bucketColor: bucketColor,
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
@@ -158,6 +177,7 @@ class _BucketCard extends StatelessWidget {
               targetName: TargetName.labor,
               title: 'Labor',
               summary: costLabor,
+              color: costLaborColor,
             ),
           ),
           const DividerWidget(),
@@ -167,6 +187,7 @@ class _BucketCard extends StatelessWidget {
               targetName: TargetName.material,
               title: 'Material',
               summary: costMaterial,
+              color: costMaterialColor,
             ),
           ),
           const DividerWidget(),
@@ -176,6 +197,7 @@ class _BucketCard extends StatelessWidget {
               targetName: TargetName.overhead,
               title: 'Overhead',
               summary: costOverhead,
+              color: costOverheadColor,
             ),
           ),
         ],
@@ -189,11 +211,13 @@ class _BucketItem extends StatelessWidget {
     this.summary,
     required this.targetName,
     required this.title,
+    required this.color,
   });
 
   final TargetName targetName;
   final String title;
   final SummaryEntity? summary;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -209,8 +233,8 @@ class _BucketItem extends StatelessWidget {
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
-                      color: AppColors.softGreyColor,
+                    style: TextStyle(
+                      color: context.colors.titleTextColor,
                       fontSize: 12,
                       fontWeight: FontWeight.w400,
                       letterSpacing: -0.02,
@@ -224,8 +248,8 @@ class _BucketItem extends StatelessWidget {
               ),
               Text(
                 '\$${summary?.result ?? '0.0000'}',
-                style: const TextStyle(
-                  color: AppColors.blackKMK,
+                style: TextStyle(
+                  color: color,
                   fontSize: 24,
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.02,
@@ -246,8 +270,9 @@ class _BucketItem extends StatelessWidget {
         Text(
           isOverBudget(summary) ? 'Over Budget' : 'On Budget',
           style: TextStyle(
-            color:
-                isOverBudget(summary) ? AppColors.redKMK : AppColors.greenKMK,
+            color: isOverBudget(summary)
+                ? context.colors.redKMK
+                : context.colors.greenKMK,
             fontSize: 14,
             fontWeight: FontWeight.w600,
             letterSpacing: -0.02,

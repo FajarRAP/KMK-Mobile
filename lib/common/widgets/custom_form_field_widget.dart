@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 
+import '../../core/shared/shared_methods.dart';
+
 class CustomFormFieldWidget extends StatelessWidget {
   final double? width;
   final double? height;
@@ -37,7 +39,11 @@ class CustomFormFieldWidget extends StatelessWidget {
         children: [
           Text(
             title,
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+            style: TextStyle(
+              color: context.colors.notifTitleColor,
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+            ),
           ),
           const SizedBox(height: 8),
           TextFormField(

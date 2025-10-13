@@ -4,8 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../common/utils/map_color_util.dart';
 import '../../../../core/configs/router/app_router.dart';
-import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/setting_ratio_by_organization_entity.dart';
 import 'setting_ratio_building_item_widget.dart';
 
@@ -26,9 +26,9 @@ class SettingRatioByOrganizationItemWidget extends StatelessWidget {
     return Container(
       padding: EdgeInsets.only(bottom: 10.h),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.primaryBackgroundColor,
         border: Border.all(
-          color: AppColors.borderColor,
+          color: context.colors.borderColor,
           width: 0.7.w,
         ),
         borderRadius: BorderRadius.circular(8),
@@ -48,6 +48,7 @@ class SettingRatioByOrganizationItemWidget extends StatelessWidget {
             padding: EdgeInsets.only(left: 12.w),
             decoration: BoxDecoration(
               color: MapColorUtil.mapColor(
+                context,
                 settingRatioByOrganizations.buildings.first.rate,
                 threshold,
               ),

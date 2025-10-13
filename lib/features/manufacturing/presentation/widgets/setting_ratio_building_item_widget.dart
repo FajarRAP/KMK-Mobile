@@ -5,6 +5,7 @@ import '../../../../common/utils/map_color_util.dart';
 import '../../../../common/utils/number_util.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/setting_ratio_by_organization_entity.dart';
 
 class SettingRatioBuildingItemWidget extends StatelessWidget {
@@ -27,7 +28,7 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
     return (building.result / building.plan);
   }
 
-  Container _buildTotal() {
+  Container _buildTotal(BuildContext context) {
     final averageSettingDays = _calculateAverageSettingDays();
 
     return Container(
@@ -43,7 +44,7 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
             child: Text(
               building.rate,
               style: TextStyle(
-                color: AppColors.blackKMK,
+                color: MapColorUtil.mapColor(context, building.rate, threshold),
                 fontSize: 30.sp,
                 fontWeight: FontWeight.w600,
                 letterSpacing: -0.02,
@@ -57,7 +58,7 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                 Text(
                   'Average Setting Days',
                   style: TextStyle(
-                    color: AppColors.blackColor,
+                    color: context.colors.resultTextColor,
                     fontSize: 14.sp,
                     letterSpacing: -0.02,
                   ),
@@ -84,7 +85,7 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                             value: value,
                             valueColor: AlwaysStoppedAnimation(
                                 MapColorUtil.mapColor(
-                                    building.rate, threshold)));
+                                    context, building.rate, threshold)));
                       },
                     ),
                     Text(
@@ -108,7 +109,7 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
     );
   }
 
-  GestureDetector _buildOthers() {
+  GestureDetector _buildOthers(BuildContext context) {
     final averageSettingDays = _calculateAverageSettingDays();
 
     return GestureDetector(
@@ -116,8 +117,8 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
       child: Container(
         margin: EdgeInsets.only(top: 10.h),
         decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: AppColors.borderColor, width: 0.7),
+          color: context.colors.cardColor,
+          border: Border.all(color: context.colors.borderColor, width: 0.7),
           borderRadius: BorderRadius.circular(10),
           boxShadow: [
             BoxShadow(
@@ -136,10 +137,10 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
               height: 25.h,
               padding: EdgeInsets.only(left: 12.w),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: context.colors.cardColor,
                 border: Border(
                   bottom: BorderSide(
-                    color: AppColors.borderColor,
+                    color: context.colors.borderColor,
                     width: 0.5.w,
                   ),
                 ),
@@ -154,7 +155,7 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                   building.building,
                   style: TextStyle(
                     fontSize: 14.sp,
-                    color: AppColors.blackKMK,
+                    color: context.colors.resultTextColor,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -170,7 +171,11 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                     child: Text(
                       building.rate,
                       style: TextStyle(
-                        color: AppColors.blackKMK,
+                        color: MapColorUtil.mapColor(
+                          context,
+                          building.rate,
+                          threshold,
+                        ),
                         fontSize: 30.sp,
                         fontWeight: FontWeight.w600,
                         letterSpacing: -0.02,
@@ -184,7 +189,7 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                         Text(
                           'Average Setting Days',
                           style: TextStyle(
-                            color: AppColors.blackColor,
+                            color: context.colors.resultTextColor,
                             fontSize: 14.sp,
                             letterSpacing: -0.02,
                           ),
@@ -212,6 +217,7 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                                   value: value,
                                   valueColor: AlwaysStoppedAnimation(
                                     MapColorUtil.mapColor(
+                                      context,
                                       building.rate,
                                       threshold,
                                     ),
@@ -246,6 +252,8 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return building.building == 'TOTAL' ? _buildTotal() : _buildOthers();
+    return building.building == 'TOTAL'
+        ? _buildTotal(context)
+        : _buildOthers(context);
   }
 }

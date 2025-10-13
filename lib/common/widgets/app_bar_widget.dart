@@ -3,11 +3,22 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
-import '../../core/configs/theme/app_colors.dart';
-import '../bloc/theme_mode_switch_cubit.dart';
+import '../../core/configs/theme/app_theme.dart';
+import '../../core/presentation/blocs/theme/theme_bloc.dart';
+import '../../core/shared/shared_methods.dart';
 import 'date_filter_widget.dart';
+import 'toggle_dark_mode.dart';
 
-class AppBarWidget extends StatefulWidget {
+class AppBarWidget extends StatelessWidget {
+  final String title;
+  final double? fontSize;
+  final bool hasSwitch;
+  final bool hasBackButton;
+  final VoidCallback? onBackButtonPressed;
+  final void Function(PickerDateRange)? onWeeklySubmit;
+  final void Function(PickerDateRange)? onMonthlySelectionChanged;
+  final void Function(PickerDateRange)? onCustomSubmit;
+
   const AppBarWidget({
     super.key,
     required this.title,
@@ -20,88 +31,54 @@ class AppBarWidget extends StatefulWidget {
     this.onCustomSubmit,
   });
 
-  final String title;
-  final double? fontSize;
-  final bool hasSwitch;
-  final bool hasBackButton;
-  final VoidCallback? onBackButtonPressed;
-  final void Function(PickerDateRange)? onWeeklySubmit;
-  final void Function(PickerDateRange)? onMonthlySelectionChanged;
-  final void Function(PickerDateRange)? onCustomSubmit;
-
-  @override
-  State<AppBarWidget> createState() => _AppBarWidgetState();
-}
-
-class _AppBarWidgetState extends State<AppBarWidget> {
-  void onSwitchChanged(bool value) {
-    context.read<ThemeModeSwitchCubit>().changeSwitchValue(value);
-  }
-
   @override
   Widget build(BuildContext context) {
-    return AppBar(
-      title: Text(
-        widget.title,
-        style: TextStyle(fontSize: widget.fontSize ?? 20.sp),
-      ),
-      backgroundColor: Colors.black,
-      flexibleSpace: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [AppColors.primaryPurple, AppColors.primaryBlue],
+    return BlocBuilder<ThemeBloc, ThemeData>(
+      builder: (context, theme) {
+        return AppBar(
+          title: Text(
+            title,
+            style: TextStyle(
+              color: context.colors.headerTitleColor,
+              fontSize: fontSize ?? 20.sp,
+            ),
           ),
-        ),
-      ),
-      actions: widget.hasSwitch
-          ? [
-              BlocBuilder<ThemeModeSwitchCubit, bool>(
-                builder: (context, value) {
-                  return Switch(
-                    value: value,
-                    onChanged: (value) => onSwitchChanged(value),
-                    thumbIcon: const WidgetStateProperty<Icon>.fromMap(
-                      <WidgetStatesConstraint, Icon>{
-                        WidgetState.selected: Icon(
-                          Icons.light_mode,
-                          color: Colors.white,
-                        ),
-                        WidgetState.any: Icon(
-                          Icons.dark_mode,
-                          color: Colors.white,
-                        ),
-                      },
+          backgroundColor: Colors.black,
+          flexibleSpace: Container(
+            decoration: theme == AppTheme.lightTheme
+                ? BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        context.colors.primaryPurple,
+                        context.colors.primaryBlue
+                      ],
                     ),
-                    activeTrackColor: AppColors.activeTrackColor,
-                    activeColor: AppColors.activeThumbColor,
-                    inactiveTrackColor: AppColors.inActiveTrackColor,
-                    inactiveThumbColor: AppColors.inActiveThumbColor,
-                    trackOutlineColor: const WidgetStatePropertyAll(
-                      Colors.transparent,
-                    ),
-                  );
-                },
-              ),
-            ]
-          : null,
-      bottom: PreferredSize(
-        preferredSize: Size.zero,
-        child: DateFilterWidget(
-          onWeeklySubmit: widget.onWeeklySubmit,
-          onMonthlySelectionChanged: widget.onMonthlySelectionChanged,
-          onCustomSubmit: widget.onCustomSubmit,
-        ),
-      ),
-      leading: widget.hasBackButton
-          ? IconButton(
-              onPressed: widget.onBackButtonPressed,
-              icon: const Icon(
-                Icons.arrow_back_ios_new_rounded,
-                color: Colors.white,
-                size: 20,
-              ),
-            )
-          : null,
+                  )
+                : BoxDecoration(
+                    color: context.colors.headerColor,
+                  ),
+          ),
+          actions: hasSwitch ? [const ToggleDarkMode()] : null,
+          bottom: PreferredSize(
+            preferredSize: Size.zero,
+            child: DateFilterWidget(
+              onWeeklySubmit: onWeeklySubmit,
+              onMonthlySelectionChanged: onMonthlySelectionChanged,
+              onCustomSubmit: onCustomSubmit,
+            ),
+          ),
+          leading: hasBackButton
+              ? IconButton(
+                  onPressed: onBackButtonPressed,
+                  icon: const Icon(
+                    Icons.arrow_back_ios_new_rounded,
+                    color: Colors.white,
+                    size: 20,
+                  ),
+                )
+              : null,
+        );
+      },
     );
   }
 }

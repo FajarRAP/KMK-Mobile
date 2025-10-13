@@ -14,4 +14,6 @@ class ThemeBloc extends Bloc<ThemeEvent, ThemeData> {
         ? emit(AppTheme.darkTheme)
         : emit(AppTheme.lightTheme));
   }
+
+  ThemeData get theme => state;
 }

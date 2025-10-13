@@ -48,7 +48,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.loginBackground,
+      backgroundColor: context.colors.loginBackground,
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 24),
         children: [
@@ -64,7 +64,7 @@ class _LoginPageState extends State<LoginPage> {
           Container(
             padding: const EdgeInsets.symmetric(vertical: 18),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.colors.cardColor,
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
                 BoxShadow(
@@ -124,7 +124,9 @@ class _LoginPageState extends State<LoginPage> {
           onPressed: () => setState(() => _isObscure = !_isObscure),
           icon: Icon(
             Icons.visibility_off,
-            color: !_isObscure ? AppColors.borderColor : AppColors.blackColor,
+            color: !_isObscure
+                ? context.colors.unobscuredColor
+                : context.colors.obscuredColor,
           ),
         ),
         validator: (password) {
@@ -151,11 +153,11 @@ class _LoginPageState extends State<LoginPage> {
           ),
         ),
         controlAffinity: ListTileControlAffinity.leading,
-        side: const BorderSide(
-          color: AppColors.enabledCheckboxColor,
+        side: BorderSide(
+          color: context.colors.enabledCheckboxColor,
           width: 2.2,
         ),
-        activeColor: AppColors.focusedColor,
+        activeColor: context.colors.focusedColor,
         splashRadius: 0,
         dense: true,
         visualDensity: VisualDensity.compact,

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 
+import '../../core/shared/shared_methods.dart';
+
 class FooterWidget extends StatelessWidget {
   final String text;
 
@@ -11,7 +13,7 @@ class FooterWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 44.h,
-      color: Colors.white,
+      color: context.colors.titleColor,
       child: Center(
         child: Text.rich(
           TextSpan(

@@ -34,7 +34,7 @@ class SustainabilityBucketWidget extends StatelessWidget {
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'sustainability');
           final bucketColor =
-              MapColorUtil.mapColor(sustainability.rate, threshold);
+              MapColorUtil.mapColor(context, sustainability.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessSustainability
@@ -58,7 +58,7 @@ class SustainabilityBucketWidget extends StatelessWidget {
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'sustainability');
           final bucketColor =
-              MapColorUtil.mapColor(sustainability.rate, threshold);
+              MapColorUtil.mapColor(context, sustainability.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessSustainability

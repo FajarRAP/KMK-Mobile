@@ -11,12 +11,13 @@ class AccidentsDetailEntity {
     required this.updates,
   });
 
-  final int no, caseId;
-  final String occuredDate,
-      caseDescription,
-      location,
-      type,
-      personInvolve,
-      status,
-      updates;
+  final int no;
+  final String caseId;
+  final String occuredDate;
+  final String caseDescription;
+  final String location;
+  final String type;
+  final String personInvolve;
+  final String status;
+  final String updates;
 }

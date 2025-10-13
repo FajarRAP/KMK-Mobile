@@ -97,7 +97,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 SliverToBoxAdapter(child: _buildSectionTabBar()),
               ],
               body: TabBarView(
-                physics: const NeverScrollableScrollPhysics(),
+                // physics: const NeverScrollableScrollPhysics(),
                 children: [
                   _buildManufacturingGroup(),
                   _buildCustomerPromiseGroup(),
@@ -117,7 +117,7 @@ class _DashboardPageState extends State<DashboardPage> {
       margin: const EdgeInsets.all(15),
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.tabBgColor,
         borderRadius: BorderRadius.circular(8),
         boxShadow: cardBoxShadow,
       ),
@@ -157,7 +157,7 @@ class _DashboardPageState extends State<DashboardPage> {
         endDate: _dateFilterBloc.endDate,
       )),
       child: Container(
-        color: Colors.white,
+        color: context.colors.backgroundColor,
         child: ListView(
           padding: const EdgeInsets.all(15),
           physics: const NeverScrollableScrollPhysics(),

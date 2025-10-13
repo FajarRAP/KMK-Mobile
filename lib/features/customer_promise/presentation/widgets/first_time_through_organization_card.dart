@@ -27,7 +27,7 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final ftt = firstTimeThrough.firstTimeThrough;
     final bottom = firstTimeThrough.bottom;
-    final color = MapColorUtil.mapColor(ftt.rate,
+    final color = MapColorUtil.mapColor(context, ftt.rate,
         thresholds.firstWhere((e) => e.thresholdName.toLowerCase() == 'ftt'));
 
     return Container(

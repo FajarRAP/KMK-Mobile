@@ -127,6 +127,7 @@ class SustainabilityDetailTable extends StatelessWidget {
                     final bucketColor = switch (state) {
                       final FetchSustainabilityDetailLoaded s =>
                         MapColorUtil.mapColor(
+                            context,
                             index.result,
                             s.thresholds.firstWhere((e) =>
                                 e.thresholdName.toLowerCase() ==
@@ -181,6 +182,7 @@ class SustainabilityDetailTable extends StatelessWidget {
                   final bucketColor = switch (state) {
                     final FetchSustainabilityDetailLoaded s =>
                       MapColorUtil.mapColor(
+                          context,
                           '$totalRate',
                           s.thresholds.firstWhere((e) =>
                               e.thresholdName.toLowerCase() ==

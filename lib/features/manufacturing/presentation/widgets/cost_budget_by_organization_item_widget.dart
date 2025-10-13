@@ -10,6 +10,7 @@ import '../../../../core/configs/assets/app_vectors.dart';
 import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/cost_budget_entity.dart';
 
 class CostBudgetByOrganizationItemWidget extends StatelessWidget {
@@ -39,8 +40,8 @@ class CostBudgetByOrganizationItemWidget extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.fromLTRB(10, 10, 10, 0),
         decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: AppColors.borderColor, width: 0.7),
+          color: context.colors.cardColor,
+          border: Border.all(color: context.colors.borderColor, width: 0.7),
           borderRadius: BorderRadius.circular(10),
           boxShadow: [
             BoxShadow(
@@ -55,11 +56,12 @@ class CostBudgetByOrganizationItemWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Container(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 border: Border(
-                  bottom: BorderSide(color: AppColors.borderColor, width: 0.5),
+                  bottom:
+                      BorderSide(color: context.colors.cardColor, width: 0.5),
                 ),
-                borderRadius: BorderRadius.only(
+                borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(10),
                   topRight: Radius.circular(10),
                 ),
@@ -69,10 +71,10 @@ class CostBudgetByOrganizationItemWidget extends StatelessWidget {
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 child: Text(
                   FormatterUtil.capitalizeFirstLetter(costBudget.type),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.blackKMK,
+                    color: context.colors.resultTextColor,
                   ),
                 ),
               ),
@@ -114,7 +116,11 @@ class CostBudgetByOrganizationItemWidget extends StatelessWidget {
                         child: Text(
                           costBudget.rate,
                           style: TextStyle(
-                            color: AppColors.greyKMK,
+                            color: MapColorUtil.mapColor(
+                              context,
+                              costBudget.rate,
+                              threshold,
+                            ),
                             fontWeight: FontWeight.w600,
                             fontSize: 18.sp,
                           ),
@@ -130,7 +136,7 @@ class CostBudgetByOrganizationItemWidget extends StatelessWidget {
                               'Actual / Budget',
                               style: TextStyle(
                                 fontSize: 12.sp,
-                                color: AppColors.blackKMK,
+                                color: context.colors.resultTextColor,
                               ),
                             ),
                             Stack(
@@ -155,6 +161,7 @@ class CostBudgetByOrganizationItemWidget extends StatelessWidget {
                                       value: value,
                                       valueColor: AlwaysStoppedAnimation<Color>(
                                           MapColorUtil.mapColor(
+                                        context,
                                         costBudget.rate,
                                         threshold,
                                       )),

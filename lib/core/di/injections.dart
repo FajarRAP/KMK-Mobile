@@ -63,6 +63,7 @@ import '../domain/usecases/get_threshold_by_category_use_case.dart';
 import '../network/interceptors.dart';
 import '../presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../presentation/blocs/network_info/network_info_cubit.dart';
+import '../presentation/blocs/theme/theme_bloc.dart';
 import '../services/firebase_messaging_service.dart';
 import '../services/local_notification_service.dart';
 import '../services/network_info_service.dart';
@@ -93,6 +94,10 @@ Future<void> initDependencies() async {
 
   injection.registerLazySingleton<DateFilterBloc>(
     () => DateFilterBloc(),
+  );
+
+  injection.registerLazySingleton<ThemeBloc>(
+    () => ThemeBloc(),
   );
 
   injection

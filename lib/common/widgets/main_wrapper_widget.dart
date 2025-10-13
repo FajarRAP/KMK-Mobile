@@ -83,7 +83,7 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
           return Stack(
             children: [
               Scaffold(
-                bottomNavigationBar: buildNavBar(selectedIndex),
+                bottomNavigationBar: buildNavBar(context, selectedIndex),
                 body: widget.child,
               ),
               if (state is FetchDashboardSummariesLoading)
@@ -99,16 +99,16 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
     );
   }
 
-  Container buildNavBar(int selectedIndex) {
+  Container buildNavBar(BuildContext context, int selectedIndex) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(
-          top: BorderSide(color: AppColors.greyBorderColor, width: 0.8),
+          top: BorderSide(color: context.colors.greyBorderColor, width: 0.8),
         ),
       ),
       child: NavigationBar(
         height: 87,
-        backgroundColor: Colors.white,
+        backgroundColor: context.colors.titleColor,
         selectedIndex: selectedIndex,
         onDestinationSelected: (index) => _onItemTapped(context, index),
         destinations: [
@@ -116,7 +116,13 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
           Stack(
             children: [
               NavigationDestination(
-                icon: SvgPicture.asset(AppVectors.dashboardIcon),
+                icon: SvgPicture.asset(
+                  AppVectors.dashboardIcon,
+                  colorFilter: ColorFilter.mode(
+                    context.colors.navbarIconColor,
+                    BlendMode.srcIn,
+                  ),
+                ),
                 label: 'Dashboard',
                 selectedIcon: Container(
                   decoration: BoxDecoration(
@@ -127,7 +133,13 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
                       ),
                     ],
                   ),
-                  child: SvgPicture.asset(AppVectors.selectedDashboardIcon),
+                  child: SvgPicture.asset(
+                    AppVectors.selectedDashboardIcon,
+                    colorFilter: ColorFilter.mode(
+                      context.colors.focusedColor,
+                      BlendMode.srcIn,
+                    ),
+                  ),
                 ),
               ),
               selectedIndex == 0
@@ -136,9 +148,9 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
                       child: Container(
                         width: 30,
                         height: 5,
-                        decoration: const BoxDecoration(
-                          color: AppColors.focusedColor,
-                          borderRadius: BorderRadius.only(
+                        decoration: BoxDecoration(
+                          color: context.colors.focusedColor,
+                          borderRadius: const BorderRadius.only(
                             bottomLeft: Radius.circular(5),
                             bottomRight: Radius.circular(5),
                           ),
@@ -155,13 +167,20 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
                 icon: Badge.count(
                   count: 2,
                   backgroundColor: AppColors.badgeColor,
+                  textColor: Colors.white,
                   textStyle: const TextStyle(
                     fontFamily: 'Roboto',
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
                   ),
                   offset: const Offset(12, -10),
-                  child: SvgPicture.asset(AppVectors.notificationIcon),
+                  child: SvgPicture.asset(
+                    AppVectors.notificationIcon,
+                    colorFilter: ColorFilter.mode(
+                      context.colors.navbarIconColor,
+                      BlendMode.srcIn,
+                    ),
+                  ),
                 ),
                 label: 'Notification',
                 selectedIcon: Container(
@@ -176,6 +195,7 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
                   child: Badge.count(
                     count: 2,
                     backgroundColor: AppColors.badgeColor,
+                    textColor: Colors.white,
                     textStyle: const TextStyle(
                       fontFamily: 'Roboto',
                       fontSize: 12,
@@ -184,6 +204,10 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
                     offset: const Offset(12, -10),
                     child: SvgPicture.asset(
                       AppVectors.selectedNotificationIcon,
+                      colorFilter: ColorFilter.mode(
+                        context.colors.focusedColor,
+                        BlendMode.srcIn,
+                      ),
                     ),
                   ),
                 ),
@@ -194,9 +218,9 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
                       child: Container(
                         width: 30,
                         height: 5,
-                        decoration: const BoxDecoration(
-                          color: AppColors.focusedColor,
-                          borderRadius: BorderRadius.only(
+                        decoration: BoxDecoration(
+                          color: context.colors.focusedColor,
+                          borderRadius: const BorderRadius.only(
                             bottomLeft: Radius.circular(5),
                             bottomRight: Radius.circular(5),
                           ),
@@ -210,7 +234,13 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
           Stack(
             children: [
               NavigationDestination(
-                icon: SvgPicture.asset(AppVectors.profileIcon),
+                icon: SvgPicture.asset(
+                  AppVectors.profileIcon,
+                  colorFilter: ColorFilter.mode(
+                    context.colors.navbarIconColor,
+                    BlendMode.srcIn,
+                  ),
+                ),
                 label: 'Profile',
                 selectedIcon: Container(
                   decoration: BoxDecoration(
@@ -221,7 +251,13 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
                       ),
                     ],
                   ),
-                  child: SvgPicture.asset(AppVectors.selectedProfileIcon),
+                  child: SvgPicture.asset(
+                    AppVectors.selectedProfileIcon,
+                    colorFilter: ColorFilter.mode(
+                      context.colors.focusedColor,
+                      BlendMode.srcIn,
+                    ),
+                  ),
                 ),
               ),
               selectedIndex == 2
@@ -230,9 +266,9 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
                       child: Container(
                         width: 30,
                         height: 5,
-                        decoration: const BoxDecoration(
-                          color: AppColors.focusedColor,
-                          borderRadius: BorderRadius.only(
+                        decoration: BoxDecoration(
+                          color: context.colors.focusedColor,
+                          borderRadius: const BorderRadius.only(
                             bottomLeft: Radius.circular(5),
                             bottomRight: Radius.circular(5),
                           ),
@@ -246,14 +282,14 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
         maintainBottomViewPadding: true,
         labelTextStyle: WidgetStateProperty.resolveWith<TextStyle?>((states) {
           if (states.contains(WidgetState.selected)) {
-            return const TextStyle(
-              color: AppColors.focusedColor,
+            return TextStyle(
+              color: context.colors.focusedColor,
               fontSize: 12,
               fontWeight: FontWeight.w400,
             );
           }
-          return const TextStyle(
-            color: AppColors.blackColor,
+          return TextStyle(
+            color: context.colors.navbarTitleColor,
             fontSize: 12,
             fontWeight: FontWeight.w400,
           );

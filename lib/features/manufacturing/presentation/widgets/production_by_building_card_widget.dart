@@ -86,6 +86,7 @@ class ProductionByBuildingCardWidget extends StatelessWidget {
                       value: value,
                       valueColor: AlwaysStoppedAnimation(
                         MapColorUtil.mapColor(
+                          context,
                           productionByBuilding.rate,
                           productionThreshold,
                         ),
@@ -101,12 +102,12 @@ class ProductionByBuildingCardWidget extends StatelessWidget {
     );
   }
 
-  Container _buildOthers() {
+  Container _buildOthers(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(top: 10.h),
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: AppColors.borderColor, width: 0.7),
+        color: context.colors.cardColor,
+        border: Border.all(color: context.colors.borderColor, width: 0.7),
         borderRadius: BorderRadius.circular(10),
         boxShadow: [
           BoxShadow(
@@ -124,11 +125,11 @@ class ProductionByBuildingCardWidget extends StatelessWidget {
           Container(
             height: 25,
             padding: const EdgeInsets.only(left: 12),
-            decoration: const BoxDecoration(
-              color: Colors.white,
+            decoration: BoxDecoration(
+              color: context.colors.cardColor,
               border: Border(
                 bottom: BorderSide(
-                  color: AppColors.borderColor,
+                  color: context.colors.borderColor,
                   width: 0.5,
                 ),
               ),
@@ -141,9 +142,9 @@ class ProductionByBuildingCardWidget extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Text(
                 productionByBuilding.line,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 14,
-                  color: AppColors.blackKMK,
+                  color: context.colors.resultTextColor,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -159,7 +160,11 @@ class ProductionByBuildingCardWidget extends StatelessWidget {
                   child: Text(
                     productionByBuilding.rate,
                     style: TextStyle(
-                      color: AppColors.blackKMK,
+                      color: MapColorUtil.mapColor(
+                        context,
+                        productionByBuilding.rate,
+                        productionThreshold,
+                      ),
                       fontSize: 30.sp,
                       fontWeight: FontWeight.w600,
                       letterSpacing: -0.02,
@@ -176,9 +181,9 @@ class ProductionByBuildingCardWidget extends StatelessWidget {
                             TextSpan(
                               text:
                                   '${FormatterUtil.formatNumberToString(productionByBuilding.result.toDouble())} ',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontWeight: FontWeight.w500,
-                                color: AppColors.blackColor,
+                                color: context.colors.resultTextColor,
                                 fontSize: 16,
                                 letterSpacing: -0.03,
                               ),
@@ -215,6 +220,7 @@ class ProductionByBuildingCardWidget extends StatelessWidget {
                             value: value,
                             valueColor: AlwaysStoppedAnimation(
                               MapColorUtil.mapColor(
+                                context,
                                 productionByBuilding.rate,
                                 productionThreshold,
                               ),
@@ -236,7 +242,7 @@ class ProductionByBuildingCardWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return productionByBuilding.line != 'TOTAL'
-        ? _buildOthers()
+        ? _buildOthers(context)
         : const SizedBox.shrink();
   }
 }

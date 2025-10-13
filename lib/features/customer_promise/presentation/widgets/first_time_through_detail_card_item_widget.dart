@@ -48,6 +48,7 @@ class _FirstTimeThroughDetailCardItemWidgetState
               final color = switch (state) {
                 final FetchFirstTimeThroughCategoryLoaded s =>
                   MapColorUtil.mapColor(
+                      context,
                       report.rate,
                       s.thresholds.firstWhere((e) =>
                           e.thresholdName.toLowerCase() ==

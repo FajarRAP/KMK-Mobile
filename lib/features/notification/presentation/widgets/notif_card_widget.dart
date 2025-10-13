@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gradient_borders/gradient_borders.dart';
 
 import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/shared/shared_methods.dart';
 
 class NotifCardWidget extends StatelessWidget {
   final String title;
@@ -24,7 +25,9 @@ class NotifCardWidget extends StatelessWidget {
       margin: EdgeInsets.fromLTRB(10.w, 10.h, 10.h, 0),
       padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 10.h),
       decoration: BoxDecoration(
-        color: isNew ? AppColors.notifBgColor : Colors.white,
+        color: isNew
+            ? context.colors.newNotifBgColor
+            : context.colors.notifBgColor,
         border: isNew
             ? GradientBoxBorder(
                 gradient: const LinearGradient(
@@ -32,7 +35,10 @@ class NotifCardWidget extends StatelessWidget {
                 ),
                 width: (1.5).r,
               )
-            : Border.all(width: (0.5).r, color: AppColors.outlinedNotifColor),
+            : Border.all(
+                width: (0.5).r,
+                color: context.colors.outlinedNotifColor,
+              ),
         borderRadius: BorderRadius.circular(10.r),
       ),
       child: Column(
@@ -47,8 +53,8 @@ class NotifCardWidget extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 16.sp,
                   color: isNew
-                      ? AppColors.primaryIdeasBlue
-                      : AppColors.blackKMK,
+                      ? context.colors.newNotifTitleColor
+                      : context.colors.notifTitleColor,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -56,7 +62,7 @@ class NotifCardWidget extends StatelessWidget {
                 receivedDate,
                 style: TextStyle(
                   fontSize: 11.sp,
-                  color: AppColors.dateColor,
+                  color: context.colors.hoursTextColor,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -64,7 +70,10 @@ class NotifCardWidget extends StatelessWidget {
           ),
           Text(
             description,
-            style: TextStyle(fontSize: 14.sp, color: AppColors.blackKMK),
+            style: TextStyle(
+              fontSize: 14.sp,
+              color: context.colors.notifTextColor,
+            ),
           ),
         ],
       ),

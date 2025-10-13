@@ -38,7 +38,7 @@ class NearMissBucketWidget extends StatelessWidget {
           final criticalNearMiss = state.summaries
               .firstWhere((e) => e.name.toLowerCase() == 'criticalnearmiss');
           final bucketColor =
-              MapColorUtil.mapColor(criticalNearMiss.rate, threshold);
+              MapColorUtil.mapColor(context, criticalNearMiss.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessNearMiss
@@ -63,7 +63,7 @@ class NearMissBucketWidget extends StatelessWidget {
               e.category.toLowerCase() == 'hse' &&
               e.thresholdName.toLowerCase() == 'nearmiss');
           final bucketColor =
-              MapColorUtil.mapColor(criticalNearMiss.rate, threshold);
+              MapColorUtil.mapColor(context, criticalNearMiss.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessNearMiss

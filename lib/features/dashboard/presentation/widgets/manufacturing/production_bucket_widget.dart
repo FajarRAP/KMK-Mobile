@@ -6,6 +6,7 @@ import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../common/utils/number_util.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
@@ -36,7 +37,6 @@ class ProductionBucketWidget extends StatelessWidget {
               .firstWhere((e) => e.category.toLowerCase() == 'production');
           final production = state.summaries
               .firstWhere((e) => e.name.toLowerCase() == 'production');
-          final bucketColor = MapColorUtil.mapColor(production.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessProduction
@@ -45,8 +45,8 @@ class ProductionBucketWidget extends StatelessWidget {
             child: Stack(
               children: [
                 _BucketCard(
-                  bucketColor: bucketColor,
                   summary: production,
+                  threshold: threshold,
                 ),
                 if (!canAccessProduction) const AccessLockedWidget(),
               ],
@@ -59,7 +59,6 @@ class ProductionBucketWidget extends StatelessWidget {
           final production = state.summaries['production']!;
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'production');
-          final bucketColor = MapColorUtil.mapColor(production.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessProduction
@@ -68,8 +67,8 @@ class ProductionBucketWidget extends StatelessWidget {
             child: Stack(
               children: [
                 _BucketCard(
-                  bucketColor: bucketColor,
                   summary: production,
+                  threshold: threshold,
                 ),
                 if (!canAccessProduction) const AccessLockedWidget(),
               ],
@@ -85,27 +84,36 @@ class ProductionBucketWidget extends StatelessWidget {
 
 class _BucketCard extends StatelessWidget {
   const _BucketCard({
-    this.bucketColor,
     this.summary,
+    this.threshold,
   });
 
-  final Color? bucketColor;
   final SummaryEntity? summary;
+  final ThresholdEntity? threshold;
 
   @override
   Widget build(BuildContext context) {
+    final isDataNull = summary == null && threshold == null;
+    final bucketColor = !isDataNull
+        ? MapColorUtil.mapColor(context, summary!.rate, threshold!)
+        : context.colors.greyKMK;
+
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderColor, width: 0.7),
+        border: Border.all(color: context.colors.borderColor, width: 0.7),
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
+          // BoxShadow(
+          //   blurRadius: 100,
+          //   color: AppColors.blackShadowColor.withValues(alpha: 0.07),
+          //   offset: const Offset(0, 4),
+          // ),
           BoxShadow(
-            blurRadius: 100,
-            color: AppColors.blackShadowColor.withValues(alpha: 0.07),
-            offset: const Offset(0, 4),
+            color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+            blurRadius: 20,
           ),
         ],
-        color: Colors.white,
+        color: context.colors.cardColor,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -132,10 +140,10 @@ class _BucketCard extends StatelessWidget {
                       Row(
                         spacing: 3,
                         children: [
-                          const Text(
+                          Text(
                             'Rate',
                             style: TextStyle(
-                              color: AppColors.softGreyColor,
+                              color: context.colors.titleTextColor,
                               fontSize: 12,
                               fontWeight: FontWeight.w400,
                               letterSpacing: -0.02,
@@ -150,8 +158,8 @@ class _BucketCard extends StatelessWidget {
                       // Production Rate
                       Text(
                         summary?.rate ?? 'N/A',
-                        style: const TextStyle(
-                          color: AppColors.blackKMK,
+                        style: TextStyle(
+                          color: bucketColor,
                           fontSize: 36,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.02,
@@ -171,10 +179,10 @@ class _BucketCard extends StatelessWidget {
                           children: [
                             TextSpan(
                               text: summary?.result.toThousandSeparator ?? '0',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontFamily: 'Inter',
                                 fontWeight: FontWeight.w600,
-                                color: AppColors.blackColor,
+                                color: context.colors.resultTextColor,
                                 fontSize: 14,
                                 letterSpacing: -0.02,
                               ),

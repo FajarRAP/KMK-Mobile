@@ -42,7 +42,7 @@ class AuditComplianceBucketWidget extends StatelessWidget {
           final majorFinding = state.summaries
               .firstWhere((e) => e.name.toLowerCase() == 'majorfinding');
           final bucketColor =
-              MapColorUtil.mapColor(auditCompliance.rate, threshold);
+              MapColorUtil.mapColor(context, auditCompliance.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessCompliance
@@ -71,7 +71,7 @@ class AuditComplianceBucketWidget extends StatelessWidget {
               e.category.toLowerCase() == 'compliance' &&
               e.thresholdName.toLowerCase() == 'audit');
           final bucketColor =
-              MapColorUtil.mapColor(auditCompliance.rate, threshold);
+              MapColorUtil.mapColor(context, auditCompliance.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessCompliance
@@ -272,6 +272,7 @@ class _BucketCard extends StatelessWidget {
                       TextSpan(
                         text: majorFindings?.result ?? '0',
                         style: TextStyle(
+                          fontFamily: 'Inter',
                           fontWeight: FontWeight.w700,
                           color: (majorFindings?.result.toDouble ?? -1) == 0
                               ? AppColors.greenKMK
@@ -283,6 +284,7 @@ class _BucketCard extends StatelessWidget {
                       TextSpan(
                         text: ' / ${majorFindings?.target ?? 0}',
                         style: const TextStyle(
+                          fontFamily: 'Inter',
                           fontWeight: FontWeight.w400,
                           color: AppColors.softGreyColor,
                           fontSize: 18,

@@ -33,6 +33,7 @@ class FTTDetailItem extends StatelessWidget {
       builder: (context, state) {
         final color = switch (state) {
           final FetchFirstTimeThroughCategoryLoaded s => MapColorUtil.mapColor(
+              context,
               rate,
               s.thresholds.firstWhere(
                   (e) => e.thresholdName.toLowerCase() == 'line contribution')),

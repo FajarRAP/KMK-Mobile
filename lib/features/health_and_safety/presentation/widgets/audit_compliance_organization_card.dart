@@ -281,10 +281,12 @@ class _DailyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final [auditEvent, majorFindings] = dailyAudits;
     final auditEventColor = MapColorUtil.mapColor(
+      context,
       auditEvent.achievement,
       thresholds.firstWhere((e) => e.thresholdName.toLowerCase() == 'audit'),
     );
     final majorFindingsColor = MapColorUtil.mapColor(
+      context,
       majorFindings.achievement,
       thresholds
           .firstWhere((e) => e.thresholdName.toLowerCase() == 'internal audit'),

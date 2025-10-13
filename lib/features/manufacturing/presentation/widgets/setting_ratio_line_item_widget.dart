@@ -5,6 +5,7 @@ import '../../../../common/utils/map_color_util.dart';
 import '../../../../common/utils/number_util.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/setting_ratio_by_building_entity.dart';
 
 class SettingRatioLineItemWidget extends StatelessWidget {
@@ -108,6 +109,7 @@ class SettingRatioLineItemWidget extends StatelessWidget {
                           value: value,
                           valueColor: AlwaysStoppedAnimation(
                             MapColorUtil.mapColor(
+                              context,
                               settingRatioByBuilding.rate,
                               threshold,
                             ),
@@ -134,14 +136,14 @@ class SettingRatioLineItemWidget extends StatelessWidget {
     );
   }
 
-  Container _buildOthers() {
+  Container _buildOthers(BuildContext context) {
     final averageSettingDays = _calculateAverageSettingDays();
 
     return Container(
       margin: EdgeInsets.only(top: 10.h),
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: AppColors.borderColor, width: 0.7),
+        color: context.colors.cardColor,
+        border: Border.all(color: context.colors.borderColor, width: 0.7),
         borderRadius: BorderRadius.circular(10),
         boxShadow: [
           BoxShadow(
@@ -160,10 +162,10 @@ class SettingRatioLineItemWidget extends StatelessWidget {
             height: 25.h,
             padding: EdgeInsets.only(left: 12.w),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.colors.cardColor,
               border: Border(
                 bottom: BorderSide(
-                  color: AppColors.borderColor,
+                  color: context.colors.borderColor,
                   width: 0.5.w,
                 ),
               ),
@@ -178,7 +180,7 @@ class SettingRatioLineItemWidget extends StatelessWidget {
                 settingRatioByBuilding.line,
                 style: TextStyle(
                   fontSize: 14.sp,
-                  color: AppColors.blackKMK,
+                  color: context.colors.resultTextColor,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -194,7 +196,11 @@ class SettingRatioLineItemWidget extends StatelessWidget {
                   child: Text(
                     settingRatioByBuilding.rate,
                     style: TextStyle(
-                      color: AppColors.blackKMK,
+                      color: MapColorUtil.mapColor(
+                        context,
+                        settingRatioByBuilding.rate,
+                        threshold,
+                      ),
                       fontSize: 30.sp,
                       fontWeight: FontWeight.w600,
                       letterSpacing: -0.02,
@@ -234,7 +240,7 @@ class SettingRatioLineItemWidget extends StatelessWidget {
                       Text(
                         'Average Setting Days',
                         style: TextStyle(
-                          color: AppColors.blackColor,
+                          color: context.colors.resultTextColor,
                           fontSize: 14.sp,
                           letterSpacing: -0.02,
                         ),
@@ -262,6 +268,7 @@ class SettingRatioLineItemWidget extends StatelessWidget {
                                 value: value,
                                 valueColor: AlwaysStoppedAnimation(
                                   MapColorUtil.mapColor(
+                                    context,
                                     settingRatioByBuilding.rate,
                                     threshold,
                                   ),
@@ -296,7 +303,7 @@ class SettingRatioLineItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return settingRatioByBuilding.line != 'TOTAL'
-        ? _buildOthers()
+        ? _buildOthers(context)
         : const SizedBox.shrink();
   }
 }

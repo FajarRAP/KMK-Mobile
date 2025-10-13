@@ -100,6 +100,7 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
                         final bucketColor = switch (state) {
                           final FetchSustainabilityDetailLoaded s =>
                             MapColorUtil.mapColor(
+                                context,
                                 '${totalResult / totalTarget * 100}',
                                 s.thresholds.firstWhere((e) =>
                                     e.thresholdName.toLowerCase() == 'cosma')),
@@ -217,6 +218,7 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
           builder: (context, state) {
             final bucketColor = switch (state) {
               final FetchSustainabilityDetailLoaded s => MapColorUtil.mapColor(
+                  context,
                   '${index.achievement}',
                   s.thresholds.firstWhere(
                       (e) => e.thresholdName.toLowerCase() == 'cosma')),

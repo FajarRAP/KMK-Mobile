@@ -6,6 +6,7 @@ import '../../../../common/utils/map_color_util.dart';
 import '../../../../common/utils/number_util.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/cost_budget_entity.dart';
 
 class CostBudgetByCategoryItemWidget extends StatelessWidget {
@@ -23,8 +24,8 @@ class CostBudgetByCategoryItemWidget extends StatelessWidget {
     return Container(
       margin: EdgeInsets.fromLTRB(10.w, 10.h, 10.w, 0),
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: AppColors.borderColor, width: 0.7.w),
+        color: context.colors.cardColor,
+        border: Border.all(color: context.colors.borderColor, width: 0.7.w),
         borderRadius: BorderRadius.circular(10.r),
         boxShadow: [
           BoxShadow(
@@ -41,7 +42,8 @@ class CostBudgetByCategoryItemWidget extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               border: Border(
-                bottom: BorderSide(color: AppColors.borderColor, width: 0.5.w),
+                bottom:
+                    BorderSide(color: context.colors.borderColor, width: 0.5.w),
               ),
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(10.r),
@@ -55,7 +57,7 @@ class CostBudgetByCategoryItemWidget extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.blackKMK,
+                  color: context.colors.resultTextColor,
                 ),
               ),
             ),
@@ -76,7 +78,7 @@ class CostBudgetByCategoryItemWidget extends StatelessWidget {
                           'Actual (\$/Pair)',
                           style: TextStyle(
                             fontWeight: FontWeight.w500,
-                            color: AppColors.blackKMK,
+                            color: context.colors.resultTextColor,
                             fontSize: 12.sp,
                           ),
                         ),
@@ -87,7 +89,7 @@ class CostBudgetByCategoryItemWidget extends StatelessWidget {
                                 text: costBudget.result,
                                 style: TextStyle(
                                   fontWeight: FontWeight.w400,
-                                  color: AppColors.blackColor,
+                                  color: context.colors.resultTextColor,
                                   fontSize: 20.sp,
                                   letterSpacing: -0.03,
                                 ),
@@ -113,8 +115,8 @@ class CostBudgetByCategoryItemWidget extends StatelessWidget {
                           : 'On Budget',
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
-                        color:
-                            MapColorUtil.mapColor(costBudget.rate, threshold),
+                        color: MapColorUtil.mapColor(
+                            context, costBudget.rate, threshold),
                         fontSize: 14.sp,
                         letterSpacing: -0.03,
                       ),
@@ -141,7 +143,8 @@ class CostBudgetByCategoryItemWidget extends StatelessWidget {
                           borderRadius: BorderRadius.circular(20.r),
                           value: value,
                           valueColor: AlwaysStoppedAnimation(
-                            MapColorUtil.mapColor(costBudget.rate, threshold),
+                            MapColorUtil.mapColor(
+                                context, costBudget.rate, threshold),
                           ),
                         );
                       },

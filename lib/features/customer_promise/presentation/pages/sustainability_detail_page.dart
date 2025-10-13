@@ -329,6 +329,7 @@ Widget _buildDataRow(
             final FetchSustainabilityDetailLoaded s => switch (
                   groupName.toLowerCase()) {
                 'gender equity index' => MapColorUtil.mapColor(
+                    context,
                     index.result,
                     s.thresholds.firstWhere((e) =>
                         e.thresholdName.toLowerCase() == 'gender equity index'),
@@ -424,6 +425,7 @@ class _TotalRow extends StatelessWidget {
                   final FetchSustainabilityDetailLoaded s => switch (
                         groupName.toLowerCase()) {
                       'gender equity index' => MapColorUtil.mapColor(
+                          context,
                           '$totalRate',
                           s.thresholds.firstWhere((e) =>
                               e.thresholdName.toLowerCase() ==

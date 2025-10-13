@@ -77,7 +77,11 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
                     double.tryParse(costingMiScore.finalScore) ?? 0.0)
                 .fold(0.0, (sum, item) => sum + item)
                 .toStringAsFixed(0);
-            final color = MapColorUtil.mapColor(totalScore, threshold);
+            final color = MapColorUtil.mapColor(
+              context,
+              totalScore,
+              threshold,
+            );
 
             return LayoutBuilder(
               builder: (context, constraints) {
@@ -133,7 +137,10 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
                                     ),
                                     decoration: BoxDecoration(
                                       color: MapColorUtil.mapColor(
-                                          totalScore, threshold),
+                                        context,
+                                        totalScore,
+                                        threshold,
+                                      ),
                                       borderRadius: const BorderRadius.only(
                                         topLeft: Radius.circular(8),
                                         topRight: Radius.circular(8),
@@ -229,7 +236,10 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
               ),
               ...List.generate(costingMiScores.length, (index) {
                 final color = MapColorUtil.mapColor(
-                    costingMiScores[index].score, threshold);
+                  context,
+                  costingMiScores[index].score,
+                  threshold,
+                );
 
                 return TableRow(
                   decoration: BoxDecoration(
