@@ -152,7 +152,10 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Widget _buildManufacturingGroup() {
     return RefreshIndicator(
-      onRefresh: () async => _dashboardBloc.add(_event),
+      onRefresh: () async => _dashboardBloc.add(_event.copyWith(
+        startDate: _dateFilterBloc.startDate,
+        endDate: _dateFilterBloc.endDate,
+      )),
       child: Container(
         color: Colors.white,
         child: ListView(
@@ -172,7 +175,10 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Widget _buildCustomerPromiseGroup() {
     return RefreshIndicator(
-      onRefresh: () async => _dashboardBloc.add(_event),
+      onRefresh: () async => _dashboardBloc.add(_event.copyWith(
+        startDate: _dateFilterBloc.startDate,
+        endDate: _dateFilterBloc.endDate,
+      )),
       child: Container(
         color: Colors.white,
         child: ListView(
@@ -196,7 +202,10 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Widget _buildHealthAndSafetyGroup() {
     return RefreshIndicator(
-      onRefresh: () async => _dashboardBloc.add(_event),
+      onRefresh: () async => _dashboardBloc.add(_event.copyWith(
+        startDate: _dateFilterBloc.startDate,
+        endDate: _dateFilterBloc.endDate,
+      )),
       child: Container(
         color: Colors.white,
         child: ListView(

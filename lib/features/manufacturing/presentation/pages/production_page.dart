@@ -85,8 +85,14 @@ class _ProductionPageState extends State<ProductionPage> {
             return RefreshIndicator(
               onRefresh: () async {
                 _manufacturingBloc
-                  ..add(_getProductionByK1Event)
-                  ..add(_getProductionByK6Event);
+                  ..add(_getProductionByK1Event.copyWith(
+                    startDate: _dateFilterBloc.startDate,
+                    endDate: _dateFilterBloc.endDate,
+                  ))
+                  ..add(_getProductionByK6Event.copyWith(
+                    startDate: _dateFilterBloc.startDate,
+                    endDate: _dateFilterBloc.endDate,
+                  ));
               },
               child: LayoutBuilder(
                 builder: (context, constraints) {

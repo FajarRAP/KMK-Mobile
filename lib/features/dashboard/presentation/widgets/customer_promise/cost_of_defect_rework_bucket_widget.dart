@@ -161,6 +161,7 @@ class _BucketCard extends StatelessWidget {
                         TextSpan(
                           text: '\$${costOfDefect?.result ?? '0.0000'}',
                           style: const TextStyle(
+                            fontFamily: 'Inter',
                             fontWeight: FontWeight.w600,
                             color: AppColors.blackColor,
                             fontSize: 14,
@@ -170,6 +171,7 @@ class _BucketCard extends StatelessWidget {
                         const TextSpan(
                           text: ' / ',
                           style: TextStyle(
+                            fontFamily: 'Inter',
                             fontWeight: FontWeight.w400,
                             color: AppColors.softGreyColor,
                             fontSize: 14,

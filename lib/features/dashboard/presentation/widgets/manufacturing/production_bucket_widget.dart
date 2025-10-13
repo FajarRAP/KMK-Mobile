@@ -172,6 +172,7 @@ class _BucketCard extends StatelessWidget {
                             TextSpan(
                               text: summary?.result.toThousandSeparator ?? '0',
                               style: const TextStyle(
+                                fontFamily: 'Inter',
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.blackColor,
                                 fontSize: 14,
@@ -191,6 +192,7 @@ class _BucketCard extends StatelessWidget {
                               text:
                                   summary?.target.toThousandSeparator ?? '\$0',
                               style: const TextStyle(
+                                fontFamily: 'Inter',
                                 fontWeight: FontWeight.w400,
                                 color: AppColors.softGreyColor,
                                 fontSize: 14,

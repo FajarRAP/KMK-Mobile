@@ -17,12 +17,36 @@ class FetchFirstTimeThroughCategory extends CustomerPromiseState {
   const FetchFirstTimeThroughCategory();
 }
 
+class FetchOnTimeProductionState extends CustomerPromiseState {
+  const FetchOnTimeProductionState();
+}
+
+class FetchCostDefectByOrganizationState extends CustomerPromiseState {
+  const FetchCostDefectByOrganizationState();
+}
+
+class FetchCostDefectDetailsState extends CustomerPromiseState {
+  const FetchCostDefectDetailsState();
+}
+
+class FetchCostDefectQcDetectionState extends CustomerPromiseState {
+  const FetchCostDefectQcDetectionState();
+}
+
+class FetchCostDefectQcAccuracyState extends CustomerPromiseState {
+  const FetchCostDefectQcAccuracyState();
+}
+
 class FetchSustainability extends CustomerPromiseState {
   const FetchSustainability();
 }
 
 class FetchSustainabilityDetail extends CustomerPromiseState {
   const FetchSustainabilityDetail();
+}
+
+class FetchCostingMiScoreState extends CustomerPromiseState {
+  const FetchCostingMiScoreState();
 }
 
 class FetchFirstTimeThroughLoading extends FetchFirstTimeThrough {}
@@ -67,6 +91,96 @@ class FetchFirstTimeThroughCategoryError extends FetchFirstTimeThroughCategory {
 
   @override
   List<Object> get props => [failure];
+}
+
+class FetchOnTimeProductionLoading extends FetchOnTimeProductionState {}
+
+class FetchOnTimeProductionSuccess extends FetchOnTimeProductionState {
+  final Map<String, List<OnTimeProductionEntity>> allOnTimeProductions;
+  final Map<String, ThresholdEntity> allThresholds;
+
+  FetchOnTimeProductionSuccess({
+    required this.allOnTimeProductions,
+    required this.allThresholds,
+  });
+}
+
+class FetchOnTimeProductionFailure extends FetchOnTimeProductionState {
+  final Failure failure;
+
+  FetchOnTimeProductionFailure({required this.failure});
+}
+
+class FetchCostDefectByOrganizationLoading
+    extends FetchCostDefectByOrganizationState {}
+
+class FetchCostDefectByOrganizationSuccess
+    extends FetchCostDefectByOrganizationState {
+  final Map<String, List<CostDefectOrganizationEntity>> allCostDefects;
+  final Map<String, List<ThresholdEntity>> allThresholds;
+
+  FetchCostDefectByOrganizationSuccess({
+    required this.allCostDefects,
+    required this.allThresholds,
+  });
+}
+
+class FetchCostDefectByOrganizationFailure
+    extends FetchCostDefectByOrganizationState {
+  final Failure failure;
+
+  FetchCostDefectByOrganizationFailure({required this.failure});
+}
+
+class FetchCostDefectDetailsLoading extends FetchCostDefectDetailsState {}
+
+class FetchCostDefectDetailsSuccess extends FetchCostDefectDetailsState {
+  final dynamic costDefects;
+  final ThresholdEntity threshold;
+
+  FetchCostDefectDetailsSuccess({
+    required this.costDefects,
+    required this.threshold,
+  });
+}
+
+class FetchCostDefectDetailsFailure extends FetchCostDefectDetailsState {
+  final Failure failure;
+
+  FetchCostDefectDetailsFailure({required this.failure});
+}
+
+// class FetchCostDefectQcDetectionLoading
+//     extends FetchCostDefectQcDetectionState {}
+
+// class FetchCostDefectQcDetectionSuccess
+//     extends FetchCostDefectQcDetectionState {}
+
+// class FetchCostDefectQcDetectionFailure
+//     extends FetchCostDefectQcDetectionState {}
+
+// class FetchCostDefectQcAccuracyLoading extends FetchCostDefectQcAccuracyState {}
+
+// class FetchCostDefectQcAccuracySuccess extends FetchCostDefectQcAccuracyState {}
+
+// class FetchCostDefectQcAccuracyFailure extends FetchCostDefectQcAccuracyState {}
+
+class FetchCostingMiScoreLoading extends FetchCostingMiScoreState {}
+
+class FetchCostingMiScoreSuccess extends FetchCostingMiScoreState {
+  final List<CostingMiScoreEntity> costingMiScores;
+  final ThresholdEntity threshold;
+
+  FetchCostingMiScoreSuccess({
+    required this.costingMiScores,
+    required this.threshold,
+  });
+}
+
+class FetchCostingMiScoreFailure extends FetchCostingMiScoreState {
+  final Failure failure;
+
+  FetchCostingMiScoreFailure({required this.failure});
 }
 
 class FetchSustainabilityLoading extends FetchSustainability {}
