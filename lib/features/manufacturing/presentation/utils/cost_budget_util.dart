@@ -9,7 +9,7 @@ class CostBudgetUtil {
   static Color determineBucketColor(
       List<CostBudgetEntity> costBudgets, ThresholdEntity threshold) {
     final colors = costBudgets.map((costBudget) {
-      return MapColorUtil.mapColor(costBudget.rate, threshold);
+      return MapColorUtil.instance.mapColor(costBudget.rate, threshold);
     }).toList();
 
     final isAnyRed = colors.any((color) => color == AppColors.redKMK);

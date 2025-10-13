@@ -113,8 +113,8 @@ class CostBudgetByCategoryItemWidget extends StatelessWidget {
                           : 'On Budget',
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
-                        color:
-                            MapColorUtil.mapColor(costBudget.rate, threshold),
+                        color: MapColorUtil.instance
+                            .mapColor(costBudget.rate, threshold),
                         fontSize: 14.sp,
                         letterSpacing: -0.03,
                       ),
@@ -141,7 +141,8 @@ class CostBudgetByCategoryItemWidget extends StatelessWidget {
                           borderRadius: BorderRadius.circular(20.r),
                           value: value,
                           valueColor: AlwaysStoppedAnimation(
-                            MapColorUtil.mapColor(costBudget.rate, threshold),
+                            MapColorUtil.instance
+                                .mapColor(costBudget.rate, threshold),
                           ),
                         );
                       },

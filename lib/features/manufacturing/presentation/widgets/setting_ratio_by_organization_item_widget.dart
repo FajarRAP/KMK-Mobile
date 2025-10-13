@@ -47,7 +47,7 @@ class SettingRatioByOrganizationItemWidget extends StatelessWidget {
             height: 35,
             padding: EdgeInsets.only(left: 12.w),
             decoration: BoxDecoration(
-              color: MapColorUtil.mapColor(
+              color: MapColorUtil.instance.mapColor(
                 settingRatioByOrganizations.buildings.first.rate,
                 threshold,
               ),

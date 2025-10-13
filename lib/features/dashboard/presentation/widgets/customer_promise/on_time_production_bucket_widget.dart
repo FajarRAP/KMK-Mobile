@@ -39,7 +39,8 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
           final threshold = state.thresholds.firstWhere((e) =>
               e.category.toLowerCase() == 'fotp' &&
               e.thresholdName.toLowerCase() == 'fotp');
-          final bucketColor = MapColorUtil.mapColor(fotp.rate, threshold);
+          final bucketColor =
+              MapColorUtil.instance.mapColor(fotp.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessFotp
@@ -65,7 +66,8 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
           final threshold = state.thresholds.firstWhere((e) =>
               e.category.toLowerCase() == 'fotp' &&
               e.thresholdName.toLowerCase() == 'fotp');
-          final bucketColor = MapColorUtil.mapColor(fotp.rate, threshold);
+          final bucketColor =
+              MapColorUtil.instance.mapColor(fotp.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessFotp

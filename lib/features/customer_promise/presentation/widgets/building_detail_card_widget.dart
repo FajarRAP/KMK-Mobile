@@ -129,7 +129,8 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
   // Concp
   Container _buildDetailBuildingId() {
     final building = widget.building as CostDefectDetailsDetailEntity;
-    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
+    final color =
+        MapColorUtil.instance.mapColor(building.achievement, widget.threshold);
     return Container(
       padding: EdgeInsets.fromLTRB(10.w, 4.h, 10.w, 4.h),
       decoration: BoxDecoration(
@@ -155,7 +156,8 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
 
   Row _buildCopq() {
     final building = widget.building as CostDefectDetailsDetailEntity;
-    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
+    final color =
+        MapColorUtil.instance.mapColor(building.achievement, widget.threshold);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -181,7 +183,8 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
 
   Row _buildConcp() {
     final building = widget.building as CostDefectDetailsDetailEntity;
-    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
+    final color =
+        MapColorUtil.instance.mapColor(building.achievement, widget.threshold);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -322,8 +325,8 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
             (index) {
               final line = building.lines[index];
               // final concpColor = _mapConcpColor(widget.target, line.concp);
-              final concpColor =
-                  MapColorUtil.mapColor(line.achievement, widget.threshold);
+              final concpColor = MapColorUtil.instance
+                  .mapColor(line.achievement, widget.threshold);
 
               return Container(
                 decoration: const BoxDecoration(
@@ -395,7 +398,8 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
   // HFPA Pass Rate
   Container _buildHfpaPassRateBuildingId() {
     final building = widget.building as CostDefectQcDetectionDetailEntity;
-    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
+    final color =
+        MapColorUtil.instance.mapColor(building.achievement, widget.threshold);
     return Container(
       padding: EdgeInsets.fromLTRB(10.w, 4.h, 10.w, 4.h),
       decoration: BoxDecoration(
@@ -421,7 +425,8 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
 
   Row _buildAchievement() {
     final building = widget.building as CostDefectQcDetectionDetailEntity;
-    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
+    final color =
+        MapColorUtil.instance.mapColor(building.achievement, widget.threshold);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -447,7 +452,8 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
 
   Row _buildAGrade() {
     final building = widget.building as CostDefectQcDetectionDetailEntity;
-    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
+    final color =
+        MapColorUtil.instance.mapColor(building.achievement, widget.threshold);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -588,8 +594,8 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
           // Rows
           ...List.generate(4, (index) {
             final line = building.lines[index];
-            final aGradeColor =
-                MapColorUtil.mapColor(line.achievement, widget.threshold);
+            final aGradeColor = MapColorUtil.instance
+                .mapColor(line.achievement, widget.threshold);
             return Container(
               decoration: const BoxDecoration(
                 border: Border(
@@ -659,7 +665,8 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
   // QC Data Accuracy
   Container _buildQcDataAccuracyBuildingId() {
     final building = widget.building as CostDefectQcAccuracyDetailEntity;
-    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
+    final color =
+        MapColorUtil.instance.mapColor(building.achievement, widget.threshold);
     return Container(
       padding: EdgeInsets.fromLTRB(10.w, 4.h, 10.w, 4.h),
       decoration: BoxDecoration(
@@ -685,7 +692,8 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
 
   Row _buildGapVsTarget() {
     final building = widget.building as CostDefectQcAccuracyDetailEntity;
-    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
+    final color =
+        MapColorUtil.instance.mapColor(building.achievement, widget.threshold);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -711,7 +719,8 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
 
   Row _buildQcDataAccuracy() {
     final building = widget.building as CostDefectQcAccuracyDetailEntity;
-    final color = MapColorUtil.mapColor(building.achievement, widget.threshold);
+    final color =
+        MapColorUtil.instance.mapColor(building.achievement, widget.threshold);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       spacing: 20.w,
@@ -859,8 +868,8 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
           // Rows
           ...List.generate(building.lines.length, (index) {
             final line = building.lines[index];
-            final qcDataAccuracyColor =
-                MapColorUtil.mapColor(line.achievement, widget.threshold);
+            final qcDataAccuracyColor = MapColorUtil.instance
+                .mapColor(line.achievement, widget.threshold);
 
             return Container(
               decoration: const BoxDecoration(
