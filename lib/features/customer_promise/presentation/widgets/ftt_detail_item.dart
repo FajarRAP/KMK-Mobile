@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../common/utils/map_color_util.dart';
-import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../bloc/customer_promise_bloc.dart';
@@ -32,11 +31,12 @@ class FTTDetailItem extends StatelessWidget {
           current is FetchFirstTimeThroughCategory,
       builder: (context, state) {
         final color = switch (state) {
-          final FetchFirstTimeThroughCategoryLoaded s => MapColorUtil.mapColor(
-              rate,
-              s.thresholds.firstWhere(
-                  (e) => e.thresholdName.toLowerCase() == 'line contribution')),
-          _ => AppColors.greyKMK,
+          final FetchFirstTimeThroughCategoryLoaded s => MapColorUtil.instance
+              .mapColor(
+                  rate,
+                  s.thresholds.firstWhere((e) =>
+                      e.thresholdName.toLowerCase() == 'line contribution')),
+          _ => context.colors.greyKMK,
         };
 
         return Column(
@@ -46,7 +46,7 @@ class FTTDetailItem extends StatelessWidget {
               title,
               style: TextStyle(
                 fontSize: 14.sp,
-                color: AppColors.blackKMK,
+                color: context.colors.onSurface,
                 fontWeight: FontWeight.w600,
                 letterSpacing: -0.03,
               ),
@@ -72,11 +72,11 @@ class FTTDetailItem extends StatelessWidget {
                   child: Column(
                     spacing: 5,
                     children: [
-                      const Text(
+                      Text(
                         'A-Grade / Total Production',
                         style: TextStyle(
                           fontSize: 14,
-                          color: AppColors.blackKMK,
+                          color: context.colors.onSurface,
                           fontWeight: FontWeight.w400,
                           letterSpacing: -0.03,
                         ),
