@@ -440,7 +440,7 @@ class _DateTimeRangePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.softGreyColor),
+        border: Border.all(color: context.colors.dateFilterBorderColor),
         borderRadius: BorderRadius.circular(5),
         boxShadow: [
           BoxShadow(
@@ -463,7 +463,13 @@ class _DateTimeRangePicker extends StatelessWidget {
               fontWeight: FontWeight.w400,
             ),
           ),
-          SvgPicture.asset(AppVectors.calendarIcon),
+          SvgPicture.asset(
+            AppVectors.calendarIcon,
+            colorFilter: ColorFilter.mode(
+              context.colors.dateFilterForegroundColor,
+              BlendMode.srcIn,
+            ),
+          ),
         ],
       ),
     );
