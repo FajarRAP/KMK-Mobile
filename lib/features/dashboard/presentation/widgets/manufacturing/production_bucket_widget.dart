@@ -36,7 +36,8 @@ class ProductionBucketWidget extends StatelessWidget {
               .firstWhere((e) => e.category.toLowerCase() == 'production');
           final production = state.summaries
               .firstWhere((e) => e.name.toLowerCase() == 'production');
-          final bucketColor = MapColorUtil.mapColor(production.rate, threshold);
+          final bucketColor =
+              MapColorUtil.instance.mapColor(production.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessProduction
@@ -59,7 +60,8 @@ class ProductionBucketWidget extends StatelessWidget {
           final production = state.summaries['production']!;
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'production');
-          final bucketColor = MapColorUtil.mapColor(production.rate, threshold);
+          final bucketColor =
+              MapColorUtil.instance.mapColor(production.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessProduction

@@ -32,8 +32,8 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final color =
-        MapColorUtil.mapColor(widget.costDefect.rate, widget.threshold);
+    final color = MapColorUtil.instance
+        .mapColor(widget.costDefect.rate, widget.threshold);
 
     return Container(
       margin: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 10.h),

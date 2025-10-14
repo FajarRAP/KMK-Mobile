@@ -4,8 +4,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../common/utils/map_color_util.dart';
 import '../../../../core/configs/constants/constants.dart';
-import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/group_entity.dart';
 import '../bloc/customer_promise_bloc.dart';
 import 'show_details_button.dart';
@@ -33,30 +33,36 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
   @override
   Widget build(BuildContext context) {
     final groupName = widget.group.name.toLowerCase();
-    final bucketColor = MapColorUtil.mapColor(widget.group.actual,
+    final bucketColor = MapColorUtil.instance.mapColor(widget.group.actual,
         widget.thresholds.firstWhere((e) => _condition(e, groupName)));
 
     return GestureDetector(
       onTap: widget.onTap,
       child: Container(
-        margin: EdgeInsets.symmetric(horizontal: 5.w),
+        margin: const EdgeInsets.symmetric(horizontal: 5),
         decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: AppColors.borderColor, width: 0.7.dg),
-          borderRadius: BorderRadius.circular(10.r),
+          border: Border.all(
+            color: context.colors.borderColor,
+            width: .7,
+          ),
+          borderRadius: BorderRadius.circular(10),
           boxShadow: cardBoxShadow,
+          color: context.colors.cardSurface,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // Group name
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 10,
+                vertical: 4,
+              ),
               decoration: BoxDecoration(
                 border: Border(
                   bottom: BorderSide(
-                    color: AppColors.borderColor,
-                    width: 0.5.h,
+                    color: context.colors.borderColor,
+                    width: .5,
                   ),
                 ),
               ),
@@ -83,7 +89,7 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
                             style: TextStyle(
                               fontSize: 30.sp,
                               fontWeight: FontWeight.w600,
-                              color: AppColors.blackKMK,
+                              color: context.colors.onSurface,
                             ),
                           ),
                         ),
@@ -97,7 +103,7 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
                                 style: TextStyle(
                                   fontSize: 14.sp,
                                   fontWeight: FontWeight.w500,
-                                  color: AppColors.blackKMK,
+                                  color: context.colors.onSurface,
                                 ),
                               ),
                               BlocBuilder<CustomerPromiseBloc,
@@ -128,7 +134,7 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
                                 style: TextStyle(
                                   fontSize: 14.sp,
                                   fontWeight: FontWeight.w500,
-                                  color: AppColors.blackKMK,
+                                  color: context.colors.onSurface,
                                 ),
                               ),
                               Text(
@@ -136,7 +142,7 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
                                 style: TextStyle(
                                   fontSize: 14.sp,
                                   fontWeight: FontWeight.w600,
-                                  color: AppColors.blackKMK,
+                                  color: context.colors.onSurface,
                                 ),
                               ),
                             ],

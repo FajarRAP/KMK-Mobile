@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../common/widgets/main_wrapper_widget.dart';
@@ -59,8 +60,11 @@ const nearMissDetailRoute = 'health-safety.near-miss.L2';
 const auditComplianceRoute = 'health-safety.audit-compliance.L1';
 const auditFindingsRoute = 'health-safety.audit-findings.L2';
 
+final navigatorKey = GlobalKey<NavigatorState>();
+
 class AppRouter {
   static final router = GoRouter(
+    navigatorKey: navigatorKey,
     initialLocation: '/splash',
     observers: [RouterObserver()],
     routes: [

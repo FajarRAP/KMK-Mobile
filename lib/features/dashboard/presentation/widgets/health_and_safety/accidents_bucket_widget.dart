@@ -43,9 +43,9 @@ class AccidentsBucketWidget extends StatelessWidget {
           final fatalityAccidents = state.summaries
               .firstWhere((e) => e.name.toLowerCase() == 'fatalityaccidents');
           final colors = [
-            MapColorUtil.mapColor(mediumAccidents.result, threshold),
-            MapColorUtil.mapColor(seriousAccidents.result, threshold),
-            MapColorUtil.mapColor(fatalityAccidents.result, threshold)
+            MapColorUtil.instance.mapColor(mediumAccidents.result, threshold),
+            MapColorUtil.instance.mapColor(seriousAccidents.result, threshold),
+            MapColorUtil.instance.mapColor(fatalityAccidents.result, threshold)
           ];
           final bucketColor = colors.contains(AppColors.redKMK)
               ? AppColors.redKMK
@@ -82,9 +82,9 @@ class AccidentsBucketWidget extends StatelessWidget {
               e.category.toLowerCase() == 'hse' &&
               e.thresholdName.toLowerCase() == 'accidents');
           final colors = [
-            MapColorUtil.mapColor(mediumAccidents.result, threshold),
-            MapColorUtil.mapColor(seriousAccidents.result, threshold),
-            MapColorUtil.mapColor(fatalityAccidents.result, threshold)
+            MapColorUtil.instance.mapColor(mediumAccidents.result, threshold),
+            MapColorUtil.instance.mapColor(seriousAccidents.result, threshold),
+            MapColorUtil.instance.mapColor(fatalityAccidents.result, threshold)
           ];
           final bucketColor = colors.contains(AppColors.redKMK)
               ? AppColors.redKMK

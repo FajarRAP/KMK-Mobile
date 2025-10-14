@@ -154,7 +154,7 @@ class CostBudgetByOrganizationItemWidget extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(20),
                                       value: value,
                                       valueColor: AlwaysStoppedAnimation<Color>(
-                                          MapColorUtil.mapColor(
+                                          MapColorUtil.instance.mapColor(
                                         costBudget.rate,
                                         threshold,
                                       )),

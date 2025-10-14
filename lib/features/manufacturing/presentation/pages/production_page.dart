@@ -58,7 +58,6 @@ class _ProductionPageState extends State<ProductionPage> {
         preferredSize: const Size.fromHeight(140),
         child: AppBarWidget(
           title: 'Production',
-          fontSize: 20.sp,
           hasSwitch: false,
           hasBackButton: true,
           onWeeklySubmit: _onRangePicked,
@@ -201,7 +200,7 @@ class ProductionOrganizationCardWidget extends StatelessWidget {
             height: 35,
             padding: const EdgeInsets.only(left: 12),
             decoration: BoxDecoration(
-              color: MapColorUtil.mapColor(
+              color: MapColorUtil.instance.mapColor(
                 productionByOrganization.buildings.first.rate,
                 productionThreshold,
               ),

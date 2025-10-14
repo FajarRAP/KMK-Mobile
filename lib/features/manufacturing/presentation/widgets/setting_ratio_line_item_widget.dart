@@ -107,7 +107,7 @@ class SettingRatioLineItemWidget extends StatelessWidget {
                           borderRadius: BorderRadius.circular(20.r),
                           value: value,
                           valueColor: AlwaysStoppedAnimation(
-                            MapColorUtil.mapColor(
+                            MapColorUtil.instance.mapColor(
                               settingRatioByBuilding.rate,
                               threshold,
                             ),
@@ -261,7 +261,7 @@ class SettingRatioLineItemWidget extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(20.r),
                                 value: value,
                                 valueColor: AlwaysStoppedAnimation(
-                                  MapColorUtil.mapColor(
+                                  MapColorUtil.instance.mapColor(
                                     settingRatioByBuilding.rate,
                                     threshold,
                                   ),

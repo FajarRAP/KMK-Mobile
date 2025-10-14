@@ -82,9 +82,9 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                             minHeight: 14,
                             borderRadius: BorderRadius.circular(20),
                             value: value,
-                            valueColor: AlwaysStoppedAnimation(
-                                MapColorUtil.mapColor(
-                                    building.rate, threshold)));
+                            valueColor: AlwaysStoppedAnimation(MapColorUtil
+                                .instance
+                                .mapColor(building.rate, threshold)));
                       },
                     ),
                     Text(
@@ -211,7 +211,7 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(20),
                                   value: value,
                                   valueColor: AlwaysStoppedAnimation(
-                                    MapColorUtil.mapColor(
+                                    MapColorUtil.instance.mapColor(
                                       building.rate,
                                       threshold,
                                     ),

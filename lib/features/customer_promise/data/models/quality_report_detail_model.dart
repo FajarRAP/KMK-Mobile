@@ -1,21 +1,15 @@
+import 'package:hive_ce_flutter/adapters.dart';
+
 import '../../domain/entities/quality_report_detail_entity.dart';
 
-class QualityReportDetailModel extends QualityReportDetailEntity {
-  const QualityReportDetailModel({
+class QualityReportDetailModel extends QualityReportDetailEntity
+    with HiveObjectMixin {
+  QualityReportDetailModel({
     required super.name,
     required super.rate,
     required super.result,
     required super.plan,
   });
-
-  QualityReportDetailEntity toEntity() {
-    return QualityReportDetailEntity(
-      name: name,
-      rate: rate,
-      result: result,
-      plan: plan,
-    );
-  }
 
   factory QualityReportDetailModel.fromJson(Map<String, dynamic> json) {
     return QualityReportDetailModel(
@@ -32,6 +26,15 @@ class QualityReportDetailModel extends QualityReportDetailEntity {
       rate: json['rate'],
       result: json['result'],
       plan: json['plan'],
+    );
+  }
+
+  QualityReportDetailEntity toEntity() {
+    return QualityReportDetailEntity(
+      name: name,
+      rate: rate,
+      result: result,
+      plan: plan,
     );
   }
 }

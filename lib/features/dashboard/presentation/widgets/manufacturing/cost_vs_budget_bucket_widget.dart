@@ -40,9 +40,9 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'cost and budget');
           final colors = [
-            MapColorUtil.mapColor(costLabor.rate, threshold),
-            MapColorUtil.mapColor(costMaterial.rate, threshold),
-            MapColorUtil.mapColor(costOverhead.rate, threshold)
+            MapColorUtil.instance.mapColor(costLabor.rate, threshold),
+            MapColorUtil.instance.mapColor(costMaterial.rate, threshold),
+            MapColorUtil.instance.mapColor(costOverhead.rate, threshold)
           ];
           final bucketColor = colors.contains(AppColors.redKMK)
               ? AppColors.redKMK
@@ -78,9 +78,9 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'cost and budget');
           final colors = [
-            MapColorUtil.mapColor(costLabor.rate, threshold),
-            MapColorUtil.mapColor(costMaterial.rate, threshold),
-            MapColorUtil.mapColor(costOverhead.rate, threshold)
+            MapColorUtil.instance.mapColor(costLabor.rate, threshold),
+            MapColorUtil.instance.mapColor(costMaterial.rate, threshold),
+            MapColorUtil.instance.mapColor(costOverhead.rate, threshold)
           ];
           final bucketColor = colors.contains(AppColors.redKMK)
               ? AppColors.redKMK

@@ -40,7 +40,7 @@ class SettingRatioBucketWidget extends StatelessWidget {
           final spkAccuracy = state.summaries
               .firstWhere((e) => e.name.toLowerCase() == 'spkaccuracy');
           final bucketColor =
-              MapColorUtil.mapColor(settingRatio.rate, threshold);
+              MapColorUtil.instance.mapColor(settingRatio.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessSettingRatio
@@ -66,7 +66,7 @@ class SettingRatioBucketWidget extends StatelessWidget {
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'setting ratio');
           final bucketColor =
-              MapColorUtil.mapColor(settingRatio.rate, threshold);
+              MapColorUtil.instance.mapColor(settingRatio.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessSettingRatio

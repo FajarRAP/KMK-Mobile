@@ -1,11 +1,17 @@
 import 'package:hive_ce_flutter/hive_flutter.dart';
-// import 'package:kmk/features/auth/data/models/access_credentials_model.dart';
-// import 'package:kmk/features/auth/data/models/employee_data_model.dart';
 
-// part 'hive_adapters.g.dart';
+import '../../features/customer_promise/data/models/first_time_through_model.dart';
+import '../../features/customer_promise/data/models/quality_report_detail_model.dart';
+import '../../features/customer_promise/data/models/quality_report_model.dart';
+import '../../features/customer_promise/domain/entities/quality_report_detail_entity.dart';
+import '../../features/customer_promise/domain/entities/quality_report_entity.dart';
 
-@GenerateAdapters([
-  // AdapterSpec<EmployeeDataModel>(),
-  // AdapterSpec<AccessCredentialsModel>(),
-],)
-class HiveAdapters {}
+@GenerateAdapters(
+  [
+    AdapterSpec<FirstTimeThroughModel>(),
+    AdapterSpec<QualityReportModel>(),
+    AdapterSpec<QualityReportDetailModel>()
+  ],
+)
+part 'hive_adapters.g.dart';
+ 
