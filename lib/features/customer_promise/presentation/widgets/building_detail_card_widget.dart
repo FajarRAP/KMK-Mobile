@@ -5,17 +5,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../common/utils/number_util.dart';
-import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/cost_defect_details_detail_entity.dart';
 import '../../domain/entities/cost_defect_qc_accuracy_detail_entity.dart';
 import '../../domain/entities/cost_defect_qc_detection_detail_entity.dart';
 
 class BuildingDetailCardWidget extends StatefulWidget {
-  final String typeName, buildingId;
-  final dynamic building;
-  final ThresholdEntity threshold;
-
   const BuildingDetailCardWidget({
     super.key,
     required this.typeName,
@@ -23,6 +19,10 @@ class BuildingDetailCardWidget extends StatefulWidget {
     required this.building,
     required this.threshold,
   });
+
+  final String typeName, buildingId;
+  final dynamic building;
+  final ThresholdEntity threshold;
 
   @override
   State<BuildingDetailCardWidget> createState() =>
@@ -38,9 +38,9 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
     return Container(
       margin: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 10.h),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.cardSurface,
         borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(width: 0.7.r, color: AppColors.borderColor),
+        border: Border.all(width: 0.7.r, color: context.colors.borderColor),
         boxShadow: [
           BoxShadow(
             blurRadius: 25.r,
@@ -140,7 +140,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
           topRight: Radius.circular(10.r),
         ),
         border: Border(
-          bottom: BorderSide(width: 0.5.h, color: AppColors.borderColor),
+          bottom: BorderSide(width: 0.5.h, color: context.colors.borderColor),
         ),
       ),
       child: Text(
@@ -166,7 +166,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
           style: TextStyle(
             fontSize: 14.sp,
             fontWeight: FontWeight.w600,
-            color: AppColors.blackKMK,
+            color: context.colors.blackKMK,
           ),
         ),
         Text(
@@ -193,7 +193,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
           style: TextStyle(
             fontSize: 14.sp,
             fontWeight: FontWeight.w600,
-            color: AppColors.blackKMK,
+            color: context.colors.blackKMK,
           ),
         ),
         Column(
@@ -203,7 +203,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
               'CoNCP Plant / Target',
               style: TextStyle(
                 fontSize: 12.sp,
-                color: AppColors.blackKMK,
+                color: context.colors.blackKMK,
                 fontWeight: FontWeight.w400,
               ),
             ),
@@ -229,7 +229,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                     curve: Curves.easeOut,
                     builder: (context, value, child) {
                       return LinearProgressIndicator(
-                        backgroundColor: AppColors.linearProgressBgColor,
+                        backgroundColor: context.colors.linearProgressBgColor,
                         minHeight: 14.h,
                         borderRadius: BorderRadius.circular(20),
                         value: value,
@@ -261,7 +261,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
       margin: EdgeInsets.only(top: 12.h, bottom: 20.h),
       decoration: BoxDecoration(
         border: Border(
-          bottom: BorderSide(color: AppColors.borderColor, width: 0.7.w),
+          bottom: BorderSide(color: context.colors.borderColor, width: 0.7.w),
         ),
       ),
       child: Column(
@@ -284,7 +284,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                     style: TextStyle(
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w500,
-                      color: AppColors.blackKMK,
+                      color: context.colors.blackKMK,
                     ),
                     textAlign: TextAlign.start,
                   ),
@@ -296,7 +296,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                     style: TextStyle(
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w500,
-                      color: AppColors.blackKMK,
+                      color: context.colors.blackKMK,
                     ),
                     textAlign: TextAlign.start,
                   ),
@@ -310,7 +310,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w500,
-                        color: AppColors.blackKMK,
+                        color: context.colors.blackKMK,
                       ),
                       textAlign: TextAlign.start,
                     ),
@@ -329,9 +329,10 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                   .mapColor(line.achievement, widget.threshold);
 
               return Container(
-                decoration: const BoxDecoration(
+                decoration: BoxDecoration(
                   border: Border(
-                    top: BorderSide(width: 0.5, color: AppColors.borderColor),
+                    top: BorderSide(
+                        width: 0.5, color: context.colors.borderColor),
                   ),
                 ),
                 child: Row(
@@ -344,7 +345,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                           line.line,
                           style: TextStyle(
                             fontSize: 12.sp,
-                            color: AppColors.blackKMK,
+                            color: context.colors.blackKMK,
                             fontWeight: FontWeight.w400,
                           ),
                           textAlign: TextAlign.start,
@@ -378,7 +379,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                           '\$${line.copq}',
                           style: TextStyle(
                             fontSize: 12.sp,
-                            color: AppColors.blackKMK,
+                            color: context.colors.blackKMK,
                             fontWeight: FontWeight.w400,
                           ),
                           textAlign: TextAlign.start,
@@ -409,7 +410,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
           topRight: Radius.circular(10.r),
         ),
         border: Border(
-          bottom: BorderSide(width: 0.5.h, color: AppColors.borderColor),
+          bottom: BorderSide(width: 0.5.h, color: context.colors.borderColor),
         ),
       ),
       child: Text(
@@ -435,7 +436,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
           style: TextStyle(
             fontSize: 14.sp,
             fontWeight: FontWeight.w600,
-            color: AppColors.blackKMK,
+            color: context.colors.blackKMK,
           ),
         ),
         Text(
@@ -462,7 +463,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
           style: TextStyle(
             fontSize: 14.sp,
             fontWeight: FontWeight.w600,
-            color: AppColors.blackKMK,
+            color: context.colors.blackKMK,
           ),
         ),
         Column(
@@ -472,7 +473,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
               'A-Grade / Rework',
               style: TextStyle(
                 fontSize: 12.sp,
-                color: AppColors.blackKMK,
+                color: context.colors.blackKMK,
                 fontWeight: FontWeight.w400,
               ),
             ),
@@ -501,7 +502,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                     curve: Curves.easeOut,
                     builder: (context, value, child) {
                       return LinearProgressIndicator(
-                        backgroundColor: AppColors.linearProgressBgColor,
+                        backgroundColor: context.colors.linearProgressBgColor,
                         minHeight: 14.h,
                         borderRadius: BorderRadius.circular(20),
                         value: value,
@@ -533,7 +534,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
       margin: EdgeInsets.only(top: 12.h, bottom: 20.h),
       decoration: BoxDecoration(
         border: Border(
-          bottom: BorderSide(color: AppColors.borderColor, width: 0.7.w),
+          bottom: BorderSide(color: context.colors.borderColor, width: 0.7.w),
         ),
       ),
       child: Column(
@@ -556,7 +557,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                     style: TextStyle(
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w500,
-                      color: AppColors.blackKMK,
+                      color: context.colors.blackKMK,
                     ),
                     textAlign: TextAlign.start,
                   ),
@@ -568,7 +569,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                     style: TextStyle(
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w500,
-                      color: AppColors.blackKMK,
+                      color: context.colors.blackKMK,
                     ),
                     textAlign: TextAlign.start,
                   ),
@@ -582,7 +583,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w500,
-                        color: AppColors.blackKMK,
+                        color: context.colors.blackKMK,
                       ),
                       textAlign: TextAlign.start,
                     ),
@@ -597,9 +598,10 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
             final aGradeColor = MapColorUtil.instance
                 .mapColor(line.achievement, widget.threshold);
             return Container(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 border: Border(
-                  top: BorderSide(width: 0.5, color: AppColors.borderColor),
+                  top:
+                      BorderSide(width: 0.5, color: context.colors.borderColor),
                 ),
               ),
               child: Row(
@@ -612,7 +614,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                         line.line,
                         style: TextStyle(
                           fontSize: 12.sp,
-                          color: AppColors.blackKMK,
+                          color: context.colors.blackKMK,
                           fontWeight: FontWeight.w400,
                         ),
                         textAlign: TextAlign.start,
@@ -646,7 +648,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                         line.rework,
                         style: TextStyle(
                           fontSize: 12.sp,
-                          color: AppColors.blackKMK,
+                          color: context.colors.blackKMK,
                           fontWeight: FontWeight.w400,
                         ),
                         textAlign: TextAlign.start,
@@ -676,7 +678,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
           topRight: Radius.circular(10.r),
         ),
         border: Border(
-          bottom: BorderSide(width: 0.5.h, color: AppColors.borderColor),
+          bottom: BorderSide(width: 0.5.h, color: context.colors.borderColor),
         ),
       ),
       child: Text(
@@ -702,7 +704,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
           style: TextStyle(
             fontSize: 14.sp,
             fontWeight: FontWeight.w600,
-            color: AppColors.blackKMK,
+            color: context.colors.blackKMK,
           ),
         ),
         Text(
@@ -730,7 +732,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
           style: TextStyle(
             fontSize: 14.sp,
             fontWeight: FontWeight.w600,
-            color: AppColors.blackKMK,
+            color: context.colors.blackKMK,
           ),
         ),
         Expanded(
@@ -741,7 +743,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                 'QC Data Accuracy / Target',
                 style: TextStyle(
                   fontSize: 12.sp,
-                  color: AppColors.blackKMK,
+                  color: context.colors.blackKMK,
                   fontWeight: FontWeight.w400,
                 ),
               ),
@@ -767,7 +769,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                       curve: Curves.easeOut,
                       builder: (context, value, child) {
                         return LinearProgressIndicator(
-                          backgroundColor: AppColors.linearProgressBgColor,
+                          backgroundColor: context.colors.linearProgressBgColor,
                           minHeight: 14.h,
                           borderRadius: BorderRadius.circular(20),
                           value: value,
@@ -801,7 +803,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
       margin: EdgeInsets.only(top: 12.h, bottom: 20.h),
       decoration: BoxDecoration(
         border: Border(
-          bottom: BorderSide(color: AppColors.borderColor, width: 0.7.w),
+          bottom: BorderSide(color: context.colors.borderColor, width: 0.7.w),
         ),
       ),
       child: Column(
@@ -826,7 +828,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w500,
-                        color: AppColors.blackKMK,
+                        color: context.colors.blackKMK,
                       ),
                       textAlign: TextAlign.start,
                     ),
@@ -841,7 +843,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w500,
-                        color: AppColors.blackKMK,
+                        color: context.colors.blackKMK,
                       ),
                       textAlign: TextAlign.start,
                     ),
@@ -856,7 +858,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w500,
-                        color: AppColors.blackKMK,
+                        color: context.colors.blackKMK,
                       ),
                       textAlign: TextAlign.start,
                     ),
@@ -872,9 +874,10 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                 .mapColor(line.achievement, widget.threshold);
 
             return Container(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 border: Border(
-                  top: BorderSide(width: 0.5, color: AppColors.borderColor),
+                  top:
+                      BorderSide(width: 0.5, color: context.colors.borderColor),
                 ),
               ),
               child: Row(
@@ -887,7 +890,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                         line.line,
                         style: TextStyle(
                           fontSize: 12.sp,
-                          color: AppColors.blackKMK,
+                          color: context.colors.blackKMK,
                           fontWeight: FontWeight.w400,
                         ),
                         textAlign: TextAlign.start,
@@ -921,7 +924,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                         line.achievement,
                         style: TextStyle(
                           fontSize: 12.sp,
-                          color: AppColors.blackKMK,
+                          color: context.colors.blackKMK,
                           fontWeight: FontWeight.w400,
                         ),
                         textAlign: TextAlign.start,
@@ -947,16 +950,17 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
           });
         },
         style: OutlinedButton.styleFrom(
-          overlayColor: AppColors.borderColor,
+          overlayColor: context.colors.borderColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadiusGeometry.circular(8.r),
           ),
-          side: BorderSide(color: AppColors.primaryIdeasBlue, width: 0.7.w),
+          side:
+              BorderSide(color: context.colors.primaryIdeasBlue, width: 0.7.w),
         ),
         child: Text(
           isTableAppeared ? 'Hide' : 'View Details',
           style: TextStyle(
-            color: AppColors.primaryIdeasBlue,
+            color: context.colors.primaryIdeasBlue,
             fontSize: 12.sp,
             fontWeight: FontWeight.w500,
             letterSpacing: -0.02,

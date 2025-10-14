@@ -2,18 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../../common/utils/map_color_util.dart';
-import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../core/shared/shared_methods.dart';
+import '../../../../core/configs/constants/constants.dart';
 import '../../domain/entities/on_time_production_entity.dart';
 import 'status_widget.dart';
 
 class OnTimeProductionOrganizationWidget extends StatelessWidget {
-  final String organizationId;
-  final OnTimeProductionEntity fotp;
-  final OnTimeProductionEntity overtime;
-  final ThresholdEntity fotpThreshold;
-
   const OnTimeProductionOrganizationWidget({
     super.key,
     required this.organizationId,
@@ -21,6 +16,11 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
     required this.overtime,
     required this.fotpThreshold,
   });
+
+  final String organizationId;
+  final OnTimeProductionEntity fotp;
+  final OnTimeProductionEntity overtime;
+  final ThresholdEntity fotpThreshold;
 
   @override
   Widget build(BuildContext context) {
@@ -36,19 +36,13 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
         children: [
           Container(
             decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: AppColors.borderColor, width: 0.7.dg),
+              color: context.colors.cardSurface,
+              border: Border.all(
+                color: context.colors.borderColor,
+                width: 0.7.dg,
+              ),
               borderRadius: BorderRadius.circular(10.r),
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 25.r,
-                  color: Colors.black.withValues(alpha: 0.2),
-                ),
-                BoxShadow(
-                  blurRadius: 10.r,
-                  color: Colors.black.withValues(alpha: 0.05),
-                ),
-              ],
+              boxShadow: cardBoxShadow,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -120,7 +114,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                                           '\$${overtime.result.toThousandSeparator}/',
                                       style: TextStyle(
                                         fontWeight: FontWeight.w600,
-                                        color: AppColors.blackColor,
+                                        color: context.colors.blackColor,
                                         fontSize: 18.sp,
                                       ),
                                     ),
@@ -129,7 +123,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                                           '\$${overtime.plan.toThousandSeparator}',
                                       style: TextStyle(
                                         fontWeight: FontWeight.w400,
-                                        color: AppColors.softGreyColor,
+                                        color: context.colors.softGreyColor,
                                         fontSize: 14.sp,
                                       ),
                                     ),
@@ -147,8 +141,8 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                               fontWeight: FontWeight.w500,
                               color: overtime.result.toDouble >
                                       overtime.plan.toDouble
-                                  ? AppColors.redKMK
-                                  : AppColors.greenKMK,
+                                  ? context.colors.redKMK
+                                  : context.colors.greenKMK,
                               fontSize: 12.sp,
                             ),
                           ),
@@ -162,7 +156,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                             '(Total Production - Total Delay) / Total Production',
                             style: TextStyle(
                               fontSize: 12.sp,
-                              color: AppColors.blackKMK,
+                              color: context.colors.blackKMK,
                               fontWeight: FontWeight.w400,
                             ),
                           ),
@@ -184,7 +178,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                                   builder: (context, value, child) {
                                     return LinearProgressIndicator(
                                       backgroundColor:
-                                          AppColors.linearProgressBgColor,
+                                          context.colors.linearProgressBgColor,
                                       minHeight: 14.h,
                                       borderRadius: BorderRadius.circular(20),
                                       value: value,
@@ -209,10 +203,10 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                       ),
                       SizedBox(height: 20.h),
                       Container(
-                        decoration: const BoxDecoration(
+                        decoration: BoxDecoration(
                           border: Border(
                             bottom: BorderSide(
-                              color: AppColors.borderColor,
+                              color: context.colors.borderColor,
                               width: 0.7,
                             ),
                           ),
@@ -238,7 +232,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                                       style: TextStyle(
                                         fontSize: 12.sp,
                                         fontWeight: FontWeight.w500,
-                                        color: AppColors.blackKMK,
+                                        color: context.colors.blackKMK,
                                       ),
                                       textAlign: TextAlign.start,
                                     ),
@@ -250,7 +244,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                                       style: TextStyle(
                                         fontSize: 12.sp,
                                         fontWeight: FontWeight.w500,
-                                        color: AppColors.blackKMK,
+                                        color: context.colors.blackKMK,
                                       ),
                                       textAlign: TextAlign.start,
                                     ),
@@ -262,7 +256,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                                       style: TextStyle(
                                         fontSize: 12.sp,
                                         fontWeight: FontWeight.w500,
-                                        color: AppColors.blackKMK,
+                                        color: context.colors.blackKMK,
                                       ),
                                       textAlign: TextAlign.start,
                                     ),
@@ -274,7 +268,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                                       style: TextStyle(
                                         fontSize: 12.sp,
                                         fontWeight: FontWeight.w500,
-                                        color: AppColors.blackKMK,
+                                        color: context.colors.blackKMK,
                                       ),
                                       textAlign: TextAlign.start,
                                     ),
@@ -285,11 +279,11 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                             if (fotp.issues.isEmpty)
                               Container(
                                 padding: EdgeInsets.symmetric(vertical: 5.h),
-                                decoration: const BoxDecoration(
+                                decoration: BoxDecoration(
                                   border: Border(
                                     top: BorderSide(
                                       width: 0.5,
-                                      color: AppColors.borderColor,
+                                      color: context.colors.borderColor,
                                     ),
                                   ),
                                 ),
@@ -297,7 +291,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                                   'DATA DETAIL ISSUE NOT FOUND',
                                   style: TextStyle(
                                     fontSize: 12.sp,
-                                    color: AppColors.blackKMK,
+                                    color: context.colors.blackKMK,
                                     fontWeight: FontWeight.w500,
                                   ),
                                   textAlign: TextAlign.center,
@@ -310,11 +304,11 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                                   final issue = fotp.issues[index];
 
                                   return Container(
-                                    decoration: const BoxDecoration(
+                                    decoration: BoxDecoration(
                                       border: Border(
                                         top: BorderSide(
                                           width: 0.5,
-                                          color: AppColors.borderColor,
+                                          color: context.colors.borderColor,
                                         ),
                                       ),
                                     ),
@@ -330,7 +324,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                                               issue.rate,
                                               style: TextStyle(
                                                 fontSize: 12.sp,
-                                                color: AppColors.blackKMK,
+                                                color: context.colors.blackKMK,
                                                 fontWeight: FontWeight.w400,
                                               ),
                                               textAlign: TextAlign.start,
@@ -347,7 +341,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                                               issue.pairs.toThousandSeparator,
                                               style: TextStyle(
                                                 fontSize: 12.sp,
-                                                color: AppColors.blackKMK,
+                                                color: context.colors.blackKMK,
                                                 fontWeight: FontWeight.w400,
                                               ),
                                               textAlign: TextAlign.start,
@@ -383,12 +377,13 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                                                 'Issue & Resolution',
                                                 style: TextStyle(
                                                   fontSize: 12.sp,
-                                                  color: AppColors.greenKMK,
+                                                  color:
+                                                      context.colors.greenKMK,
                                                   fontWeight: FontWeight.w500,
                                                   decoration:
                                                       TextDecoration.underline,
                                                   decorationColor:
-                                                      AppColors.greenKMK,
+                                                      context.colors.greenKMK,
                                                   letterSpacing: -0.03,
                                                 ),
                                                 textAlign: TextAlign.start,
@@ -419,28 +414,22 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
             width: double.infinity,
             padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 20.h),
             decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: AppColors.borderColor, width: 0.7.dg),
+              color: context.colors.cardSurface,
+              border: Border.all(
+                color: context.colors.borderColor,
+                width: 0.7.dg,
+              ),
               borderRadius: BorderRadius.circular(10.r),
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 25.r,
-                  color: Colors.black.withValues(alpha: 0.2),
-                ),
-                BoxShadow(
-                  blurRadius: 10.r,
-                  color: Colors.black.withValues(alpha: 0.05),
-                ),
-              ],
+              boxShadow: cardBoxShadow,
             ),
             child: fotp.details.isEmpty
                 ? Container(
                     padding: EdgeInsets.symmetric(vertical: 5.h),
-                    decoration: const BoxDecoration(
+                    decoration: BoxDecoration(
                       border: Border(
                         bottom: BorderSide(
                           width: 0.5,
-                          color: AppColors.borderColor,
+                          color: context.colors.borderColor,
                         ),
                       ),
                     ),
@@ -448,7 +437,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                       'DATA DETAIL FOTP NOT FOUND',
                       style: TextStyle(
                         fontSize: 12.sp,
-                        color: AppColors.blackKMK,
+                        color: context.colors.onSurface,
                         fontWeight: FontWeight.w500,
                       ),
                       textAlign: TextAlign.center,
@@ -463,11 +452,11 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
 
                         return Container(
                           padding: EdgeInsets.only(bottom: 10.h),
-                          decoration: const BoxDecoration(
+                          decoration: BoxDecoration(
                             border: Border(
                               bottom: BorderSide(
                                 width: 0.5,
-                                color: AppColors.borderColor,
+                                color: context.colors.borderColor,
                               ),
                             ),
                           ),
@@ -479,8 +468,8 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 12.sp,
                                   color: detail.result.toDouble > 0
-                                      ? AppColors.redKMK
-                                      : AppColors.blackKMK,
+                                      ? context.colors.redKMK
+                                      : context.colors.blackKMK,
                                   fontWeight: detail.result.toDouble > 0
                                       ? FontWeight.w600
                                       : FontWeight.w400,
@@ -491,8 +480,8 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 12.sp,
                                   color: detail.result.toDouble > 0
-                                      ? AppColors.redKMK
-                                      : AppColors.blackKMK,
+                                      ? context.colors.redKMK
+                                      : context.colors.blackKMK,
                                   fontWeight: detail.result.toDouble > 0
                                       ? FontWeight.w600
                                       : FontWeight.w400,
@@ -524,7 +513,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
             margin: const EdgeInsets.only(top: 34),
             decoration: BoxDecoration(
               color: Colors.white,
-              border: Border.all(color: AppColors.borderColor, width: 0.7),
+              border: Border.all(color: context.colors.borderColor, width: 0.7),
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
                 BoxShadow(
@@ -554,7 +543,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                         'Issue:',
                         style: TextStyle(
                           fontSize: 14.sp,
-                          color: AppColors.greenKMK,
+                          color: context.colors.greenKMK,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -563,7 +552,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                         issueDesc,
                         style: TextStyle(
                           fontSize: 12.sp,
-                          color: AppColors.blackKMK,
+                          color: context.colors.blackKMK,
                         ),
                       ),
                       SizedBox(height: 10.h),
@@ -571,7 +560,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                         'Resolution:',
                         style: TextStyle(
                           fontSize: 14.sp,
-                          color: AppColors.greenKMK,
+                          color: context.colors.greenKMK,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -580,7 +569,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                         resolution,
                         style: TextStyle(
                           fontSize: 12.sp,
-                          color: AppColors.blackKMK,
+                          color: context.colors.blackKMK,
                         ),
                       ),
                     ],

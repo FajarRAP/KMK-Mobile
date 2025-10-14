@@ -1,25 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/accidents_details/accidents_detail_entity.dart';
 
 class AccidentsDetailWidget extends StatelessWidget {
-  final AccidentsDetailEntity accidentsDetail;
-
   const AccidentsDetailWidget({
     super.key,
     required this.accidentsDetail,
   });
+
+  final AccidentsDetailEntity accidentsDetail;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.fromLTRB(15, 10, 15, 12),
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: AppColors.borderColor, width: 0.7),
+        color: context.colors.cardSurface,
+        border: Border.all(color: context.colors.borderColor, width: 0.7),
         borderRadius: BorderRadius.circular(10),
         boxShadow: [
           BoxShadow(blurRadius: 25, color: Colors.black.withValues(alpha: 0.2)),
@@ -41,7 +40,7 @@ class AccidentsDetailWidget extends StatelessWidget {
               Text(
                 'Date',
                 style: TextStyle(
-                  color: AppColors.softGreyColor,
+                  color: context.colors.softGreyColor,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
@@ -50,7 +49,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                 DateFormat('dd/MM/yyyy')
                     .format(DateTime.parse(accidentsDetail.occuredDate)),
                 style: TextStyle(
-                  color: AppColors.blackKMK,
+                  color: context.colors.blackKMK,
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
                 ),
@@ -69,7 +68,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                     Text(
                       'Location',
                       style: TextStyle(
-                        color: AppColors.softGreyColor,
+                        color: context.colors.softGreyColor,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
@@ -77,7 +76,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                     Text(
                       accidentsDetail.location,
                       style: TextStyle(
-                        color: AppColors.blackKMK,
+                        color: context.colors.blackKMK,
                         fontSize: 14,
                         fontWeight: FontWeight.w400,
                       ),
@@ -93,7 +92,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                     Text(
                       'Type',
                       style: TextStyle(
-                        color: AppColors.softGreyColor,
+                        color: context.colors.softGreyColor,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
@@ -101,7 +100,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                     Text(
                       accidentsDetail.type,
                       style: TextStyle(
-                        color: AppColors.blackKMK,
+                        color: context.colors.blackKMK,
                         fontSize: 14,
                         fontWeight: FontWeight.w400,
                       ),
@@ -120,7 +119,7 @@ class AccidentsDetailWidget extends StatelessWidget {
               Text(
                 'Case Description',
                 style: TextStyle(
-                  color: AppColors.softGreyColor,
+                  color: context.colors.softGreyColor,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
@@ -128,14 +127,14 @@ class AccidentsDetailWidget extends StatelessWidget {
               Text(
                 accidentsDetail.caseDescription,
                 style: TextStyle(
-                  color: AppColors.blackKMK,
+                  color: context.colors.blackKMK,
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
                 ),
                 maxLines: 6,
                 overflow: TextOverflow.ellipsis,
               ),
-              Divider(),
+              const Divider(),
             ],
           ),
 
@@ -143,10 +142,10 @@ class AccidentsDetailWidget extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'Status',
                 style: TextStyle(
-                  color: AppColors.softGreyColor,
+                  color: context.colors.softGreyColor,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
@@ -156,14 +155,14 @@ class AccidentsDetailWidget extends StatelessWidget {
                 height: 33,
                 decoration: BoxDecoration(
                   color: accidentsDetail.status.toLowerCase() == 'closed'
-                      ? AppColors.greenKMK
-                      : AppColors.redKMK,
+                      ? context.colors.greenKMK
+                      : context.colors.redKMK,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Center(
                   child: Text(
                     accidentsDetail.status.toTitleCase,
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 14,
                       color: Colors.white,
                       fontWeight: FontWeight.w600,
@@ -189,19 +188,19 @@ class AccidentsDetailWidget extends StatelessWidget {
               ),
             ),
             style: OutlinedButton.styleFrom(
-              overlayColor: AppColors.borderColor,
+              overlayColor: context.colors.borderColor,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadiusGeometry.circular(8),
               ),
-              side: const BorderSide(
-                color: AppColors.primaryIdeasBlue,
+              side: BorderSide(
+                color: context.colors.primaryIdeasBlue,
                 width: 0.7,
               ),
             ),
-            child: const Text(
+            child: Text(
               'View Details',
               style: TextStyle(
-                color: AppColors.primaryIdeasBlue,
+                color: context.colors.primaryIdeasBlue,
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
                 letterSpacing: -0.02,
@@ -228,7 +227,7 @@ class AccidentsDetailWidget extends StatelessWidget {
             padding: const EdgeInsets.only(left: 15),
             decoration: BoxDecoration(
               color: Colors.white,
-              border: Border.all(color: AppColors.borderColor, width: 0.7),
+              border: Border.all(color: context.colors.borderColor, width: 0.7),
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
                 BoxShadow(
@@ -263,7 +262,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                           Text(
                             'Date',
                             style: TextStyle(
-                              color: AppColors.softGreyColor,
+                              color: context.colors.softGreyColor,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
@@ -272,7 +271,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                             DateFormat('dd/MM/yyyy').format(
                                 DateTime.parse(accidentsDetail.occuredDate)),
                             style: TextStyle(
-                              color: AppColors.blackKMK,
+                              color: context.colors.blackKMK,
                               fontSize: 14,
                               fontWeight: FontWeight.w400,
                             ),
@@ -291,7 +290,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                                 Text(
                                   'Location',
                                   style: TextStyle(
-                                    color: AppColors.softGreyColor,
+                                    color: context.colors.softGreyColor,
                                     fontSize: 14,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -299,7 +298,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                                 Text(
                                   accidentDetail.location,
                                   style: TextStyle(
-                                    color: AppColors.blackKMK,
+                                    color: context.colors.blackKMK,
                                     fontSize: 14,
                                     fontWeight: FontWeight.w400,
                                   ),
@@ -315,7 +314,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                                 Text(
                                   'Type',
                                   style: TextStyle(
-                                    color: AppColors.softGreyColor,
+                                    color: context.colors.softGreyColor,
                                     fontSize: 14,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -323,7 +322,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                                 Text(
                                   accidentDetail.type,
                                   style: TextStyle(
-                                    color: AppColors.blackKMK,
+                                    color: context.colors.blackKMK,
                                     fontSize: 14,
                                     fontWeight: FontWeight.w400,
                                   ),
@@ -342,7 +341,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                           Text(
                             'Case Description',
                             style: TextStyle(
-                              color: AppColors.softGreyColor,
+                              color: context.colors.softGreyColor,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
@@ -350,14 +349,14 @@ class AccidentsDetailWidget extends StatelessWidget {
                           Text(
                             accidentDetail.caseDescription,
                             style: TextStyle(
-                              color: AppColors.blackKMK,
+                              color: context.colors.blackKMK,
                               fontSize: 14,
                               fontWeight: FontWeight.w400,
                             ),
                             maxLines: 6,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          Divider(),
+                          const Divider(),
                         ],
                       ),
 
@@ -365,10 +364,10 @@ class AccidentsDetailWidget extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
+                          Text(
                             'Status',
                             style: TextStyle(
-                              color: AppColors.softGreyColor,
+                              color: context.colors.softGreyColor,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
@@ -379,14 +378,14 @@ class AccidentsDetailWidget extends StatelessWidget {
                             decoration: BoxDecoration(
                               color: accidentDetail.status.toLowerCase() ==
                                       'closed'
-                                  ? AppColors.greenKMK
-                                  : AppColors.redKMK,
+                                  ? context.colors.greenKMK
+                                  : context.colors.redKMK,
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Center(
                               child: Text(
                                 accidentDetail.status.toTitleCase,
-                                style: TextStyle(
+                                style: const TextStyle(
                                   fontSize: 14,
                                   color: Colors.white,
                                   fontWeight: FontWeight.w600,
@@ -404,16 +403,16 @@ class AccidentsDetailWidget extends StatelessWidget {
                           Text(
                             'Updates',
                             style: TextStyle(
-                              color: AppColors.softGreyColor,
+                              color: context.colors.softGreyColor,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          SizedBox(height: 4),
+                          const SizedBox(height: 4),
                           Text(
                             accidentDetail.updates,
                             style: TextStyle(
-                              color: AppColors.blackKMK,
+                              color: context.colors.blackKMK,
                               fontSize: 14,
                               fontWeight: FontWeight.w400,
                             ),

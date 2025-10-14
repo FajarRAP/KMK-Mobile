@@ -181,7 +181,7 @@ class _DashboardPageState extends State<DashboardPage> {
         endDate: _dateFilterBloc.endDate,
       )),
       child: Container(
-        color: Colors.white,
+        color: context.colors.bodyColor,
         child: ListView(
           padding: const EdgeInsets.all(15),
           physics: const NeverScrollableScrollPhysics(),
@@ -208,7 +208,7 @@ class _DashboardPageState extends State<DashboardPage> {
         endDate: _dateFilterBloc.endDate,
       )),
       child: Container(
-        color: Colors.white,
+        color: context.colors.bodyColor,
         child: ListView(
           padding: const EdgeInsets.all(15),
           physics: const NeverScrollableScrollPhysics(),

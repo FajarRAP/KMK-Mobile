@@ -4,10 +4,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../common/utils/map_color_util.dart';
-import '../../../../../common/widgets/divider_widget.dart';
 import '../../../../../core/configs/assets/app_vectors.dart';
 import '../../../../../core/configs/router/app_router.dart';
-import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../domain/entities/summary_entity.dart';
@@ -50,13 +48,13 @@ class AccidentsBucketWidget extends StatelessWidget {
             MapColorUtil.instance.mapColor(seriousAccidents.result, threshold),
             MapColorUtil.instance.mapColor(fatalityAccidents.result, threshold)
           ];
-          final bucketColor = colors.contains(AppColors.redKMK)
-              ? AppColors.redKMK
-              : colors.contains(AppColors.yellowKMK)
-                  ? AppColors.yellowKMK
-                  : colors.every((e) => e == AppColors.greenKMK)
-                      ? AppColors.greenKMK
-                      : AppColors.greyKMK;
+          final bucketColor = colors.contains(context.colors.redKMK)
+              ? context.colors.redKMK
+              : colors.contains(context.colors.yellowKMK)
+                  ? context.colors.yellowKMK
+                  : colors.every((e) => e == context.colors.greenKMK)
+                      ? context.colors.greenKMK
+                      : context.colors.greyKMK;
 
           return GestureDetector(
             onTap: !canAccessAccidents
@@ -92,13 +90,13 @@ class AccidentsBucketWidget extends StatelessWidget {
             MapColorUtil.instance.mapColor(seriousAccidents.result, threshold),
             MapColorUtil.instance.mapColor(fatalityAccidents.result, threshold)
           ];
-          final bucketColor = colors.contains(AppColors.redKMK)
-              ? AppColors.redKMK
-              : colors.contains(AppColors.yellowKMK)
-                  ? AppColors.yellowKMK
-                  : colors.every((e) => e == AppColors.greenKMK)
-                      ? AppColors.greenKMK
-                      : AppColors.greyKMK;
+          final bucketColor = colors.contains(context.colors.redKMK)
+              ? context.colors.redKMK
+              : colors.contains(context.colors.yellowKMK)
+                  ? context.colors.yellowKMK
+                  : colors.every((e) => e == context.colors.greenKMK)
+                      ? context.colors.greenKMK
+                      : context.colors.greyKMK;
 
           return GestureDetector(
             onTap: !canAccessAccidents
@@ -141,20 +139,23 @@ class _BucketCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: AppColors.borderColor, width: 0.7),
+        border: Border.all(
+          color: context.colors.borderColor,
+          width: 0.7,
+        ),
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
           BoxShadow(
             offset: const Offset(0, 5),
-            color: AppColors.greyShadow1Color.withValues(alpha: 0.2),
+            color: context.colors.greyShadow1Color.withValues(alpha: 0.2),
             blurRadius: 30,
           ),
           BoxShadow(
-            color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+            color: context.colors.greyShadow2Color.withValues(alpha: 0.25),
             blurRadius: 20,
           ),
         ],
+        color: context.colors.cardSurfaceSoft,
       ),
       child: Column(
         children: [
@@ -176,7 +177,10 @@ class _BucketCard extends StatelessWidget {
                   accident: mediumAccidents,
                 ),
                 const SizedBox(height: 10),
-                const DividerWidget(),
+                Divider(
+                  color: context.colors.borderColor,
+                  height: 1,
+                ),
                 const SizedBox(height: 10),
                 _BucketItem(
                   targetName: TargetName.accidentsSerious,
@@ -184,7 +188,10 @@ class _BucketCard extends StatelessWidget {
                   accident: seriousAccidents,
                 ),
                 const SizedBox(height: 10),
-                const DividerWidget(),
+                Divider(
+                  color: context.colors.borderColor,
+                  height: 1,
+                ),
                 const SizedBox(height: 10),
                 _BucketItem(
                   targetName: TargetName.accidentsFatality,
@@ -221,8 +228,8 @@ class _BucketItem extends StatelessWidget {
           children: [
             Text(
               title,
-              style: const TextStyle(
-                color: AppColors.softGreyColor,
+              style: TextStyle(
+                color: context.colors.softGreyColor,
                 fontSize: 12,
                 fontWeight: FontWeight.w400,
                 letterSpacing: -0.02,
@@ -235,10 +242,10 @@ class _BucketItem extends StatelessWidget {
           ],
         ),
         if (accident == null)
-          const Text(
+          Text(
             'N/A',
-            style: const TextStyle(
-              color: AppColors.blackKMK,
+            style: TextStyle(
+              color: context.colors.onSurface,
               fontSize: 24,
               fontWeight: FontWeight.w700,
               letterSpacing: -0.02,
@@ -250,8 +257,8 @@ class _BucketItem extends StatelessWidget {
             children: [
               Text(
                 accident!.result,
-                style: const TextStyle(
-                  color: AppColors.blackKMK,
+                style: TextStyle(
+                  color: context.colors.onSurface,
                   fontSize: 24,
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.02,
@@ -263,6 +270,12 @@ class _BucketItem extends StatelessWidget {
                     : AppVectors.done1Icon,
                 width: 18,
                 height: 18,
+                colorFilter: ColorFilter.mode(
+                  accident!.result.toDouble > 0.0
+                      ? context.colors.redKMK
+                      : context.colors.greenKMK,
+                  BlendMode.srcIn,
+                ),
               ),
             ],
           ),

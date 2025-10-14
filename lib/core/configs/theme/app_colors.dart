@@ -624,7 +624,7 @@ class AppColorsDark implements AppColorsInterface {
   Color get primaryBackgroundColor => const Color(0xff1A1D21);
 
   @override
-  Color get accessLockedColor => const Color(0xff9292A3B2);
+  Color get accessLockedColor => const Color(0xFFFFFFFF);
   @override
   Color get cardSurface => const Color(0xFF202020);
   @override
@@ -646,7 +646,7 @@ class AppColorsDark implements AppColorsInterface {
   @override
   Color get dateFilterBackgroundColor => const Color(0xFF45455C);
   @override
-  Color get dateFilterBorderColor => const Color(0xFF45455C);
+  Color get dateFilterBorderColor => const Color(0xFF5E5E74);
   @override
   Color get dateFilterForegroundColor => const Color(0xFFF2F5F6);
 }

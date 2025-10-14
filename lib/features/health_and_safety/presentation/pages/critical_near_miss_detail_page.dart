@@ -9,8 +9,10 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/footer_widget.dart';
-import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../core/shared/shared_methods.dart';
+import '../../../dashboard/presentation/widgets/bucket_header.dart';
 import '../../domain/entities/near_miss_details/near_miss_detail_entity.dart';
 import '../bloc/health_safety_bloc.dart';
 import '../widgets/near_miss_detail_item_widget.dart';
@@ -87,18 +89,9 @@ class _CriticalNearMissDetailPageState
                     child: Container(
                       margin: EdgeInsets.all(15.dg),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: context.colors.cardSurface,
                         borderRadius: BorderRadius.circular(10.r),
-                        boxShadow: [
-                          BoxShadow(
-                            blurRadius: 25.r,
-                            color: Colors.black.withValues(alpha: 0.2),
-                          ),
-                          BoxShadow(
-                            blurRadius: 10.r,
-                            color: Colors.black.withValues(alpha: 0.05),
-                          )
-                        ],
+                        boxShadow: cardBoxShadow,
                       ),
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
@@ -159,18 +152,9 @@ class _CriticalNearMissDetailPageState
                   child: Container(
                     margin: EdgeInsets.all(15.dg),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: context.colors.cardSurface,
                       borderRadius: BorderRadius.circular(10.r),
-                      boxShadow: [
-                        BoxShadow(
-                          blurRadius: 25.r,
-                          color: Colors.black.withValues(alpha: 0.2),
-                        ),
-                        BoxShadow(
-                          blurRadius: 10.r,
-                          color: Colors.black.withValues(alpha: 0.05),
-                        )
-                      ],
+                      boxShadow: cardBoxShadow,
                     ),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -216,8 +200,8 @@ class _CriticalNearMissDetailPageState
                 height: 8.h,
                 decoration: BoxDecoration(
                   color: indicatorIndex == index
-                      ? AppColors.primaryIdeasBlue
-                      : AppColors.greyD0D0DB,
+                      ? context.colors.primaryIdeasBlue
+                      : context.colors.greyD0D0DB,
                   shape: BoxShape.circle,
                 ),
               );
@@ -228,8 +212,7 @@ class _CriticalNearMissDetailPageState
     );
   }
 
-  CarouselSlider _buildNearMissDetail(
-      List<NearMissDetailEntity> nearMissDetails) {
+  Widget _buildNearMissDetail(List<NearMissDetailEntity> nearMissDetails) {
     return CarouselSlider(
       carouselController: _carouselController,
       // items: nearMissDetails.map(
@@ -255,26 +238,10 @@ class _CriticalNearMissDetailPageState
     );
   }
 
-  Container _buildCardHeader() {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(10.r),
-        ),
-        color: AppColors.greenKMK,
-      ),
-      padding: EdgeInsets.symmetric(
-        horizontal: 10.w,
-        vertical: 4.h,
-      ),
-      width: double.infinity,
-      child: Text(
-        '${widget.organizationId} - ${widget.location}',
-        style: const TextStyle(
-          color: Colors.white,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
+  Widget _buildCardHeader() {
+    return BucketHeader(
+      title: '${widget.organizationId} - ${widget.location}',
+      bucketColor: context.colors.greenKMK,
     );
   }
 
