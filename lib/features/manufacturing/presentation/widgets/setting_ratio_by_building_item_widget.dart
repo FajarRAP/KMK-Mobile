@@ -45,8 +45,7 @@ class SettingRatioByBuildingItemWidget extends StatelessWidget {
             height: 35,
             padding: EdgeInsets.only(left: 12.w),
             decoration: BoxDecoration(
-              color: MapColorUtil.mapColor(
-                context,
+              color: MapColorUtil.instance.mapColor(
                 settingRatioByBuildings.first.rate,
                 threshold,
               ),

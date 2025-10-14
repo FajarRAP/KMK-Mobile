@@ -7,7 +7,7 @@ import 'package:kmk/features/customer_promise/domain/entities/quality_report_det
 import '../../../../fixtures/fixture_reader.dart';
 
 void main() {
-  const tQualityReportDetailModel = QualityReportDetailModel(
+  final tQualityReportDetailModel = QualityReportDetailModel(
     name: 'name',
     rate: "rate",
     result: 0,

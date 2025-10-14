@@ -4,7 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../common/utils/map_color_util.dart';
 import '../../../../core/configs/constants/constants.dart';
-import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/first_time_through_category_entity.dart';
 import '../../domain/entities/quality_report_detail_entity.dart';
 import '../bloc/customer_promise_bloc.dart';
@@ -33,10 +33,13 @@ class _FirstTimeThroughDetailCardItemWidgetState
 
     return Container(
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: AppColors.borderColor, width: 0.7.dg),
+        border: Border.all(
+          color: context.colors.borderColor,
+          width: .7,
+        ),
         borderRadius: BorderRadius.circular(10.r),
         boxShadow: cardBoxShadow,
+        color: context.colors.cardSurface,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -47,13 +50,12 @@ class _FirstTimeThroughDetailCardItemWidgetState
             builder: (context, state) {
               final color = switch (state) {
                 final FetchFirstTimeThroughCategoryLoaded s =>
-                  MapColorUtil.mapColor(
-                      context,
+                  MapColorUtil.instance.mapColor(
                       report.rate,
                       s.thresholds.firstWhere((e) =>
                           e.thresholdName.toLowerCase() ==
                           'type contribution')),
-                _ => AppColors.greyKMK,
+                _ => context.colors.greyKMK,
               };
 
               return Container(
@@ -94,19 +96,19 @@ class _FirstTimeThroughDetailCardItemWidgetState
                     onPressed: () =>
                         setState(() => _isTableAppeared = !_isTableAppeared),
                     style: OutlinedButton.styleFrom(
-                      overlayColor: AppColors.borderColor,
+                      overlayColor: context.colors.borderColor,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadiusGeometry.circular(8),
                       ),
-                      side: const BorderSide(
-                        color: AppColors.primaryIdeasBlue,
+                      side: BorderSide(
+                        color: context.colors.primaryIdeasBlue,
                         width: 0.7,
                       ),
                     ),
                     child: Text(
                       _isTableAppeared ? 'Hide' : 'View Details',
-                      style: const TextStyle(
-                        color: AppColors.primaryIdeasBlue,
+                      style: TextStyle(
+                        color: context.colors.primaryIdeasBlue,
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                         letterSpacing: -0.02,
@@ -124,21 +126,21 @@ class _FirstTimeThroughDetailCardItemWidgetState
 
   Widget _buildTable() {
     final rows = widget.firstTimeThroughCategory.details;
-    const style = TextStyle(
+    final style = TextStyle(
       fontSize: 12,
       fontWeight: FontWeight.w500,
-      color: AppColors.blackKMK,
+      color: context.colors.onSurface,
     );
 
     return Table(
-      border: const TableBorder(
+      border: TableBorder(
         bottom: BorderSide(
-          color: AppColors.borderColor,
-          width: 0.7,
+          color: context.colors.borderColor,
+          width: .7,
         ),
-        horizontalInside: const BorderSide(
-          color: AppColors.borderColor,
-          width: 0.7,
+        horizontalInside: BorderSide(
+          color: context.colors.borderColor,
+          width: .7,
         ),
       ),
       columnWidths: const {
@@ -149,10 +151,10 @@ class _FirstTimeThroughDetailCardItemWidgetState
       },
       defaultVerticalAlignment: TableCellVerticalAlignment.middle,
       children: [
-        const TableRow(
+        TableRow(
           children: [
             Padding(
-              padding: EdgeInsets.symmetric(vertical: 5),
+              padding: const EdgeInsets.symmetric(vertical: 5),
               child: Text('Line', style: style),
             ),
             Text('FTT', style: style),
@@ -166,9 +168,9 @@ class _FirstTimeThroughDetailCardItemWidgetState
   }
 
   TableRow _buildTableRow(QualityReportDetailEntity row) {
-    const style = TextStyle(
+    final style = TextStyle(
       fontSize: 12,
-      color: AppColors.blackKMK,
+      color: context.colors.onSurface,
       fontWeight: FontWeight.w400,
     );
 

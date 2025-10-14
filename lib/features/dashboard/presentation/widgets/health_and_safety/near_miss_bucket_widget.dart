@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../core/configs/assets/app_vectors.dart';
 import '../../../../../core/configs/router/app_router.dart';
-import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../domain/entities/summary_entity.dart';
@@ -41,7 +40,7 @@ class NearMissBucketWidget extends StatelessWidget {
           final criticalNearMiss = state.summaries
               .firstWhere((e) => e.name.toLowerCase() == 'criticalnearmiss');
           final bucketColor =
-              MapColorUtil.mapColor(context, criticalNearMiss.rate, threshold);
+              MapColorUtil.instance.mapColor(criticalNearMiss.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessNearMiss
@@ -69,7 +68,7 @@ class NearMissBucketWidget extends StatelessWidget {
               e.category.toLowerCase() == 'hse' &&
               e.thresholdName.toLowerCase() == 'nearmiss');
           final bucketColor =
-              MapColorUtil.mapColor(context, criticalNearMiss.rate, threshold);
+              MapColorUtil.instance.mapColor(criticalNearMiss.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessNearMiss
@@ -106,20 +105,23 @@ class _BucketCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderColor, width: 0.8),
+        border: Border.all(
+          color: context.colors.borderColor,
+          width: 0.8,
+        ),
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
           BoxShadow(
             offset: const Offset(0, 5),
-            color: AppColors.greyShadow1Color.withValues(alpha: 0.2),
+            color: context.colors.greyShadow1Color.withValues(alpha: 0.2),
             blurRadius: 30,
           ),
           BoxShadow(
-            color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+            color: context.colors.greyShadow2Color.withValues(alpha: 0.25),
             blurRadius: 20,
           ),
         ],
-        color: Colors.white,
+        color: context.colors.cardSurfaceSoft,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -139,10 +141,10 @@ class _BucketCard extends StatelessWidget {
                 Row(
                   spacing: 3,
                   children: [
-                    const Text(
+                    Text(
                       'Total Case',
                       style: TextStyle(
-                        color: AppColors.softGreyColor,
+                        color: context.colors.softGreyColor,
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
                         letterSpacing: -0.02,
@@ -155,10 +157,10 @@ class _BucketCard extends StatelessWidget {
                   ],
                 ),
                 if (criticalNearMiss == null)
-                  const Text(
+                  Text(
                     'N/A',
                     style: TextStyle(
-                      color: AppColors.blackKMK,
+                      color: context.colors.onSurface,
                       fontSize: 24,
                       fontWeight: FontWeight.w700,
                       letterSpacing: -0.02,
@@ -170,8 +172,8 @@ class _BucketCard extends StatelessWidget {
                     children: [
                       Text(
                         criticalNearMiss!.result,
-                        style: const TextStyle(
-                          color: AppColors.blackKMK,
+                        style: TextStyle(
+                          color: context.colors.onSurface,
                           fontSize: 24,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.02,
@@ -181,6 +183,12 @@ class _BucketCard extends StatelessWidget {
                         criticalNearMiss!.result.toDouble > 0.0
                             ? AppVectors.warningIcon
                             : AppVectors.done1Icon,
+                        colorFilter: ColorFilter.mode(
+                          criticalNearMiss!.result.toDouble > 0.0
+                              ? context.colors.redKMK
+                              : context.colors.greenKMK,
+                          BlendMode.srcIn,
+                        ),
                         width: 18,
                         height: 18,
                       ),

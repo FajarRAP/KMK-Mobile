@@ -7,7 +7,8 @@ import '../../../../common/utils/map_color_util.dart';
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/data_not_found.dart';
 import '../../../../common/widgets/footer_widget.dart';
-import '../../../../core/configs/theme/app_colors.dart';
+// import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../core/shared/shared_methods.dart';
@@ -92,8 +93,8 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
                       child: Container(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: AppColors.borderColor),
-                          color: Colors.white,
+                          border: Border.all(color: context.colors.borderColor),
+                          color: context.colors.cardSurface,
                         ),
                         margin: const EdgeInsets.symmetric(
                           horizontal: 10,
@@ -109,15 +110,15 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
                               ),
                               child: Text(
                                 '${widget.organizationId} - ${widget.groupName}',
-                                style: const TextStyle(
-                                  color: AppColors.blackKMK,
+                                style: TextStyle(
+                                  color: context.colors.onSurface,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
                             ),
-                            const Divider(
+                            Divider(
                               height: 1,
-                              color: AppColors.borderColor,
+                              color: context.colors.borderColor,
                             ),
                             const SizedBox(height: 15),
                             switch (widget.groupName) {
@@ -234,6 +235,7 @@ List<Widget> _buildContentSlivers(
 }
 
 Widget _buildHeaderRow(bool isAlternative, String groupName) {
+  final context = navigatorKey.currentContext!;
   const style = TextStyle(fontSize: 11, fontWeight: FontWeight.w500);
 
   final List<Widget> columns = [
@@ -287,8 +289,8 @@ Widget _buildHeaderRow(bool isAlternative, String groupName) {
 
   return Container(
     decoration: BoxDecoration(
-      border: Border.all(color: AppColors.borderColor),
-      color: AppColors.greyF2F5F6,
+      border: Border.all(color: context.colors.borderColor),
+      color: context.colors.greyF2F5F6,
     ),
     margin: const EdgeInsets.symmetric(horizontal: 10),
     child: Row(children: columns),
@@ -301,7 +303,8 @@ Widget _buildDataRow(
   String categoryName,
   SustainabilityDetailIndexEntity index,
 ) {
-  const textStyle = TextStyle(color: AppColors.blackKMK, fontSize: 10);
+  final context = navigatorKey.currentContext!;
+  final textStyle = TextStyle(color: context.colors.onSurface, fontSize: 10);
 
   final List<Widget> columns = [
     Expanded(
@@ -311,7 +314,7 @@ Widget _buildDataRow(
         textAlign: TextAlign.center,
       ),
     ),
-    const VerticalDivider(color: AppColors.borderColor),
+    VerticalDivider(color: context.colors.borderColor),
     Expanded(
       child: Text(
         index.indexName,
@@ -319,7 +322,7 @@ Widget _buildDataRow(
         textAlign: TextAlign.center,
       ),
     ),
-    const VerticalDivider(color: AppColors.borderColor),
+    VerticalDivider(color: context.colors.borderColor),
     Expanded(
       child: BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
         buildWhen: (previous, current) =>
@@ -328,15 +331,14 @@ Widget _buildDataRow(
           final bucketColor = switch (state) {
             final FetchSustainabilityDetailLoaded s => switch (
                   groupName.toLowerCase()) {
-                'gender equity index' => MapColorUtil.mapColor(
-                    context,
+                'gender equity index' => MapColorUtil.instance.mapColor(
                     index.result,
                     s.thresholds.firstWhere((e) =>
                         e.thresholdName.toLowerCase() == 'gender equity index'),
                   ),
-                _ => AppColors.blackKMK,
+                _ => context.colors.blackKMK,
               },
-            _ => AppColors.blackKMK,
+            _ => context.colors.blackKMK,
           };
           return Text(
             index.result,
@@ -350,7 +352,7 @@ Widget _buildDataRow(
 
   if (isAlternative) {
     columns.addAll([
-      const VerticalDivider(color: AppColors.borderColor),
+      VerticalDivider(color: context.colors.borderColor),
       Expanded(
         child: Text(
           index.target,
@@ -362,13 +364,13 @@ Widget _buildDataRow(
   }
 
   return Container(
-    decoration: const BoxDecoration(
+    decoration: BoxDecoration(
       border: Border(
-        left: BorderSide(color: AppColors.borderColor),
-        right: BorderSide(color: AppColors.borderColor),
-        bottom: BorderSide(color: AppColors.borderColor),
+        left: BorderSide(color: context.colors.borderColor),
+        right: BorderSide(color: context.colors.borderColor),
+        bottom: BorderSide(color: context.colors.borderColor),
       ),
-      color: Colors.white,
+      color: context.colors.cardSurfaceSoft,
     ),
     margin: const EdgeInsets.symmetric(horizontal: 10),
     height: 50,
@@ -391,12 +393,12 @@ class _TotalRow extends StatelessWidget {
         .fold<double>(0, (prev, e) => prev + (e.result.toDouble));
 
     return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.greyF2F5F6,
+      decoration: BoxDecoration(
+        color: context.colors.greyF2F5F6,
         border: Border(
-          left: BorderSide(color: AppColors.borderColor),
-          right: BorderSide(color: AppColors.borderColor),
-          bottom: BorderSide(color: AppColors.borderColor),
+          left: BorderSide(color: context.colors.borderColor),
+          right: BorderSide(color: context.colors.borderColor),
+          bottom: BorderSide(color: context.colors.borderColor),
         ),
       ),
       margin: const EdgeInsets.symmetric(horizontal: 10.0),
@@ -424,15 +426,14 @@ class _TotalRow extends StatelessWidget {
                 final bucketColor = switch (state) {
                   final FetchSustainabilityDetailLoaded s => switch (
                         groupName.toLowerCase()) {
-                      'gender equity index' => MapColorUtil.mapColor(
-                          context,
+                      'gender equity index' => MapColorUtil.instance.mapColor(
                           '$totalRate',
                           s.thresholds.firstWhere((e) =>
                               e.thresholdName.toLowerCase() ==
                               'gender equity index')),
-                      _ => AppColors.blackKMK,
+                      _ => context.colors.blackKMK,
                     },
-                  _ => AppColors.blackKMK,
+                  _ => context.colors.blackKMK,
                 };
 
                 return Text(

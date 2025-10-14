@@ -116,8 +116,7 @@ class CostBudgetByOrganizationItemWidget extends StatelessWidget {
                         child: Text(
                           costBudget.rate,
                           style: TextStyle(
-                            color: MapColorUtil.mapColor(
-                              context,
+                            color: MapColorUtil.instance.mapColor(
                               costBudget.rate,
                               threshold,
                             ),
@@ -160,8 +159,7 @@ class CostBudgetByOrganizationItemWidget extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(20),
                                       value: value,
                                       valueColor: AlwaysStoppedAnimation<Color>(
-                                          MapColorUtil.mapColor(
-                                        context,
+                                          MapColorUtil.instance.mapColor(
                                         costBudget.rate,
                                         threshold,
                                       )),

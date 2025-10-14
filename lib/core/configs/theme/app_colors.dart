@@ -80,7 +80,6 @@ abstract interface class AppColorsInterface {
   Color get softGreenColor;
   Color get darkGreenColor;
   Color get linearProgressBgColor;
-  Color get borderColor;
   Color get greenBgCardColor;
   Color get greenKMK;
   Color get redKMK;
@@ -133,6 +132,17 @@ abstract interface class AppColorsInterface {
   Color get unobscuredColor;
   Color get primaryBackgroundColor;
   Color get accessLockedColor;
+  // Newly added colors
+  Color get bodyColor;
+  Color get borderColor;
+  Color get cardSurface;
+  Color get cardSurfaceSoft;
+  Color get onSurfaceSoft;
+  Color get onSurface;
+  Color get appBarTitleColor;
+  Color get dateFilterBackgroundColor;
+  Color get dateFilterForegroundColor;
+  Color get dateFilterBorderColor;
 }
 
 class AppColorsLight implements AppColorsInterface {
@@ -223,8 +233,7 @@ class AppColorsLight implements AppColorsInterface {
   Color get greyKMK => const Color(0xff495057);
 
   @override
-  Color get yellowKMK => const Color(0xffED9C28);
-
+  Color get yellowKMK => const Color(0xFFED9C28);
   @override
   Color get blackKMK => const Color(0xff202020);
 
@@ -365,6 +374,29 @@ class AppColorsLight implements AppColorsInterface {
 
   @override
   Color get accessLockedColor => const Color(0xFF202020);
+  @override
+  Color get cardSurface => const Color(0xFFFFFFFF);
+  @override
+  Color get cardSurfaceSoft => const Color(0xFFFFFFFF);
+  @override
+  Color get onSurfaceSoft => const Color(0xFF9292A3);
+  @override
+  Color get onSurface => const Color(0xFF202020);
+  @override
+  Color get bodyColor => const Color(0xFFF2F5F6);
+
+  // @override
+  // Color get titleColor => const Color(0xFFFFFFFF);
+  // @override
+  // Color get headerColor => const Color(0xFF224EF1);
+  @override
+  Color get appBarTitleColor => const Color(0xFFFFFFFF);
+  @override
+  Color get dateFilterBackgroundColor => const Color(0xFFF8F8F8);
+  @override
+  Color get dateFilterBorderColor => const Color(0xFF9292A3);
+  @override
+  Color get dateFilterForegroundColor => const Color(0xFF495057);
 }
 
 class AppColorsDark implements AppColorsInterface {
@@ -446,17 +478,13 @@ class AppColorsDark implements AppColorsInterface {
   Color get greenBgCardColor => const Color(0xff2C4A2D);
 
   @override
-  Color get greenKMK => const Color(0xff2CDC2C);
-
+  Color get greenKMK => const Color(0xFF2CDC2C);
   @override
-  Color get redKMK => const Color(0xffEF5350);
-
+  Color get redKMK => const Color(0xFFFF413B);
   @override
-  Color get greyKMK => const Color(0xff495057);
-
+  Color get greyKMK => const Color(0xFF495057);
   @override
-  Color get yellowKMK => const Color(0xffED9C28);
-
+  Color get yellowKMK => const Color(0xFFED9C28);
   @override
   Color get blackKMK => const Color(0xffFFFFFF);
 
@@ -597,4 +625,28 @@ class AppColorsDark implements AppColorsInterface {
 
   @override
   Color get accessLockedColor => const Color(0xff9292A3B2);
+  @override
+  Color get cardSurface => const Color(0xFF202020);
+  @override
+  Color get cardSurfaceSoft => const Color(0xFF2C2C45);
+  @override
+  Color get onSurfaceSoft => const Color(0xFFBDBDBD);
+  @override
+  Color get onSurface => const Color(0xFFFFFFFF);
+  @override
+  Color get bodyColor => const Color(0xFF1A1D21);
+  // @override
+  // Color get borderColor => const Color(0xFF45455C);
+  // @override
+  // Color get titleColor => const Color(0xFF212529);
+  // @override
+  // Color get headerColor => const Color(0xFF292E32);
+  @override
+  Color get appBarTitleColor => const Color(0xFF4AACD2);
+  @override
+  Color get dateFilterBackgroundColor => const Color(0xFF45455C);
+  @override
+  Color get dateFilterBorderColor => const Color(0xFF45455C);
+  @override
+  Color get dateFilterForegroundColor => const Color(0xFFF2F5F6);
 }

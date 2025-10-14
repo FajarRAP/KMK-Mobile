@@ -12,7 +12,7 @@ class CostBudgetUtil {
     ThresholdEntity threshold,
   ) {
     final colors = costBudgets.map((costBudget) {
-      return MapColorUtil.mapColor(context, costBudget.rate, threshold);
+      return MapColorUtil.instance.mapColor(costBudget.rate, threshold);
     }).toList();
 
     final isAnyRed = colors.any((color) => color == context.colors.redKMK);

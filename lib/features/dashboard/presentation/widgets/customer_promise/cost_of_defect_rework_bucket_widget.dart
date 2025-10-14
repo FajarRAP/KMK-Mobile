@@ -38,7 +38,7 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
           final concp = state.summaries
               .firstWhere((element) => element.name.toLowerCase() == 'concp');
           final bucketColor =
-              MapColorUtil.mapColor(context, concp.rate, threshold);
+              MapColorUtil.instance.mapColor(concp.rate, threshold);
 
           return GestureDetector(
             onTap: !canAcessConcp
@@ -65,7 +65,7 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
           final threshold = state.thresholds.firstWhere(
               (element) => element.category.toLowerCase() == 'concp');
           final bucketColor =
-              MapColorUtil.mapColor(context, concp.rate, threshold);
+              MapColorUtil.instance.mapColor(concp.rate, threshold);
 
           return GestureDetector(
             onTap: !canAcessConcp

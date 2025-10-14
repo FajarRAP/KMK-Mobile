@@ -1,16 +1,25 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 
+import '../../core/configs/router/app_router.dart';
+import '../../core/configs/theme/app_colors.dart';
 import '../../core/domain/entities/threshold_entity.dart';
 import '../../core/shared/shared_methods.dart';
 
+/// Returns a color based on the given [value] and [threshold].
 class MapColorUtil {
-  /// Returns a color based on the given [value] and [threshold].
-  static Color mapColor(
-    BuildContext context,
-    String value,
-    ThresholdEntity threshold,
-  ) {
+  const MapColorUtil._();
+
+  static const MapColorUtil instance = const MapColorUtil._();
+
+  Color mapColor(String value, ThresholdEntity threshold) {
+    final context = navigatorKey.currentContext;
+
+    if (context == null) return AppColors.greyKMK;
+
     final parsedRate = value.removePercentToDouble;
+    log('parsedRate: $parsedRate', name: '${threshold.thresholdName}');
 
     switch (threshold.thresholdType) {
       case 'Under':

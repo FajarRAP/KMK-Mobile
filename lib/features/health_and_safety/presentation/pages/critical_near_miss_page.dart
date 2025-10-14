@@ -44,7 +44,7 @@ class _CriticalNearMissPageState extends State<CriticalNearMissPage> {
           onMonthlySelectionChanged: onRangePicked,
           onCustomSubmit: onRangePicked,
           title: 'Near Miss',
-          hasSwitch: false,
+          hasSwitch: true,
           hasBackButton: true,
         ),
       ),

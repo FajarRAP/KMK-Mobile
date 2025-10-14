@@ -4,9 +4,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../common/utils/map_color_util.dart';
 import '../../../../common/utils/string_util.dart';
+import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/router/app_router.dart';
-import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/first_time_through_entity.dart';
 import 'first_time_through_item_card_widget.dart';
 import 'first_time_through_item_widget.dart';
@@ -27,25 +28,19 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final ftt = firstTimeThrough.firstTimeThrough;
     final bottom = firstTimeThrough.bottom;
-    final color = MapColorUtil.mapColor(context, ftt.rate,
+    final color = MapColorUtil.instance.mapColor(ftt.rate,
         thresholds.firstWhere((e) => e.thresholdName.toLowerCase() == 'ftt'));
 
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 10.h),
       decoration: BoxDecoration(
         border: Border.all(
-          color: AppColors.borderColor,
+          color: context.colors.borderColor,
           width: .7.dg,
         ),
         borderRadius: BorderRadius.circular(10.r),
-        boxShadow: [
-          BoxShadow(
-            blurRadius: 50.r,
-            offset: const Offset(0, 4),
-            color: Colors.black.withValues(alpha: 0.07),
-          ),
-        ],
-        color: Colors.white,
+        boxShadow: cardBoxShadow50,
+        color: context.colors.cardSurface,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

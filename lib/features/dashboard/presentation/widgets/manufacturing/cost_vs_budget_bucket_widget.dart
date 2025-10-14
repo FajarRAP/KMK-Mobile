@@ -44,9 +44,9 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'cost and budget');
           final colors = [
-            MapColorUtil.mapColor(context, costLabor.rate, threshold),
-            MapColorUtil.mapColor(context, costMaterial.rate, threshold),
-            MapColorUtil.mapColor(context, costOverhead.rate, threshold)
+            MapColorUtil.instance.mapColor(costLabor.rate, threshold),
+            MapColorUtil.instance.mapColor(costMaterial.rate, threshold),
+            MapColorUtil.instance.mapColor(costOverhead.rate, threshold)
           ];
           final bucketColor = colors.contains(context.colors.redKMK)
               ? context.colors.redKMK
@@ -86,9 +86,9 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'cost and budget');
           final colors = [
-            MapColorUtil.mapColor(context, costLabor.rate, threshold),
-            MapColorUtil.mapColor(context, costMaterial.rate, threshold),
-            MapColorUtil.mapColor(context, costOverhead.rate, threshold)
+            MapColorUtil.instance.mapColor(costLabor.rate, threshold),
+            MapColorUtil.instance.mapColor(costMaterial.rate, threshold),
+            MapColorUtil.instance.mapColor(costOverhead.rate, threshold)
           ];
           final bucketColor = colors.contains(context.colors.redKMK)
               ? context.colors.redKMK
@@ -145,13 +145,13 @@ class _BucketCard extends StatelessWidget {
         costOverhead == null &&
         threshold == null;
     final costLaborColor = !isDataNull
-        ? MapColorUtil.mapColor(context, costLabor!.rate, threshold!)
+        ? MapColorUtil.instance.mapColor(costLabor!.rate, threshold!)
         : context.colors.greyKMK;
     final costMaterialColor = !isDataNull
-        ? MapColorUtil.mapColor(context, costMaterial!.rate, threshold!)
+        ? MapColorUtil.instance.mapColor(costMaterial!.rate, threshold!)
         : context.colors.greyKMK;
     final costOverheadColor = !isDataNull
-        ? MapColorUtil.mapColor(context, costOverhead!.rate, threshold!)
+        ? MapColorUtil.instance.mapColor(costOverhead!.rate, threshold!)
         : context.colors.greyKMK;
 
     return Container(

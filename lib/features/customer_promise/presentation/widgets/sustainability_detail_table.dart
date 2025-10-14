@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../common/utils/map_color_util.dart';
-import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/sustainability_detail_entity.dart';
 import '../../domain/entities/sustainability_detail_index_entity.dart';
@@ -21,31 +21,31 @@ class SustainabilityDetailTable extends StatelessWidget {
     return Table(
       border: TableBorder.all(
         borderRadius: BorderRadius.circular(10),
-        color: AppColors.borderColor,
+        color: context.colors.borderColor,
       ),
       children: [
         TableRow(
-          decoration: const BoxDecoration(
-            borderRadius: BorderRadius.vertical(
+          decoration: BoxDecoration(
+            borderRadius: const BorderRadius.vertical(
               top: Radius.circular(10),
             ),
-            color: AppColors.greyF2F5F6,
+            color: context.colors.cardSurfaceSoft,
           ),
           children: [
             Table(
-              border: const TableBorder(
+              border: TableBorder(
                 verticalInside: BorderSide(
-                  color: AppColors.borderColor,
+                  color: context.colors.borderColor,
                 ),
               ),
               defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-              children: const [
+              children: [
                 TableRow(
                   children: [
                     Text(
                       'Category',
                       style: TextStyle(
-                        color: AppColors.blackKMK,
+                        color: context.colors.onSurface,
                         fontSize: 11,
                         fontWeight: FontWeight.w500,
                       ),
@@ -54,7 +54,7 @@ class SustainabilityDetailTable extends StatelessWidget {
                     Text(
                       'Sustainability Index Name',
                       style: TextStyle(
-                        color: AppColors.blackKMK,
+                        color: context.colors.onSurface,
                         fontSize: 11,
                         fontWeight: FontWeight.w500,
                       ),
@@ -63,7 +63,7 @@ class SustainabilityDetailTable extends StatelessWidget {
                     Text(
                       'Rate (%) / Cost (\$)',
                       style: TextStyle(
-                        color: AppColors.blackKMK,
+                        color: context.colors.onSurface,
                         fontSize: 11,
                         fontWeight: FontWeight.w500,
                       ),
@@ -87,13 +87,15 @@ class SustainabilityDetailTable extends StatelessWidget {
 
   TableRow _buildTableRow(
       String categoryName, SustainabilityDetailIndexEntity index) {
+    final context = navigatorKey.currentContext!;
+
     return TableRow(
       decoration: const BoxDecoration(color: Colors.white),
       children: [
         Table(
-          border: const TableBorder(
+          border: TableBorder(
             verticalInside: BorderSide(
-              color: AppColors.borderColor,
+              color: context.colors.borderColor,
             ),
           ),
           defaultVerticalAlignment: TableCellVerticalAlignment.middle,
@@ -105,8 +107,8 @@ class SustainabilityDetailTable extends StatelessWidget {
                   height: 36,
                   child: Text(
                     categoryName,
-                    style: const TextStyle(
-                      color: AppColors.blackKMK,
+                    style: TextStyle(
+                      color: context.colors.onSurface,
                       fontSize: 10,
                     ),
                     textAlign: TextAlign.center,
@@ -114,8 +116,8 @@ class SustainabilityDetailTable extends StatelessWidget {
                 ),
                 Text(
                   index.indexName,
-                  style: const TextStyle(
-                    color: AppColors.blackKMK,
+                  style: TextStyle(
+                    color: context.colors.onSurface,
                     fontSize: 10,
                   ),
                   textAlign: TextAlign.center,
@@ -126,13 +128,12 @@ class SustainabilityDetailTable extends StatelessWidget {
                   builder: (context, state) {
                     final bucketColor = switch (state) {
                       final FetchSustainabilityDetailLoaded s =>
-                        MapColorUtil.mapColor(
-                            context,
+                        MapColorUtil.instance.mapColor(
                             index.result,
                             s.thresholds.firstWhere((e) =>
                                 e.thresholdName.toLowerCase() ==
                                 'gender equity index')),
-                      _ => AppColors.greyKMK,
+                      _ => context.colors.greyKMK,
                     };
 
                     return Text(
@@ -154,12 +155,13 @@ class SustainabilityDetailTable extends StatelessWidget {
   }
 
   TableRow _buildTotalRow(SustainabilityDetailEntity sustainabilityDetail) {
+    final context = navigatorKey.currentContext!;
     final totalRate = sustainabilityDetail.indices
         .fold<double>(0, (prev, e) => prev + e.result.toDouble);
 
     return TableRow(
-      decoration: const BoxDecoration(
-        color: AppColors.greyF2F5F6,
+      decoration: BoxDecoration(
+        color: context.colors.greyF2F5F6,
       ),
       children: [
         Padding(
@@ -169,8 +171,8 @@ class SustainabilityDetailTable extends StatelessWidget {
             children: [
               Text(
                 'TOTAL / AVERAGE RATE (${sustainabilityDetail.categoryName})',
-                style: const TextStyle(
-                  color: AppColors.blackKMK,
+                style: TextStyle(
+                  color: context.colors.onSurface,
                   fontSize: 10,
                   fontWeight: FontWeight.w600,
                 ),
@@ -181,13 +183,12 @@ class SustainabilityDetailTable extends StatelessWidget {
                 builder: (context, state) {
                   final bucketColor = switch (state) {
                     final FetchSustainabilityDetailLoaded s =>
-                      MapColorUtil.mapColor(
-                          context,
+                      MapColorUtil.instance.mapColor(
                           '$totalRate',
                           s.thresholds.firstWhere((e) =>
                               e.thresholdName.toLowerCase() ==
                               'gender equity index')),
-                    _ => AppColors.greyKMK,
+                    _ => context.colors.greyKMK,
                   };
 
                   return Text(

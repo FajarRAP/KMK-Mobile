@@ -7,7 +7,10 @@ class AppTheme {
   static const _darkColors = AppColorsDark();
 
   static final lightTheme = ThemeData(
-    appBarTheme: _appBarTheme,
+    appBarTheme: _appBarTheme(
+      color: _lightColors.headerColor,
+      fontColor: _lightColors.appBarTitleColor,
+    ),
     brightness: Brightness.light,
     colorScheme: ColorScheme.fromSeed(
       seedColor: _lightColors.primaryPurple,
@@ -19,14 +22,17 @@ class AppTheme {
     progressIndicatorTheme: ProgressIndicatorThemeData(
       color: _lightColors.primaryPurple,
     ),
-    scaffoldBackgroundColor: _lightColors.lightBackground,
+    scaffoldBackgroundColor: _lightColors.bodyColor,
     extensions: <ThemeExtension<dynamic>>[
       AppColorExtension.fromInterface(_lightColors),
     ],
   );
 
   static final darkTheme = ThemeData(
-    appBarTheme: _appBarTheme,
+    appBarTheme: _appBarTheme(
+      color: _darkColors.headerColor,
+      fontColor: _darkColors.appBarTitleColor,
+    ),
     brightness: Brightness.dark,
     colorScheme: ColorScheme.fromSeed(
       seedColor: _darkColors.primaryPurple,
@@ -38,21 +44,29 @@ class AppTheme {
     progressIndicatorTheme: ProgressIndicatorThemeData(
       color: _darkColors.primaryPurple,
     ),
-    scaffoldBackgroundColor: _darkColors.darkBackground,
+    scaffoldBackgroundColor: _darkColors.bodyColor,
     extensions: <ThemeExtension<dynamic>>[
       AppColorExtension.fromInterface(_darkColors)
     ],
   );
 
-  static const _appBarTheme = AppBarTheme(
-    actionsPadding: EdgeInsets.only(right: 10),
-    centerTitle: true,
-    titleTextStyle: TextStyle(
-      fontFamily: 'Plus Jakarta Sans',
-      fontWeight: FontWeight.w800,
-      letterSpacing: -0.02,
-    ),
-  );
+  static AppBarTheme _appBarTheme({
+    required Color color,
+    required Color fontColor,
+  }) {
+    return AppBarTheme(
+      actionsPadding: const EdgeInsets.only(right: 10),
+      centerTitle: true,
+      color: color,
+      titleTextStyle: TextStyle(
+        color: fontColor,
+        fontFamily: 'Plus Jakarta Sans',
+        fontSize: 20,
+        fontWeight: FontWeight.w800,
+        letterSpacing: -0.02,
+      ),
+    );
+  }
 }
 
 class AppColorExtension extends ThemeExtension<AppColorExtension> {
@@ -210,6 +224,17 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
     required this.unobscuredColor,
     required this.primaryBackgroundColor,
     required this.accessLockedColor,
+    required this.cardSurface,
+    required this.onSurfaceSoft,
+    required this.onSurface,
+    required this.bodyColor,
+    required this.cardSurfaceSoft,
+    // required this.titleColor,
+    // required this.headerColor,
+    required this.appBarTitleColor,
+    required this.dateFilterBackgroundColor,
+    required this.dateFilterForegroundColor,
+    required this.dateFilterBorderColor,
   });
 
   factory AppColorExtension.fromInterface(AppColorsInterface colors) {
@@ -267,10 +292,21 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
       notifErrorColor: colors.notifErrorColor,
       softRedColor: colors.softRedColor,
       darkRedColor: colors.darkRedColor,
+      cardSurface: colors.cardSurface,
+      onSurfaceSoft: colors.onSurfaceSoft,
+      onSurface: colors.onSurface,
+      bodyColor: colors.bodyColor,
+      cardSurfaceSoft: colors.cardSurfaceSoft,
+      titleColor: colors.titleColor,
+      headerColor: colors.headerColor,
+      appBarTitleColor: colors.appBarTitleColor,
+      dateFilterBackgroundColor: colors.dateFilterBackgroundColor,
+      dateFilterForegroundColor: colors.dateFilterForegroundColor,
+      dateFilterBorderColor: colors.dateFilterBorderColor,
       cardColor: colors.cardColor,
       backgroundColor: colors.backgroundColor,
-      headerColor: colors.headerColor,
-      titleColor: colors.titleColor,
+      // headerColor: colors.headerColor,
+      // titleColor: colors.titleColor,
       tabBgColor: colors.tabBgColor,
       calendarIconColor: colors.calendarIconColor,
       headerTitleColor: colors.headerTitleColor,
@@ -292,6 +328,17 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
       accessLockedColor: colors.accessLockedColor,
     );
   }
+  final Color cardSurface;
+  final Color cardSurfaceSoft;
+  final Color onSurfaceSoft;
+  final Color onSurface;
+  final Color bodyColor;
+  // final Color titleColor;
+  // final Color headerColor;
+  final Color appBarTitleColor;
+  final Color dateFilterBackgroundColor;
+  final Color dateFilterForegroundColor;
+  final Color dateFilterBorderColor;
 
   @override
   ThemeExtension<AppColorExtension> copyWith({
@@ -371,6 +418,17 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
     Color? unobscuredColor,
     Color? primaryBackgroundColor,
     Color? accessLockedColor,
+    Color? cardSurface,
+    Color? onSurfaceSoft,
+    Color? onSurface,
+    Color? bodyColor,
+    Color? cardSurfaceSoft,
+    // Color? titleColor,
+    // Color? headerColor,
+    Color? appBarTitleColor,
+    Color? dateFilterBackgroundColor,
+    Color? dateFilterForegroundColor,
+    Color? dateFilterBorderColor,
   }) {
     return AppColorExtension(
       primaryBlue: primaryBlue ?? this.primaryBlue,
@@ -455,6 +513,20 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
       primaryBackgroundColor:
           primaryBackgroundColor ?? this.primaryBackgroundColor,
       accessLockedColor: accessLockedColor ?? this.accessLockedColor,
+      cardSurface: cardSurface ?? this.cardSurface,
+      onSurfaceSoft: onSurfaceSoft ?? this.onSurfaceSoft,
+      onSurface: onSurface ?? this.onSurface,
+      bodyColor: bodyColor ?? this.bodyColor,
+      cardSurfaceSoft: cardSurfaceSoft ?? this.cardSurfaceSoft,
+      // titleColor: titleColor ?? this.titleColor,
+      // headerColor: headerColor ?? this.headerColor,
+      appBarTitleColor: appBarTitleColor ?? this.appBarTitleColor,
+      dateFilterBackgroundColor:
+          dateFilterBackgroundColor ?? this.dateFilterBackgroundColor,
+      dateFilterForegroundColor:
+          dateFilterForegroundColor ?? this.dateFilterForegroundColor,
+      dateFilterBorderColor:
+          dateFilterBorderColor ?? this.dateFilterBorderColor,
     );
   }
 
@@ -572,6 +644,21 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
           Color.lerp(primaryBackgroundColor, other.primaryBackgroundColor, t)!,
       accessLockedColor:
           Color.lerp(accessLockedColor, other.accessLockedColor, t)!,
+      cardSurface: Color.lerp(cardSurface, other.cardSurface, t)!,
+      onSurfaceSoft: Color.lerp(onSurfaceSoft, other.onSurfaceSoft, t)!,
+      onSurface: Color.lerp(onSurface, other.onSurface, t)!,
+      bodyColor: Color.lerp(bodyColor, other.bodyColor, t)!,
+      cardSurfaceSoft: Color.lerp(cardSurfaceSoft, other.cardSurfaceSoft, t)!,
+      // titleColor: Color.lerp(titleColor, other.titleColor, t)!,
+      // headerColor: Color.lerp(headerColor, other.headerColor, t)!,
+      appBarTitleColor:
+          Color.lerp(appBarTitleColor, other.appBarTitleColor, t)!,
+      dateFilterBackgroundColor: Color.lerp(
+          dateFilterBackgroundColor, other.dateFilterBackgroundColor, t)!,
+      dateFilterForegroundColor: Color.lerp(
+          dateFilterForegroundColor, other.dateFilterForegroundColor, t)!,
+      dateFilterBorderColor:
+          Color.lerp(dateFilterBorderColor, other.dateFilterBorderColor, t)!,
     );
   }
 }

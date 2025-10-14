@@ -45,15 +45,18 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
         color: context.colors.titleColor,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.07),
+            color: Colors.black.withValues(alpha: .07),
             blurRadius: 40,
           ),
         ],
+      ),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 10,
+        vertical: 8,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,9 +66,9 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
             builder: (context, state) {
               return Text(
                 'Data displayed for ${state.startDate.toYmdFormat} - ${state.endDate.toYmdFormat}',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
-                  color: AppColors.softGreyColor,
+                  color: context.colors.softGreyColor,
                   fontWeight: FontWeight.w400,
                   letterSpacing: -0.02,
                 ),
@@ -436,10 +439,8 @@ class _DateTimeRangePicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: context.colors.datePickerBackgroundColor,
-        border: Border.all(color: context.colors.dateBorderColor),
+        border: Border.all(color: AppColors.softGreyColor),
         borderRadius: BorderRadius.circular(5),
         boxShadow: [
           BoxShadow(
@@ -448,24 +449,21 @@ class _DateTimeRangePicker extends StatelessWidget {
             blurRadius: 5,
           ),
         ],
+        color: context.colors.dateFilterBackgroundColor,
       ),
+      padding: const EdgeInsets.all(10),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
+              color: context.colors.dateFilterForegroundColor,
               fontSize: 12,
               fontWeight: FontWeight.w400,
             ),
           ),
-          SvgPicture.asset(
-            AppVectors.calendarIcon,
-            colorFilter: ColorFilter.mode(
-              context.colors.calendarIconColor,
-              BlendMode.srcIn,
-            ),
-          ),
+          SvgPicture.asset(AppVectors.calendarIcon),
         ],
       ),
     );

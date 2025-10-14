@@ -129,6 +129,8 @@ extension StringExtensions on String {
 extension ThemeContext on BuildContext {
   AppColorExtension get colors =>
       Theme.of(this).extension<AppColorExtension>()!;
+
+  bool get isDarkMode => Theme.of(this).brightness == Brightness.dark;
 }
 
 bool isOverBudget(SummaryEntity? summary) =>

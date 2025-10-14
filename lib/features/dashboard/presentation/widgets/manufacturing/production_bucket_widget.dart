@@ -101,7 +101,7 @@ class _BucketCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final isDataNull = summary == null && threshold == null;
     final bucketColor = !isDataNull
-        ? MapColorUtil.mapColor(context, summary!.rate, threshold!)
+        ? MapColorUtil.instance.mapColor(summary!.rate, threshold!)
         : context.colors.greyKMK;
 
     return Container(

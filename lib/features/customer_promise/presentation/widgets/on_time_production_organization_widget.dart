@@ -24,7 +24,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fotpColor = MapColorUtil.mapColor(context, fotp.rate, fotpThreshold);
+    final fotpColor = MapColorUtil.instance.mapColor(fotp.rate, fotpThreshold);
 
     return Padding(
       padding: EdgeInsets.symmetric(

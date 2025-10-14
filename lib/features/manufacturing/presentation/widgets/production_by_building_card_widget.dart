@@ -85,8 +85,7 @@ class ProductionByBuildingCardWidget extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20),
                       value: value,
                       valueColor: AlwaysStoppedAnimation(
-                        MapColorUtil.mapColor(
-                          context,
+                        MapColorUtil.instance.mapColor(
                           productionByBuilding.rate,
                           productionThreshold,
                         ),
@@ -160,8 +159,7 @@ class ProductionByBuildingCardWidget extends StatelessWidget {
                   child: Text(
                     productionByBuilding.rate,
                     style: TextStyle(
-                      color: MapColorUtil.mapColor(
-                        context,
+                      color: MapColorUtil.instance.mapColor(
                         productionByBuilding.rate,
                         productionThreshold,
                       ),
@@ -219,8 +217,7 @@ class ProductionByBuildingCardWidget extends StatelessWidget {
                             borderRadius: BorderRadius.circular(20),
                             value: value,
                             valueColor: AlwaysStoppedAnimation(
-                              MapColorUtil.mapColor(
-                                context,
+                              MapColorUtil.instance.mapColor(
                                 productionByBuilding.rate,
                                 productionThreshold,
                               ),

@@ -13,4 +13,12 @@ const cardBoxShadow = [
   )
 ];
 
+const cardBoxShadow50 = [
+  BoxShadow(
+    blurRadius: 50,
+    offset: const Offset(0, 4),
+    color: Color(0x12000000),
+  ),
+];
+
 late final PackageInfo packageInfo;

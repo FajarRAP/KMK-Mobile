@@ -123,8 +123,7 @@ class _ProductionDetailPageState extends State<ProductionDetailPage> {
                                     height: 35,
                                     padding: const EdgeInsets.only(left: 12),
                                     decoration: BoxDecoration(
-                                      color: MapColorUtil.mapColor(
-                                        context,
+                                      color: MapColorUtil.instance.mapColor(
                                         productionByBuilding.first.rate,
                                         productionThreshold,
                                       ),

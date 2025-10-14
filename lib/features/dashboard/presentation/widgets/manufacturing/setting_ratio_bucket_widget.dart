@@ -110,10 +110,10 @@ class _BucketCard extends StatelessWidget {
     final isDataNull =
         settingRatio == null && spkAccuracy == null && threshold == null;
     final settingRatioColor = !isDataNull
-        ? MapColorUtil.mapColor(context, settingRatio!.rate, threshold!)
+        ? MapColorUtil.instance.mapColor(settingRatio!.rate, threshold!)
         : context.colors.greyKMK;
     final spkAccuracyColor = !isDataNull
-        ? MapColorUtil.mapColor(context, spkAccuracy!.rate, threshold!)
+        ? MapColorUtil.instance.mapColor(spkAccuracy!.rate, threshold!)
         : context.colors.greyKMK;
 
     return Container(

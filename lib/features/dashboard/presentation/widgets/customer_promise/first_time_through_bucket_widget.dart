@@ -40,7 +40,7 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
           final threshold = state.thresholds
               .firstWhere((e) => e.thresholdName.toLowerCase() == 'ftt');
           final bucketColor =
-              MapColorUtil.mapColor(context, firstTimeThrough.rate, threshold);
+              MapColorUtil.instance.mapColor(firstTimeThrough.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessFtt
@@ -67,7 +67,7 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
           final threshold = state.thresholds
               .firstWhere((e) => e.thresholdName.toLowerCase() == 'ftt');
           final bucketColor =
-              MapColorUtil.mapColor(context, firstTimeThrough.rate, threshold);
+              MapColorUtil.instance.mapColor(firstTimeThrough.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessFtt
@@ -104,7 +104,7 @@ class _BucketCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderColor, width: 0.7),
+        border: Border.all(color: context.colors.borderColor, width: 0.7),
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
           BoxShadow(
@@ -113,7 +113,7 @@ class _BucketCard extends StatelessWidget {
             blurRadius: 100,
           ),
         ],
-        color: Colors.white,
+        color: context.colors.cardSurfaceSoft,
       ),
       child: Column(
         children: [
@@ -137,10 +137,10 @@ class _BucketCard extends StatelessWidget {
                       Row(
                         spacing: 3,
                         children: [
-                          const Text(
+                          Text(
                             'Rate',
                             style: TextStyle(
-                              color: AppColors.softGreyColor,
+                              color: context.colors.onSurfaceSoft,
                               fontSize: 12,
                               fontWeight: FontWeight.w400,
                               letterSpacing: -0.02,
@@ -154,8 +154,8 @@ class _BucketCard extends StatelessWidget {
                       ),
                       Text(
                         firstTimeThrough?.rate ?? 'N/A',
-                        style: const TextStyle(
-                          color: AppColors.blackKMK,
+                        style: TextStyle(
+                          color: bucketColor,
                           fontSize: 36,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.02,
@@ -176,10 +176,10 @@ class _BucketCard extends StatelessWidget {
                               text: firstTimeThrough
                                       ?.result.toThousandSeparator ??
                                   '0',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontFamily: 'Inter',
                                 fontWeight: FontWeight.w600,
-                                color: AppColors.blackColor,
+                                color: context.colors.onSurface,
                                 fontSize: 14,
                                 letterSpacing: -0.02,
                               ),

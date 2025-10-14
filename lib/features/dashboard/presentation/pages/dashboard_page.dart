@@ -5,7 +5,6 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../core/configs/constants/constants.dart';
-import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../core/shared/shared_methods.dart';
@@ -83,7 +82,6 @@ class _DashboardPageState extends State<DashboardPage> {
             preferredSize: const Size.fromHeight(140),
             child: AppBarWidget(
               title: 'Dashboard',
-              fontSize: 22.sp,
               onWeeklySubmit: _onRangePicked,
               onMonthlySelectionChanged: _onRangePicked,
               onCustomSubmit: _onRangePicked,
@@ -135,11 +133,11 @@ class _DashboardPageState extends State<DashboardPage> {
         tabAlignment: TabAlignment.center,
         dividerHeight: 0,
         indicator: ShapeDecoration(
-          color: AppColors.indicatorTabtColor,
+          color: context.colors.indicatorTabtColor,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
         ),
-        unselectedLabelStyle: const TextStyle(
-          color: AppColors.softGreyColor,
+        unselectedLabelStyle: TextStyle(
+          color: context.colors.softGreyColor,
           fontSize: 12,
           fontWeight: FontWeight.w500,
         ),

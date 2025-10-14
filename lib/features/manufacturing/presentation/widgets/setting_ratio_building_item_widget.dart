@@ -44,7 +44,10 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
             child: Text(
               building.rate,
               style: TextStyle(
-                color: MapColorUtil.mapColor(context, building.rate, threshold),
+                color: MapColorUtil.instance.mapColor(
+                  building.rate,
+                  threshold,
+                ),
                 fontSize: 30.sp,
                 fontWeight: FontWeight.w600,
                 letterSpacing: -0.02,
@@ -83,9 +86,9 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                             minHeight: 14,
                             borderRadius: BorderRadius.circular(20),
                             value: value,
-                            valueColor: AlwaysStoppedAnimation(
-                                MapColorUtil.mapColor(
-                                    context, building.rate, threshold)));
+                            valueColor: AlwaysStoppedAnimation(MapColorUtil
+                                .instance
+                                .mapColor(building.rate, threshold)));
                       },
                     ),
                     Text(
@@ -171,8 +174,7 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                     child: Text(
                       building.rate,
                       style: TextStyle(
-                        color: MapColorUtil.mapColor(
-                          context,
+                        color: MapColorUtil.instance.mapColor(
                           building.rate,
                           threshold,
                         ),
@@ -216,8 +218,7 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(20),
                                   value: value,
                                   valueColor: AlwaysStoppedAnimation(
-                                    MapColorUtil.mapColor(
-                                      context,
+                                    MapColorUtil.instance.mapColor(
                                       building.rate,
                                       threshold,
                                     ),

@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../common/utils/map_color_util.dart';
 import '../../../../core/configs/router/app_router.dart';
-import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
 import '../../../../core/shared/shared_methods.dart';
@@ -30,25 +29,23 @@ class SustainabilityBucketCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bucketColor = switch (bucket.name) {
-      'Health & Safety Improvement' => MapColorUtil.mapColor(
-          context,
+      'Health & Safety Improvement' => MapColorUtil.instance.mapColor(
           bucket.rate,
           thresholds.firstWhere((e) =>
               e.thresholdName.toLowerCase() == 'health & safety bucket')),
-      'HRM PERFORMANCE' => MapColorUtil.mapColor(
-          context,
+      'HRM PERFORMANCE' => MapColorUtil.instance.mapColor(
           bucket.rate,
           thresholds.firstWhere(
               (e) => e.thresholdName.toLowerCase() == 'hrm bucket')),
-      _ => AppColors.greyKMK,
+      _ => context.colors.greyKMK,
     };
 
     return Container(
       decoration: showBucketName
           ? BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: AppColors.borderColor),
-              borderRadius: BorderRadius.circular(10.r),
+              color: context.colors.cardSurfaceSoft,
+              border: Border.all(color: context.colors.borderColor),
+              borderRadius: BorderRadius.circular(10),
             )
           : null,
       child: Column(
@@ -62,7 +59,7 @@ class SustainabilityBucketCard extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 14.sp,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.blackKMK,
+                  color: context.colors.onSurface,
                 ),
               ),
             ),
@@ -121,7 +118,6 @@ class SustainabilityBucketCard extends StatelessWidget {
               physics: const NeverScrollableScrollPhysics(),
               shrinkWrap: true,
             ),
-            const SizedBox(height: 10),
           ],
         ],
       ),
