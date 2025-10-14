@@ -13,14 +13,14 @@ import '../helpers/cost_defect_helper.dart';
 import '../widgets/building_detail_card_widget.dart';
 
 class CostDefectDetailPage extends StatefulWidget {
-  final String organizationId;
-  final String type;
-
   const CostDefectDetailPage({
     super.key,
     required this.organizationId,
     required this.type,
   });
+
+  final String organizationId;
+  final String type;
 
   @override
   State<CostDefectDetailPage> createState() => _CostDefectDetailPageState();

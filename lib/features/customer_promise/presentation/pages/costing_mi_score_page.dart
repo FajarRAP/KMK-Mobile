@@ -6,7 +6,6 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../../common/widgets/app_bar_widget.dart';
 import '../../../../../common/widgets/footer_widget.dart';
-import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../common/utils/map_color_util.dart';
@@ -103,9 +102,9 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
                                 vertical: 20.h,
                               ),
                               decoration: BoxDecoration(
-                                color: Colors.white,
+                                color: context.colors.cardSurface,
                                 border: Border.all(
-                                  color: AppColors.borderColor,
+                                  color: context.colors.borderColor,
                                   width: 0.7,
                                 ),
                                 borderRadius: BorderRadius.circular(10),
@@ -200,7 +199,7 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
                   border: Border(
                     bottom: BorderSide(
                       width: 0.5.h,
-                      color: AppColors.borderColor,
+                      color: context.colors.borderColor,
                     ),
                   ),
                 ),
@@ -236,7 +235,7 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
                     border: Border(
                       bottom: BorderSide(
                         width: 0.5.h,
-                        color: AppColors.borderColor,
+                        color: context.colors.borderColor,
                       ),
                     ),
                   ),
@@ -278,7 +277,7 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w700,
-                        color: AppColors.blackKMK,
+                        color: context.colors.blackKMK,
                       ),
                     ),
                   ),
@@ -323,7 +322,7 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
           style: TextStyle(
             fontSize: 12.sp,
             fontWeight: isHeading ? FontWeight.w500 : FontWeight.w400,
-            color: isScore ? color : AppColors.blackKMK,
+            color: isScore ? color : context.colors.blackKMK,
           ),
           textAlign: textAlign,
         ),

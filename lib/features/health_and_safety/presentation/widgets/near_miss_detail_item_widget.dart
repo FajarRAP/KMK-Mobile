@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/shared/shared_methods.dart';
 
 class NearMissDetailItemWidget extends StatelessWidget {
   const NearMissDetailItemWidget({super.key});
@@ -22,7 +22,7 @@ class NearMissDetailItemWidget extends StatelessWidget {
                 'Case Description',
                 style: TextStyle(
                   fontSize: 12.sp,
-                  color: AppColors.softGreyColor,
+                  color: context.colors.softGreyColor,
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -30,7 +30,7 @@ class NearMissDetailItemWidget extends StatelessWidget {
                 'Guarding mesin jahit PB1R diikat kesamping karena lepas',
                 style: TextStyle(
                   fontSize: 12.sp,
-                  color: AppColors.blackKMK,
+                  color: context.colors.blackKMK,
                   fontWeight: FontWeight.w400,
                 ),
               ),
@@ -47,7 +47,7 @@ class NearMissDetailItemWidget extends StatelessWidget {
                     'Date Occured',
                     style: TextStyle(
                       fontSize: 12.sp,
-                      color: AppColors.softGreyColor,
+                      color: context.colors.softGreyColor,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -55,7 +55,7 @@ class NearMissDetailItemWidget extends StatelessWidget {
                     'Feb 05, 2025',
                     style: TextStyle(
                       fontSize: 12.sp,
-                      color: AppColors.blackKMK,
+                      color: context.colors.blackKMK,
                       fontWeight: FontWeight.w400,
                     ),
                   )
@@ -69,7 +69,7 @@ class NearMissDetailItemWidget extends StatelessWidget {
                     'Type',
                     style: TextStyle(
                       fontSize: 12.sp,
-                      color: AppColors.softGreyColor,
+                      color: context.colors.softGreyColor,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -77,7 +77,7 @@ class NearMissDetailItemWidget extends StatelessWidget {
                     'Near Miss',
                     style: TextStyle(
                       fontSize: 12.sp,
-                      color: AppColors.blackKMK,
+                      color: context.colors.blackKMK,
                       fontWeight: FontWeight.w400,
                     ),
                   )
@@ -91,7 +91,7 @@ class NearMissDetailItemWidget extends StatelessWidget {
                     'Person Involved',
                     style: TextStyle(
                       fontSize: 12.sp,
-                      color: AppColors.softGreyColor,
+                      color: context.colors.softGreyColor,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -99,7 +99,7 @@ class NearMissDetailItemWidget extends StatelessWidget {
                     'Desy Prihatini (Witness)',
                     style: TextStyle(
                       fontSize: 12.sp,
-                      color: AppColors.blackKMK,
+                      color: context.colors.blackKMK,
                       fontWeight: FontWeight.w400,
                     ),
                   )
@@ -118,7 +118,7 @@ class NearMissDetailItemWidget extends StatelessWidget {
                     'Updates',
                     style: TextStyle(
                       fontSize: 12.sp,
-                      color: AppColors.softGreyColor,
+                      color: context.colors.softGreyColor,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -126,7 +126,7 @@ class NearMissDetailItemWidget extends StatelessWidget {
                     'Memasang kembali guarding mesin',
                     style: TextStyle(
                       fontSize: 12.sp,
-                      color: AppColors.blackKMK,
+                      color: context.colors.blackKMK,
                       fontWeight: FontWeight.w400,
                     ),
                   )
@@ -140,7 +140,7 @@ class NearMissDetailItemWidget extends StatelessWidget {
                     'Status',
                     style: TextStyle(
                       fontSize: 12.sp,
-                      color: AppColors.softGreyColor,
+                      color: context.colors.softGreyColor,
                       fontWeight: FontWeight.w500,
                     ),
                   ),
@@ -150,7 +150,7 @@ class NearMissDetailItemWidget extends StatelessWidget {
                       vertical: 5.h,
                     ),
                     decoration: BoxDecoration(
-                      color: AppColors.redKMK,
+                      color: context.colors.redKMK,
                       borderRadius: BorderRadius.circular(5.r),
                     ),
                     child: Text(

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../common/utils/converter_util.dart';
+import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/router/app_router.dart';
-import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/accidents_by_organization/accidents_detail_entity.dart';
 
 class AccidentsSeverityTableWidget extends StatelessWidget {
@@ -16,27 +16,15 @@ class AccidentsSeverityTableWidget extends StatelessWidget {
   final String orgId;
   final List<AccidentsDetailEntity> details;
 
-  void _navigateToDetailPage(BuildContext context, String location) {
-    context.pushNamed(accidentsDetailRoute, queryParameters: {
-      'orgId': orgId,
-      'location': location,
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return Container(
+      clipBehavior: Clip.hardEdge,
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(width: 0.7, color: AppColors.borderColor),
+        color: context.colors.cardSurface,
+        border: Border.all(width: 0.7, color: context.colors.borderColor),
         borderRadius: BorderRadius.circular(10),
-        boxShadow: [
-          BoxShadow(blurRadius: 25, color: Colors.black.withValues(alpha: 0.2)),
-          BoxShadow(
-            blurRadius: 10,
-            color: Colors.black.withValues(alpha: 0.05),
-          ),
-        ],
+        boxShadow: cardBoxShadow,
       ),
       child: Column(
         children: [
@@ -62,16 +50,17 @@ class AccidentsSeverityTableWidget extends StatelessWidget {
     );
   }
 
-  Container _buildTableHeader() {
+  Widget _buildTableHeader() {
+    final context = navigatorKey.currentContext!;
+
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      decoration: const BoxDecoration(
-        color: AppColors.greyKMK,
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(10),
-          topRight: Radius.circular(10),
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(10),
         ),
+        color: context.colors.greyKMK,
       ),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: const Row(
         children: [
           Expanded(flex: 4, child: SizedBox()),
@@ -119,7 +108,7 @@ class AccidentsSeverityTableWidget extends StatelessWidget {
     );
   }
 
-  Container _buildTableRow({
+  Widget _buildTableRow({
     required BuildContext context,
     required String location,
     required int medium,
@@ -128,9 +117,9 @@ class AccidentsSeverityTableWidget extends StatelessWidget {
   }) {
     return Container(
       height: 60,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(
-          top: BorderSide(width: 0.7, color: AppColors.borderColor),
+          top: BorderSide(color: context.colors.borderColor, width: 0.7),
         ),
       ),
       child: Row(
@@ -140,10 +129,10 @@ class AccidentsSeverityTableWidget extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
               child: Text(
-                ConverterUtil.toTitleCase(location),
-                style: const TextStyle(
+                location.toTitleCase,
+                style: TextStyle(
                   fontSize: 14,
-                  color: AppColors.blackKMK,
+                  color: context.colors.blackKMK,
                   fontWeight: FontWeight.w400,
                   letterSpacing: -0.02,
                 ),
@@ -155,74 +144,69 @@ class AccidentsSeverityTableWidget extends StatelessWidget {
           ),
           Expanded(
             flex: 3,
-            child: GestureDetector(
-              onTap: () => _navigateToDetailPage(context, location),
-              child: Container(
-                margin: EdgeInsets.zero,
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                color: AppColors.cellBgColor,
-                alignment: Alignment.center,
-                child: Text(
-                  medium.toString(),
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: medium > 0 ? AppColors.redKMK : AppColors.blackKMK,
-                    fontWeight: FontWeight.w400,
-                    letterSpacing: -0.02,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ),
+            child: _TableCell(
+              orgId: orgId,
+              location: location,
+              value: medium,
             ),
           ),
           Expanded(
             flex: 3,
-            child: GestureDetector(
-              onTap: () => _navigateToDetailPage(context, location),
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                color: AppColors.cellBgColor,
-                alignment: Alignment.center,
-                child: Text(
-                  serious.toString(),
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: serious > 0 ? AppColors.redKMK : AppColors.blackKMK,
-                    fontWeight: FontWeight.w400,
-                    letterSpacing: -0.02,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ),
+            child: _TableCell(
+              orgId: orgId,
+              location: location,
+              value: serious,
             ),
           ),
           Expanded(
             flex: 3,
-            child: GestureDetector(
-              onTap: () => _navigateToDetailPage(context, location),
-              child: Container(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                decoration: const BoxDecoration(
-                  color: AppColors.cellBgColor,
-                  borderRadius: BorderRadius.only(
-                    bottomRight: Radius.circular(10),
-                  ),
-                ),
-                alignment: Alignment.center,
-                child: Text(
-                  fatality.toString(),
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: fatality > 0 ? AppColors.redKMK : AppColors.blackKMK,
-                    fontWeight: FontWeight.w400,
-                    letterSpacing: -0.02,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ),
+            child: _TableCell(
+              orgId: orgId,
+              location: location,
+              value: fatality,
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _TableCell extends StatelessWidget {
+  const _TableCell({
+    required this.orgId,
+    required this.location,
+    required this.value,
+  });
+
+  final String orgId;
+  final String location;
+  final int value;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () => context.pushNamed(
+        accidentsDetailRoute,
+        queryParameters: {
+          'orgId': orgId,
+          'location': location,
+        },
+      ),
+      child: Container(
+        alignment: Alignment.center,
+        decoration: BoxDecoration(color: context.colors.cellBgColor),
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Text(
+          value.toString(),
+          style: TextStyle(
+            fontSize: 14,
+            color: value > 0 ? context.colors.redKMK : context.colors.blackKMK,
+            fontWeight: FontWeight.w400,
+            letterSpacing: -0.02,
+          ),
+          textAlign: TextAlign.center,
+        ),
       ),
     );
   }

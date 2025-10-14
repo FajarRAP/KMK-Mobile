@@ -3,18 +3,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../core/configs/router/app_router.dart';
-import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../common/utils/map_color_util.dart';
+import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/cost_defect_organization_entity.dart';
 
 class TypeCardWidget extends StatefulWidget {
-  final int index;
-  final String organizationId;
-  final CostDefectOrganizationEntity costDefect;
-  final ThresholdEntity threshold;
-
   const TypeCardWidget({
     super.key,
     required this.index,
@@ -22,6 +17,11 @@ class TypeCardWidget extends StatefulWidget {
     required this.costDefect,
     required this.threshold,
   });
+
+  final int index;
+  final String organizationId;
+  final CostDefectOrganizationEntity costDefect;
+  final ThresholdEntity threshold;
 
   @override
   State<TypeCardWidget> createState() => _TypeCardWidgetState();
@@ -38,19 +38,10 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
     return Container(
       margin: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 10.h),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.cardSurface,
         borderRadius: BorderRadius.circular(10.r),
-        border: Border.all(width: 0.7.r, color: AppColors.borderColor),
-        boxShadow: [
-          BoxShadow(
-            blurRadius: 25.r,
-            color: Colors.black.withValues(alpha: 0.2),
-          ),
-          BoxShadow(
-            blurRadius: 10.r,
-            color: Colors.black.withValues(alpha: 0.05),
-          ),
-        ],
+        border: Border.all(width: 0.7.r, color: context.colors.borderColor),
+        boxShadow: cardBoxShadow,
       ),
       child: GestureDetector(
         onTap: () => context.pushNamed(
@@ -77,7 +68,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                         ),
                         border: Border(
                           bottom: BorderSide(
-                              width: 0.5.h, color: AppColors.borderColor),
+                              width: 0.5.h, color: context.colors.borderColor),
                         ),
                       ),
                       child: Text(
@@ -97,7 +88,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                   border: Border(
                     bottom: BorderSide(
                       width: 0.5.h,
-                      color: AppColors.borderColor,
+                      color: context.colors.borderColor,
                     ),
                   ),
                 ),
@@ -112,7 +103,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.blackKMK,
+                    color: context.colors.blackKMK,
                   ),
                 ),
               ),
@@ -135,7 +126,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                     style: TextStyle(
                                       fontSize: 14.sp,
                                       fontWeight: FontWeight.w600,
-                                      color: AppColors.blackKMK,
+                                      color: context.colors.blackKMK,
                                     ),
                                   ),
                                   Text.rich(
@@ -152,7 +143,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                           style: TextStyle(
                                             fontSize: 14.sp,
                                             fontWeight: FontWeight.w600,
-                                            color: AppColors.blackKMK,
+                                            color: context.colors.blackKMK,
                                           ),
                                         ),
                                         TextSpan(
@@ -160,7 +151,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                           style: TextStyle(
                                             fontSize: 14.sp,
                                             fontWeight: FontWeight.w400,
-                                            color: AppColors.blackKMK,
+                                            color: context.colors.blackKMK,
                                           ),
                                         ),
                                         TextSpan(
@@ -168,7 +159,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                           style: TextStyle(
                                             fontSize: 10.sp,
                                             fontWeight: FontWeight.w400,
-                                            color: AppColors.blackKMK,
+                                            color: context.colors.blackKMK,
                                           ),
                                         ),
                                       ],
@@ -186,7 +177,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                     style: TextStyle(
                                       fontSize: 14.sp,
                                       fontWeight: FontWeight.w600,
-                                      color: AppColors.blackKMK,
+                                      color: context.colors.blackKMK,
                                     ),
                                   ),
                                   Text(
@@ -194,7 +185,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                     style: TextStyle(
                                       fontSize: 14.sp,
                                       fontWeight: FontWeight.w600,
-                                      color: AppColors.blackColor,
+                                      color: context.colors.blackColor,
                                     ),
                                   ),
                                 ],
@@ -215,7 +206,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                     style: TextStyle(
                                       fontSize: 12.sp,
                                       fontWeight: FontWeight.w500,
-                                      color: AppColors.blackKMK,
+                                      color: context.colors.blackKMK,
                                     ),
                                   ),
                                   Text(
@@ -223,7 +214,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                     style: TextStyle(
                                       fontSize: 16.sp,
                                       fontWeight: FontWeight.w600,
-                                      color: AppColors.blackKMK,
+                                      color: context.colors.blackKMK,
                                     ),
                                   ),
                                 ],
@@ -242,7 +233,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                             : '',
                                     style: TextStyle(
                                       fontSize: 12.sp,
-                                      color: AppColors.blackKMK,
+                                      color: context.colors.blackKMK,
                                       fontWeight: FontWeight.w400,
                                     ),
                                   ),
@@ -270,8 +261,8 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                           curve: Curves.easeOut,
                                           builder: (context, value, child) {
                                             return LinearProgressIndicator(
-                                              backgroundColor: AppColors
-                                                  .linearProgressBgColor,
+                                              backgroundColor: context
+                                                  .colors.linearProgressBgColor,
                                               minHeight: 14.h,
                                               borderRadius:
                                                   BorderRadius.circular(20),
@@ -314,21 +305,21 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                             });
                           },
                           style: OutlinedButton.styleFrom(
-                            overlayColor: AppColors.borderColor,
+                            overlayColor: context.colors.borderColor,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadiusGeometry.circular(
                                 8.r,
                               ),
                             ),
                             side: BorderSide(
-                              color: AppColors.primaryIdeasBlue,
+                              color: context.colors.primaryIdeasBlue,
                               width: 0.7.w,
                             ),
                           ),
                           child: Text(
                             isTableAppeared ? 'Hide' : 'View Details',
                             style: TextStyle(
-                              color: AppColors.primaryIdeasBlue,
+                              color: context.colors.primaryIdeasBlue,
                               fontSize: 12.sp,
                               fontWeight: FontWeight.w500,
                               letterSpacing: -0.02,
@@ -349,9 +340,9 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
 
   Widget _buildDetailsTable() {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         border: Border(
-          bottom: BorderSide(color: AppColors.borderColor, width: 0.7),
+          bottom: BorderSide(color: context.colors.borderColor, width: 0.7),
         ),
       ),
       child: Column(
@@ -374,7 +365,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                     style: TextStyle(
                       fontSize: 12.sp,
                       fontWeight: FontWeight.w500,
-                      color: AppColors.blackKMK,
+                      color: context.colors.blackKMK,
                     ),
                     textAlign: TextAlign.start,
                   ),
@@ -387,7 +378,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                       style: TextStyle(
                         fontSize: 12.sp,
                         fontWeight: FontWeight.w500,
-                        color: AppColors.blackKMK,
+                        color: context.colors.blackKMK,
                       ),
                       textAlign: TextAlign.end,
                     ),
@@ -403,10 +394,10 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
               final detail = widget.costDefect.details[index];
               return detail.type != 'Total'
                   ? Container(
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         border: Border(
                           top: BorderSide(
-                              width: 0.5, color: AppColors.borderColor),
+                              width: 0.5, color: context.colors.borderColor),
                         ),
                       ),
                       child: Row(
@@ -419,7 +410,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                 detail.type,
                                 style: TextStyle(
                                   fontSize: 12.sp,
-                                  color: AppColors.blackKMK,
+                                  color: context.colors.blackKMK,
                                   fontWeight: FontWeight.w400,
                                 ),
                                 textAlign: TextAlign.start,
@@ -433,7 +424,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                 '\$${detail.concp}',
                                 style: TextStyle(
                                   fontSize: 12.sp,
-                                  color: AppColors.blackKMK,
+                                  color: context.colors.blackKMK,
                                   fontWeight: FontWeight.w400,
                                 ),
                                 textAlign: TextAlign.start,
@@ -451,7 +442,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                 detail.pairs,
                                 style: TextStyle(
                                   fontSize: 12.sp,
-                                  color: AppColors.blackKMK,
+                                  color: context.colors.blackKMK,
                                   fontWeight: FontWeight.w400,
                                 ),
                                 textAlign: TextAlign.end,
@@ -462,7 +453,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                       ),
                     )
                   : Container(
-                      color: AppColors.greyD0D0DB,
+                      color: context.colors.greyD0D0DB,
                       padding: EdgeInsets.only(left: 5.w, right: 3.w),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -474,7 +465,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                 detail.type,
                                 style: TextStyle(
                                   fontSize: 12.sp,
-                                  color: AppColors.blackKMK,
+                                  color: context.colors.blackKMK,
                                   fontWeight: FontWeight.w600,
                                 ),
                                 textAlign: TextAlign.start,
@@ -493,7 +484,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                 '\$${detail.concp}',
                                 style: TextStyle(
                                   fontSize: 12.sp,
-                                  color: AppColors.blackKMK,
+                                  color: context.colors.blackKMK,
                                   fontWeight: FontWeight.w600,
                                 ),
                                 textAlign: TextAlign.start,
@@ -507,7 +498,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                 detail.pairs,
                                 style: TextStyle(
                                   fontSize: 12.sp,
-                                  color: AppColors.blackKMK,
+                                  color: context.colors.blackKMK,
                                   fontWeight: FontWeight.w600,
                                 ),
                                 textAlign: TextAlign.end,

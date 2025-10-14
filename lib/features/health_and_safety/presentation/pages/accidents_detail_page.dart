@@ -109,7 +109,9 @@ class _AccidentsDetailPageState extends State<AccidentsDetailPage> {
                         title:
                             '${widget.organizationId} - ${widget.location.toTitleCase} - Accidents',
                         color: AppColors.greyKMK,
-                        children: const [AccidentsDetailEmptyWidget()],
+                        children: const [
+                          AccidentsDetailEmptyWidget(),
+                        ],
                       ),
                     ],
                   ),

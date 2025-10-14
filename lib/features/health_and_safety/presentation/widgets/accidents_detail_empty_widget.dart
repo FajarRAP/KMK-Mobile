@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
-import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/configs/constants/constants.dart';
+import '../../../../core/shared/shared_methods.dart';
 
 class AccidentsDetailEmptyWidget extends StatelessWidget {
   const AccidentsDetailEmptyWidget({super.key});
@@ -10,30 +12,24 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(15, 10, 15, 12),
       decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: AppColors.borderColor, width: 0.7),
+        color: context.colors.cardSurfaceSoft,
+        border: Border.all(color: context.colors.borderColor, width: 0.7),
         borderRadius: BorderRadius.circular(10),
-        boxShadow: [
-          BoxShadow(blurRadius: 25, color: Colors.black.withValues(alpha: 0.2)),
-          BoxShadow(
-            blurRadius: 10,
-            color: Colors.black.withValues(alpha: 0.05),
-          ),
-        ],
+        boxShadow: cardBoxShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 20,
         children: [
           // Date
-          const Column(
+          Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 4,
             children: [
               Text(
                 'Date',
                 style: TextStyle(
-                  color: AppColors.softGreyColor,
+                  color: context.colors.softGreyColor,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
@@ -41,7 +37,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
               Text(
                 '-',
                 style: TextStyle(
-                  color: AppColors.blackKMK,
+                  color: context.colors.blackKMK,
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
                 ),
@@ -50,7 +46,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
           ),
 
           // Location and Type
-          const Row(
+          Row(
             children: [
               Expanded(
                 child: Column(
@@ -60,7 +56,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                     Text(
                       'Location',
                       style: TextStyle(
-                        color: AppColors.softGreyColor,
+                        color: context.colors.softGreyColor,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
@@ -68,7 +64,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                     Text(
                       '-',
                       style: TextStyle(
-                        color: AppColors.blackKMK,
+                        color: context.colors.blackKMK,
                         fontSize: 14,
                         fontWeight: FontWeight.w400,
                       ),
@@ -84,7 +80,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                     Text(
                       'Type',
                       style: TextStyle(
-                        color: AppColors.softGreyColor,
+                        color: context.colors.softGreyColor,
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                       ),
@@ -92,7 +88,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                     Text(
                       '-',
                       style: TextStyle(
-                        color: AppColors.blackKMK,
+                        color: context.colors.blackKMK,
                         fontSize: 14,
                         fontWeight: FontWeight.w400,
                       ),
@@ -104,14 +100,14 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
           ),
 
           // Case Description
-          const Column(
+          Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 4,
             children: [
               Text(
                 'Case Description',
                 style: TextStyle(
-                  color: AppColors.softGreyColor,
+                  color: context.colors.softGreyColor,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
@@ -119,7 +115,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
               Text(
                 '-',
                 style: TextStyle(
-                  color: AppColors.blackKMK,
+                  color: context.colors.blackKMK,
                   fontSize: 14,
                   fontWeight: FontWeight.w400,
                 ),
@@ -134,10 +130,10 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
+              Text(
                 'Status',
                 style: TextStyle(
-                  color: AppColors.softGreyColor,
+                  color: context.colors.softGreyColor,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                 ),
@@ -146,7 +142,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                 width: 78,
                 height: 33,
                 decoration: BoxDecoration(
-                  color: AppColors.greyKMK,
+                  color: context.colors.greyKMK,
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: const Center(
@@ -172,22 +168,22 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                 curve: Curves.easeInOut,
                 duration: Duration(milliseconds: 200),
               ),
-              builder: (context) => _buildDialog(context),
+              builder: _buildDialog,
             ),
             style: OutlinedButton.styleFrom(
-              overlayColor: AppColors.borderColor,
+              overlayColor: context.colors.borderColor,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadiusGeometry.circular(8),
               ),
-              side: const BorderSide(
-                color: AppColors.primaryIdeasBlue,
+              side: BorderSide(
+                color: context.colors.primaryIdeasBlue,
                 width: 0.7,
               ),
             ),
-            child: const Text(
+            child: Text(
               'View Details',
               style: TextStyle(
-                color: AppColors.primaryIdeasBlue,
+                color: context.colors.primaryIdeasBlue,
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
                 letterSpacing: -0.02,
@@ -210,19 +206,10 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
             margin: const EdgeInsets.only(top: 34),
             padding: const EdgeInsets.only(left: 15),
             decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: AppColors.borderColor, width: 0.7),
+              color: context.colors.cardSurface,
+              border: Border.all(color: context.colors.borderColor, width: 0.7),
               borderRadius: BorderRadius.circular(10),
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 25,
-                  color: Colors.black.withValues(alpha: 0.2),
-                ),
-                BoxShadow(
-                  blurRadius: 10,
-                  color: Colors.black.withValues(alpha: 0.05),
-                ),
-              ],
+              boxShadow: cardBoxShadow,
             ),
             child: Scrollbar(
               thickness: 8,
@@ -239,14 +226,14 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                     spacing: 20,
                     children: [
                       // Date,
-                      const Column(
+                      Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         spacing: 4,
                         children: [
                           Text(
                             'Date',
                             style: TextStyle(
-                              color: AppColors.softGreyColor,
+                              color: context.colors.softGreyColor,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
@@ -254,7 +241,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                           Text(
                             '-',
                             style: TextStyle(
-                              color: AppColors.blackKMK,
+                              color: context.colors.blackKMK,
                               fontSize: 14,
                               fontWeight: FontWeight.w400,
                             ),
@@ -263,7 +250,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                       ),
 
                       // Location and Type
-                      const Row(
+                      Row(
                         children: [
                           Expanded(
                             child: Column(
@@ -273,7 +260,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                                 Text(
                                   'Location',
                                   style: TextStyle(
-                                    color: AppColors.softGreyColor,
+                                    color: context.colors.softGreyColor,
                                     fontSize: 14,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -281,7 +268,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                                 Text(
                                   '-',
                                   style: TextStyle(
-                                    color: AppColors.blackKMK,
+                                    color: context.colors.blackKMK,
                                     fontSize: 14,
                                     fontWeight: FontWeight.w400,
                                   ),
@@ -297,7 +284,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                                 Text(
                                   'Type',
                                   style: TextStyle(
-                                    color: AppColors.softGreyColor,
+                                    color: context.colors.softGreyColor,
                                     fontSize: 14,
                                     fontWeight: FontWeight.w600,
                                   ),
@@ -305,7 +292,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                                 Text(
                                   '-',
                                   style: TextStyle(
-                                    color: AppColors.blackKMK,
+                                    color: context.colors.blackKMK,
                                     fontSize: 14,
                                     fontWeight: FontWeight.w400,
                                   ),
@@ -317,14 +304,14 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                       ),
 
                       // Case Description
-                      const Column(
+                      Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         spacing: 4,
                         children: [
                           Text(
                             'Case Description',
                             style: TextStyle(
-                              color: AppColors.softGreyColor,
+                              color: context.colors.softGreyColor,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
@@ -332,7 +319,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                           Text(
                             '-',
                             style: TextStyle(
-                              color: AppColors.blackKMK,
+                              color: context.colors.blackKMK,
                               fontSize: 14,
                               fontWeight: FontWeight.w400,
                             ),
@@ -347,10 +334,10 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          const Text(
+                          Text(
                             'Status',
                             style: TextStyle(
-                              color: AppColors.softGreyColor,
+                              color: context.colors.softGreyColor,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
@@ -359,7 +346,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                             width: 78,
                             height: 33,
                             decoration: BoxDecoration(
-                              color: AppColors.greyKMK,
+                              color: context.colors.greyKMK,
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: const Center(
@@ -377,13 +364,13 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                       ),
 
                       // Updates
-                      const Column(
+                      Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             'Updates',
                             style: TextStyle(
-                              color: AppColors.softGreyColor,
+                              color: context.colors.softGreyColor,
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
                             ),
@@ -392,7 +379,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                           Text(
                             '-',
                             style: TextStyle(
-                              color: AppColors.blackKMK,
+                              color: context.colors.blackKMK,
                               fontSize: 14,
                               fontWeight: FontWeight.w400,
                             ),
@@ -409,12 +396,12 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
             top: 0,
             right: 0,
             child: GestureDetector(
-              onTap: () => Navigator.pop(context),
+              onTap: context.pop,
               child: Container(
                 width: 24,
                 height: 24,
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: context.colors.cardSurface,
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(Icons.close_rounded, size: 20),
