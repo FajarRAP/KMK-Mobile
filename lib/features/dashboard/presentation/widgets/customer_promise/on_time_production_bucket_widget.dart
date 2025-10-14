@@ -4,9 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../common/utils/number_util.dart';
-import '../../../../../common/widgets/divider_widget.dart';
 import '../../../../../core/configs/router/app_router.dart';
-import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
@@ -107,20 +105,23 @@ class _BucketCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderColor, width: 0.8),
+        border: Border.all(
+          color: context.colors.borderColor,
+          width: 0.8,
+        ),
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
           BoxShadow(
             offset: const Offset(0, 5),
-            color: AppColors.greyShadow1Color.withValues(alpha: 0.2),
+            color: context.colors.greyShadow1Color.withValues(alpha: 0.2),
             blurRadius: 30,
           ),
           BoxShadow(
-            color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+            color: context.colors.greyShadow2Color.withValues(alpha: 0.25),
             blurRadius: 20,
           ),
         ],
-        color: Colors.white,
+        color: context.colors.cardSurfaceSoft,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -146,10 +147,10 @@ class _BucketCard extends StatelessWidget {
                       Row(
                         spacing: 3,
                         children: [
-                          const Text(
+                          Text(
                             'Rate',
                             style: TextStyle(
-                              color: AppColors.softGreyColor,
+                              color: context.colors.softGreyColor,
                               fontSize: 12,
                               fontWeight: FontWeight.w400,
                               letterSpacing: -0.02,
@@ -163,8 +164,8 @@ class _BucketCard extends StatelessWidget {
                       ),
                       Text(
                         onTimeProduction?.rate ?? 'N/A',
-                        style: const TextStyle(
-                          color: AppColors.blackKMK,
+                        style: TextStyle(
+                          color: context.colors.onSurface,
                           fontSize: 36,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.02,
@@ -185,19 +186,19 @@ class _BucketCard extends StatelessWidget {
                               text: onTimeProduction
                                       ?.result.toThousandSeparator ??
                                   '0',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontFamily: 'Inter',
                                 fontWeight: FontWeight.w600,
-                                color: AppColors.blackColor,
+                                color: context.colors.onSurface,
                                 fontSize: 14,
                                 letterSpacing: -0.02,
                               ),
                             ),
-                            const TextSpan(
+                            TextSpan(
                               text: ' / ',
                               style: TextStyle(
                                 fontWeight: FontWeight.w400,
-                                color: AppColors.softGreyColor,
+                                color: context.colors.softGreyColor,
                                 fontSize: 14,
                                 letterSpacing: -0.02,
                               ),
@@ -206,10 +207,10 @@ class _BucketCard extends StatelessWidget {
                               text: onTimeProduction
                                       ?.result.toThousandSeparator ??
                                   '0',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontFamily: 'Inter',
                                 fontWeight: FontWeight.w400,
-                                color: AppColors.softGreyColor,
+                                color: context.colors.softGreyColor,
                                 fontSize: 14,
                                 letterSpacing: -0.02,
                               ),
@@ -246,7 +247,10 @@ class _BucketCard extends StatelessWidget {
               ],
             ),
           ),
-          const DividerWidget(),
+          Divider(
+            color: context.colors.borderColor,
+            height: 1,
+          ),
           // Overtime Cost
           Padding(
             padding: const EdgeInsets.symmetric(
@@ -263,10 +267,10 @@ class _BucketCard extends StatelessWidget {
                     Row(
                       spacing: 3,
                       children: [
-                        const Text(
+                        Text(
                           'Overtime Cost',
                           style: TextStyle(
-                            color: AppColors.softGreyColor,
+                            color: context.colors.softGreyColor,
                             fontSize: 12,
                             fontWeight: FontWeight.w400,
                             letterSpacing: -0.02,
@@ -280,8 +284,8 @@ class _BucketCard extends StatelessWidget {
                     ),
                     Text(
                       overtimeCost?.rate ?? 'N/A',
-                      style: const TextStyle(
-                        color: AppColors.blackKMK,
+                      style: TextStyle(
+                        color: context.colors.onSurface,
                         fontSize: 36,
                         fontWeight: FontWeight.w700,
                         letterSpacing: -0.02,
@@ -294,8 +298,8 @@ class _BucketCard extends StatelessWidget {
                   isOverBudget(overtimeCost) ? 'Over Budget' : 'On Budget',
                   style: TextStyle(
                     color: isOverBudget(overtimeCost)
-                        ? AppColors.redKMK
-                        : AppColors.greenKMK,
+                        ? context.colors.redKMK
+                        : context.colors.greenKMK,
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
                     letterSpacing: -0.02,

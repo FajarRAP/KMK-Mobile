@@ -4,7 +4,6 @@ import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../common/utils/map_color_util.dart';
-import '../../../../../common/widgets/divider_widget.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
@@ -197,7 +196,10 @@ class _BucketCard extends StatelessWidget {
               ],
             ),
           ),
-          const DividerWidget(),
+          Divider(
+            color: context.colors.borderColor,
+            height: 1,
+          ),
           // Self Assessment
           Padding(
             padding: const EdgeInsets.symmetric(
@@ -237,7 +239,10 @@ class _BucketCard extends StatelessWidget {
               ],
             ),
           ),
-          const DividerWidget(),
+          Divider(
+            color: context.colors.borderColor,
+            height: 1,
+          ),
           // Major Findings
           Padding(
             padding: const EdgeInsets.symmetric(

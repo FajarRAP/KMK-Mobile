@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../core/configs/router/app_router.dart';
-import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../domain/entities/summary_entity.dart';
@@ -94,16 +93,19 @@ class _BucketCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderColor, width: 0.8),
+        border: Border.all(
+          color: context.colors.borderColor,
+          width: 0.8,
+        ),
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
           BoxShadow(
             offset: const Offset(0, 4),
-            color: AppColors.blackShadowColor.withValues(alpha: 0.07),
+            color: context.colors.blackShadowColor.withValues(alpha: 0.07),
             blurRadius: 100,
           ),
         ],
-        color: Colors.white,
+        color: context.colors.cardSurfaceSoft,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -122,8 +124,8 @@ class _BucketCard extends StatelessWidget {
               children: [
                 Text(
                   _determineMiScoreLabel(miScore?.result),
-                  style: const TextStyle(
-                    color: AppColors.softGreyColor,
+                  style: TextStyle(
+                    color: context.colors.softGreyColor,
                     fontSize: 12,
                     fontWeight: FontWeight.w400,
                     letterSpacing: -0.02,
@@ -131,8 +133,8 @@ class _BucketCard extends StatelessWidget {
                 ),
                 Text(
                   miScore?.result ?? '0',
-                  style: const TextStyle(
-                    color: AppColors.blackKMK,
+                  style: TextStyle(
+                    color: context.colors.onSurface,
                     fontSize: 42,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -2,
