@@ -28,7 +28,10 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesLoaded) {
-          final canAcessConcp = authBloc.user.access.concp;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAcessConcp = isUserAccessNull
+              ? authBloc.user.access.concp
+              : authBloc.userAccess!.concp;
           final threshold = state.thresholds.firstWhere(
               (element) => element.category.toLowerCase() == 'concp');
           final concp = state.summaries
@@ -53,7 +56,10 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesMapLoaded) {
-          final canAcessConcp = authBloc.user.access.concp;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAcessConcp = isUserAccessNull
+              ? authBloc.user.access.concp
+              : authBloc.userAccess!.concp;
           final concp = state.summaries['concp']!;
           final threshold = state.thresholds.firstWhere(
               (element) => element.category.toLowerCase() == 'concp');

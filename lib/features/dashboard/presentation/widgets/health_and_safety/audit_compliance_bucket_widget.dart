@@ -29,7 +29,10 @@ class AuditComplianceBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesLoaded) {
-          final canAccessCompliance = authBloc.user.access.compliance;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessCompliance = isUserAccessNull
+              ? authBloc.user.access.compliance
+              : authBloc.userAccess!.compliance;
           final threshold = state.thresholds.firstWhere((e) =>
               e.category.toLowerCase() == 'compliance' &&
               e.thresholdName.toLowerCase() == 'audit');
@@ -61,7 +64,10 @@ class AuditComplianceBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesMapLoaded) {
-          final canAccessCompliance = authBloc.user.access.compliance;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessCompliance = isUserAccessNull
+              ? authBloc.user.access.compliance
+              : authBloc.userAccess!.compliance;
           final auditCompliance = state.summaries['auditcompliance']!;
           final selfAssesment = state.summaries['selfassesment']!;
           final majorFinding = state.summaries['majorfinding']!;
@@ -276,6 +282,7 @@ class _BucketCard extends StatelessWidget {
                       TextSpan(
                         text: majorFindings?.result ?? '0',
                         style: TextStyle(
+                          fontFamily: 'Inter',
                           fontWeight: FontWeight.w700,
                           color: (majorFindings?.result.toDouble ?? -1) == 0
                               ? context.colors.greenKMK
@@ -287,6 +294,7 @@ class _BucketCard extends StatelessWidget {
                       TextSpan(
                         text: ' / ${majorFindings?.target ?? 0}',
                         style: TextStyle(
+                          fontFamily: 'Inter',
                           fontWeight: FontWeight.w400,
                           color: context.colors.softGreyColor,
                           fontSize: 18,

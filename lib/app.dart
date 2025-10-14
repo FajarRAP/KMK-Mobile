@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -22,7 +24,7 @@ class App extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => ThemeModeSwitchCubit()),
-        BlocProvider(create: (context) => ThemeBloc()),
+        BlocProvider(create: (context) => injection<ThemeBloc>()),
         BlocProvider(create: (context) => injection<NetworkInfoCubit>()),
         BlocProvider(create: (context) => injection<AuthBloc>()),
         BlocProvider(create: (context) => injection<DashboardBloc>()),
@@ -33,6 +35,7 @@ class App extends StatelessWidget {
       ],
       child: BlocBuilder<ThemeBloc, ThemeData>(
         builder: (context, theme) {
+          log('theme: $theme');
           return GestureDetector(
             onTap: () => FocusScope.of(context).unfocus(),
             child: MaterialApp.router(

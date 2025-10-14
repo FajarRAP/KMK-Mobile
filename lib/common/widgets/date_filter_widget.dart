@@ -116,13 +116,13 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
               height: 400.h,
               child: SfDateRangePicker(
                 controller: _weeklyController,
-                backgroundColor: Colors.white,
+                backgroundColor: context.colors.primaryBackgroundColor,
                 selectionMode: DateRangePickerSelectionMode.extendableRange,
                 selectionTextStyle: TextStyle(
                   color: Colors.white,
                   fontSize: 12.sp,
                 ),
-                todayHighlightColor: AppColors.blackKMK,
+                todayHighlightColor: context.colors.resultTextColor,
                 showActionButtons: true,
                 showNavigationArrow: true,
                 confirmText: 'SAVE',
@@ -140,9 +140,10 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                     shape: BoxShape.circle,
                     color: AppColors.primaryPurple,
                   ),
-                  textStyle: TextStyle(fontSize: 12.sp, color: Colors.black),
+                  textStyle: TextStyle(
+                      fontSize: 12.sp, color: context.colors.resultTextColor),
                   todayTextStyle: TextStyle(
-                    color: Colors.white,
+                    color: context.colors.resultTextColor,
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w500,
                   ),
@@ -250,7 +251,7 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                 controller: _monthlyController,
                 view: DateRangePickerView.year,
                 allowViewNavigation: false,
-                backgroundColor: Colors.white,
+                backgroundColor: context.colors.primaryBackgroundColor,
                 selectionMode: DateRangePickerSelectionMode.single,
                 selectionColor: AppColors.greyShadow3Color.withValues(
                   alpha: 0.4,
@@ -271,9 +272,9 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                todayHighlightColor: Colors.black,
                 yearCellStyle: DateRangePickerYearCellStyle(
-                  todayTextStyle: const TextStyle(color: Colors.black),
+                  todayTextStyle:
+                      TextStyle(color: context.colors.resultTextColor),
                   todayCellDecoration: BoxDecoration(
                     border: Border.all(
                       width: 1.w,
@@ -281,7 +282,8 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                     ),
                     borderRadius: BorderRadius.circular(4),
                   ),
-                  textStyle: TextStyle(color: Colors.black, fontSize: 14.sp),
+                  textStyle: TextStyle(
+                      color: context.colors.resultTextColor, fontSize: 14.sp),
                 ),
                 onSelectionChanged: (args) {
                   _weeklyController.selectedRange = null;
@@ -331,7 +333,7 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
               height: 400.h,
               child: SfDateRangePicker(
                 controller: _customController,
-                backgroundColor: Colors.white,
+                backgroundColor: context.colors.primaryBackgroundColor,
                 selectionMode: DateRangePickerSelectionMode.extendableRange,
                 selectionColor: AppColors.primaryPurple,
                 selectionTextStyle: TextStyle(
@@ -360,7 +362,10 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                     color: AppColors.primaryPurple,
                     shape: BoxShape.circle,
                   ),
-                  textStyle: TextStyle(fontSize: 12.sp, color: Colors.black),
+                  textStyle: TextStyle(
+                    fontSize: 12.sp,
+                    color: context.colors.resultTextColor,
+                  ),
                   todayTextStyle: TextStyle(
                     color: Colors.white,
                     fontSize: 12.sp,
@@ -392,7 +397,7 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                   dayFormat: 'EEE',
                 ),
                 confirmText: 'SAVE',
-                todayHighlightColor: Colors.black,
+                todayHighlightColor: context.colors.resultTextColor,
                 yearCellStyle: const DateRangePickerYearCellStyle(
                   todayCellDecoration: BoxDecoration(shape: BoxShape.rectangle),
                   textStyle: TextStyle(color: Colors.black),
@@ -435,9 +440,7 @@ class _DateTimeRangePicker extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(
-          color: context.colors.dateFilterBorderColor,
-        ),
+        border: Border.all(color: AppColors.softGreyColor),
         borderRadius: BorderRadius.circular(5),
         boxShadow: [
           BoxShadow(
@@ -460,13 +463,7 @@ class _DateTimeRangePicker extends StatelessWidget {
               fontWeight: FontWeight.w400,
             ),
           ),
-          SvgPicture.asset(
-            AppVectors.calendarIcon,
-            colorFilter: ColorFilter.mode(
-              context.colors.dateFilterForegroundColor,
-              BlendMode.srcIn,
-            ),
-          ),
+          SvgPicture.asset(AppVectors.calendarIcon),
         ],
       ),
     );

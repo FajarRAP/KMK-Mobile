@@ -52,7 +52,7 @@ class _AccidentsPageState extends State<AccidentsPage> {
 
     _healthSafetyBloc.add(_getAccidentsByOrganizationEvent.copyWith(
       startDate: range.startDate,
-      endDate: range.startDate,
+      endDate: range.endDate,
     ));
   }
 

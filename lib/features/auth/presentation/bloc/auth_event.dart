@@ -41,3 +41,7 @@ class CheckRememberMeEvent extends AuthEvent {
 class TokenExpiredEvent extends AuthEvent {
   const TokenExpiredEvent();
 }
+
+class FetchUserAccessEvent extends AuthEvent {
+  const FetchUserAccessEvent();
+}

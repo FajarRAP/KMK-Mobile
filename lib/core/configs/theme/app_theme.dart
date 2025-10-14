@@ -70,6 +70,83 @@ class AppTheme {
 }
 
 class AppColorExtension extends ThemeExtension<AppColorExtension> {
+  final Color primaryBlue;
+  final Color primaryPurple;
+  final Color primaryIdeasBlue;
+  final Color lightBackground;
+  final Color darkBackground;
+  final Color loginBackground;
+  final Color shadowColor;
+  final Color enabledColor;
+  final Color focusedColor;
+  final Color disabledColor;
+  final Color enabledCheckboxColor;
+  final Color blackColor;
+  final Color activeTrackColor;
+  final Color activeThumbColor;
+  final Color inActiveTrackColor;
+  final Color inActiveThumbColor;
+  final Color badgeColor;
+  final Color softGreyColor;
+  final Color hintTextColor;
+  final Color indicatorTabtColor;
+  final Color softGreenColor;
+  final Color darkGreenColor;
+  final Color linearProgressBgColor;
+  final Color borderColor;
+  final Color greenBgCardColor;
+  final Color greenKMK;
+  final Color redKMK;
+  final Color greyKMK;
+  final Color yellowKMK;
+  final Color blackKMK;
+  final Color whiteGradientColor;
+  final Color blackShadowColor;
+  final Color greyShadow1Color;
+  final Color greyShadow2Color;
+  final Color greyShadow3Color;
+  final Color greyD0D0DB;
+  final Color greyF2F5F6;
+  final Color redShadowColor;
+  final Color greyBorderColor;
+  final Color datePickerBackgroundColor;
+  final Color cellBgColor;
+  final Color completeStatusColor;
+  final Color inProgressStatusColor;
+  final Color neutralKMKColor;
+  final Color neutral100KMKColor;
+  final Color neutral700KMKColor;
+  final Color primaryFutureBlueColor;
+  final Color hoursTextColor;
+  final Color outlinedNotifColor;
+  final Color notifBgColor;
+  final Color notifErrorColor;
+  final Color softRedColor;
+  final Color darkRedColor;
+  final Color cardColor;
+  final Color backgroundColor;
+  final Color headerColor;
+  final Color titleColor;
+  final Color tabBgColor;
+  final Color calendarIconColor;
+  final Color headerTitleColor;
+  final Color navbarIconColor;
+  final Color navbarTitleColor;
+  final Color dateBorderColor;
+  final Color titleTextColor;
+  final Color resultTextColor;
+  final Color newNotifBgColor;
+  final Color notifTextColor;
+  final Color newNotifTitleColor;
+  final Color notifTitleColor;
+  final Color primaryDividerColor;
+  final Color secondaryDividerColor;
+  final Color tertiaryDividerColor;
+  final Color obscuredColor;
+  final Color unobscuredColor;
+  final Color primaryBackgroundColor;
+  final Color accessLockedColor;
+
   const AppColorExtension({
     required this.primaryBlue,
     required this.primaryPurple,
@@ -118,19 +195,42 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
     required this.neutral100KMKColor,
     required this.neutral700KMKColor,
     required this.primaryFutureBlueColor,
-    required this.dateColor,
+    required this.hoursTextColor,
     required this.outlinedNotifColor,
     required this.notifBgColor,
     required this.notifErrorColor,
     required this.softRedColor,
     required this.darkRedColor,
+    required this.cardColor,
+    required this.backgroundColor,
+    required this.headerColor,
+    required this.titleColor,
+    required this.tabBgColor,
+    required this.calendarIconColor,
+    required this.headerTitleColor,
+    required this.navbarIconColor,
+    required this.navbarTitleColor,
+    required this.dateBorderColor,
+    required this.titleTextColor,
+    required this.resultTextColor,
+    required this.newNotifBgColor,
+    required this.notifTextColor,
+    required this.newNotifTitleColor,
+    required this.notifTitleColor,
+    required this.primaryDividerColor,
+    required this.secondaryDividerColor,
+    required this.tertiaryDividerColor,
+    required this.obscuredColor,
+    required this.unobscuredColor,
+    required this.primaryBackgroundColor,
+    required this.accessLockedColor,
     required this.cardSurface,
     required this.onSurfaceSoft,
     required this.onSurface,
     required this.bodyColor,
     required this.cardSurfaceSoft,
-    required this.titleColor,
-    required this.headerColor,
+    // required this.titleColor,
+    // required this.headerColor,
     required this.appBarTitleColor,
     required this.dateFilterBackgroundColor,
     required this.dateFilterForegroundColor,
@@ -186,7 +286,7 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
       neutral100KMKColor: colors.neutral100KMKColor,
       neutral700KMKColor: colors.neutral700KMKColor,
       primaryFutureBlueColor: colors.primaryFutureBlueColor,
-      dateColor: colors.dateColor,
+      hoursTextColor: colors.dateColor,
       outlinedNotifColor: colors.outlinedNotifColor,
       notifBgColor: colors.notifBgColor,
       notifErrorColor: colors.notifErrorColor,
@@ -203,69 +303,38 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
       dateFilterBackgroundColor: colors.dateFilterBackgroundColor,
       dateFilterForegroundColor: colors.dateFilterForegroundColor,
       dateFilterBorderColor: colors.dateFilterBorderColor,
+      cardColor: colors.cardColor,
+      backgroundColor: colors.backgroundColor,
+      // headerColor: colors.headerColor,
+      // titleColor: colors.titleColor,
+      tabBgColor: colors.tabBgColor,
+      calendarIconColor: colors.calendarIconColor,
+      headerTitleColor: colors.headerTitleColor,
+      navbarIconColor: colors.navbarIconColor,
+      navbarTitleColor: colors.navbarTitleColor,
+      dateBorderColor: colors.dateBorderColor,
+      titleTextColor: colors.titleTextColor,
+      resultTextColor: colors.resultTextColor,
+      newNotifBgColor: colors.newNotifBgColor,
+      notifTextColor: colors.notifTextColor,
+      newNotifTitleColor: colors.newNotifTitleColor,
+      notifTitleColor: colors.notifTextColor,
+      primaryDividerColor: colors.primaryDividerColor,
+      secondaryDividerColor: colors.secondaryDividerColor,
+      tertiaryDividerColor: colors.tertiaryDividerColor,
+      obscuredColor: colors.obscuredColor,
+      unobscuredColor: colors.unobscuredColor,
+      primaryBackgroundColor: colors.primaryBackgroundColor,
+      accessLockedColor: colors.accessLockedColor,
     );
   }
-
-  final Color primaryBlue;
-  final Color primaryPurple;
-  final Color primaryIdeasBlue;
-  final Color lightBackground;
-  final Color darkBackground;
-  final Color loginBackground;
-  final Color shadowColor;
-  final Color enabledColor;
-  final Color focusedColor;
-  final Color disabledColor;
-  final Color enabledCheckboxColor;
-  final Color blackColor;
-  final Color activeTrackColor;
-  final Color activeThumbColor;
-  final Color inActiveTrackColor;
-  final Color inActiveThumbColor;
-  final Color badgeColor;
-  final Color softGreyColor;
-  final Color hintTextColor;
-  final Color indicatorTabtColor;
-  final Color softGreenColor;
-  final Color darkGreenColor;
-  final Color linearProgressBgColor;
-  final Color borderColor;
-  final Color greenBgCardColor;
-  final Color greenKMK;
-  final Color redKMK;
-  final Color greyKMK;
-  final Color yellowKMK;
-  final Color blackKMK;
-  final Color whiteGradientColor;
-  final Color blackShadowColor;
-  final Color greyShadow1Color;
-  final Color greyShadow2Color;
-  final Color greyShadow3Color;
-  final Color greyD0D0DB;
-  final Color greyF2F5F6;
-  final Color redShadowColor;
-  final Color greyBorderColor;
-  final Color datePickerBackgroundColor;
-  final Color cellBgColor;
-  final Color completeStatusColor;
-  final Color inProgressStatusColor;
-  final Color neutralKMKColor;
-  final Color neutral100KMKColor;
-  final Color neutral700KMKColor;
-  final Color primaryFutureBlueColor;
-  final Color dateColor;
-  final Color outlinedNotifColor;
-  final Color notifBgColor;
-  final Color notifErrorColor;
-  final Color softRedColor;
-  final Color darkRedColor;
   final Color cardSurface;
   final Color cardSurfaceSoft;
   final Color onSurfaceSoft;
   final Color onSurface;
   final Color bodyColor;
-  final Color titleColor;
-  final Color headerColor;
+  // final Color titleColor;
+  // final Color headerColor;
   final Color appBarTitleColor;
   final Color dateFilterBackgroundColor;
   final Color dateFilterForegroundColor;
@@ -326,13 +395,36 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
     Color? notifErrorColor,
     Color? softRedColor,
     Color? darkRedColor,
+    Color? cardColor,
+    Color? backgroundColor,
+    Color? headerColor,
+    Color? titleColor,
+    Color? tabBgColor,
+    Color? calendarIconColor,
+    Color? headerTitleColor,
+    Color? navbarIconColor,
+    Color? navbarTitleColor,
+    Color? dateBorderColor,
+    Color? titleTextColor,
+    Color? resultTextColor,
+    Color? newNotifBgColor,
+    Color? notifTextColor,
+    Color? newNotifTitleColor,
+    Color? notifTitleColor,
+    Color? primaryDividerColor,
+    Color? secondaryDividerColor,
+    Color? tertiaryDividerColor,
+    Color? obscuredColor,
+    Color? unobscuredColor,
+    Color? primaryBackgroundColor,
+    Color? accessLockedColor,
     Color? cardSurface,
     Color? onSurfaceSoft,
     Color? onSurface,
     Color? bodyColor,
     Color? cardSurfaceSoft,
-    Color? titleColor,
-    Color? headerColor,
+    // Color? titleColor,
+    // Color? headerColor,
     Color? appBarTitleColor,
     Color? dateFilterBackgroundColor,
     Color? dateFilterForegroundColor,
@@ -390,19 +482,44 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
       neutral700KMKColor: neutral700KMKColor ?? this.neutral700KMKColor,
       primaryFutureBlueColor:
           primaryFutureBlueColor ?? this.primaryFutureBlueColor,
-      dateColor: dateColor ?? this.dateColor,
+      hoursTextColor: dateColor ?? this.hoursTextColor,
       outlinedNotifColor: outlinedNotifColor ?? this.outlinedNotifColor,
       notifBgColor: notifBgColor ?? this.notifBgColor,
       notifErrorColor: notifErrorColor ?? this.notifErrorColor,
       softRedColor: softRedColor ?? this.softRedColor,
       darkRedColor: darkRedColor ?? this.darkRedColor,
+      cardColor: cardColor ?? this.cardColor,
+      backgroundColor: backgroundColor ?? this.backgroundColor,
+      headerColor: headerColor ?? this.headerColor,
+      titleColor: titleColor ?? this.titleColor,
+      tabBgColor: tabBgColor ?? this.tabBgColor,
+      calendarIconColor: calendarIconColor ?? this.calendarIconColor,
+      headerTitleColor: headerTitleColor ?? this.headerColor,
+      navbarIconColor: navbarIconColor ?? this.navbarIconColor,
+      navbarTitleColor: navbarTitleColor ?? this.navbarTitleColor,
+      dateBorderColor: dateBorderColor ?? this.dateBorderColor,
+      titleTextColor: titleTextColor ?? this.titleTextColor,
+      resultTextColor: resultTextColor ?? this.resultTextColor,
+      newNotifBgColor: newNotifBgColor ?? this.newNotifBgColor,
+      notifTextColor: newNotifBgColor ?? this.notifTextColor,
+      newNotifTitleColor: newNotifTitleColor ?? this.newNotifTitleColor,
+      notifTitleColor: notifTitleColor ?? this.notifTitleColor,
+      primaryDividerColor: primaryDividerColor ?? this.primaryDividerColor,
+      secondaryDividerColor:
+          secondaryDividerColor ?? this.secondaryDividerColor,
+      tertiaryDividerColor: tertiaryDividerColor ?? this.tertiaryDividerColor,
+      obscuredColor: obscuredColor ?? this.obscuredColor,
+      unobscuredColor: unobscuredColor ?? this.unobscuredColor,
+      primaryBackgroundColor:
+          primaryBackgroundColor ?? this.primaryBackgroundColor,
+      accessLockedColor: accessLockedColor ?? this.accessLockedColor,
       cardSurface: cardSurface ?? this.cardSurface,
       onSurfaceSoft: onSurfaceSoft ?? this.onSurfaceSoft,
       onSurface: onSurface ?? this.onSurface,
       bodyColor: bodyColor ?? this.bodyColor,
       cardSurfaceSoft: cardSurfaceSoft ?? this.cardSurfaceSoft,
-      titleColor: titleColor ?? this.titleColor,
-      headerColor: headerColor ?? this.headerColor,
+      // titleColor: titleColor ?? this.titleColor,
+      // headerColor: headerColor ?? this.headerColor,
       appBarTitleColor: appBarTitleColor ?? this.appBarTitleColor,
       dateFilterBackgroundColor:
           dateFilterBackgroundColor ?? this.dateFilterBackgroundColor,
@@ -488,20 +605,52 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
           Color.lerp(neutral700KMKColor, other.neutral700KMKColor, t)!,
       primaryFutureBlueColor:
           Color.lerp(primaryFutureBlueColor, other.primaryFutureBlueColor, t)!,
-      dateColor: Color.lerp(dateColor, other.dateColor, t)!,
+      hoursTextColor: Color.lerp(hoursTextColor, other.hoursTextColor, t)!,
       outlinedNotifColor:
           Color.lerp(outlinedNotifColor, other.outlinedNotifColor, t)!,
       notifBgColor: Color.lerp(notifBgColor, other.notifBgColor, t)!,
       notifErrorColor: Color.lerp(notifErrorColor, other.notifErrorColor, t)!,
       softRedColor: Color.lerp(softRedColor, other.softRedColor, t)!,
       darkRedColor: Color.lerp(darkRedColor, other.darkRedColor, t)!,
+      cardColor: Color.lerp(cardColor, other.cardColor, t)!,
+      backgroundColor: Color.lerp(backgroundColor, other.backgroundColor, t)!,
+      headerColor: Color.lerp(headerColor, other.headerColor, t)!,
+      tabBgColor: Color.lerp(tabBgColor, other.tabBgColor, t)!,
+      titleColor: Color.lerp(titleColor, other.titleColor, t)!,
+      calendarIconColor:
+          Color.lerp(calendarIconColor, other.calendarIconColor, t)!,
+      headerTitleColor:
+          Color.lerp(headerTitleColor, other.headerTitleColor, t)!,
+      navbarIconColor: Color.lerp(navbarIconColor, other.navbarIconColor, t)!,
+      navbarTitleColor:
+          Color.lerp(navbarTitleColor, other.navbarTitleColor, t)!,
+      dateBorderColor: Color.lerp(dateBorderColor, other.dateBorderColor, t)!,
+      titleTextColor: Color.lerp(titleTextColor, other.titleTextColor, t)!,
+      resultTextColor: Color.lerp(resultTextColor, other.resultTextColor, t)!,
+      newNotifBgColor: Color.lerp(newNotifBgColor, other.newNotifBgColor, t)!,
+      notifTextColor: Color.lerp(notifTextColor, other.notifTextColor, t)!,
+      newNotifTitleColor:
+          Color.lerp(newNotifTitleColor, other.newNotifTitleColor, t)!,
+      notifTitleColor: Color.lerp(notifTitleColor, other.notifTitleColor, t)!,
+      primaryDividerColor:
+          Color.lerp(primaryDividerColor, other.primaryDividerColor, t)!,
+      secondaryDividerColor:
+          Color.lerp(secondaryDividerColor, other.secondaryDividerColor, t)!,
+      tertiaryDividerColor:
+          Color.lerp(tertiaryDividerColor, other.tertiaryDividerColor, t)!,
+      obscuredColor: Color.lerp(obscuredColor, other.obscuredColor, t)!,
+      unobscuredColor: Color.lerp(unobscuredColor, other.unobscuredColor, t)!,
+      primaryBackgroundColor:
+          Color.lerp(primaryBackgroundColor, other.primaryBackgroundColor, t)!,
+      accessLockedColor:
+          Color.lerp(accessLockedColor, other.accessLockedColor, t)!,
       cardSurface: Color.lerp(cardSurface, other.cardSurface, t)!,
       onSurfaceSoft: Color.lerp(onSurfaceSoft, other.onSurfaceSoft, t)!,
       onSurface: Color.lerp(onSurface, other.onSurface, t)!,
       bodyColor: Color.lerp(bodyColor, other.bodyColor, t)!,
       cardSurfaceSoft: Color.lerp(cardSurfaceSoft, other.cardSurfaceSoft, t)!,
-      titleColor: Color.lerp(titleColor, other.titleColor, t)!,
-      headerColor: Color.lerp(headerColor, other.headerColor, t)!,
+      // titleColor: Color.lerp(titleColor, other.titleColor, t)!,
+      // headerColor: Color.lerp(headerColor, other.headerColor, t)!,
       appBarTitleColor:
           Color.lerp(appBarTitleColor, other.appBarTitleColor, t)!,
       dateFilterBackgroundColor: Color.lerp(

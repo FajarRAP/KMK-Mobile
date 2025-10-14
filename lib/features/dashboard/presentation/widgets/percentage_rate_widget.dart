@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/target_entity.dart';
 
 class PercentageRateWidget extends StatelessWidget {
@@ -67,14 +68,14 @@ class PercentageRateWidget extends StatelessWidget {
             TargetName.majorFindings =>
               percentage.trim().startsWith('-') ||
                       percentage.trim().startsWith('0')
-                  ? const Icon(
+                  ? Icon(
                       Icons.arrow_drop_down_rounded,
-                      color: AppColors.darkGreenColor,
+                      color: context.colors.greenKMK,
                       size: 21,
                     )
-                  : const Icon(
+                  : Icon(
                       Icons.arrow_drop_up_rounded,
-                      color: AppColors.darkRedColor,
+                      color: context.colors.redKMK,
                       size: 21,
                     ),
             TargetName.production ||
@@ -84,14 +85,14 @@ class PercentageRateWidget extends StatelessWidget {
             TargetName.fotp ||
             TargetName.sustainability =>
               percentage.trim().startsWith('-')
-                  ? const Icon(
+                  ? Icon(
                       Icons.arrow_drop_down_rounded,
-                      color: AppColors.darkRedColor,
+                      color: context.colors.redKMK,
                       size: 21,
                     )
-                  : const Icon(
+                  : Icon(
                       Icons.arrow_drop_up_rounded,
-                      color: AppColors.darkGreenColor,
+                      color: context.colors.greenKMK,
                       size: 21,
                     ),
             _ => const SizedBox(),
@@ -114,8 +115,8 @@ class PercentageRateWidget extends StatelessWidget {
                 TargetName.majorFindings =>
                   percentage.trim().startsWith('-') ||
                           percentage.trim().startsWith('0')
-                      ? AppColors.darkGreenColor
-                      : AppColors.darkRedColor,
+                      ? context.colors.greenKMK
+                      : context.colors.redKMK,
                 TargetName.production ||
                 TargetName.settingRatio ||
                 TargetName.spkAccuracy ||
@@ -123,8 +124,8 @@ class PercentageRateWidget extends StatelessWidget {
                 TargetName.fotp ||
                 TargetName.sustainability =>
                   percentage.trim().startsWith('-')
-                      ? AppColors.darkRedColor
-                      : AppColors.darkGreenColor,
+                      ? context.colors.redKMK
+                      : context.colors.greenKMK,
                 _ => AppColors.blackKMK,
               },
               fontSize: 12,

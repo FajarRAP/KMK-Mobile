@@ -6,6 +6,7 @@ import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../common/utils/formatter_util.dart';
 import '../../../../common/utils/map_color_util.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/production_building_entity.dart';
 
 class ProductionBuildingWidget extends StatelessWidget {
@@ -20,7 +21,7 @@ class ProductionBuildingWidget extends StatelessWidget {
     required this.onTap,
   });
 
-  Container _buildTotal() {
+  Container _buildTotal(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: 5.w,
@@ -34,7 +35,10 @@ class ProductionBuildingWidget extends StatelessWidget {
             child: Text(
               building.rate,
               style: TextStyle(
-                color: AppColors.blackKMK,
+                color: MapColorUtil.instance.mapColor(
+                  building.rate,
+                  productionThreshold,
+                ),
                 fontSize: 30.sp,
                 fontWeight: FontWeight.w600,
                 letterSpacing: -0.02,
@@ -51,9 +55,9 @@ class ProductionBuildingWidget extends StatelessWidget {
                       TextSpan(
                         text:
                             '${FormatterUtil.formatNumberToString(building.result.toDouble())} ',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w500,
-                          color: AppColors.blackColor,
+                          color: context.colors.resultTextColor,
                           fontSize: 16,
                           letterSpacing: -0.02,
                         ),
@@ -105,14 +109,14 @@ class ProductionBuildingWidget extends StatelessWidget {
     );
   }
 
-  GestureDetector _buildOthers() {
+  GestureDetector _buildOthers(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
         margin: EdgeInsets.only(top: 10.h),
         decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: AppColors.borderColor, width: 0.7),
+          color: context.colors.cardColor,
+          border: Border.all(color: context.colors.borderColor, width: 0.7),
           borderRadius: BorderRadius.circular(10),
           boxShadow: [
             BoxShadow(
@@ -130,15 +134,15 @@ class ProductionBuildingWidget extends StatelessWidget {
             Container(
               height: 25,
               padding: const EdgeInsets.only(left: 12),
-              decoration: const BoxDecoration(
-                color: Colors.white,
+              decoration: BoxDecoration(
+                color: context.colors.cardColor,
                 border: Border(
                   bottom: BorderSide(
-                    color: AppColors.borderColor,
+                    color: context.colors.borderColor,
                     width: 0.5,
                   ),
                 ),
-                borderRadius: BorderRadius.only(
+                borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(8),
                   topRight: Radius.circular(8),
                 ),
@@ -147,9 +151,9 @@ class ProductionBuildingWidget extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: Text(
                   building.building,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
-                    color: AppColors.blackKMK,
+                    color: context.colors.resultTextColor,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -165,7 +169,10 @@ class ProductionBuildingWidget extends StatelessWidget {
                     child: Text(
                       building.rate,
                       style: TextStyle(
-                        color: AppColors.blackKMK,
+                        color: MapColorUtil.instance.mapColor(
+                          building.rate,
+                          productionThreshold,
+                        ),
                         fontSize: 30.sp,
                         fontWeight: FontWeight.w600,
                         letterSpacing: -0.02,
@@ -182,9 +189,9 @@ class ProductionBuildingWidget extends StatelessWidget {
                               TextSpan(
                                 text:
                                     '${FormatterUtil.formatNumberToString(building.result.toDouble())} ',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontWeight: FontWeight.w500,
-                                  color: AppColors.blackColor,
+                                  color: context.colors.resultTextColor,
                                   fontSize: 16,
                                   letterSpacing: -0.03,
                                 ),
@@ -242,6 +249,8 @@ class ProductionBuildingWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return building.building == 'TOTAL' ? _buildTotal() : _buildOthers();
+    return building.building == 'TOTAL'
+        ? _buildTotal(context)
+        : _buildOthers(context);
   }
 }

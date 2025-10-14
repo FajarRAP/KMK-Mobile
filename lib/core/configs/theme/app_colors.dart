@@ -48,7 +48,7 @@ class AppColors {
   static const neutral100KMKColor = Color(0xffE8E8ED);
   static const neutral700KMKColor = Color(0xFF45455C);
   static const primaryFutureBlueColor = Color(0xff4AACD2);
-  static const dateColor = Color(0xff5D5D65);
+  static const hoursTextColor = Color(0xff5D5D65);
   static const outlinedNotifColor = Color(0xffBBC0C0);
   static const notifBgColor = Color(0xffF5F7FF);
   static const notifErrorColor = Color(0xffD2322D);
@@ -109,10 +109,31 @@ abstract interface class AppColorsInterface {
   Color get notifErrorColor;
   Color get softRedColor;
   Color get darkRedColor;
-  // Newly added colors
+  Color get cardColor;
+  Color get backgroundColor;
   Color get headerColor;
-  Color get bodyColor;
   Color get titleColor;
+  Color get notifTextColor;
+  Color get tabBgColor;
+  Color get calendarIconColor;
+  Color get headerTitleColor;
+  Color get navbarIconColor;
+  Color get navbarTitleColor;
+  Color get dateBorderColor;
+  Color get titleTextColor;
+  Color get resultTextColor;
+  Color get newNotifBgColor;
+  Color get newNotifTitleColor;
+  Color get notifTitleColor;
+  Color get primaryDividerColor;
+  Color get secondaryDividerColor;
+  Color get tertiaryDividerColor;
+  Color get obscuredColor;
+  Color get unobscuredColor;
+  Color get primaryBackgroundColor;
+  Color get accessLockedColor;
+  // Newly added colors
+  Color get bodyColor;
   Color get borderColor;
   Color get cardSurface;
   Color get cardSurfaceSoft;
@@ -129,108 +150,230 @@ class AppColorsLight implements AppColorsInterface {
 
   @override
   Color get primaryBlue => const Color(0xff00AED6);
+
   @override
   Color get primaryPurple => const Color(0xff224EF1);
+
   @override
   Color get primaryIdeasBlue => const Color(0xff224DF0);
+
   @override
   Color get lightBackground => const Color(0xffF2F5F6);
+
   @override
   Color get darkBackground => const Color(0xff1A1D21);
+
   @override
   Color get loginBackground => const Color(0xffFFFFFF);
+
   @override
   Color get shadowColor => const Color(0xff000000);
+
   @override
   Color get enabledColor => const Color(0xff888888);
+
   @override
   Color get focusedColor => const Color(0xff2548FA);
+
   @override
   Color get disabledColor => const Color(0xffAAAAAA);
+
   @override
   Color get enabledCheckboxColor => const Color(0xff202020);
+
   @override
   Color get blackColor => const Color(0xff202020);
+
   @override
   Color get activeTrackColor => const Color(0xffFFEDD3);
+
   @override
   Color get activeThumbColor => const Color(0xffED9C28);
+
   @override
   Color get inActiveTrackColor => const Color(0xffDBE3FF);
+
   @override
   Color get inActiveThumbColor => const Color(0xff061C70);
+
   @override
   Color get badgeColor => const Color(0xffF21821);
+
   @override
   Color get softGreyColor => const Color(0xff9292A3);
+
   @override
   Color get hintTextColor => const Color(0xffAAAAAA);
+
   @override
   Color get indicatorTabtColor => const Color(0xff4AACD2);
+
   @override
   Color get softGreenColor => const Color(0xffE9F3EB);
+
   @override
   Color get darkGreenColor => const Color(0xff47A447);
+
   @override
   Color get linearProgressBgColor => const Color(0xffD9D9D9);
+
+  @override
+  Color get borderColor => const Color(0xffDDDDDD);
+
   @override
   Color get greenBgCardColor => const Color(0xffEDF6ED);
+
   @override
   Color get greenKMK => const Color(0xff47A447);
+
   @override
   Color get redKMK => const Color(0xffD2322D);
+
   @override
   Color get greyKMK => const Color(0xff495057);
+
   @override
   Color get yellowKMK => const Color(0xFFED9C28);
   @override
   Color get blackKMK => const Color(0xff202020);
+
   @override
   Color get whiteGradientColor => const Color(0xffF6F6F0);
+
   @override
   Color get blackShadowColor => const Color(0xff333333);
+
   @override
   Color get greyShadow1Color => const Color(0xffB3B3C0);
+
   @override
   Color get greyShadow2Color => const Color(0xff444444);
+
   @override
   Color get greyShadow3Color => const Color(0xffB3B3C0);
+
   @override
   Color get greyD0D0DB => const Color(0xffD0D0DB);
+
   @override
   Color get greyF2F5F6 => const Color(0xffF2F5F6);
+
   @override
   Color get redShadowColor => const Color(0xff9A5450);
+
   @override
   Color get greyBorderColor => const Color(0xffDDE1E4);
+
   @override
   Color get datePickerBackgroundColor => const Color(0xffF8F8F8);
+
   @override
   Color get cellBgColor => const Color(0xffF7F7F7);
+
   @override
   Color get completeStatusColor => const Color(0xffE5FFF3);
+
   @override
   Color get inProgressStatusColor => const Color(0xffFFEED7);
+
   @override
   Color get neutralKMKColor => const Color(0xff5E5E74);
+
   @override
   Color get neutral100KMKColor => const Color(0xffE8E8ED);
+
   @override
   Color get neutral700KMKColor => const Color(0xFF45455C);
+
   @override
   Color get primaryFutureBlueColor => const Color(0xff4AACD2);
+
   @override
   Color get dateColor => const Color(0xff5D5D65);
+
   @override
   Color get outlinedNotifColor => const Color(0xffBBC0C0);
+
   @override
-  Color get notifBgColor => const Color(0xffF5F7FF);
+  Color get notifBgColor => const Color(0xffFFFFFF);
+
   @override
   Color get notifErrorColor => const Color(0xffD2322D);
+
   @override
   Color get softRedColor => const Color(0xffFEECEC);
+
   @override
   Color get darkRedColor => const Color(0xffD32F2F);
+
+  @override
+  Color get cardColor => const Color(0xffFFFFFF);
+
+  @override
+  Color get backgroundColor => const Color(0xffFFFFFF);
+
+  @override
+  Color get headerColor => const Color(0xff292E32);
+
+  @override
+  Color get titleColor => const Color(0xffFFFFFF);
+
+  @override
+  Color get notifTextColor => const Color(0xff202020);
+
+  @override
+  Color get tabBgColor => const Color(0xffFFFFFF);
+
+  @override
+  Color get calendarIconColor => const Color(0xff495057);
+
+  @override
+  Color get headerTitleColor => const Color(0xffFFFFFF);
+
+  @override
+  Color get navbarIconColor => const Color(0xff202020);
+
+  @override
+  Color get navbarTitleColor => const Color(0xff202020);
+
+  @override
+  Color get dateBorderColor => const Color(0xff9292A3);
+
+  @override
+  Color get titleTextColor => const Color(0xff9292A3);
+
+  @override
+  Color get resultTextColor => const Color(0xff202020);
+
+  @override
+  Color get newNotifBgColor => const Color(0xffF5F7FF);
+
+  @override
+  Color get newNotifTitleColor => const Color(0xFF224DF0);
+
+  @override
+  Color get notifTitleColor => const Color(0xff202020);
+
+  @override
+  Color get primaryDividerColor => const Color(0xffF4F4F0);
+
+  @override
+  Color get secondaryDividerColor => const Color(0xffAAAAAA);
+
+  @override
+  Color get tertiaryDividerColor => const Color(0xffFFFFFF);
+
+  @override
+  Color get obscuredColor => const Color(0xff202020);
+
+  @override
+  Color get unobscuredColor => const Color(0xff888888);
+
+  @override
+  Color get primaryBackgroundColor => const Color(0xffFFFFFF);
+
+  @override
+  Color get accessLockedColor => const Color(0xFF202020);
   @override
   Color get cardSurface => const Color(0xFFFFFFFF);
   @override
@@ -241,12 +384,11 @@ class AppColorsLight implements AppColorsInterface {
   Color get onSurface => const Color(0xFF202020);
   @override
   Color get bodyColor => const Color(0xFFF2F5F6);
-  @override
-  Color get borderColor => const Color(0xFFDDDDDD);
-  @override
-  Color get titleColor => const Color(0xFFFFFFFF);
-  @override
-  Color get headerColor => const Color(0xFF224EF1);
+
+  // @override
+  // Color get titleColor => const Color(0xFFFFFFFF);
+  // @override
+  // Color get headerColor => const Color(0xFF224EF1);
   @override
   Color get appBarTitleColor => const Color(0xFFFFFFFF);
   @override
@@ -262,52 +404,79 @@ class AppColorsDark implements AppColorsInterface {
 
   @override
   Color get primaryBlue => const Color(0xff00AED6);
+
   @override
-  Color get primaryPurple => const Color(0xff5C7CFF);
+  Color get primaryPurple => const Color(0xff224EF1);
+
   @override
   Color get primaryIdeasBlue => const Color(0xff5C7CFF);
+
   @override
   Color get lightBackground => const Color(0xff1A1D21);
+
   @override
   Color get darkBackground => const Color(0xff121212);
+
   @override
   Color get loginBackground => const Color(0xff1A1D21);
+
   @override
   Color get shadowColor => const Color(0xff000000);
+
   @override
   Color get enabledColor => const Color(0xffE0E0E0);
+
   @override
-  Color get focusedColor => const Color(0xff5C7CFF);
+  Color get focusedColor => const Color(0xff4AACD2);
+
   @override
   Color get disabledColor => const Color(0xff616161);
+
   @override
-  Color get enabledCheckboxColor => const Color(0xffF5F5F5);
+  Color get enabledCheckboxColor => const Color(0xffFFFFFF);
+
   @override
   Color get blackColor => const Color(0xffFFFFFF);
+
   @override
   Color get activeTrackColor => const Color(0xff4A3A22);
+
   @override
   Color get activeThumbColor => const Color(0xffED9C28);
+
   @override
   Color get inActiveTrackColor => const Color(0xff2A3A6E);
+
   @override
   Color get inActiveThumbColor => const Color(0xffDBE3FF);
+
   @override
   Color get badgeColor => const Color(0xffF21821);
+
   @override
   Color get softGreyColor => const Color(0xffBDBDBD);
+
   @override
   Color get hintTextColor => const Color(0xff9E9E9E);
+
   @override
   Color get indicatorTabtColor => const Color(0xff4AACD2);
+
   @override
   Color get softGreenColor => const Color(0xff2E4B32);
+
   @override
   Color get darkGreenColor => const Color(0xff66BB6A);
+
   @override
   Color get linearProgressBgColor => const Color(0xff424242);
+
+  @override
+  Color get borderColor => const Color(0xff45455C);
+
   @override
   Color get greenBgCardColor => const Color(0xff2C4A2D);
+
   @override
   Color get greenKMK => const Color(0xFF2CDC2C);
   @override
@@ -318,52 +487,144 @@ class AppColorsDark implements AppColorsInterface {
   Color get yellowKMK => const Color(0xFFED9C28);
   @override
   Color get blackKMK => const Color(0xffFFFFFF);
+
   @override
   Color get whiteGradientColor => const Color(0xff121212);
+
   @override
   Color get blackShadowColor => const Color(0xff000000);
+
   @override
   Color get greyShadow1Color => const Color(0xff424242);
+
   @override
   Color get greyShadow2Color => const Color(0xff757575);
+
   @override
   Color get greyShadow3Color => const Color(0xff424242);
+
   @override
   Color get greyD0D0DB => const Color(0xff616161);
+
   @override
   Color get greyF2F5F6 => const Color(0xff212121);
+
   @override
   Color get redShadowColor => const Color(0xff5E3230);
+
   @override
-  Color get greyBorderColor => const Color(0xff424242);
+  Color get greyBorderColor => const Color(0xff212529);
+
   @override
-  Color get datePickerBackgroundColor => const Color(0xff212121);
+  Color get datePickerBackgroundColor => const Color(0xff45455C);
+
   @override
   Color get cellBgColor => const Color(0xff2C2C2C);
+
   @override
   Color get completeStatusColor => const Color(0xff1E4633);
+
   @override
   Color get inProgressStatusColor => const Color(0xff4A3A22);
+
   @override
-  Color get neutralKMKColor => const Color(0xffE0E0E0);
+  Color get neutralKMKColor => const Color(0xff9292A3);
+
   @override
   Color get neutral100KMKColor => const Color(0xff424242);
+
   @override
   Color get neutral700KMKColor => const Color(0xffF5F5F5);
+
   @override
   Color get primaryFutureBlueColor => const Color(0xff4AACD2);
+
   @override
   Color get dateColor => const Color(0xffBDBDBD);
+
   @override
-  Color get outlinedNotifColor => const Color(0xff616161);
+  Color get outlinedNotifColor => const Color(0xff5E5E74);
+
   @override
-  Color get notifBgColor => const Color(0xff2A2C3A);
+  Color get notifBgColor => const Color(0xff45455C);
+
   @override
   Color get notifErrorColor => const Color(0xffEF5350);
+
   @override
   Color get softRedColor => const Color(0xff452525);
+
   @override
   Color get darkRedColor => const Color(0xffE57373);
+
+  @override
+  Color get cardColor => const Color(0xff2C2C45);
+
+  @override
+  Color get backgroundColor => const Color(0xff1A1D21);
+
+  @override
+  Color get headerColor => const Color(0xff292E32);
+
+  @override
+  Color get titleColor => const Color(0xff212529);
+
+  @override
+  Color get notifTextColor => const Color(0xffFFFFFF);
+
+  @override
+  Color get tabBgColor => const Color(0xff2C2C45);
+
+  @override
+  Color get calendarIconColor => const Color(0xffF2F5F6);
+
+  @override
+  Color get headerTitleColor => const Color(0xff4AACD2);
+
+  @override
+  Color get navbarIconColor => const Color(0xff9292A3);
+
+  @override
+  Color get navbarTitleColor => const Color(0xff9292A3);
+
+  @override
+  Color get dateBorderColor => const Color(0xff5E5E74);
+
+  @override
+  Color get titleTextColor => const Color(0xffFFFFFF);
+
+  @override
+  Color get resultTextColor => const Color(0xffFFFFFF);
+
+  @override
+  Color get newNotifBgColor => const Color(0xff45455C);
+
+  @override
+  Color get newNotifTitleColor => const Color(0xff4AACD2);
+
+  @override
+  Color get notifTitleColor => const Color(0xffFFFFFF);
+
+  @override
+  Color get primaryDividerColor => const Color(0xff2C2E34);
+
+  @override
+  Color get secondaryDividerColor => const Color(0xff494D5A);
+
+  @override
+  Color get tertiaryDividerColor => const Color(0xff2C2E34);
+
+  @override
+  Color get obscuredColor => const Color(0xffFFFFFF);
+
+  @override
+  Color get unobscuredColor => const Color(0xff888888);
+
+  @override
+  Color get primaryBackgroundColor => const Color(0xff1A1D21);
+
+  @override
+  Color get accessLockedColor => const Color(0xff9292A3B2);
   @override
   Color get cardSurface => const Color(0xFF202020);
   @override
@@ -374,12 +635,12 @@ class AppColorsDark implements AppColorsInterface {
   Color get onSurface => const Color(0xFFFFFFFF);
   @override
   Color get bodyColor => const Color(0xFF1A1D21);
-  @override
-  Color get borderColor => const Color(0xFF45455C);
-  @override
-  Color get titleColor => const Color(0xFF212529);
-  @override
-  Color get headerColor => const Color(0xFF292E32);
+  // @override
+  // Color get borderColor => const Color(0xFF45455C);
+  // @override
+  // Color get titleColor => const Color(0xFF212529);
+  // @override
+  // Color get headerColor => const Color(0xFF292E32);
   @override
   Color get appBarTitleColor => const Color(0xFF4AACD2);
   @override

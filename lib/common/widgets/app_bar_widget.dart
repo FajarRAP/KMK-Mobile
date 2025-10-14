@@ -16,9 +16,11 @@ class AppBarWidget extends StatelessWidget {
     this.onWeeklySubmit,
     this.onMonthlySelectionChanged,
     this.onCustomSubmit,
+    this.fontSize,
   });
 
   final String title;
+  final double? fontSize;
   final bool hasSwitch;
   final bool hasBackButton;
   final VoidCallback? onBackButtonPressed;

@@ -1,9 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/shared/shared_methods.dart';
+import '../../domain/entities/accidents_details/accidents_detail_entity.dart';
 
 class AccidentsDetailWidget extends StatelessWidget {
-  const AccidentsDetailWidget({super.key});
+  final AccidentsDetailEntity accidentsDetail;
+
+  const AccidentsDetailWidget({
+    super.key,
+    required this.accidentsDetail,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +34,7 @@ class AccidentsDetailWidget extends StatelessWidget {
         spacing: 20,
         children: [
           // Date
-          const Column(
+          Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 4,
             children: [
@@ -39,7 +47,8 @@ class AccidentsDetailWidget extends StatelessWidget {
                 ),
               ),
               Text(
-                '06/11/2025',
+                DateFormat('dd/MM/yyyy')
+                    .format(DateTime.parse(accidentsDetail.occuredDate)),
                 style: TextStyle(
                   color: AppColors.blackKMK,
                   fontSize: 14,
@@ -50,7 +59,7 @@ class AccidentsDetailWidget extends StatelessWidget {
           ),
 
           // Location and Type
-          const Row(
+          Row(
             children: [
               Expanded(
                 child: Column(
@@ -66,7 +75,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Cutting IM Line 1',
+                      accidentsDetail.location,
                       style: TextStyle(
                         color: AppColors.blackKMK,
                         fontSize: 14,
@@ -90,7 +99,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'Medium',
+                      accidentsDetail.type,
                       style: TextStyle(
                         color: AppColors.blackKMK,
                         fontSize: 14,
@@ -104,7 +113,7 @@ class AccidentsDetailWidget extends StatelessWidget {
           ),
 
           // Case Description
-          const Column(
+          Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 4,
             children: [
@@ -117,7 +126,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                 ),
               ),
               Text(
-                'Karyawan merupakan operator mesin Cutting TH IM, Sebelum kejadian operator sedang mengerjakan proses cutting material, saat bersamaan operator akan mengatur cutting dies.  Dikarenakan tidak berkonsetrasi ibu jari tangan kanan terkena cutting dies dan menyebabkan luka sobek/luka dalam.',
+                accidentsDetail.caseDescription,
                 style: TextStyle(
                   color: AppColors.blackKMK,
                   fontSize: 14,
@@ -146,12 +155,14 @@ class AccidentsDetailWidget extends StatelessWidget {
                 width: 78,
                 height: 33,
                 decoration: BoxDecoration(
-                  color: AppColors.redKMK,
+                  color: accidentsDetail.status.toLowerCase() == 'closed'
+                      ? AppColors.greenKMK
+                      : AppColors.redKMK,
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: const Center(
+                child: Center(
                   child: Text(
-                    'Closed',
+                    accidentsDetail.status.toTitleCase,
                     style: TextStyle(
                       fontSize: 14,
                       color: Colors.white,
@@ -172,7 +183,10 @@ class AccidentsDetailWidget extends StatelessWidget {
                 curve: Curves.easeInOut,
                 duration: Duration(milliseconds: 200),
               ),
-              builder: (context) => _buildDialog(context),
+              builder: (context) => _buildDialog(
+                context,
+                accidentsDetail,
+              ),
             ),
             style: OutlinedButton.styleFrom(
               overlayColor: AppColors.borderColor,
@@ -199,7 +213,10 @@ class AccidentsDetailWidget extends StatelessWidget {
     );
   }
 
-  Dialog _buildDialog(BuildContext context) {
+  Dialog _buildDialog(
+    BuildContext context,
+    AccidentsDetailEntity accidentDetail,
+  ) {
     return Dialog(
       backgroundColor: Colors.transparent,
       insetPadding: const EdgeInsets.symmetric(horizontal: 20),
@@ -239,7 +256,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                     spacing: 20,
                     children: [
                       // Date,
-                      const Column(
+                      Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         spacing: 4,
                         children: [
@@ -252,7 +269,8 @@ class AccidentsDetailWidget extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            '06/11/2025',
+                            DateFormat('dd/MM/yyyy').format(
+                                DateTime.parse(accidentsDetail.occuredDate)),
                             style: TextStyle(
                               color: AppColors.blackKMK,
                               fontSize: 14,
@@ -263,7 +281,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                       ),
 
                       // Location and Type
-                      const Row(
+                      Row(
                         children: [
                           Expanded(
                             child: Column(
@@ -279,7 +297,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  'Cutting IM Line 1',
+                                  accidentDetail.location,
                                   style: TextStyle(
                                     color: AppColors.blackKMK,
                                     fontSize: 14,
@@ -303,7 +321,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                                   ),
                                 ),
                                 Text(
-                                  'Medium',
+                                  accidentDetail.type,
                                   style: TextStyle(
                                     color: AppColors.blackKMK,
                                     fontSize: 14,
@@ -317,7 +335,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                       ),
 
                       // Case Description
-                      const Column(
+                      Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         spacing: 4,
                         children: [
@@ -330,7 +348,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            'Karyawan merupakan operator mesin Cutting TH IM, Sebelum kejadian operator sedang mengerjakan proses cutting material, saat bersamaan operator akan mengatur cutting dies.  Dikarenakan tidak berkonsetrasi ibu jari tangan kanan terkena cutting dies dan menyebabkan luka sobek/luka dalam.',
+                            accidentDetail.caseDescription,
                             style: TextStyle(
                               color: AppColors.blackKMK,
                               fontSize: 14,
@@ -359,12 +377,15 @@ class AccidentsDetailWidget extends StatelessWidget {
                             width: 78,
                             height: 33,
                             decoration: BoxDecoration(
-                              color: AppColors.redKMK,
+                              color: accidentDetail.status.toLowerCase() ==
+                                      'closed'
+                                  ? AppColors.greenKMK
+                                  : AppColors.redKMK,
                               borderRadius: BorderRadius.circular(20),
                             ),
-                            child: const Center(
+                            child: Center(
                               child: Text(
-                                'Closed',
+                                accidentDetail.status.toTitleCase,
                                 style: TextStyle(
                                   fontSize: 14,
                                   color: Colors.white,
@@ -377,7 +398,7 @@ class AccidentsDetailWidget extends StatelessWidget {
                       ),
 
                       // Updates
-                      const Column(
+                      Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
@@ -389,75 +410,12 @@ class AccidentsDetailWidget extends StatelessWidget {
                             ),
                           ),
                           SizedBox(height: 4),
-                          Text.rich(
-                            TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: '[02/27/2025] - ',
-                                  style: TextStyle(
-                                    color: AppColors.blackKMK,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                                TextSpan(
-                                  text:
-                                      'Karyawan dibawa ke klinik menggunakan ambulance dan dilakukan penanganan di IGD Klinik Selalu Cinta. Jari tangan dijahit sebanyak 8 jahitan dan diberikan SDR 1 hari untuk tanggal 28 Februari 2025',
-                                  style: TextStyle(
-                                    color: AppColors.blackKMK,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(height: 12),
-                          Text.rich(
-                            TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: '[02/27/2025] - ',
-                                  style: TextStyle(
-                                    color: AppColors.blackKMK,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                                TextSpan(
-                                  text:
-                                      'Melakukan investigasi kecelakaan tim HS dengan Production (Leader, Sec Head) dan team mekanik. Dari hasil pengecekan mesin normal (AM-PM) terisi dan karyawan Ber-SIO. Kecelakaan diakibatkan human error kurang fokus sehingga salah memprediksi gerakan mesin',
-                                  style: TextStyle(
-                                    color: AppColors.blackKMK,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          SizedBox(height: 12),
-                          Text.rich(
-                            TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: '[02/27/2025] - ',
-                                  style: TextStyle(
-                                    color: AppColors.blackKMK,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                                TextSpan(
-                                  text:
-                                      'Karyawan datang ke klinik untuk kontrol. Luka sudah membaik dan bisa bekerja. Surat kembali bekerja (RTW) dibuatkan oleh dr OH.',
-                                  style: TextStyle(
-                                    color: AppColors.blackKMK,
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400,
-                                  ),
-                                ),
-                              ],
+                          Text(
+                            accidentDetail.updates,
+                            style: TextStyle(
+                              color: AppColors.blackKMK,
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
                             ),
                           ),
                         ],

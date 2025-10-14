@@ -30,8 +30,8 @@ class ToggleDarkMode extends StatelessWidget {
           ),
           activeTrackColor: context.colors.activeTrackColor,
           activeColor: context.colors.activeThumbColor,
-          inactiveTrackColor: context.colors.inActiveTrackColor,
-          inactiveThumbColor: context.colors.inActiveThumbColor,
+          inactiveTrackColor: context.colors.inActiveThumbColor,
+          inactiveThumbColor: context.colors.inActiveTrackColor,
           trackOutlineColor: const WidgetStatePropertyAll(
             Colors.transparent,
           ),

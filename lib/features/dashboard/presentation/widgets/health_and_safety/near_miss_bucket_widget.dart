@@ -30,7 +30,10 @@ class NearMissBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesLoaded) {
-          final canAccessNearMiss = authBloc.user.access.nearmiss;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessNearMiss = isUserAccessNull
+              ? authBloc.user.access.nearmiss
+              : authBloc.userAccess!.nearmiss;
           final threshold = state.thresholds.firstWhere((e) =>
               e.category.toLowerCase() == 'hse' &&
               e.thresholdName.toLowerCase() == 'nearmiss');
@@ -56,7 +59,10 @@ class NearMissBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesMapLoaded) {
-          final canAccessNearMiss = authBloc.user.access.nearmiss;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessNearMiss = isUserAccessNull
+              ? authBloc.user.access.nearmiss
+              : authBloc.userAccess!.nearmiss;
           final criticalNearMiss = state.summaries['criticalnearmiss']!;
           final threshold = state.thresholds.firstWhere((e) =>
               e.category.toLowerCase() == 'hse' &&
