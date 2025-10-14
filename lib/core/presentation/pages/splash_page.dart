@@ -30,9 +30,7 @@ class _SplashPageState extends State<SplashPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: BlocListener<AuthBloc, AuthState>(
-        bloc: context.read<AuthBloc>()
-          ..add(const CheckAuthEvent())
-          ..add(const FetchUserAccessEvent()),
+        bloc: context.read<AuthBloc>()..add(const CheckAuthEvent()),
         listener: (context, state) async {
           if (state is Authenticated) {
             await Future.delayed(const Duration(seconds: 1));

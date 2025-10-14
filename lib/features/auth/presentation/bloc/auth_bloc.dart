@@ -59,13 +59,20 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       return emit(Unauthenticated());
     }
 
-    final getUser = await _getUserFromLocalUseCase(NoParams());
+    final (getUser, getUserAccess) = await (
+      _getUserFromLocalUseCase(NoParams()),
+      _fetchUserAccessUseCase(NoParams())
+    ).wait;
 
     getUser.fold(
         (_) => emit(Unauthenticated()),
         (user) => user == null
             ? emit(Unauthenticated())
             : emit(Authenticated(this.user = user)));
+    getUserAccess.fold(
+      (_) => FetchUserAccessFailure(),
+      (r) => emit(FetchUserAccessSuccess(this.userAccess = r)),
+    );
   }
 
   FutureOr<void> _getUserFromLocal(
