@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
+
+import '../../core/shared/shared_methods.dart';
 
 class DividerWidget extends StatelessWidget {
   const DividerWidget({super.key});
@@ -8,9 +9,13 @@ class DividerWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 0.8,
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [Colors.white, AppColors.disabledColor, Colors.white],
+          colors: [
+            context.colors.primaryDividerColor,
+            context.colors.secondaryDividerColor,
+            context.colors.tertiaryDividerColor,
+          ],
         ),
       ),
     );

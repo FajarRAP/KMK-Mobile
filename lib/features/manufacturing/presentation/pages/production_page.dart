@@ -6,11 +6,11 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../../common/widgets/app_bar_widget.dart';
 import '../../../../../common/widgets/footer_widget.dart';
-import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../common/utils/map_color_util.dart';
 import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/production_by_organization_entity.dart';
 import '../bloc/manufacturing_bloc.dart';
 import '../widgets/production_building_widget.dart';
@@ -180,9 +180,9 @@ class ProductionOrganizationCardWidget extends StatelessWidget {
       ),
       padding: EdgeInsets.only(bottom: 10.h),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.primaryBackgroundColor ,
         border: Border.all(
-          color: AppColors.borderColor,
+          color: context.colors.borderColor,
           width: 0.7,
         ),
         borderRadius: BorderRadius.circular(8),

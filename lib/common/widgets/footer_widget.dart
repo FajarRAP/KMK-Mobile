@@ -3,6 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../core/shared/shared_methods.dart';
 
+import '../../core/shared/shared_methods.dart';
+
 class FooterWidget extends StatelessWidget {
   const FooterWidget({
     super.key,

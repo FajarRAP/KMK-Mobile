@@ -16,12 +16,12 @@ class AccidentsDetailModel extends AccidentsDetailEntity {
   factory AccidentsDetailModel.fromJson(Map<String, dynamic> json) {
     return AccidentsDetailModel(
       no: json['no'] as int? ?? 0,
-      caseId: json['caseId'] as int? ?? 0,
+      caseId: json['caseId'] as String? ?? '',
       occuredDate: json['occuredDate'] as String? ?? '',
       caseDescription: json['caseDescription'] as String? ?? '',
       location: json['location'] as String? ?? '',
       type: json['type'] as String? ?? '',
-      personInvolve: json['lopersonInvolvecation'] as String? ?? '',
+      personInvolve: json['personInvolve'] as String? ?? '',
       status: json['status'] as String? ?? '',
       updates: json['updates'] as String? ?? '',
     );

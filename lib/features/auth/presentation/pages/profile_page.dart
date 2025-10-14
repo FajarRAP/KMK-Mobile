@@ -8,7 +8,9 @@ import '../../../../core/configs/assets/app_images.dart';
 import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/configs/theme/app_theme.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../core/presentation/blocs/theme/theme_bloc.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/user_entity.dart';
 import '../bloc/auth_bloc.dart';
@@ -40,28 +42,36 @@ class ProfilePage extends StatelessWidget {
                   height: 500.h,
                   child: Stack(
                     children: [
-                      Container(
-                        alignment: Alignment.center,
-                        height: 147.h,
-                        width: double.infinity,
-                        decoration: const BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              AppColors.primaryPurple,
-                              AppColors.primaryBlue,
-                            ],
-                          ),
-                        ),
-                        child: Text(
-                          'Profile',
-                          style: TextStyle(
-                            fontFamily: 'Plus Jakarta Sans',
-                            fontSize: 22.sp,
-                            fontWeight: FontWeight.w800,
-                            color: Colors.white,
-                            letterSpacing: -0.02,
-                          ),
-                        ),
+                      BlocBuilder<ThemeBloc, ThemeData>(
+                        builder: (context, theme) {
+                          return Container(
+                            alignment: Alignment.center,
+                            height: 147.h,
+                            width: double.infinity,
+                            decoration: theme == AppTheme.lightTheme
+                                ? BoxDecoration(
+                                    gradient: LinearGradient(
+                                      colors: [
+                                        context.colors.primaryPurple,
+                                        context.colors.primaryBlue
+                                      ],
+                                    ),
+                                  )
+                                : BoxDecoration(
+                                    color: context.colors.headerColor,
+                                  ),
+                            child: Text(
+                              'Profile',
+                              style: TextStyle(
+                                fontFamily: 'Plus Jakarta Sans',
+                                fontSize: 22.sp,
+                                fontWeight: FontWeight.w800,
+                                color: Colors.white,
+                                letterSpacing: -0.02,
+                              ),
+                            ),
+                          );
+                        },
                       ),
                       Positioned(
                         left: 0,
@@ -129,7 +139,7 @@ class _EmployeeProfile extends StatelessWidget {
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.w600,
-            color: Colors.black,
+            color: context.colors.notifTextColor,
           ),
         ),
         SizedBox(height: 10.h),
@@ -139,7 +149,7 @@ class _EmployeeProfile extends StatelessWidget {
           style: TextStyle(
             fontSize: 14.sp,
             fontWeight: FontWeight.w400,
-            color: AppColors.neutralKMKColor,
+            color: context.colors.neutralKMKColor,
           ),
         ),
         SizedBox(height: 5.h),
@@ -149,11 +159,11 @@ class _EmployeeProfile extends StatelessWidget {
           style: TextStyle(
             fontSize: 16.sp,
             fontWeight: FontWeight.w400,
-            color: AppColors.blackKMK,
+            color: context.colors.navbarTitleColor,
           ),
         ),
         SizedBox(height: 30.h),
-        // Card,
+        // Card
         Container(
           margin: EdgeInsets.symmetric(horizontal: 20.w),
           padding: EdgeInsets.symmetric(
@@ -161,7 +171,7 @@ class _EmployeeProfile extends StatelessWidget {
             vertical: 12.h,
           ),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: context.colors.cardColor,
             borderRadius: BorderRadius.circular(5.r),
           ),
           child: Column(
@@ -179,7 +189,7 @@ class _EmployeeProfile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w500,
-                      color: AppColors.blackKMK,
+                      color: context.colors.notifTextColor,
                     ),
                   ),
                 ],
@@ -210,7 +220,7 @@ class _EmployeeProfile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w500,
-                      color: AppColors.blackKMK,
+                      color: context.colors.notifTextColor,
                     ),
                   ),
                 ],
@@ -247,6 +257,7 @@ class _LogoutButton extends StatelessWidget {
           onPressed: () {
             context.read<AuthBloc>().add(const LogoutEvent());
             context.read<DateFilterBloc>().add(ResetDateEvent());
+            context.read<AuthBloc>().userAccess = null;
           },
           style: FilledButton.styleFrom(
             shape: RoundedRectangleBorder(
@@ -256,7 +267,11 @@ class _LogoutButton extends StatelessWidget {
           ),
           child: Text(
             'Sign Out',
-            style: TextStyle(fontSize: 16.sp, fontWeight: FontWeight.w500),
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 16.sp,
+              fontWeight: FontWeight.w500,
+            ),
           ),
         ),
       ),

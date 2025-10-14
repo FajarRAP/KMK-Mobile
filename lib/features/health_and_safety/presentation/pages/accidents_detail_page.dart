@@ -120,26 +120,46 @@ class _AccidentsDetailPageState extends State<AccidentsDetailPage> {
           } else if (state is GetAccidentsDetailsSuccess) {
             final accidentsDetails = state.accidentsDetails;
 
-            return Column(
-              children: [
-                Expanded(
-                  child: ListView(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 20.h,
+            return LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight,
                     ),
-                    children: [
-                      CustomCardWidget(
-                        title:
-                            '${widget.organizationId} - ${widget.location.toTitleCase} - Accidents',
-                        color: AppColors.redKMK,
-                        children: const [AccidentsDetailWidget()],
+                    child: IntrinsicHeight(
+                      child: Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 20,
+                            ),
+                            child: CustomCardWidget(
+                              title:
+                                  '${widget.organizationId} - ${widget.location.toTitleCase} - Accidents',
+                              color: AppColors.redKMK,
+                              children: List.generate(
+                                accidentsDetails.length,
+                                (index) {
+                                  final accidentDetail =
+                                      accidentsDetails[index];
+
+                                  return AccidentsDetailWidget(
+                                    accidentsDetail: accidentDetail,
+                                  );
+                                },
+                              ),
+                            ),
+                          ),
+                          const Spacer(),
+                          const FooterWidget(text: '-'),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
-                ),
-                const FooterWidget(text: '-'),
-              ],
+                );
+              },
             );
           }
 

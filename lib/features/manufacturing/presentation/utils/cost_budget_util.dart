@@ -1,29 +1,34 @@
 import 'package:flutter/material.dart';
 
 import '../../../../common/utils/map_color_util.dart';
-import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/cost_budget_entity.dart';
 
 class CostBudgetUtil {
   static Color determineBucketColor(
-      List<CostBudgetEntity> costBudgets, ThresholdEntity threshold) {
+    BuildContext context,
+    List<CostBudgetEntity> costBudgets,
+    ThresholdEntity threshold,
+  ) {
     final colors = costBudgets.map((costBudget) {
       return MapColorUtil.instance.mapColor(costBudget.rate, threshold);
     }).toList();
 
-    final isAnyRed = colors.any((color) => color == AppColors.redKMK);
-    final isAnyYellow = colors.any((color) => color == AppColors.yellowKMK);
-    final isAllGreen = colors.every((color) => color == AppColors.greenKMK);
+    final isAnyRed = colors.any((color) => color == context.colors.redKMK);
+    final isAnyYellow =
+        colors.any((color) => color == context.colors.yellowKMK);
+    final isAllGreen =
+        colors.every((color) => color == context.colors.greenKMK);
 
     if (isAnyRed) {
-      return AppColors.redKMK;
+      return context.colors.redKMK;
     } else if (isAnyYellow) {
-      return AppColors.yellowKMK;
+      return context.colors.yellowKMK;
     } else if (isAllGreen) {
-      return AppColors.greenKMK;
+      return context.colors.greenKMK;
     } else {
-      return AppColors.greyKMK;
+      return context.colors.greyKMK;
     }
   }
 }

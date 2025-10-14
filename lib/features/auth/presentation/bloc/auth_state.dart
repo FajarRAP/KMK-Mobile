@@ -91,3 +91,16 @@ class Authenticated extends AuthState {
 }
 
 class Unauthenticated extends AuthState {}
+
+class FetchUserAccessLoading extends AuthState {}
+
+class FetchUserAccessSuccess extends AuthState {
+  final UserAccessEntity userAccessEntity;
+
+  FetchUserAccessSuccess(this.userAccessEntity);
+
+  @override
+  List<Object> get props => [userAccessEntity];
+}
+
+class FetchUserAccessFailure extends AuthState {}

@@ -32,7 +32,10 @@ class AccidentsBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesLoaded) {
-          final canAccessAccidents = authBloc.user.access.accidents;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessAccidents = isUserAccessNull
+              ? authBloc.user.access.accidents
+              : authBloc.userAccess!.accidents;
           final threshold = state.thresholds.firstWhere((e) =>
               e.category.toLowerCase() == 'hse' &&
               e.thresholdName.toLowerCase() == 'accidents');
@@ -74,7 +77,10 @@ class AccidentsBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesMapLoaded) {
-          final canAccessAccidents = authBloc.user.access.accidents;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessAccidents = isUserAccessNull
+              ? authBloc.user.access.accidents
+              : authBloc.userAccess!.accidents;
           final mediumAccidents = state.summaries['mediumaccidents']!;
           final seriousAccidents = state.summaries['seriousaccidents']!;
           final fatalityAccidents = state.summaries['fatalityaccidents']!;

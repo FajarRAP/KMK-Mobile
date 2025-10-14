@@ -61,6 +61,7 @@ class AuthInterceptor extends Interceptor {
       case 401:
       case 500:
         injection<DateFilterBloc>().add(ResetDateEvent());
+        injection<AuthBloc>().userAccess = null;
         injection<AuthBloc>()
           ..add(const TokenExpiredEvent())
           ..add(const LogoutEvent());

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
@@ -94,7 +95,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 SliverToBoxAdapter(child: _buildSectionTabBar()),
               ],
               body: TabBarView(
-                physics: const NeverScrollableScrollPhysics(),
+                // physics: const NeverScrollableScrollPhysics(),
                 children: [
                   _buildManufacturingGroup(),
                   _buildCustomerPromiseGroup(),
@@ -111,10 +112,13 @@ class _DashboardPageState extends State<DashboardPage> {
   Widget _buildSectionTabBar() {
     return Container(
       height: 40,
-      margin: const EdgeInsets.all(15),
+      margin: EdgeInsets.symmetric(
+        horizontal: 25.w,
+        vertical: 15.h,
+      ),
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: context.colors.cardSurfaceSoft,
+        color: context.colors.tabBgColor,
         borderRadius: BorderRadius.circular(8),
         boxShadow: cardBoxShadow,
       ),
@@ -154,7 +158,7 @@ class _DashboardPageState extends State<DashboardPage> {
         endDate: _dateFilterBloc.endDate,
       )),
       child: Container(
-        color: Colors.white,
+        color: context.colors.backgroundColor,
         child: ListView(
           padding: const EdgeInsets.all(15),
           physics: const NeverScrollableScrollPhysics(),

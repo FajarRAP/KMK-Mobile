@@ -8,7 +8,6 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 import '../../../../../common/utils/formatter_util.dart';
 import '../../../../../common/widgets/app_bar_widget.dart';
 import '../../../../../common/widgets/footer_widget.dart';
-import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../core/error/failure.dart';
@@ -131,9 +130,9 @@ class _CostBudgetDetailPageState extends State<CostBudgetDetailPage> {
                               margin: const EdgeInsets.fromLTRB(10, 20, 10, 20),
                               padding: const EdgeInsets.only(bottom: 10),
                               decoration: BoxDecoration(
-                                color: Colors.white,
+                                color: context.colors.primaryBackgroundColor,
                                 border: Border.all(
-                                  color: AppColors.borderColor,
+                                  color: context.colors.borderColor,
                                   width: 0.7,
                                 ),
                                 borderRadius: BorderRadius.circular(8),
@@ -153,6 +152,7 @@ class _CostBudgetDetailPageState extends State<CostBudgetDetailPage> {
                                     decoration: BoxDecoration(
                                       color:
                                           CostBudgetUtil.determineBucketColor(
+                                        context,
                                         costBudgets,
                                         threshold,
                                       ),

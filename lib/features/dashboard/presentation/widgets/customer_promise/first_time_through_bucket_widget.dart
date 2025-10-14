@@ -31,7 +31,10 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesLoaded) {
-          final canAccessFtt = authBloc.user.access.ftt;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessFtt = isUserAccessNull
+              ? authBloc.user.access.ftt
+              : authBloc.userAccess!.ftt;
           final firstTimeThrough =
               state.summaries.firstWhere((e) => e.name.toLowerCase() == 'ftt');
           final threshold = state.thresholds
@@ -56,7 +59,10 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
         }
 
         if (state is FetchDashboardSummariesMapLoaded) {
-          final canAccessFtt = authBloc.user.access.ftt;
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessFtt = isUserAccessNull
+              ? authBloc.user.access.ftt
+              : authBloc.userAccess!.ftt;
           final firstTimeThrough = state.summaries['ftt']!;
           final threshold = state.thresholds
               .firstWhere((e) => e.thresholdName.toLowerCase() == 'ftt');

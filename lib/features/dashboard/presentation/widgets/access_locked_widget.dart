@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/shared/shared_methods.dart';
 
 class AccessLockedWidget extends StatelessWidget {
   const AccessLockedWidget({super.key});
@@ -12,7 +12,7 @@ class AccessLockedWidget extends StatelessWidget {
         alignment: Alignment.topRight,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
-          color: AppColors.blackKMK.withValues(alpha: 0.5),
+          color: context.colors.accessLockedColor.withValues(alpha: 0.7),
         ),
         padding: const EdgeInsets.only(right: 12, top: 8),
         child: const Icon(

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/cost_budget_entity.dart';
 import '../utils/cost_budget_util.dart';
 import 'cost_budget_by_organization_item_widget.dart';
@@ -25,9 +25,9 @@ class CostBudgetByOrganizationWidget extends StatelessWidget {
       margin: EdgeInsets.symmetric(horizontal: 10.w),
       padding: EdgeInsets.only(bottom: 10.h),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.primaryBackgroundColor,
         border: Border.all(
-          color: AppColors.borderColor,
+          color: context.colors.borderColor,
           width: 0.7,
         ),
         borderRadius: BorderRadius.circular(8),
@@ -46,6 +46,7 @@ class CostBudgetByOrganizationWidget extends StatelessWidget {
             padding: const EdgeInsets.only(left: 12),
             decoration: BoxDecoration(
               color: CostBudgetUtil.determineBucketColor(
+                context,
                 costBudgets,
                 threshold,
               ),
