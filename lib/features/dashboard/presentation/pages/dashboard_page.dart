@@ -114,7 +114,10 @@ class _DashboardPageState extends State<DashboardPage> {
   Widget _buildSectionTabBar() {
     return Container(
       height: 40,
-      margin: const EdgeInsets.all(15),
+      margin: EdgeInsets.symmetric(
+        horizontal: 25.w,
+        vertical: 15.h,
+      ),
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         color: context.colors.tabBgColor,
