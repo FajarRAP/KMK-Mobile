@@ -2,6 +2,8 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kmk/core/error/failure.dart';
 import 'package:kmk/core/exceptions/exceptions.dart';
+import 'package:kmk/core/services/network_info_service.dart';
+import 'package:kmk/features/customer_promise/data/datasources/customer_promise_local_data_source.dart';
 import 'package:kmk/features/customer_promise/data/datasources/customer_promise_remote_data_source.dart';
 import 'package:kmk/features/customer_promise/data/repository/customer_promise_repository_impl.dart';
 import 'package:kmk/features/customer_promise/domain/entities/first_time_through_category_entity.dart';
@@ -15,14 +17,26 @@ import 'package:mocktail/mocktail.dart';
 class MockCustomerPromiseRemoteDataSourceImpl extends Mock
     implements CustomerPromiseRemoteDataSource {}
 
+class MockCustomerPromiseLocalDataSourceImpl extends Mock
+    implements CustomerPromiseLocalDataSource {}
+
+class MockNetworkInfoImpl extends Mock implements NetworkInfoService {}
+
 void main() {
   late MockCustomerPromiseRemoteDataSourceImpl mockRemoteDataSource;
+  late MockCustomerPromiseLocalDataSourceImpl mockLocalDataSource;
+  late MockNetworkInfoImpl mockNetworkInfo;
   late CustomerPromiseRepositoryImpl repository;
 
   setUp(() {
     mockRemoteDataSource = MockCustomerPromiseRemoteDataSourceImpl();
+    mockLocalDataSource = MockCustomerPromiseLocalDataSourceImpl();
+    mockNetworkInfo = MockNetworkInfoImpl();
     repository = CustomerPromiseRepositoryImpl(
-        customerPromiseRemoteDataSource: mockRemoteDataSource);
+      customerPromiseLocalDataSource: mockLocalDataSource,
+      customerPromiseRemoteDataSource: mockRemoteDataSource,
+      networkInfoService: mockNetworkInfo,
+    );
   });
   group('fetch first time through repository', () {
     const tQualityReport = QualityReportEntity(

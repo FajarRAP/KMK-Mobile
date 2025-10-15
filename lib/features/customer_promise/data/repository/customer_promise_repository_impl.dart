@@ -4,6 +4,7 @@ import 'package:dartz/dartz.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/exceptions/exceptions.dart';
+import '../../../../core/services/network_info_service.dart';
 import '../../domain/entities/cost_defect_details_entity.dart';
 import '../../domain/entities/cost_defect_organization_entity.dart';
 import '../../domain/entities/cost_defect_qc_accuracy_entity.dart';
@@ -25,22 +26,43 @@ import '../../domain/usecases/fetch_first_time_through_use_case.dart';
 import '../../domain/usecases/fetch_on_time_production_use_case.dart';
 import '../../domain/usecases/fetch_sustainability_detail_use_case.dart';
 import '../../domain/usecases/fetch_sustainability_use_case.dart';
+import '../datasources/customer_promise_local_data_source.dart';
 import '../datasources/customer_promise_remote_data_source.dart';
 
 class CustomerPromiseRepositoryImpl implements CustomerPromiseRepository {
-  const CustomerPromiseRepositoryImpl(
-      {required this.customerPromiseRemoteDataSource});
+  const CustomerPromiseRepositoryImpl({
+    required this.customerPromiseLocalDataSource,
+    required this.customerPromiseRemoteDataSource,
+    required this.networkInfoService,
+  });
 
+  final CustomerPromiseLocalDataSource customerPromiseLocalDataSource;
   final CustomerPromiseRemoteDataSource customerPromiseRemoteDataSource;
+  final NetworkInfoService networkInfoService;
 
   @override
   Future<Either<Failure, FirstTimeThroughEntity>> fetchFirstTimeThrough(
       FetchFirstTimeThroughUseCaseParams params) async {
     try {
-      final result =
-          await customerPromiseRemoteDataSource.fetchFirstTimeThrough(params);
+      final hasConnection = await networkInfoService.hasConnection;
+      if (hasConnection) {
+        final result =
+            await customerPromiseRemoteDataSource.fetchFirstTimeThrough(params);
+        await customerPromiseLocalDataSource.cacheFirstTimeThrough(
+            params.organizationId, result);
 
-      return Right(result);
+        return Right(result);
+      } else {
+        final result = await customerPromiseLocalDataSource
+            .getFirstTimeThrough(params.organizationId);
+
+        return Right(result);
+      }
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
     } on NotFoundException catch (ne) {
       return Left(NotFoundFailure(
         message: ne.message,
