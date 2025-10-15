@@ -94,17 +94,17 @@ class CustomerPromiseBloc
     emit(FetchFirstTimeThroughLoading());
 
     final k1ThresholdParams = GetThresholdByCategoryUseCaseParams(
-      organizationId: 'K1',
-      startDate: event.startDate,
-      endDate: event.endDate,
-      category: 'FTT',
-    );
+        organizationId: 'K1',
+        startDate: event.startDate,
+        endDate: event.endDate,
+        category: 'FTT',
+        boxKey: 'L1.FTT.K1.THRESHOLDS');
     final k6ThresholdParams = GetThresholdByCategoryUseCaseParams(
-      organizationId: 'K6',
-      startDate: event.startDate,
-      endDate: event.endDate,
-      category: 'FTT',
-    );
+        organizationId: 'K6',
+        startDate: event.startDate,
+        endDate: event.endDate,
+        category: 'FTT',
+        boxKey: 'L1.FTT.K6.THRESHOLDS');
     final k1params = FetchFirstTimeThroughUseCaseParams(
       organizationId: 'K1',
       startDate: event.startDate,
@@ -127,10 +127,19 @@ class CustomerPromiseBloc
     final k6Thresholds = k6ThresholdsResult.getOrElse(() => []);
 
     final firstTimeThroughs = <FirstTimeThroughEntity>[];
-    k1Result.fold((failure) => emit(FetchFirstTimeThroughError(failure)),
+    final failures = <Failure>[];
+    k1Result.fold(failures.add,
         (firstTimeThrough) => firstTimeThroughs.add(firstTimeThrough));
-    k6Result.fold((failure) => emit(FetchFirstTimeThroughError(failure)),
+    k6Result.fold(failures.add,
         (firstTimeThrough) => firstTimeThroughs.add(firstTimeThrough));
+
+    final isNotFound =
+        failures.every((e) => e is NotFoundFailure) && failures.isNotEmpty;
+
+    if (isNotFound) {
+      return emit(const FetchFirstTimeThroughError(
+          NotFoundFailure(message: 'Data Not Found')));
+    }
 
     if (firstTimeThroughs.length == 2) {
       emit(FetchFirstTimeThroughLoaded(

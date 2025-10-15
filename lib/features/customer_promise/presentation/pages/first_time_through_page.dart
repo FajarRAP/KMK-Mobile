@@ -5,10 +5,10 @@ import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
-import '../../../../common/widgets/data_not_found.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../domain/entities/first_time_through_entity.dart';
 import '../bloc/customer_promise_bloc.dart';
 import '../widgets/first_time_through_organization_card.dart';
 
@@ -100,7 +100,49 @@ class _FirstTimeThroughPageState extends State<FirstTimeThroughPage> {
 
           if (state is FetchFirstTimeThroughError &&
               state.failure is NotFoundFailure) {
-            return DataNotFound(message: state.failure.message);
+            final k1Datas = FirstTimeThroughEntity.empty('K1');
+            final k6Datas = FirstTimeThroughEntity.empty('K6');
+
+            return RefreshIndicator(
+              onRefresh: () async => _customerPromiseBloc..add(_event),
+              child: CustomScrollView(
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    sliver: SliverList.list(
+                      children: [
+                        FirstTimeThroughOrganizationCard(
+                          organizationId: 'K1',
+                          firstTimeThrough: k1Datas,
+                          thresholds: [],
+                        ),
+                        SizedBox(height: 27.h),
+                        FirstTimeThroughOrganizationCard(
+                          organizationId: 'K6',
+                          firstTimeThrough: k6Datas,
+                          thresholds: [],
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: FooterWidget(
+                        text: 'KPI Master Plan Footer Information',
+                      ),
+                    ),
+                  )
+                ],
+              ),
+            );
+          }
+
+          if (state is FetchFirstTimeThroughError) {
+            return Center(
+              child: Text(state.failure.message),
+            );
           }
 
           return const SizedBox();
