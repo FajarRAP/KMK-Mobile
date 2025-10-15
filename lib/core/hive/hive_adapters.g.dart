@@ -132,3 +132,58 @@ class QualityReportDetailModelAdapter
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
+
+class ThresholdModelAdapter extends TypeAdapter<ThresholdModel> {
+  @override
+  final typeId = 9;
+
+  @override
+  ThresholdModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return ThresholdModel(
+      orgId: fields[0] as String,
+      periodMonth: fields[1] as String,
+      category: fields[2] as String,
+      thresholdName: fields[3] as String,
+      thresholdType: fields[4] as String,
+      min: (fields[5] as num).toInt(),
+      mid: (fields[6] as num).toInt(),
+      max: (fields[7] as num).toInt(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, ThresholdModel obj) {
+    writer
+      ..writeByte(8)
+      ..writeByte(0)
+      ..write(obj.orgId)
+      ..writeByte(1)
+      ..write(obj.periodMonth)
+      ..writeByte(2)
+      ..write(obj.category)
+      ..writeByte(3)
+      ..write(obj.thresholdName)
+      ..writeByte(4)
+      ..write(obj.thresholdType)
+      ..writeByte(5)
+      ..write(obj.min)
+      ..writeByte(6)
+      ..write(obj.mid)
+      ..writeByte(7)
+      ..write(obj.max);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ThresholdModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}

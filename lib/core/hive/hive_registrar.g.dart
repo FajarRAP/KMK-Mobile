@@ -10,6 +10,7 @@ extension HiveRegistrar on HiveInterface {
     registerAdapter(FirstTimeThroughModelAdapter());
     registerAdapter(QualityReportDetailModelAdapter());
     registerAdapter(QualityReportModelAdapter());
+    registerAdapter(ThresholdModelAdapter());
   }
 }
 
@@ -18,5 +19,6 @@ extension IsolatedHiveRegistrar on IsolatedHiveInterface {
     registerAdapter(FirstTimeThroughModelAdapter());
     registerAdapter(QualityReportDetailModelAdapter());
     registerAdapter(QualityReportModelAdapter());
+    registerAdapter(ThresholdModelAdapter());
   }
 }
