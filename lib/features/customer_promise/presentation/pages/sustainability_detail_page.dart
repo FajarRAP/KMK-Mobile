@@ -84,7 +84,10 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
 
           if (state is FetchSustainabilityDetailLoaded) {
             return RefreshIndicator(
-              onRefresh: () async => _customerPromiseBloc.add(_event),
+              onRefresh: () async => _customerPromiseBloc.add(_event.copyWith(
+                startDate: _dateFilterBloc.startDate,
+                endDate: _dateFilterBloc.endDate,
+              )),
               child: CustomScrollView(
                 slivers: [
                   if (widget.groupName == 'COSMA' ||

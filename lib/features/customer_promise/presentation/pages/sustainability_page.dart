@@ -62,7 +62,10 @@ class _SustainabilityPageState extends State<SustainabilityPage> {
 
           if (state is FetchSustainabilityLoaded) {
             return RefreshIndicator(
-              onRefresh: () async => _customerPromiseBloc.add(_event),
+              onRefresh: () async => _customerPromiseBloc.add(_event.copyWith(
+                startDate: _dateFilterBloc.startDate,
+                endDate: _dateFilterBloc.endDate,
+              )),
               child: CustomScrollView(
                 slivers: [
                   SliverPadding(

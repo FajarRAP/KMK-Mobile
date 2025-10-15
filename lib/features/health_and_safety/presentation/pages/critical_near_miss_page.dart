@@ -64,7 +64,10 @@ class _CriticalNearMissPageState extends State<CriticalNearMissPage> {
             final k6NearMissThreshold = state.k6Threshold;
 
             return RefreshIndicator(
-              onRefresh: () async => _healthSafetyBloc.add(_event),
+              onRefresh: () async => _healthSafetyBloc.add(_event.copyWith(
+                startDate: _dateFilterBloc.startDate,
+                endDate: _dateFilterBloc.endDate,
+              )),
               child: CustomScrollView(
                 slivers: [
                   SliverPadding(

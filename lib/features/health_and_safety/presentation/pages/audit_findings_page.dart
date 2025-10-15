@@ -70,7 +70,10 @@ class _AuditComplianceDetailPageState extends State<AuditFindingsPage> {
 
           if (state is FetchAuditFindingsLoaded) {
             return RefreshIndicator(
-              onRefresh: () async => _healthSafetyBloc.add(_event),
+              onRefresh: () async => _healthSafetyBloc.add(_event.copyWith(
+                startDate: _dateFilterBloc.startDate,
+                endDate: _dateFilterBloc.endDate,
+              )),
               child: CustomScrollView(
                 slivers: [
                   SliverToBoxAdapter(
