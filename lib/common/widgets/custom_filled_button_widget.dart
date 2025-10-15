@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 
 class CustomFilledButtonWidget extends StatelessWidget {
@@ -7,6 +8,7 @@ class CustomFilledButtonWidget extends StatelessWidget {
   final String title;
   final VoidCallback onTap;
   final bool enabled;
+  final bool isLoading;
 
   const CustomFilledButtonWidget({
     super.key,
@@ -15,6 +17,7 @@ class CustomFilledButtonWidget extends StatelessWidget {
     required this.title,
     required this.onTap,
     this.enabled = false,
+    this.isLoading = false,
   });
 
   @override
@@ -24,7 +27,6 @@ class CustomFilledButtonWidget extends StatelessWidget {
       height: height,
       child: FilledButton(
         style: ButtonStyle(
-          // backgroundColor: WidgetStatePropertyAll(AppColors.disabledColor),
           shape: WidgetStatePropertyAll(
             RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
           ),
@@ -46,7 +48,17 @@ class CustomFilledButtonWidget extends StatelessWidget {
                 : null,
             borderRadius: BorderRadius.circular(4),
           ),
-          child: Align(alignment: Alignment.center, child: Text(title)),
+          child: isLoading
+              ? Center(
+                  child: SizedBox.square(
+                    dimension: 25.dg,
+                    child: CircularProgressIndicator(
+                      color: Colors.white,
+                      strokeWidth: 3.5.dg,
+                    ),
+                  ),
+                )
+              : Align(alignment: Alignment.center, child: Text(title)),
         ),
       ),
     );

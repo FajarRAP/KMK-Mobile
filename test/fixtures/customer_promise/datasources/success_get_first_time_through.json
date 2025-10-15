@@ -1,0 +1,52 @@
+{
+    "kind": "quality#fttOrg",
+    "error": false,
+    "message": "K6",
+    "code": 200,
+    "data": {
+        "FTT": {
+            "rate": "N/A",
+            "result": 0,
+            "plan": 0,
+            "detail": [
+                {
+                    "name": "REWORK",
+                    "rate": "N/A",
+                    "result": 0,
+                    "plan": 0
+                },
+                {
+                    "name": "FG B-GRADE",
+                    "rate": "N/A",
+                    "result": 0,
+                    "plan": 0
+                },
+                {
+                    "name": "FG C-GRADE",
+                    "rate": "N/A",
+                    "result": 0,
+                    "plan": 0
+                }
+            ]
+        },
+        "bottom": {
+            "rate": "95.38%",
+            "result": 30239.5,
+            "plan": 31703,
+            "detail": [
+                {
+                    "name": "REWORK",
+                    "rate": "0.00%",
+                    "result": 0,
+                    "plan": 31703
+                },
+                {
+                    "name": "C-GRADE",
+                    "rate": "4.62%",
+                    "result": 1463.5,
+                    "plan": 31703
+                }
+            ]
+        }
+    }
+}

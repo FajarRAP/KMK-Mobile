@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 
+import '../../core/enums/enums.dart';
+
 class DataResultWidget extends StatelessWidget {
   final EdgeInsetsGeometry padding;
   final bool isInsideOrganizationCard;
@@ -8,6 +10,7 @@ class DataResultWidget extends StatelessWidget {
   final String? rate;
   final String? result;
   final String? total;
+  final Metrics metrics;
 
   const DataResultWidget({
     super.key,
@@ -17,6 +20,7 @@ class DataResultWidget extends StatelessWidget {
     this.rate,
     this.result,
     this.total,
+    this.metrics = Metrics.production,
   });
 
   @override
@@ -28,24 +32,40 @@ class DataResultWidget extends StatelessWidget {
         children: [
           Expanded(
             flex: 2,
-            child: Text(
-              rate == null && !isInsideOrganizationCard
-                  ? '-'
-                  : rate == null && !isInsideOrganizationCard
-                  ? ''
-                  : rate ?? '',
-              style: TextStyle(
-                color: rate == null && !isInsideOrganizationCard
-                    ? AppColors.blackKMK
-                    : colorBucket,
-                fontSize: 30,
-                fontWeight: FontWeight.w600,
-                letterSpacing: -0.03,
+            child: switch (metrics) {
+              Metrics.costVsBudget => Text(
+                rate ?? 'N/A',
+                style: TextStyle(
+                  color: rate == null && !isInsideOrganizationCard
+                      ? AppColors.blackKMK
+                      : colorBucket,
+                  fontSize: 30,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: -0.03,
+                ),
+                textAlign: rate == null && !isInsideOrganizationCard
+                    ? TextAlign.center
+                    : null,
               ),
-              textAlign: rate == null && !isInsideOrganizationCard
-                  ? TextAlign.center
-                  : null,
-            ),
+              _ => Text(
+                rate == null && isInsideOrganizationCard
+                    ? ''
+                    : rate == null && !isInsideOrganizationCard
+                    ? '-'
+                    : rate ?? '',
+                style: TextStyle(
+                  color: rate == null && !isInsideOrganizationCard
+                      ? AppColors.blackKMK
+                      : colorBucket,
+                  fontSize: 30,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: -0.03,
+                ),
+                textAlign: rate == null && !isInsideOrganizationCard
+                    ? TextAlign.center
+                    : null,
+              ),
+            },
           ),
           Expanded(
             flex: 3,
@@ -54,28 +74,52 @@ class DataResultWidget extends StatelessWidget {
               children: [
                 Text.rich(
                   TextSpan(
-                    children: [
-                      TextSpan(
-                        text: result ?? '0',
-                        style: TextStyle(
-                          fontWeight: isInsideOrganizationCard
-                              ? FontWeight.w500
-                              : FontWeight.w400,
-                          color: AppColors.blackColor,
-                          fontSize: 16,
-                          letterSpacing: -0.03,
+                    children: switch (metrics) {
+                      Metrics.costVsBudget => [
+                        TextSpan(
+                          text: result != null ? '\$$result' : '0',
+                          style: TextStyle(
+                            fontWeight: isInsideOrganizationCard
+                                ? FontWeight.w500
+                                : FontWeight.w400,
+                            color: AppColors.blackColor,
+                            fontSize: 16,
+                            letterSpacing: -0.03,
+                          ),
                         ),
-                      ),
-                      TextSpan(
-                        text: ' / ${total ?? '0'}',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w400,
-                          color: AppColors.softGreyColor,
-                          fontSize: 12,
-                          letterSpacing: -0.03,
+                        TextSpan(
+                          text: total != null ? ' / \$$total' : ' / 0',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.softGreyColor,
+                            fontSize: 12,
+                            letterSpacing: -0.03,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                      _ => [
+                        TextSpan(
+                          text: result != null ? '$result' : '0',
+                          style: TextStyle(
+                            fontWeight: isInsideOrganizationCard
+                                ? FontWeight.w500
+                                : FontWeight.w400,
+                            color: AppColors.blackColor,
+                            fontSize: 16,
+                            letterSpacing: -0.03,
+                          ),
+                        ),
+                        TextSpan(
+                          text: total != null ? ' / $total' : ' / 0',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w400,
+                            color: AppColors.softGreyColor,
+                            fontSize: 12,
+                            letterSpacing: -0.03,
+                          ),
+                        ),
+                      ],
+                    },
                   ),
                   textAlign: TextAlign.center,
                 ),

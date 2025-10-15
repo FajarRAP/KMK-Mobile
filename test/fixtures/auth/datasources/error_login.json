@@ -1,0 +1,7 @@
+{
+    "kind": "user#login",
+    "error": true,
+    "message": "detail error information",
+    "code": 200,
+    "data": null
+}

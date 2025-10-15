@@ -1,29 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:kmk/common/widgets/data_result_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 
+import '../../core/enums/enums.dart';
+
 class OrganizationIdCardWidget extends StatelessWidget {
-  final String organizationId;
+  final String organization;
   final Color colorBucket;
-  final String? rate;
-  final String? result;
-  final String? total;
   final List<Widget> buildings;
+  final Metrics metrics;
 
   const OrganizationIdCardWidget({
     super.key,
-    required this.organizationId,
+    required this.organization,
     required this.colorBucket,
-    this.rate,
-    this.result,
-    this.total,
     required this.buildings,
+    required this.metrics,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.all(10),
+      margin: EdgeInsets.symmetric(horizontal: 10.w, vertical: 20.h),
       padding: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -52,24 +51,26 @@ class OrganizationIdCardWidget extends StatelessWidget {
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                organizationId,
+                organization,
                 style: const TextStyle(
                   fontSize: 16,
                   color: Colors.white,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
             ),
           ),
-          const SizedBox(height: 18),
-          DataResultWidget(
-            padding: const EdgeInsetsGeometry.all(10),
-            colorBucket: colorBucket,
-            isInsideOrganizationCard: true,
-            rate: rate,
-            result: result,
-            total: total,
-          ),
+          if (metrics != Metrics.costVsBudget) ...[
+            const SizedBox(height: 18),
+            DataResultWidget(
+              padding: const EdgeInsetsGeometry.all(10),
+              colorBucket: colorBucket,
+              isInsideOrganizationCard: true,
+              // rate: rate,
+              // result: result,
+              // total: total,
+            ),
+          ],
           ...buildings,
         ],
       ),

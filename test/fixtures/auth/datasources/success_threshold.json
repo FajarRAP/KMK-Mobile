@@ -1,0 +1,378 @@
+{
+    "kind": "basic#threshold",
+    "error": false,
+    "message": "K1",
+    "code": 200,
+    "data": [
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Compliance",
+            "thresholdName": "Audit",
+            "thresholdType": "Exact",
+            "min": 100,
+            "mid": 100,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Compliance",
+            "thresholdName": "Internal Audit",
+            "thresholdType": "Exact",
+            "min": 0,
+            "mid": 0,
+            "max": 0
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Compliance",
+            "thresholdName": "Self Assessment",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 0,
+            "max": 90
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "CoNCP",
+            "thresholdName": "CoNCP",
+            "thresholdType": "Under",
+            "min": 0,
+            "mid": 90,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "CoNCP",
+            "thresholdName": "Line Contribution",
+            "thresholdType": "Under",
+            "min": 0,
+            "mid": 0,
+            "max": 0
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "CoNCP",
+            "thresholdName": "QC Accuracy",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 0,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "CoNCP",
+            "thresholdName": "QC Detection",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 95,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Cost and Budget",
+            "thresholdName": "Cost and Budget",
+            "thresholdType": "Under",
+            "min": 0,
+            "mid": 95,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "FOTP",
+            "thresholdName": "Delays",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 0,
+            "max": 0
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "FOTP",
+            "thresholdName": "FOTP",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 90,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "FOTP",
+            "thresholdName": "Overtime",
+            "thresholdType": "Under",
+            "min": 0,
+            "mid": 0,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "FTT",
+            "thresholdName": "Defect Rate",
+            "thresholdType": "Under",
+            "min": 0,
+            "mid": 0,
+            "max": 9
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "FTT",
+            "thresholdName": "FTT",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 90,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "FTT",
+            "thresholdName": "Line Contribution",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 90,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "FTT",
+            "thresholdName": "Type Contribution",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 90,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "HSE",
+            "thresholdName": "Accidents",
+            "thresholdType": "Exact",
+            "min": 0,
+            "mid": 0,
+            "max": 0
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "HSE",
+            "thresholdName": "Nearmiss",
+            "thresholdType": "Exact",
+            "min": 0,
+            "mid": 0,
+            "max": 0
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "MI Score",
+            "thresholdName": "MI Score",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 0,
+            "max": 95
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Production",
+            "thresholdName": "Production",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 90,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Setting Ratio",
+            "thresholdName": "Setting Ratio",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 90,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Sustainability",
+            "thresholdName": "Absenteeism Rate",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 95,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Sustainability",
+            "thresholdName": "Carbon Emission / Pr",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 95,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Sustainability",
+            "thresholdName": "Compliance",
+            "thresholdType": "Exact",
+            "min": 100,
+            "mid": 100,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Sustainability",
+            "thresholdName": "COSMA",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 95,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Sustainability",
+            "thresholdName": "Energy Recovery",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 95,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Sustainability",
+            "thresholdName": "Energy Usage / Pr",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 95,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Sustainability",
+            "thresholdName": "Gender Equity index",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 95,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Sustainability",
+            "thresholdName": "Health & Safety Bucket",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 95,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Sustainability",
+            "thresholdName": "HRM Bucket",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 95,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Sustainability",
+            "thresholdName": "Injury Illness Rate",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 95,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Sustainability",
+            "thresholdName": "Line Contribution",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 0,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Sustainability",
+            "thresholdName": "LTIR",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 95,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Sustainability",
+            "thresholdName": "Safe Machine Rate",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 95,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Sustainability",
+            "thresholdName": "Safety Facilitator Rate",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 95,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Sustainability",
+            "thresholdName": "Sustainability",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 90,
+            "max": 95
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Sustainability",
+            "thresholdName": "Turnover Rate",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 95,
+            "max": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "Sustainability",
+            "thresholdName": "Waste / Pr",
+            "thresholdType": "Over",
+            "min": 0,
+            "mid": 95,
+            "max": 100
+        }
+    ]
+}
