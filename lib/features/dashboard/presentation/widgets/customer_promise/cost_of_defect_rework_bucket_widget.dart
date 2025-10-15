@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../core/configs/router/app_router.dart';
+import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../domain/entities/summary_entity.dart';
@@ -46,8 +48,8 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
             child: Stack(
               children: [
                 _BucketCard(
-                  bucketColor: bucketColor,
                   costOfDefect: concp,
+                  threshold: threshold,
                 ),
                 if (!canAcessConcp) const AccessLockedWidget(),
               ],
@@ -73,8 +75,8 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
             child: Stack(
               children: [
                 _BucketCard(
-                  bucketColor: bucketColor,
                   costOfDefect: concp,
+                  threshold: threshold,
                 ),
                 if (!canAcessConcp) const AccessLockedWidget(),
               ],
@@ -90,15 +92,20 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
 
 class _BucketCard extends StatelessWidget {
   const _BucketCard({
-    this.bucketColor,
     this.costOfDefect,
+    this.threshold,
   });
 
-  final Color? bucketColor;
   final SummaryEntity? costOfDefect;
+  final ThresholdEntity? threshold;
 
   @override
   Widget build(BuildContext context) {
+    final isDataNull = costOfDefect == null && threshold == null;
+    final bucketColor = !isDataNull
+        ? MapColorUtil.instance.mapColor(costOfDefect!.rate, threshold!)
+        : context.colors.greyKMK;
+
     return Container(
       decoration: BoxDecoration(
         border: Border.all(
@@ -107,10 +114,14 @@ class _BucketCard extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
+          // BoxShadow(
+          //   offset: const Offset(0, 4),
+          //   color: context.colors.blackShadowColor.withValues(alpha: 0.07),
+          //   blurRadius: 100,
+          // ),
           BoxShadow(
-            offset: const Offset(0, 4),
-            color: context.colors.blackShadowColor.withValues(alpha: 0.07),
-            blurRadius: 100,
+            color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+            blurRadius: 20,
           ),
         ],
         color: context.colors.cardSurfaceSoft,
@@ -155,7 +166,9 @@ class _BucketCard extends StatelessWidget {
                     Text(
                       costOfDefect?.rate ?? 'N/A',
                       style: TextStyle(
-                        color: context.colors.onSurface,
+                        color: bucketColor == context.colors.greyKMK
+                            ? context.colors.resultTextColor
+                            : bucketColor,
                         fontSize: 36,
                         fontWeight: FontWeight.w700,
                         letterSpacing: -0.02,

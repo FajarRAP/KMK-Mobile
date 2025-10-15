@@ -195,6 +195,9 @@ class _LoginPageState extends State<LoginPage> {
           };
 
           return LoginButton(
+            isEnabled: _userIdController.text.isNotEmpty &&
+                _passwordController.text.isNotEmpty,
+            isLoading: state is LoginLoading,
             onTap: _userIdController.text.isEmpty ||
                     _passwordController.text.isEmpty
                 ? null

@@ -175,7 +175,9 @@ class _BucketCard extends StatelessWidget {
                       Text(
                         settingRatio?.rate ?? 'N/A',
                         style: TextStyle(
-                          color: settingRatioColor,
+                          color: settingRatioColor == context.colors.greyKMK
+                              ? context.colors.resultTextColor
+                              : settingRatioColor,
                           fontSize: 36,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.02,
@@ -252,7 +254,9 @@ class _BucketCard extends StatelessWidget {
                       ? 'N/A'
                       : spkAccuracy?.rate ?? 'N/A',
                   style: TextStyle(
-                    color: spkAccuracyColor,
+                    color: spkAccuracyColor == context.colors.greyKMK
+                        ? context.colors.resultTextColor
+                        : spkAccuracyColor,
                     fontSize: 36,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.02,

@@ -82,6 +82,7 @@ class _DashboardPageState extends State<DashboardPage> {
             preferredSize: const Size.fromHeight(140),
             child: AppBarWidget(
               title: 'Dashboard',
+              fontSize: 22.sp,
               onWeeklySubmit: _onRangePicked,
               onMonthlySelectionChanged: _onRangePicked,
               onCustomSubmit: _onRangePicked,
@@ -111,9 +112,9 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Widget _buildSectionTabBar() {
     return Container(
-      height: 40,
+      height: 40.h,
       margin: EdgeInsets.symmetric(
-        horizontal: 25.w,
+        horizontal: 20.w,
         vertical: 15.h,
       ),
       padding: const EdgeInsets.all(3),
@@ -123,14 +124,16 @@ class _DashboardPageState extends State<DashboardPage> {
         boxShadow: cardBoxShadow,
       ),
       child: TabBar(
-        labelStyle: const TextStyle(
+        padding: EdgeInsets.zero,
+        labelPadding: EdgeInsets.symmetric(horizontal: 4.w),
+        labelStyle: TextStyle(
           color: Colors.white,
-          fontSize: 12,
+          fontSize: 12.sp,
           fontWeight: FontWeight.w600,
         ),
         physics: const ClampingScrollPhysics(),
-        isScrollable: true,
-        tabAlignment: TabAlignment.center,
+        // isScrollable: true,
+        tabAlignment: TabAlignment.fill,
         dividerHeight: 0,
         indicator: ShapeDecoration(
           color: context.colors.indicatorTabtColor,
@@ -138,14 +141,30 @@ class _DashboardPageState extends State<DashboardPage> {
         ),
         unselectedLabelStyle: TextStyle(
           color: context.colors.softGreyColor,
-          fontSize: 12,
+          fontSize: 12.sp,
           fontWeight: FontWeight.w500,
         ),
         indicatorSize: TabBarIndicatorSize.tab,
         tabs: const [
-          Tab(text: 'Manufacturing'),
-          Tab(text: 'Customer Promise'),
-          Tab(text: 'Health & Safety'),
+          // Tab(text: 'Manufacturing', ),
+          Tab(
+            child: Text(
+              'Manufacturing',
+              textAlign: TextAlign.center,
+            ),
+          ),
+          Tab(
+            child: Text(
+              'Customer Promise',
+              textAlign: TextAlign.center,
+            ),
+          ),
+          Tab(
+            child: Text(
+              'Health & Safety',
+              textAlign: TextAlign.center,
+            ),
+          ),
         ],
       ),
     );
@@ -181,7 +200,7 @@ class _DashboardPageState extends State<DashboardPage> {
         endDate: _dateFilterBloc.endDate,
       )),
       child: Container(
-        color: context.colors.bodyColor,
+        color: context.colors.backgroundColor,
         child: ListView(
           padding: const EdgeInsets.all(15),
           physics: const NeverScrollableScrollPhysics(),
@@ -208,7 +227,7 @@ class _DashboardPageState extends State<DashboardPage> {
         endDate: _dateFilterBloc.endDate,
       )),
       child: Container(
-        color: context.colors.bodyColor,
+        color: context.colors.backgroundColor,
         child: ListView(
           padding: const EdgeInsets.all(15),
           physics: const NeverScrollableScrollPhysics(),

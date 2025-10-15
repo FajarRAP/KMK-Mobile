@@ -143,7 +143,7 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                   textStyle: TextStyle(
                       fontSize: 12.sp, color: context.colors.resultTextColor),
                   todayTextStyle: TextStyle(
-                    color: context.colors.resultTextColor,
+                    color: Colors.white,
                     fontSize: 12.sp,
                     fontWeight: FontWeight.w500,
                   ),

@@ -255,7 +255,9 @@ class _BucketItem extends StatelessWidget {
               Text(
                 '\$${summary?.result ?? '0.0000'}',
                 style: TextStyle(
-                  color: color,
+                  color: color == context.colors.greyKMK
+                      ? context.colors.resultTextColor
+                      : color,
                   fontSize: 24,
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.02,

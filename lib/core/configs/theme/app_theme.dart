@@ -146,6 +146,16 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
   final Color unobscuredColor;
   final Color primaryBackgroundColor;
   final Color accessLockedColor;
+  final Color cardSurface;
+  final Color cardSurfaceSoft;
+  final Color onSurfaceSoft;
+  final Color onSurface;
+  final Color bodyColor;
+  final Color appBarTitleColor;
+  final Color dateFilterBackgroundColor;
+  final Color dateFilterForegroundColor;
+  final Color dateFilterBorderColor;
+  final Color buttonDisabledColor;
 
   const AppColorExtension({
     required this.primaryBlue,
@@ -229,12 +239,11 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
     required this.onSurface,
     required this.bodyColor,
     required this.cardSurfaceSoft,
-    // required this.titleColor,
-    // required this.headerColor,
     required this.appBarTitleColor,
     required this.dateFilterBackgroundColor,
     required this.dateFilterForegroundColor,
     required this.dateFilterBorderColor,
+    required this.buttonDisabledColor,
   });
 
   factory AppColorExtension.fromInterface(AppColorsInterface colors) {
@@ -305,8 +314,6 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
       dateFilterBorderColor: colors.dateFilterBorderColor,
       cardColor: colors.cardColor,
       backgroundColor: colors.backgroundColor,
-      // headerColor: colors.headerColor,
-      // titleColor: colors.titleColor,
       tabBgColor: colors.tabBgColor,
       calendarIconColor: colors.calendarIconColor,
       headerTitleColor: colors.headerTitleColor,
@@ -326,19 +333,9 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
       unobscuredColor: colors.unobscuredColor,
       primaryBackgroundColor: colors.primaryBackgroundColor,
       accessLockedColor: colors.accessLockedColor,
+      buttonDisabledColor: colors.buttonDisabledColor,
     );
   }
-  final Color cardSurface;
-  final Color cardSurfaceSoft;
-  final Color onSurfaceSoft;
-  final Color onSurface;
-  final Color bodyColor;
-  // final Color titleColor;
-  // final Color headerColor;
-  final Color appBarTitleColor;
-  final Color dateFilterBackgroundColor;
-  final Color dateFilterForegroundColor;
-  final Color dateFilterBorderColor;
 
   @override
   ThemeExtension<AppColorExtension> copyWith({
@@ -423,12 +420,11 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
     Color? onSurface,
     Color? bodyColor,
     Color? cardSurfaceSoft,
-    // Color? titleColor,
-    // Color? headerColor,
     Color? appBarTitleColor,
     Color? dateFilterBackgroundColor,
     Color? dateFilterForegroundColor,
     Color? dateFilterBorderColor,
+    Color? buttonDisabledColor,
   }) {
     return AppColorExtension(
       primaryBlue: primaryBlue ?? this.primaryBlue,
@@ -518,8 +514,6 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
       onSurface: onSurface ?? this.onSurface,
       bodyColor: bodyColor ?? this.bodyColor,
       cardSurfaceSoft: cardSurfaceSoft ?? this.cardSurfaceSoft,
-      // titleColor: titleColor ?? this.titleColor,
-      // headerColor: headerColor ?? this.headerColor,
       appBarTitleColor: appBarTitleColor ?? this.appBarTitleColor,
       dateFilterBackgroundColor:
           dateFilterBackgroundColor ?? this.dateFilterBackgroundColor,
@@ -527,6 +521,7 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
           dateFilterForegroundColor ?? this.dateFilterForegroundColor,
       dateFilterBorderColor:
           dateFilterBorderColor ?? this.dateFilterBorderColor,
+      buttonDisabledColor: cardSurfaceSoft ?? this.buttonDisabledColor,
     );
   }
 
@@ -649,8 +644,6 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
       onSurface: Color.lerp(onSurface, other.onSurface, t)!,
       bodyColor: Color.lerp(bodyColor, other.bodyColor, t)!,
       cardSurfaceSoft: Color.lerp(cardSurfaceSoft, other.cardSurfaceSoft, t)!,
-      // titleColor: Color.lerp(titleColor, other.titleColor, t)!,
-      // headerColor: Color.lerp(headerColor, other.headerColor, t)!,
       appBarTitleColor:
           Color.lerp(appBarTitleColor, other.appBarTitleColor, t)!,
       dateFilterBackgroundColor: Color.lerp(
@@ -659,6 +652,8 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
           dateFilterForegroundColor, other.dateFilterForegroundColor, t)!,
       dateFilterBorderColor:
           Color.lerp(dateFilterBorderColor, other.dateFilterBorderColor, t)!,
+      buttonDisabledColor:
+          Color.lerp(buttonDisabledColor, other.buttonDisabledColor, t)!,
     );
   }
 }
