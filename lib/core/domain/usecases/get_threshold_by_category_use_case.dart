@@ -29,8 +29,10 @@ class GetThresholdByCategoryUseCaseParams extends BaseParams {
     required super.endDate,
     this.category,
     this.dataType,
+    this.boxKey,
   });
 
   final String? category;
   final String? dataType;
+  final String? boxKey;
 }
