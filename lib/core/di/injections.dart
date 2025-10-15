@@ -14,6 +14,7 @@ import '../../features/auth/domain/usecases/get_user_from_local_use_case.dart';
 import '../../features/auth/domain/usecases/login_usecase.dart';
 import '../../features/auth/domain/usecases/logout_usecase.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
+import '../../features/customer_promise/data/datasources/customer_promise_local_data_source.dart';
 import '../../features/customer_promise/data/datasources/customer_promise_remote_data_source.dart';
 import '../../features/customer_promise/data/repository/customer_promise_repository_impl.dart';
 import '../../features/customer_promise/domain/repositories/customer_promise_repository.dart';
@@ -56,6 +57,7 @@ import '../../features/manufacturing/domain/usecases/get_setting_ratio_by_organi
 import '../../features/manufacturing/domain/usecases/get_setting_ratio_threshold_use_case.dart';
 import '../../features/manufacturing/presentation/bloc/manufacturing_bloc.dart';
 import '../configs/constants/api_endpoints.dart';
+import '../data/datasources/local/threshold_local_data_source.dart';
 import '../data/datasources/remote/threshold_remote_data_source.dart';
 import '../data/repositories/threshold_repository_impl.dart';
 import '../domain/repositories/threshold_repository.dart';
@@ -73,6 +75,12 @@ final injection = GetIt.instance;
 Future<void> initDependencies() async {
   /// General
   injection.registerSingleton<HiveInterface>(Hive);
+
+  // Network Info
+  injection
+    ..registerLazySingleton<NetworkInfoService>(() => NetworkInfoServiceImpl(
+        internetConnectionChecker: InternetConnectionChecker.instance))
+    ..registerLazySingleton(() => NetworkInfoCubit(injection()));
 
   injection.registerLazySingleton<Dio>(
     () => Dio(
@@ -101,10 +109,14 @@ Future<void> initDependencies() async {
   );
 
   injection
+    ..registerLazySingleton<ThresholdLocalDataSource>(
+        () => ThresholdLocalDataSourceImpl(hive: injection()))
     ..registerLazySingleton<ThresholdRemoteDataSource>(
         () => ThresholdRemoteDataSourceImpl(client: injection()))
-    ..registerLazySingleton<ThresholdRepository>(
-        () => ThresholdRepositoryImpl(thresholdRemoteDataSource: injection()))
+    ..registerLazySingleton<ThresholdRepository>(() => ThresholdRepositoryImpl(
+        thresholdLocalDataSource: injection(),
+        thresholdRemoteDataSource: injection(),
+        networkInfoService: injection()))
     ..registerLazySingleton<GetThresholdByCategoryUseCase>(
         () => GetThresholdByCategoryUseCase(thresholdRepository: injection()));
 
@@ -114,8 +126,7 @@ Future<void> initDependencies() async {
   /// Feature - Dashboard
   injectDashboard();
 
-  /// Feature - Setting Ratio
-  // injectSettingRatio();
+  /// Feature - Manufacturing
   injectManufacturing();
 
   /// Feature - Customer Promise
@@ -123,12 +134,6 @@ Future<void> initDependencies() async {
 
   /// Feature - Health and Safety
   injectHealthAndSafety();
-
-  // Network Info
-  injection
-    ..registerLazySingleton<NetworkInfoService>(() => NetworkInfoServiceImpl(
-        internetConnectionChecker: InternetConnectionChecker.instance))
-    ..registerLazySingleton(() => NetworkInfoCubit(injection()));
 
   injection<Dio>().interceptors.addAll([
     LoggerInterceptor(),
@@ -200,11 +205,15 @@ void injectDashboard() {
 
 void injectCustomerPromise() {
   injection
+    ..registerLazySingleton<CustomerPromiseLocalDataSource>(
+        () => CustomerPromiseLocalDataSourceImpl(hive: injection()))
     ..registerLazySingleton<CustomerPromiseRemoteDataSource>(
         () => CustomerPromiseRemoteDataSourceImpl(client: injection()))
     ..registerLazySingleton<CustomerPromiseRepository>(() =>
         CustomerPromiseRepositoryImpl(
-            customerPromiseRemoteDataSource: injection()))
+            customerPromiseLocalDataSource: injection(),
+            customerPromiseRemoteDataSource: injection(),
+            networkInfoService: injection()))
     ..registerLazySingleton<CustomerPromiseBloc>(
       () => CustomerPromiseBloc(
         fetchFirstTimeThroughUseCase:
