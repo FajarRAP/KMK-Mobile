@@ -40,6 +40,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       organizationId: event.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
+      boxKey: 'DASHBOARD',
     );
     final params = FetchDashboardSummariesUseCaseParams(
       startDate: event.startDate,
@@ -72,6 +73,7 @@ class DashboardBloc extends Bloc<DashboardEvent, DashboardState> {
       organizationId: event.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
+      boxKey: 'DASHBOARD',
     );
     final params = FetchDashboardSummariesUseCaseParams(
       startDate: event.startDate,
