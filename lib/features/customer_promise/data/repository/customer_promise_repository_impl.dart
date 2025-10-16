@@ -45,16 +45,17 @@ class CustomerPromiseRepositoryImpl implements CustomerPromiseRepository {
       FetchFirstTimeThroughUseCaseParams params) async {
     try {
       final hasConnection = await networkInfoService.hasConnection;
+
       if (hasConnection) {
         final result =
             await customerPromiseRemoteDataSource.fetchFirstTimeThrough(params);
         await customerPromiseLocalDataSource.cacheFirstTimeThrough(
-            params.organizationId, result);
+            params, result);
 
         return Right(result);
       } else {
-        final result = await customerPromiseLocalDataSource
-            .getFirstTimeThrough(params.organizationId);
+        final result =
+            await customerPromiseLocalDataSource.getFirstTimeThrough(params);
 
         return Right(result);
       }
@@ -91,10 +92,25 @@ class CustomerPromiseRepositoryImpl implements CustomerPromiseRepository {
       fetchFirstTimeThroughCategories(
           FetchFirstTimeThroughCategoriesUseCaseParams params) async {
     try {
-      final result = await customerPromiseRemoteDataSource
-          .fetchFirstTimeThroughCategories(params);
+      final hasConnection = await networkInfoService.hasConnection;
 
-      return Right(result);
+      if (hasConnection) {
+        final result = await customerPromiseRemoteDataSource
+            .fetchFirstTimeThroughCategories(params);
+        await customerPromiseLocalDataSource.cacheFirstTimeThroughCategory(
+            params, result);
+        return Right(result);
+      } else {
+        final result = await customerPromiseLocalDataSource
+            .getFirstTimeThroughCategory(params);
+
+        return Right(result);
+      }
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
     } on NotFoundException catch (ne) {
       return Left(NotFoundFailure(
         message: ne.message,

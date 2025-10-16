@@ -165,7 +165,8 @@ class CustomerPromiseBloc
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'FTT',
-      boxKey: 'L1.FTT.${event.organizationId}.THRESHOLDS',
+      boxKey:
+          'L2.FTT.${event.organizationId}.${event.dataType}.${event.category}.THRESHOLDS',
     );
     final params = FetchFirstTimeThroughCategoriesUseCaseParams(
       organizationId: event.organizationId,
@@ -181,6 +182,13 @@ class CustomerPromiseBloc
     ).wait;
 
     final thresholds = thresholdResult.getOrElse(() => []);
+
+    if (thresholds.isEmpty) {
+      final message =
+          'data ${event.organizationId} ${event.dataType} ${event.category} not found';
+      return emit(FetchFirstTimeThroughCategoryError(
+          NotFoundFailure(message: message.toUpperCase())));
+    }
 
     result.fold(
       (failure) => emit(FetchFirstTimeThroughCategoryError(failure)),
