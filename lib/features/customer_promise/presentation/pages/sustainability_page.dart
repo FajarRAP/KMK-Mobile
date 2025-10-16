@@ -4,10 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
-import '../../../../common/widgets/data_not_found.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../domain/entities/sustainability_entity.dart';
 import '../bloc/customer_promise_bloc.dart';
 import '../widgets/sustainability_organization_card.dart';
 
@@ -99,7 +99,43 @@ class _SustainabilityPageState extends State<SustainabilityPage> {
 
           if (state is FetchSustainabilityError &&
               state.failure is NotFoundFailure) {
-            return DataNotFound(message: state.failure.message);
+            final k1Datas = SustainabilityEntity.empty('K1');
+            final k6Datas = SustainabilityEntity.empty('K6');
+
+            return RefreshIndicator(
+              onRefresh: () async => _customerPromiseBloc.add(_event),
+              child: CustomScrollView(
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    sliver: SliverList.list(
+                      children: [
+                        SustainabilityOrganizationCard(
+                          organizationId: 'K1',
+                          sustainability: k1Datas,
+                          thresholds: [],
+                        ),
+                        const SizedBox(height: 20),
+                        SustainabilityOrganizationCard(
+                          organizationId: 'K6',
+                          sustainability: k6Datas,
+                          thresholds: [],
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: const FooterWidget(
+                        text: 'KPI Master Plan Footer Information',
+                      ),
+                    ),
+                  )
+                ],
+              ),
+            );
           }
 
           return const SizedBox();
