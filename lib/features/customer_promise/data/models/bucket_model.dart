@@ -8,12 +8,6 @@ class BucketModel extends BucketEntity {
     required super.groups,
   });
 
-  BucketEntity toEntity() => BucketEntity(
-        name: name,
-        rate: rate,
-        groups: groups,
-      );
-
   factory BucketModel.fromJson(Map<String, dynamic> json) {
     final groups = List<Map<String, dynamic>>.from(json['groups']);
 
@@ -21,6 +15,14 @@ class BucketModel extends BucketEntity {
       name: json['bucketName'],
       rate: json['rate'],
       groups: groups.map((e) => GroupModel.fromJson(e).toEntity()).toList(),
+    );
+  }
+
+  BucketEntity toEntity() {
+    return BucketEntity(
+      name: name,
+      rate: rate,
+      groups: groups,
     );
   }
 }

@@ -10,15 +10,6 @@ class GroupModel extends GroupEntity {
     required super.details,
   });
 
-  GroupEntity toEntity() => GroupEntity(
-        achievement: achievement,
-        actual: actual,
-        format: format,
-        name: name,
-        target: target,
-        details: details,
-      );
-
   factory GroupModel.fromJson(Map<String, dynamic> json) {
     final details = Map<String, dynamic>.from(
       json['detail'] is List ? {} : json['detail'],
@@ -31,6 +22,17 @@ class GroupModel extends GroupEntity {
       name: json['groupName'],
       target: json['target'],
       details: details.entries.map((e) => '${e.value}').toList(),
+    );
+  }
+
+  GroupEntity toEntity() {
+    return GroupEntity(
+      achievement: achievement,
+      actual: actual,
+      format: format,
+      name: name,
+      target: target,
+      details: details,
     );
   }
 }
