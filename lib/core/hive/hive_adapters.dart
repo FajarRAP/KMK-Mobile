@@ -1,20 +1,37 @@
 import 'package:hive_ce_flutter/hive_flutter.dart';
 
+import '../../features/customer_promise/data/models/bucket_model.dart';
 import '../../features/customer_promise/data/models/first_time_through_category_model.dart';
 import '../../features/customer_promise/data/models/first_time_through_model.dart';
+import '../../features/customer_promise/data/models/group_model.dart';
 import '../../features/customer_promise/data/models/quality_report_detail_model.dart';
 import '../../features/customer_promise/data/models/quality_report_model.dart';
+import '../../features/customer_promise/data/models/sustainability_detail_index_model.dart';
+import '../../features/customer_promise/data/models/sustainability_detail_model.dart';
+import '../../features/customer_promise/data/models/sustainability_model.dart';
+import '../../features/customer_promise/domain/entities/bucket_entity.dart';
+import '../../features/customer_promise/domain/entities/group_entity.dart';
 import '../../features/customer_promise/domain/entities/quality_report_detail_entity.dart';
 import '../../features/customer_promise/domain/entities/quality_report_entity.dart';
+import '../../features/customer_promise/domain/entities/sustainability_detail_index_entity.dart';
 import '../data/models/threshold_model.dart';
 
 @GenerateAdapters(
   [
     AdapterSpec<ThresholdModel>(),
+    // L1 First Time Through
+    AdapterSpec<FirstTimeThroughModel>(),
     AdapterSpec<QualityReportModel>(),
     AdapterSpec<QualityReportDetailModel>(),
-    AdapterSpec<FirstTimeThroughModel>(),
+    // L2 First Time Through
     AdapterSpec<FirstTimeThroughCategoryModel>(),
+    // L1 Sustainability
+    AdapterSpec<SustainabilityModel>(),
+    AdapterSpec<BucketModel>(),
+    AdapterSpec<GroupModel>(),
+    // L2 Sustainability
+    AdapterSpec<SustainabilityDetailModel>(),
+    AdapterSpec<SustainabilityDetailIndexModel>(),
   ],
 )
 part 'hive_adapters.g.dart';

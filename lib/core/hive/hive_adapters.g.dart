@@ -225,3 +225,220 @@ class FirstTimeThroughCategoryModelAdapter
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
+
+class SustainabilityModelAdapter extends TypeAdapter<SustainabilityModel> {
+  @override
+  final typeId = 11;
+
+  @override
+  SustainabilityModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return SustainabilityModel(
+      organizationId: fields[0] as String,
+      index: fields[1] as String,
+      buckets: (fields[2] as List).cast<BucketEntity>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, SustainabilityModel obj) {
+    writer
+      ..writeByte(3)
+      ..writeByte(0)
+      ..write(obj.organizationId)
+      ..writeByte(1)
+      ..write(obj.index)
+      ..writeByte(2)
+      ..write(obj.buckets);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SustainabilityModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class BucketModelAdapter extends TypeAdapter<BucketModel> {
+  @override
+  final typeId = 12;
+
+  @override
+  BucketModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return BucketModel(
+      name: fields[0] as String,
+      rate: fields[1] as String,
+      groups: (fields[2] as List).cast<GroupEntity>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, BucketModel obj) {
+    writer
+      ..writeByte(3)
+      ..writeByte(0)
+      ..write(obj.name)
+      ..writeByte(1)
+      ..write(obj.rate)
+      ..writeByte(2)
+      ..write(obj.groups);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is BucketModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class GroupModelAdapter extends TypeAdapter<GroupModel> {
+  @override
+  final typeId = 13;
+
+  @override
+  GroupModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return GroupModel(
+      achievement: fields[0] as String,
+      actual: fields[1] as String,
+      format: fields[2] as String,
+      name: fields[3] as String,
+      target: fields[4] as String,
+      details: (fields[5] as List).cast<String>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, GroupModel obj) {
+    writer
+      ..writeByte(6)
+      ..writeByte(0)
+      ..write(obj.achievement)
+      ..writeByte(1)
+      ..write(obj.actual)
+      ..writeByte(2)
+      ..write(obj.format)
+      ..writeByte(3)
+      ..write(obj.name)
+      ..writeByte(4)
+      ..write(obj.target)
+      ..writeByte(5)
+      ..write(obj.details);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is GroupModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class SustainabilityDetailModelAdapter
+    extends TypeAdapter<SustainabilityDetailModel> {
+  @override
+  final typeId = 14;
+
+  @override
+  SustainabilityDetailModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return SustainabilityDetailModel(
+      categoryName: fields[0] as String,
+      total: fields[1] as String,
+      format: fields[2] as String,
+      indices: (fields[3] as List).cast<SustainabilityDetailIndexEntity>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, SustainabilityDetailModel obj) {
+    writer
+      ..writeByte(4)
+      ..writeByte(0)
+      ..write(obj.categoryName)
+      ..writeByte(1)
+      ..write(obj.total)
+      ..writeByte(2)
+      ..write(obj.format)
+      ..writeByte(3)
+      ..write(obj.indices);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SustainabilityDetailModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class SustainabilityDetailIndexModelAdapter
+    extends TypeAdapter<SustainabilityDetailIndexModel> {
+  @override
+  final typeId = 15;
+
+  @override
+  SustainabilityDetailIndexModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return SustainabilityDetailIndexModel(
+      indexName: fields[0] as String,
+      target: fields[1] as String,
+      result: fields[2] as String,
+      achievement: fields[3] as String,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, SustainabilityDetailIndexModel obj) {
+    writer
+      ..writeByte(4)
+      ..writeByte(0)
+      ..write(obj.indexName)
+      ..writeByte(1)
+      ..write(obj.target)
+      ..writeByte(2)
+      ..write(obj.result)
+      ..writeByte(3)
+      ..write(obj.achievement);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SustainabilityDetailIndexModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}

@@ -7,20 +7,30 @@ import 'package:kmk/core/hive/hive_adapters.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
+    registerAdapter(BucketModelAdapter());
     registerAdapter(FirstTimeThroughCategoryModelAdapter());
     registerAdapter(FirstTimeThroughModelAdapter());
+    registerAdapter(GroupModelAdapter());
     registerAdapter(QualityReportDetailModelAdapter());
     registerAdapter(QualityReportModelAdapter());
+    registerAdapter(SustainabilityDetailIndexModelAdapter());
+    registerAdapter(SustainabilityDetailModelAdapter());
+    registerAdapter(SustainabilityModelAdapter());
     registerAdapter(ThresholdModelAdapter());
   }
 }
 
 extension IsolatedHiveRegistrar on IsolatedHiveInterface {
   void registerAdapters() {
+    registerAdapter(BucketModelAdapter());
     registerAdapter(FirstTimeThroughCategoryModelAdapter());
     registerAdapter(FirstTimeThroughModelAdapter());
+    registerAdapter(GroupModelAdapter());
     registerAdapter(QualityReportDetailModelAdapter());
     registerAdapter(QualityReportModelAdapter());
+    registerAdapter(SustainabilityDetailIndexModelAdapter());
+    registerAdapter(SustainabilityDetailModelAdapter());
+    registerAdapter(SustainabilityModelAdapter());
     registerAdapter(ThresholdModelAdapter());
   }
 }
