@@ -42,14 +42,14 @@ void main() {
         () async {
       // Arrange
       final entity = FirstTimeThroughModel.fromEntity(tFirstTimeThroughEntity);
-      when(() => mockHive.box(HiveBox.customerPromiseBox)).thenReturn(mockBox);
+      when(() => mockHive.box(HiveBox.dataBox)).thenReturn(mockBox);
       when(() => mockBox.put('L1.FTT', entity)).thenAnswer((_) async {});
 
       // Act
       await dataSource.cacheFirstTimeThrough('K1', tFirstTimeThroughEntity);
 
       // Assert
-      verify(() => mockHive.box(HiveBox.customerPromiseBox)).called(1);
+      verify(() => mockHive.box(HiveBox.dataBox)).called(1);
       verify(() => mockBox.put('L1.FTT', entity)).called(1);
       verifyNoMoreInteractions(mockHive);
       verifyNoMoreInteractions(mockBox);
@@ -57,8 +57,7 @@ void main() {
 
     test('should throw CacheException when unexpected error occur', () {
       // Arrange
-      when(() => mockHive.box(HiveBox.customerPromiseBox))
-          .thenThrow(Exception());
+      when(() => mockHive.box(HiveBox.dataBox)).thenThrow(Exception());
 
       // Act
       final call = dataSource.cacheFirstTimeThrough;
@@ -66,7 +65,7 @@ void main() {
       // Assert
       expect(() => call('K1', tFirstTimeThroughEntity),
           throwsA(isA<CacheException>()));
-      verify(() => mockHive.box(HiveBox.customerPromiseBox)).called(1);
+      verify(() => mockHive.box(HiveBox.dataBox)).called(1);
       verifyNoMoreInteractions(mockHive);
       verifyZeroInteractions(mockBox);
     });
@@ -79,7 +78,7 @@ void main() {
         'should return FirstTimeThroughEntity and call box and get method one time each when getFirstTimeThrough() called',
         () async {
       // Arrange
-      when(() => mockHive.box(HiveBox.customerPromiseBox)).thenReturn(mockBox);
+      when(() => mockHive.box(HiveBox.dataBox)).thenReturn(mockBox);
       when(() => mockBox.get('L1.FTT', defaultValue: defaultValue))
           .thenReturn(tFirstTimeThroughEntity);
 
@@ -88,7 +87,7 @@ void main() {
 
       // Assert
       expect(result, tFirstTimeThroughEntity);
-      verify(() => mockHive.box(HiveBox.customerPromiseBox)).called(1);
+      verify(() => mockHive.box(HiveBox.dataBox)).called(1);
       verify(() => mockBox.get('L1.FTT', defaultValue: defaultValue)).called(1);
       verifyNoMoreInteractions(mockHive);
       verifyNoMoreInteractions(mockBox);
@@ -96,7 +95,7 @@ void main() {
 
     test('should return default value when not found', () async {
       // Arrange
-      when(() => mockHive.box(HiveBox.customerPromiseBox)).thenReturn(mockBox);
+      when(() => mockHive.box(HiveBox.dataBox)).thenReturn(mockBox);
       when(() => mockBox.get('L1.FTT', defaultValue: defaultValue))
           .thenReturn(defaultValue);
 
@@ -105,7 +104,7 @@ void main() {
 
       // Assert
       expect(result, defaultValue);
-      verify(() => mockHive.box(HiveBox.customerPromiseBox)).called(1);
+      verify(() => mockHive.box(HiveBox.dataBox)).called(1);
       verify(() => mockBox.get('L1.FTT', defaultValue: defaultValue)).called(1);
       verifyNoMoreInteractions(mockHive);
       verifyNoMoreInteractions(mockBox);

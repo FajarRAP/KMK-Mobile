@@ -21,7 +21,7 @@ class CustomerPromiseLocalDataSourceImpl
   Future<void> cacheFirstTimeThrough(
       String organizationId, FirstTimeThroughEntity entity) async {
     try {
-      final box = hive.box(HiveBox.customerPromiseBox);
+      final box = hive.box(HiveBox.dataBox);
       await box.put(
         'L1.FTT.$organizationId',
         FirstTimeThroughModel.fromEntity(entity),
@@ -35,7 +35,7 @@ class CustomerPromiseLocalDataSourceImpl
   Future<FirstTimeThroughEntity> getFirstTimeThrough(
       String organizationId) async {
     try {
-      final box = hive.box(HiveBox.customerPromiseBox);
+      final box = hive.box(HiveBox.dataBox);
       return box.get(
         'L1.FTT.$organizationId',
         defaultValue: FirstTimeThroughEntity.empty(organizationId),
