@@ -4,10 +4,16 @@ import '../../../../core/configs/constants/hive_box.dart';
 import '../../../../core/exceptions/exceptions.dart';
 import '../../domain/entities/first_time_through_category_entity.dart';
 import '../../domain/entities/first_time_through_entity.dart';
+import '../../domain/entities/sustainability_detail_entity.dart';
+import '../../domain/entities/sustainability_entity.dart';
 import '../../domain/usecases/fetch_first_time_through_categories_use_case.dart';
 import '../../domain/usecases/fetch_first_time_through_use_case.dart';
+import '../../domain/usecases/fetch_sustainability_detail_use_case.dart';
+import '../../domain/usecases/fetch_sustainability_use_case.dart';
 import '../models/first_time_through_category_model.dart';
 import '../models/first_time_through_model.dart';
+import '../models/sustainability_detail_model.dart';
+import '../models/sustainability_model.dart';
 
 abstract interface class CustomerPromiseLocalDataSource {
   Future<void> cacheFirstTimeThrough(
@@ -19,6 +25,15 @@ abstract interface class CustomerPromiseLocalDataSource {
       List<FirstTimeThroughCategoryEntity> entities);
   Future<List<FirstTimeThroughCategoryEntity>> getFirstTimeThroughCategory(
       FetchFirstTimeThroughCategoriesUseCaseParams params);
+  Future<void> cacheSustainability(
+      FetchSustainabilityUseCaseParams params, SustainabilityEntity entity);
+  Future<SustainabilityEntity> getSustainability(
+      FetchSustainabilityUseCaseParams params);
+  Future<void> cacheSustainabilityDetail(
+      FetchSustainabilityDetailUseCaseParams params,
+      List<SustainabilityDetailEntity> entities);
+  Future<List<SustainabilityDetailEntity>> getSustainabilityDetail(
+      FetchSustainabilityDetailUseCaseParams params);
 }
 
 class CustomerPromiseLocalDataSourceImpl
@@ -70,7 +85,6 @@ class CustomerPromiseLocalDataSourceImpl
             .toList(),
       );
     } catch (e) {
-      
       throw CacheException(message: '$e');
     }
   }
@@ -86,6 +100,69 @@ class CustomerPromiseLocalDataSourceImpl
       );
 
       return List<FirstTimeThroughCategoryModel>.from(result)
+          .map((e) => e.toEntity())
+          .toList();
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<void> cacheSustainability(FetchSustainabilityUseCaseParams params,
+      SustainabilityEntity entity) async {
+    try {
+      final box = hive.box(HiveBox.dataBox);
+      await box.put(
+        'L1.SUSTAINABILITY.${params.organizationId}',
+        SustainabilityModel.fromEntity(entity),
+      );
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<SustainabilityEntity> getSustainability(
+      FetchSustainabilityUseCaseParams params) async {
+    try {
+      final box = hive.box(HiveBox.dataBox);
+      final result = box.get(
+        'L1.SUSTAINABILITY.${params.organizationId}',
+        defaultValue: SustainabilityEntity.empty(params.organizationId),
+      );
+
+      return (result as SustainabilityModel).toEntity();
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<void> cacheSustainabilityDetail(
+      FetchSustainabilityDetailUseCaseParams params,
+      List<SustainabilityDetailEntity> entities) async {
+    try {
+      final box = hive.box(HiveBox.dataBox);
+      await box.put(
+        'L2.SUSTAINABILITY.${params.organizationId}.${params.bucketName}.${params.groupName}',
+        entities.map((e) => SustainabilityDetailModel.fromEntity(e)).toList(),
+      );
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<List<SustainabilityDetailEntity>> getSustainabilityDetail(
+      FetchSustainabilityDetailUseCaseParams params) async {
+    try {
+      final box = hive.box(HiveBox.dataBox);
+      final result = box.get(
+        'L2.SUSTAINABILITY.${params.organizationId}.${params.bucketName}.${params.groupName}',
+        defaultValue: <SustainabilityDetailEntity>[],
+      );
+
+      return List<SustainabilityDetailModel>.from(result)
           .map((e) => e.toEntity())
           .toList();
     } catch (e) {

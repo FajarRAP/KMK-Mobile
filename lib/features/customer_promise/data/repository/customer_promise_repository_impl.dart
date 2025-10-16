@@ -138,10 +138,26 @@ class CustomerPromiseRepositoryImpl implements CustomerPromiseRepository {
   Future<Either<Failure, SustainabilityEntity>> fetchSustainability(
       FetchSustainabilityUseCaseParams params) async {
     try {
-      final result =
-          await customerPromiseRemoteDataSource.fetchSustainability(params);
+      final hasConnection = await networkInfoService.hasConnection;
 
-      return Right(result);
+      if (hasConnection) {
+        final result =
+            await customerPromiseRemoteDataSource.fetchSustainability(params);
+        await customerPromiseLocalDataSource.cacheSustainability(
+            params, result);
+
+        return Right(result);
+      } else {
+        final result =
+            await customerPromiseLocalDataSource.getSustainability(params);
+
+        return Right(result);
+      }
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
     } on NotFoundException catch (ne) {
       return Left(NotFoundFailure(
         message: ne.message,
@@ -170,10 +186,26 @@ class CustomerPromiseRepositoryImpl implements CustomerPromiseRepository {
       fetchSustainabilityDetails(
           FetchSustainabilityDetailUseCaseParams params) async {
     try {
-      final result = await customerPromiseRemoteDataSource
-          .fetchSustainabilityDetails(params);
+      final hasConnection = await networkInfoService.hasConnection;
 
-      return Right(result);
+      if (hasConnection) {
+        final result = await customerPromiseRemoteDataSource
+            .fetchSustainabilityDetails(params);
+        await customerPromiseLocalDataSource.cacheSustainabilityDetail(
+            params, result);
+
+        return Right(result);
+      } else {
+        final result = await customerPromiseLocalDataSource
+            .getSustainabilityDetail(params);
+
+        return Right(result);
+      }
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
     } on NotFoundException catch (ne) {
       return Left(NotFoundFailure(
         message: ne.message,
