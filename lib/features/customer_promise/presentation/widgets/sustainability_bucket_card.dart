@@ -28,8 +28,6 @@ class SustainabilityBucketCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print(isBucketsAppeared);
-
     final bucketColor = thresholds.isNotEmpty
         ? switch (bucket.name) {
             'Health & Safety Improvement' => MapColorUtil.instance.mapColor(
