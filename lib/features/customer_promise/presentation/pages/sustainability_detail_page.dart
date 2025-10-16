@@ -5,6 +5,7 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/utils/map_color_util.dart';
 import '../../../../common/widgets/app_bar_widget.dart';
+import '../../../../common/widgets/data_not_found.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/error/failure.dart';
@@ -154,9 +155,7 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
                     hasScrollBody: false,
                     child: Align(
                       alignment: Alignment.bottomCenter,
-                      child: FooterWidget(
-                        text: 'KPI Master Plan Footer Information',
-                      ),
+                      child: FooterWidget(text: '-'),
                     ),
                   ),
                 ],
@@ -171,57 +170,16 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
               child: CustomScrollView(
                 slivers: [
                   SliverToBoxAdapter(
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: context.colors.borderColor),
-                        color: context.colors.cardSurface,
-                      ),
-                      margin: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 20,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 4,
-                            ),
-                            child: Text(
-                              '${widget.organizationId} - ${widget.groupName}',
-                              style: TextStyle(
-                                color: context.colors.onSurface,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ),
-                          Divider(
-                            height: 1,
-                            color: context.colors.borderColor,
-                          ),
-                          const SizedBox(height: 15),
-                          Text(
-                            state.failure.message.toUpperCase(),
-                            style: TextStyle(
-                              color: context.colors.onSurface,
-                              fontWeight: FontWeight.w600,
-                            ),
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: 15),
-                        ],
-                      ),
+                    child: DataNotFound(
+                      title: '${widget.organizationId} - ${widget.groupName}',
+                      message: state.failure.message,
                     ),
                   ),
                   const SliverFillRemaining(
                     hasScrollBody: false,
                     child: Align(
                       alignment: Alignment.bottomCenter,
-                      child: FooterWidget(
-                        text: 'KPI Master Plan Footer Information',
-                      ),
+                      child: FooterWidget(text: '-'),
                     ),
                   ),
                 ],
