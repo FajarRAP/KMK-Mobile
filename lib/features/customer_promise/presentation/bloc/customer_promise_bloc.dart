@@ -206,14 +206,14 @@ class CustomerPromiseBloc
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'Sustainability',
-      boxKey: 'L1.Sustainability.K1.THRESHOLDS',
+      boxKey: 'L1.SUSTAINABILITY.K1.THRESHOLDS',
     );
     final k6ThresholdParams = GetThresholdByCategoryUseCaseParams(
       organizationId: 'K6',
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'Sustainability',
-      boxKey: 'L1.Sustainability.K6.THRESHOLDS',
+      boxKey: 'L1.SUSTAINABILITY.K6.THRESHOLDS',
     );
     final k1Params = FetchSustainabilityUseCaseParams(
       organizationId: 'K1',
@@ -272,7 +272,8 @@ class CustomerPromiseBloc
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'Sustainability',
-      boxKey: 'L2.Sustainability.${event.organizationId}.THRESHOLDS',
+      boxKey:
+          'L2.SUSTAINABILITY.${event.organizationId}.${event.bucketName}.${event.groupName}.THRESHOLDS',
     );
     final params = FetchSustainabilityDetailUseCaseParams(
       organizationId: event.organizationId,
@@ -287,10 +288,14 @@ class CustomerPromiseBloc
       _fetchSustainabilityDetailUseCase(params)
     ).wait;
 
-    final thresholds = thresholdResult
-        .getOrElse(() => [])
-        .where((e) => !e.thresholdName.toLowerCase().contains('index rate'))
-        .toList();
+    final thresholds = thresholdResult.getOrElse(() => []);
+
+    if (thresholds.isEmpty) {
+      final message =
+          'data ${event.organizationId} ${event.groupName} not found';
+      return emit(FetchSustainabilityDetailError(
+          NotFoundFailure(message: message.toUpperCase())));
+    }
 
     result.fold(
       (failure) => emit(FetchSustainabilityDetailError(failure)),
