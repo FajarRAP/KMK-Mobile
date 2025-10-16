@@ -187,3 +187,41 @@ class ThresholdModelAdapter extends TypeAdapter<ThresholdModel> {
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
+
+class FirstTimeThroughCategoryModelAdapter
+    extends TypeAdapter<FirstTimeThroughCategoryModel> {
+  @override
+  final typeId = 10;
+
+  @override
+  FirstTimeThroughCategoryModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return FirstTimeThroughCategoryModel(
+      report: fields[0] as QualityReportDetailEntity,
+      details: (fields[1] as List).cast<QualityReportDetailEntity>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, FirstTimeThroughCategoryModel obj) {
+    writer
+      ..writeByte(2)
+      ..writeByte(0)
+      ..write(obj.report)
+      ..writeByte(1)
+      ..write(obj.details);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is FirstTimeThroughCategoryModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
