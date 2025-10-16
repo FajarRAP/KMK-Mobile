@@ -7,6 +7,7 @@ import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/sustainability_entity.dart';
 import '../bloc/customer_promise_bloc.dart';
 import '../widgets/sustainability_organization_card.dart';
@@ -50,9 +51,14 @@ class _SustainabilityPageState extends State<SustainabilityPage> {
           hasBackButton: true,
         ),
       ),
-      body: BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
+      body: BlocConsumer<CustomerPromiseBloc, CustomerPromiseState>(
         bloc: _customerPromiseBloc,
         buildWhen: (previous, current) => current is FetchSustainability,
+        listener: (context, state) {
+          if (state is FetchSustainabilityError) {
+            dangerFlushbar(state.failure.message).show(context);
+          }
+        },
         builder: (context, state) {
           if (state is FetchSustainabilityLoading) {
             return const Center(
