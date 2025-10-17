@@ -13,8 +13,15 @@ class AuditComplianceSummaryEntity extends Equatable {
   factory AuditComplianceSummaryEntity.empty(String organizationId) =>
       AuditComplianceSummaryEntity(
         organizationId: organizationId,
-        dailyAudits: const [],
-        otherAudits: const [],
+        dailyAudits: [
+          DailyAuditComplianceEntity.empty(),
+          DailyAuditComplianceEntity.empty(),
+        ],
+        otherAudits: [
+          AuditComplianceEntity.empty(),
+          AuditComplianceEntity.empty(),
+          AuditComplianceEntity.empty(),
+        ],
       );
 
   final String organizationId;
