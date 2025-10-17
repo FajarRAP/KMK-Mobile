@@ -14,8 +14,12 @@ import '../../features/customer_promise/domain/entities/group_entity.dart';
 import '../../features/customer_promise/domain/entities/quality_report_detail_entity.dart';
 import '../../features/customer_promise/domain/entities/quality_report_entity.dart';
 import '../../features/customer_promise/domain/entities/sustainability_detail_index_entity.dart';
+import '../../features/health_and_safety/data/models/audit_compliance_detail_model.dart';
+import '../../features/health_and_safety/data/models/audit_compliance_summary_model.dart';
 import '../../features/health_and_safety/data/models/near_miss_by_org/near_miss_detail_model.dart';
 import '../../features/health_and_safety/data/models/near_miss_by_org/near_miss_model.dart';
+import '../../features/health_and_safety/domain/entities/audit_compliance_entity.dart';
+import '../../features/health_and_safety/domain/entities/daily_audit_compliance_entity.dart';
 import '../../features/health_and_safety/domain/entities/near_miss_by_org/near_miss_detail_entity.dart';
 import '../data/models/threshold_model.dart';
 
@@ -38,6 +42,9 @@ import '../data/models/threshold_model.dart';
     // L1 NearMiss
     AdapterSpec<NearMissDetailModel>(),
     AdapterSpec<NearMissModel>(),
+    // L1 Audit Compliance
+    AdapterSpec<AuditComplianceSummaryModel>(),
+    AdapterSpec<AuditComplianceDetailModel>(),
   ],
 )
 part 'hive_adapters.g.dart';

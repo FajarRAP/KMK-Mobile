@@ -522,3 +522,82 @@ class NearMissModelAdapter extends TypeAdapter<NearMissModel> {
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
+
+class AuditComplianceSummaryModelAdapter
+    extends TypeAdapter<AuditComplianceSummaryModel> {
+  @override
+  final typeId = 18;
+
+  @override
+  AuditComplianceSummaryModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return AuditComplianceSummaryModel(
+      organizationId: fields[0] as String,
+      dailyAudits: (fields[1] as List).cast<DailyAuditComplianceEntity>(),
+      otherAudits: (fields[2] as List).cast<AuditComplianceEntity>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, AuditComplianceSummaryModel obj) {
+    writer
+      ..writeByte(3)
+      ..writeByte(0)
+      ..write(obj.organizationId)
+      ..writeByte(1)
+      ..write(obj.dailyAudits)
+      ..writeByte(2)
+      ..write(obj.otherAudits);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AuditComplianceSummaryModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class AuditComplianceDetailModelAdapter
+    extends TypeAdapter<AuditComplianceDetailModel> {
+  @override
+  final typeId = 19;
+
+  @override
+  AuditComplianceDetailModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return AuditComplianceDetailModel(
+      name: fields[0] as String,
+      result: fields[1] as String,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, AuditComplianceDetailModel obj) {
+    writer
+      ..writeByte(2)
+      ..writeByte(0)
+      ..write(obj.name)
+      ..writeByte(1)
+      ..write(obj.result);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AuditComplianceDetailModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
