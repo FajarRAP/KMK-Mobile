@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../common/utils/number_util.dart';
 import '../../configs/theme/app_colors.dart';
+import '../../shared/shared_methods.dart';
 
 class AnimatedLinearProgressIndicator extends StatelessWidget {
   const AnimatedLinearProgressIndicator({
@@ -31,7 +32,9 @@ class AnimatedLinearProgressIndicator extends StatelessWidget {
       duration: const Duration(milliseconds: 800),
       tween: Tween<double>(
         begin: 0.0,
-        end: NumberUtil.calculateDecimalRatio(result, target),
+        end: target == '0'
+            ? result.toDouble
+            : NumberUtil.calculateDecimalRatio(result, target),
       ),
     );
   }

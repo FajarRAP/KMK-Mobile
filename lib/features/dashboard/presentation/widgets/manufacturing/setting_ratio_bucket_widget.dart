@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../common/utils/map_color_util.dart';
-import '../../../../../common/utils/number_util.dart';
 import '../../../../../common/widgets/divider_widget.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
@@ -200,10 +199,10 @@ class _BucketCard extends StatelessWidget {
                             color: settingRatioColor,
                           ),
                           Text(
-                            NumberUtil.calculateDays(
-                              settingRatio?.result ?? '0',
-                              settingRatio?.target ?? '0',
-                            ),
+                            settingRatio == null ||
+                                    settingRatio?.result == '0.0'
+                                ? '0'
+                                : '${settingRatio!.result} Days',
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w500,
