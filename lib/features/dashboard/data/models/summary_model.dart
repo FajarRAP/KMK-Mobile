@@ -13,7 +13,7 @@ class SummaryModel extends SummaryEntity {
     return SummaryModel(
       name: name,
       rate: json['rate'],
-      result: json['result'],
+      result: '${json['result']}',
       target: json['target'],
       lastResult: json['lastResult'],
     );
