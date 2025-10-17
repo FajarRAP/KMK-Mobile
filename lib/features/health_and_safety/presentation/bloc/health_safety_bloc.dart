@@ -159,11 +159,13 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
       organizationId: 'K1',
       startDate: event.startDate,
       endDate: event.endDate,
+      boxKey: 'L1.AUDIT.K1.THRESHOLDS',
     );
     final k6ThresholdParams = GetThresholdByCategoryUseCaseParams(
       organizationId: 'K6',
       startDate: event.startDate,
       endDate: event.endDate,
+      boxKey: 'L1.AUDIT.K6.THRESHOLDS',
     );
     final k1Params = FetchAuditComplianceUseCaseParams(
       organizationId: 'K1',
@@ -187,24 +189,28 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
     final k6Thresholds = k6ThresholdsResult.getOrElse(() => []);
 
     final auditCompliances = <AuditComplianceSummaryEntity>[];
-    k1Result.fold(
-      (failure) => emit(FetchAuditComplianceError(failure)),
-      (auditCompliance) => auditCompliances.add(auditCompliance),
-    );
-    k6Result.fold(
-      (failure) => emit(FetchAuditComplianceError(failure)),
-      (auditCompliance) => auditCompliances.add(auditCompliance),
-    );
+    final failures = <Failure>[];
+    k1Result.fold(failures.add, auditCompliances.add);
+    k6Result.fold(failures.add, auditCompliances.add);
 
-    if (auditCompliances.length == 2) {
-      emit(FetchAuditComplianceLoaded(
-        (auditCompliances.first, k1Thresholds),
-        (auditCompliances.last, k6Thresholds),
-      ));
-    } else {
-      emit(const FetchAuditComplianceError(
-          Failure(message: 'Unknown error occured')));
+    final isNotFound =
+        (failures.every((e) => e is NotFoundFailure) && failures.isNotEmpty) ||
+            (k1Thresholds.isEmpty && k6Thresholds.isEmpty);
+
+    if (isNotFound) {
+      return emit(const FetchAuditComplianceError(
+          NotFoundFailure(message: 'Data Not Found')));
     }
+
+    if (auditCompliances.length < 2) {
+      return emit(const FetchAuditComplianceError(
+          Failure(message: 'An error occurred')));
+    }
+
+    emit(FetchAuditComplianceLoaded(
+      (auditCompliances.first, k1Thresholds),
+      (auditCompliances.last, k6Thresholds),
+    ));
   }
 
   FutureOr<void> _fetchAuditFindings(
