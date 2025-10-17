@@ -8,8 +8,10 @@ import 'package:kmk/core/hive/hive_adapters.dart';
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
     registerAdapter(AuditComplianceDetailModelAdapter());
+    registerAdapter(AuditComplianceModelAdapter());
     registerAdapter(AuditComplianceSummaryModelAdapter());
     registerAdapter(BucketModelAdapter());
+    registerAdapter(DailyAuditComplianceModelAdapter());
     registerAdapter(FirstTimeThroughCategoryModelAdapter());
     registerAdapter(FirstTimeThroughModelAdapter());
     registerAdapter(GroupModelAdapter());
@@ -27,8 +29,10 @@ extension HiveRegistrar on HiveInterface {
 extension IsolatedHiveRegistrar on IsolatedHiveInterface {
   void registerAdapters() {
     registerAdapter(AuditComplianceDetailModelAdapter());
+    registerAdapter(AuditComplianceModelAdapter());
     registerAdapter(AuditComplianceSummaryModelAdapter());
     registerAdapter(BucketModelAdapter());
+    registerAdapter(DailyAuditComplianceModelAdapter());
     registerAdapter(FirstTimeThroughCategoryModelAdapter());
     registerAdapter(FirstTimeThroughModelAdapter());
     registerAdapter(GroupModelAdapter());
