@@ -36,10 +36,25 @@ class HealthSafetyRepositoryImpl implements HealthSafetyRepository {
   Future<Either<Failure, AuditComplianceSummaryEntity>> fetchAuditCompliance(
       FetchAuditComplianceUseCaseParams params) async {
     try {
-      final result =
-          await healthSafetyRemoteDataSource.fetchAuditCompliance(params);
+      final hasConnection = await networkInfoService.hasConnection;
 
-      return Right(result);
+      if (hasConnection) {
+        final result =
+            await healthSafetyRemoteDataSource.fetchAuditCompliance(params);
+        await healthSafetyLocalDataSource.cacheAuditCompliance(params, result);
+
+        return Right(result);
+      } else {
+        final result =
+            await healthSafetyLocalDataSource.getAuditCompliance(params);
+
+        return Right(result);
+      }
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
     } on NotFoundException catch (ne) {
       return Left(NotFoundFailure(
         message: ne.message,
