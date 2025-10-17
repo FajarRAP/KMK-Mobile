@@ -63,7 +63,8 @@ class CustomerPromiseLocalDataSourceImpl
       final box = hive.box(HiveBox.dataBox);
       final result = box.get(
         'L1.FTT.${params.organizationId}',
-        defaultValue: FirstTimeThroughEntity.empty(params.organizationId),
+        defaultValue: FirstTimeThroughModel.fromEntity(
+            FirstTimeThroughEntity.empty(params.organizationId)),
       );
 
       return (result as FirstTimeThroughModel).toEntity();
@@ -80,9 +81,7 @@ class CustomerPromiseLocalDataSourceImpl
       final box = hive.box(HiveBox.dataBox);
       await box.put(
         'L2.FTT.${params.organizationId}.${params.dataType}.${params.category}',
-        entities
-            .map((e) => FirstTimeThroughCategoryModel.fromEntity(e))
-            .toList(),
+        entities.map(FirstTimeThroughCategoryModel.fromEntity).toList(),
       );
     } catch (e) {
       throw CacheException(message: '$e');
@@ -102,7 +101,9 @@ class CustomerPromiseLocalDataSourceImpl
       return List<FirstTimeThroughCategoryModel>.from(result)
           .map((e) => e.toEntity())
           .toList();
-    } catch (e) {
+    } catch (e, s) {
+      print(e);
+      print(s);
       throw CacheException(message: '$e');
     }
   }
@@ -128,7 +129,8 @@ class CustomerPromiseLocalDataSourceImpl
       final box = hive.box(HiveBox.dataBox);
       final result = box.get(
         'L1.SUSTAINABILITY.${params.organizationId}',
-        defaultValue: SustainabilityEntity.empty(params.organizationId),
+        defaultValue: SustainabilityModel.fromEntity(
+            SustainabilityEntity.empty(params.organizationId)),
       );
 
       return (result as SustainabilityModel).toEntity();
@@ -145,7 +147,7 @@ class CustomerPromiseLocalDataSourceImpl
       final box = hive.box(HiveBox.dataBox);
       await box.put(
         'L2.SUSTAINABILITY.${params.organizationId}.${params.bucketName}.${params.groupName}',
-        entities.map((e) => SustainabilityDetailModel.fromEntity(e)).toList(),
+        entities.map(SustainabilityDetailModel.fromEntity).toList(),
       );
     } catch (e) {
       throw CacheException(message: '$e');

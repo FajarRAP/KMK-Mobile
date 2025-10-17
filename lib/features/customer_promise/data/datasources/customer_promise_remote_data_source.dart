@@ -132,12 +132,8 @@ class CustomerPromiseRemoteDataSourceImpl
       switch (exception) {
         case NotFoundException():
           throw NotFoundException(message: message.toUpperCase());
-        case ServerException():
-          rethrow;
-        case SocketException():
-          rethrow;
         default:
-          throw InternalException(message: '$exception');
+          throw exception;
       }
     } catch (e) {
       throw InternalException(message: '$e');
@@ -242,17 +238,14 @@ class CustomerPromiseRemoteDataSourceImpl
           .toList();
     } on DioException catch (de) {
       final exception = handleDioException(de);
+
       switch (exception) {
         case NotFoundException():
           final message =
               'data ${params.organizationId} ${params.groupName} not found';
           throw NotFoundException(message: message.toUpperCase());
-        case ServerException():
-          rethrow;
-        case SocketException():
-          rethrow;
         default:
-          throw InternalException(message: '$exception');
+          throw exception;
       }
     } catch (e) {
       throw InternalException(message: '$e');

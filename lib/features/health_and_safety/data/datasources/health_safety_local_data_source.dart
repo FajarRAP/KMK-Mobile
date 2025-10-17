@@ -51,7 +51,8 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
       final box = hive.box(HiveBox.dataBox);
       final result = box.get(
         'L1.NEARMISS.${params.organizationId}',
-        defaultValue: NearMissEntity.empty(params.organizationId),
+        defaultValue: NearMissModel.fromEntity(
+            NearMissEntity.empty(params.organizationId)),
       );
 
       return (result as NearMissModel).toEntity();
@@ -81,7 +82,8 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
       final box = hive.box(HiveBox.dataBox);
       final result = box.get(
         'L1.AUDIT.${params.organizationId}',
-        defaultValue: AuditComplianceSummaryEntity.empty(params.organizationId),
+        defaultValue: AuditComplianceSummaryModel.fromEntity(
+            AuditComplianceSummaryEntity.empty(params.organizationId)),
       );
 
       return (result as AuditComplianceSummaryModel).toEntity();
@@ -99,9 +101,7 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
         'L2.AUDIT.FINDINGS.${params.organizationId}',
         entities.map(AuditFindingModel.fromEntity).toList(),
       );
-    } catch (e, s) {
-      print(e);
-      print(s);
+    } catch (e) {
       throw CacheException(message: '$e');
     }
   }

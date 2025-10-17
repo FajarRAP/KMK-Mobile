@@ -99,12 +99,8 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
       switch (exception) {
         case NotFoundException():
           throw NotFoundException(message: message.toUpperCase());
-        case ServerException():
-          rethrow;
-        case SocketException():
-          rethrow;
         default:
-          throw InternalException(message: '$exception');
+          throw exception;
       }
     } catch (e) {
       throw InternalException(message: '$e');
