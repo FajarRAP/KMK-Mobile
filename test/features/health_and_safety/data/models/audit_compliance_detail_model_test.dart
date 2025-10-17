@@ -7,7 +7,7 @@ import 'package:kmk/features/health_and_safety/domain/entities/audit_compliance_
 import '../../../../fixtures/fixture_reader.dart';
 
 void main() {
-  const tAuditComplianceDetailModel = AuditComplianceDetailModel(
+  final tAuditComplianceDetailModel = AuditComplianceDetailModel(
     name: 'COSMA 1ST QUARTER',
     result: 'Comply',
   );
@@ -17,18 +17,19 @@ void main() {
     () {
       test(
         'should be a subclass of audit compliance detail entity',
-        () => expect(tAuditComplianceDetailModel, isA<AuditComplianceDetailEntity>()),
+        () => expect(
+            tAuditComplianceDetailModel, isA<AuditComplianceDetailEntity>()),
       );
       test(
         'should not bring implementation details',
-        () => expect(
-            tAuditComplianceDetailModel.toEntity(), isNot(isA<AuditComplianceDetailModel>())),
+        () => expect(tAuditComplianceDetailModel.toEntity(),
+            isNot(isA<AuditComplianceDetailModel>())),
       );
       test(
         'should return a valid model from JSON',
         () {
-          final jsonString =
-              fixtureReader('health_and_safety/models/audit_compliance_detail.json');
+          final jsonString = fixtureReader(
+              'health_and_safety/models/audit_compliance_detail.json');
           final json = jsonDecode(jsonString);
 
           final result = AuditComplianceDetailModel.fromJson(json);

@@ -7,7 +7,7 @@ import 'package:kmk/features/dashboard/domain/entities/summary_entity.dart';
 import '../../../../fixtures/fixture_reader.dart';
 
 void main() {
-  const tSummaryModel = SummaryModel(
+  final tSummaryModel = SummaryModel(
     name: 'production',
     rate: '99.04%',
     result: '1519479',

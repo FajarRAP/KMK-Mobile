@@ -7,7 +7,7 @@ import 'package:kmk/features/health_and_safety/domain/entities/audit_compliance_
 import '../../../../fixtures/fixture_reader.dart';
 
 void main() {
-  const tAuditComplianceModel = AuditComplianceModel(
+  final tAuditComplianceModel = AuditComplianceModel(
     category: '',
     details: [],
   );
