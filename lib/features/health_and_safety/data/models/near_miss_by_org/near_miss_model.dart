@@ -1,8 +1,10 @@
+import 'package:hive_ce/hive.dart';
+
 import '../../../domain/entities/near_miss_by_org/near_miss_entity.dart';
 import 'near_miss_detail_model.dart';
 
-class NearMissModel extends NearMissEntity {
-  const NearMissModel({
+class NearMissModel extends NearMissEntity with HiveObjectMixin {
+  NearMissModel({
     required super.opened,
     required super.closed,
     required super.details,
@@ -17,6 +19,14 @@ class NearMissModel extends NearMissEntity {
       details: nearMissDetails
           .map((e) => NearMissDetailModel.fromJson(e).toEntity())
           .toList(),
+    );
+  }
+
+  factory NearMissModel.fromEntity(NearMissEntity entity) {
+    return NearMissModel(
+      opened: entity.opened,
+      closed: entity.closed,
+      details: entity.details.map(NearMissDetailModel.fromEntity).toList(),
     );
   }
 
