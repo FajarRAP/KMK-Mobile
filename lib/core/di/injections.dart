@@ -35,6 +35,7 @@ import '../../features/dashboard/domain/repositories/dashboard_repository.dart';
 import '../../features/dashboard/domain/usecases/fetch_dashboard_summaries_map_use_case.dart';
 import '../../features/dashboard/domain/usecases/fetch_dashboard_summaries_use_case.dart';
 import '../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
+import '../../features/health_and_safety/data/datasources/health_safety_local_data_source.dart';
 import '../../features/health_and_safety/data/datasources/health_safety_remote_data_source.dart';
 import '../../features/health_and_safety/data/repositories/health_safety_repository_impl.dart';
 import '../../features/health_and_safety/domain/repositories/health_safety_repository.dart';
@@ -244,10 +245,15 @@ void injectCustomerPromise() {
 
 void injectHealthAndSafety() {
   injection
+    ..registerLazySingleton<HealthSafetyLocalDataSource>(
+        () => HealthSafetyLocalDataSourceImpl(hive: injection()))
     ..registerLazySingleton<HealthSafetyRemoteDataSource>(
         () => HealthSafetyRemoteDataSourceImpl(client: injection()))
     ..registerLazySingleton<HealthSafetyRepository>(() =>
-        HealthSafetyRepositoryImpl(healthSafetyRemoteDataSource: injection()))
+        HealthSafetyRepositoryImpl(
+            healthSafetyLocalDataSource: injection(),
+            healthSafetyRemoteDataSource: injection(),
+            networkInfoService: injection()))
     ..registerSingleton(FetchAuditComplianceUseCase(repository: injection()))
     ..registerSingleton(FetchAuditFindingsUseCase(repository: injection()))
     ..registerSingleton(FetchNearMissUseCase(repository: injection()))
