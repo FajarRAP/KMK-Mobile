@@ -17,6 +17,7 @@ import '../../features/customer_promise/domain/entities/sustainability_detail_in
 import '../../features/health_and_safety/data/models/audit_compliance_detail_model.dart';
 import '../../features/health_and_safety/data/models/audit_compliance_model.dart';
 import '../../features/health_and_safety/data/models/audit_compliance_summary_model.dart';
+import '../../features/health_and_safety/data/models/audit_finding_model.dart';
 import '../../features/health_and_safety/data/models/daily_audit_compliance_model.dart';
 import '../../features/health_and_safety/data/models/near_miss_by_org/near_miss_detail_model.dart';
 import '../../features/health_and_safety/data/models/near_miss_by_org/near_miss_model.dart';
@@ -50,6 +51,8 @@ import '../data/models/threshold_model.dart';
     AdapterSpec<DailyAuditComplianceModel>(),
     AdapterSpec<AuditComplianceModel>(),
     AdapterSpec<AuditComplianceDetailModel>(),
+    // L2 Audit Compliance (Findings)
+    AdapterSpec<AuditFindingModel>(),
   ],
 )
 part 'hive_adapters.g.dart';

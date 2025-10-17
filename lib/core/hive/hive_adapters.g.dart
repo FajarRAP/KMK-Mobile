@@ -682,3 +682,58 @@ class AuditComplianceModelAdapter extends TypeAdapter<AuditComplianceModel> {
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
+
+class AuditFindingModelAdapter extends TypeAdapter<AuditFindingModel> {
+  @override
+  final typeId = 22;
+
+  @override
+  AuditFindingModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return AuditFindingModel(
+      order: (fields[0] as num).toInt(),
+      description: fields[1] as String,
+      area: fields[2] as String,
+      actionPlan: fields[3] as String,
+      personInCharge: fields[4] as String,
+      status: fields[5] as String,
+      date: fields[6] as DateTime,
+      dueDate: fields[7] as DateTime,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, AuditFindingModel obj) {
+    writer
+      ..writeByte(8)
+      ..writeByte(0)
+      ..write(obj.order)
+      ..writeByte(1)
+      ..write(obj.description)
+      ..writeByte(2)
+      ..write(obj.area)
+      ..writeByte(3)
+      ..write(obj.actionPlan)
+      ..writeByte(4)
+      ..write(obj.personInCharge)
+      ..writeByte(5)
+      ..write(obj.status)
+      ..writeByte(6)
+      ..write(obj.date)
+      ..writeByte(7)
+      ..write(obj.dueDate);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AuditFindingModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}

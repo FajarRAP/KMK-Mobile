@@ -10,6 +10,7 @@ extension HiveRegistrar on HiveInterface {
     registerAdapter(AuditComplianceDetailModelAdapter());
     registerAdapter(AuditComplianceModelAdapter());
     registerAdapter(AuditComplianceSummaryModelAdapter());
+    registerAdapter(AuditFindingModelAdapter());
     registerAdapter(BucketModelAdapter());
     registerAdapter(DailyAuditComplianceModelAdapter());
     registerAdapter(FirstTimeThroughCategoryModelAdapter());
@@ -31,6 +32,7 @@ extension IsolatedHiveRegistrar on IsolatedHiveInterface {
     registerAdapter(AuditComplianceDetailModelAdapter());
     registerAdapter(AuditComplianceModelAdapter());
     registerAdapter(AuditComplianceSummaryModelAdapter());
+    registerAdapter(AuditFindingModelAdapter());
     registerAdapter(BucketModelAdapter());
     registerAdapter(DailyAuditComplianceModelAdapter());
     registerAdapter(FirstTimeThroughCategoryModelAdapter());
