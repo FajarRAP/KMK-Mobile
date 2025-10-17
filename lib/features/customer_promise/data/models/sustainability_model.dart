@@ -25,7 +25,7 @@ class SustainabilityModel extends SustainabilityEntity with HiveObjectMixin {
     return SustainabilityModel(
       organizationId: entity.organizationId,
       index: entity.index,
-      buckets: entity.buckets.map((e) => BucketModel.fromEntity(e)).toList(),
+      buckets: entity.buckets.map(BucketModel.fromEntity).toList(),
     );
   }
 

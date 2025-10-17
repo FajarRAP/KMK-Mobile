@@ -30,9 +30,7 @@ class FirstTimeThroughCategoryModel extends FirstTimeThroughCategoryEntity
       FirstTimeThroughCategoryEntity entity) {
     return FirstTimeThroughCategoryModel(
       report: QualityReportDetailModel.fromEntity(entity.report),
-      details: entity.details
-          .map((e) => QualityReportDetailModel.fromEntity(e))
-          .toList(),
+      details: entity.details.map(QualityReportDetailModel.fromEntity).toList(),
     );
   }
 

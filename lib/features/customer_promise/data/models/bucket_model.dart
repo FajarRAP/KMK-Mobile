@@ -24,7 +24,7 @@ class BucketModel extends BucketEntity with HiveObjectMixin {
     return BucketModel(
       name: entity.name,
       rate: entity.rate,
-      groups: entity.groups.map((e) => GroupModel.fromEntity(e)).toList(),
+      groups: entity.groups.map(GroupModel.fromEntity).toList(),
     );
   }
 

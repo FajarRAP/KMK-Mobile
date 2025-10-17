@@ -32,7 +32,7 @@ class SustainabilityDetailModel extends SustainabilityDetailEntity
       total: entity.total,
       format: entity.format,
       indices: entity.indices
-          .map((e) => SustainabilityDetailIndexModel.fromEntity(e))
+          .map(SustainabilityDetailIndexModel.fromEntity)
           .toList(),
     );
   }
