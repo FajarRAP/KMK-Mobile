@@ -44,16 +44,17 @@ class DataNotFound extends StatelessWidget {
             height: 1,
             color: context.colors.borderColor,
           ),
-          const SizedBox(height: 15),
-          Text(
-            message,
-            style: TextStyle(
-              color: context.colors.onSurface,
-              fontWeight: FontWeight.w600,
+          Padding(
+            padding: const EdgeInsets.all(15),
+            child: Text(
+              message,
+              style: TextStyle(
+                color: context.colors.onSurface,
+                fontWeight: FontWeight.w600,
+              ),
+              textAlign: TextAlign.center,
             ),
-            textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 15),
         ],
       ),
     );
