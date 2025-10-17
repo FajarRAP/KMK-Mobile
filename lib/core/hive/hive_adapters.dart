@@ -14,6 +14,7 @@ import '../../features/customer_promise/domain/entities/group_entity.dart';
 import '../../features/customer_promise/domain/entities/quality_report_detail_entity.dart';
 import '../../features/customer_promise/domain/entities/quality_report_entity.dart';
 import '../../features/customer_promise/domain/entities/sustainability_detail_index_entity.dart';
+import '../../features/dashboard/data/models/summary_model.dart';
 import '../../features/health_and_safety/data/models/audit_compliance_detail_model.dart';
 import '../../features/health_and_safety/data/models/audit_compliance_model.dart';
 import '../../features/health_and_safety/data/models/audit_compliance_summary_model.dart';
@@ -30,6 +31,7 @@ import '../data/models/threshold_model.dart';
 @GenerateAdapters(
   [
     AdapterSpec<ThresholdModel>(),
+    AdapterSpec<SummaryModel>(),
     // L1 First Time Through
     AdapterSpec<FirstTimeThroughModel>(),
     AdapterSpec<QualityReportModel>(),

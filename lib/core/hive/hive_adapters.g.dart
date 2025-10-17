@@ -737,3 +737,49 @@ class AuditFindingModelAdapter extends TypeAdapter<AuditFindingModel> {
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
+
+class SummaryModelAdapter extends TypeAdapter<SummaryModel> {
+  @override
+  final typeId = 23;
+
+  @override
+  SummaryModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return SummaryModel(
+      name: fields[0] as String,
+      rate: fields[1] as String,
+      result: fields[2] as String,
+      target: fields[3] as String,
+      lastResult: fields[4] as String,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, SummaryModel obj) {
+    writer
+      ..writeByte(5)
+      ..writeByte(0)
+      ..write(obj.name)
+      ..writeByte(1)
+      ..write(obj.rate)
+      ..writeByte(2)
+      ..write(obj.result)
+      ..writeByte(3)
+      ..write(obj.target)
+      ..writeByte(4)
+      ..write(obj.lastResult);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SummaryModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
