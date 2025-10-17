@@ -442,3 +442,83 @@ class SustainabilityDetailIndexModelAdapter
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
+
+class NearMissDetailModelAdapter extends TypeAdapter<NearMissDetailModel> {
+  @override
+  final typeId = 16;
+
+  @override
+  NearMissDetailModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return NearMissDetailModel(
+      location: fields[0] as String,
+      opened: (fields[1] as num).toInt(),
+      closed: (fields[2] as num).toInt(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, NearMissDetailModel obj) {
+    writer
+      ..writeByte(3)
+      ..writeByte(0)
+      ..write(obj.location)
+      ..writeByte(1)
+      ..write(obj.opened)
+      ..writeByte(2)
+      ..write(obj.closed);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is NearMissDetailModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class NearMissModelAdapter extends TypeAdapter<NearMissModel> {
+  @override
+  final typeId = 17;
+
+  @override
+  NearMissModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return NearMissModel(
+      opened: (fields[0] as num).toInt(),
+      closed: (fields[1] as num).toInt(),
+      details: (fields[2] as List).cast<NearMissDetailEntity>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, NearMissModel obj) {
+    writer
+      ..writeByte(3)
+      ..writeByte(0)
+      ..write(obj.opened)
+      ..writeByte(1)
+      ..write(obj.closed)
+      ..writeByte(2)
+      ..write(obj.details);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is NearMissModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}

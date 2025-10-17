@@ -11,6 +11,8 @@ extension HiveRegistrar on HiveInterface {
     registerAdapter(FirstTimeThroughCategoryModelAdapter());
     registerAdapter(FirstTimeThroughModelAdapter());
     registerAdapter(GroupModelAdapter());
+    registerAdapter(NearMissDetailModelAdapter());
+    registerAdapter(NearMissModelAdapter());
     registerAdapter(QualityReportDetailModelAdapter());
     registerAdapter(QualityReportModelAdapter());
     registerAdapter(SustainabilityDetailIndexModelAdapter());
@@ -26,6 +28,8 @@ extension IsolatedHiveRegistrar on IsolatedHiveInterface {
     registerAdapter(FirstTimeThroughCategoryModelAdapter());
     registerAdapter(FirstTimeThroughModelAdapter());
     registerAdapter(GroupModelAdapter());
+    registerAdapter(NearMissDetailModelAdapter());
+    registerAdapter(NearMissModelAdapter());
     registerAdapter(QualityReportDetailModelAdapter());
     registerAdapter(QualityReportModelAdapter());
     registerAdapter(SustainabilityDetailIndexModelAdapter());

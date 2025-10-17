@@ -14,6 +14,9 @@ import '../../features/customer_promise/domain/entities/group_entity.dart';
 import '../../features/customer_promise/domain/entities/quality_report_detail_entity.dart';
 import '../../features/customer_promise/domain/entities/quality_report_entity.dart';
 import '../../features/customer_promise/domain/entities/sustainability_detail_index_entity.dart';
+import '../../features/health_and_safety/data/models/near_miss_by_org/near_miss_detail_model.dart';
+import '../../features/health_and_safety/data/models/near_miss_by_org/near_miss_model.dart';
+import '../../features/health_and_safety/domain/entities/near_miss_by_org/near_miss_detail_entity.dart';
 import '../data/models/threshold_model.dart';
 
 @GenerateAdapters(
@@ -32,6 +35,9 @@ import '../data/models/threshold_model.dart';
     // L2 Sustainability
     AdapterSpec<SustainabilityDetailModel>(),
     AdapterSpec<SustainabilityDetailIndexModel>(),
+    // L1 NearMiss
+    AdapterSpec<NearMissDetailModel>(),
+    AdapterSpec<NearMissModel>(),
   ],
 )
 part 'hive_adapters.g.dart';
