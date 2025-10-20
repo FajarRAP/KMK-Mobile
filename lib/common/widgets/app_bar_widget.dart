@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../core/configs/theme/app_colors.dart';
@@ -31,7 +32,10 @@ class AppBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      title: Text(title),
+      title: Text(
+        title,
+        style: TextStyle(fontSize: fontSize ?? 20.sp),
+      ),
       flexibleSpace: context.isDarkMode
           ? null
           : Container(

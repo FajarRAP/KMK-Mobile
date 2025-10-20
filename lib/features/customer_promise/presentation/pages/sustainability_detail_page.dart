@@ -89,7 +89,10 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
 
           if (state is FetchSustainabilityDetailLoaded) {
             return RefreshIndicator(
-              onRefresh: () async => _customerPromiseBloc.add(_event),
+              onRefresh: () async => _customerPromiseBloc.add(_event.copyWith(
+                startDate: _dateFilterBloc.startDate,
+                endDate: _dateFilterBloc.endDate,
+              )),
               child: CustomScrollView(
                 slivers: [
                   if (widget.groupName == 'COSMA' ||
@@ -196,7 +199,7 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
   void _onRangePicked(PickerDateRange range) {
     if (range.startDate == null || range.endDate == null) return;
 
-    _dateFilterBloc.add(ChangeDate(
+    _dateFilterBloc.add(ChangeDateEvent(
       startDate: range.startDate!,
       endDate: range.endDate!,
     ));

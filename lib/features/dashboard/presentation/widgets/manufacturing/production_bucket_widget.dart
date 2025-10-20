@@ -165,8 +165,10 @@ class _BucketCard extends StatelessWidget {
                       Text(
                         summary?.rate ?? 'N/A',
                         style: TextStyle(
-                          color: bucketColor,
-                          fontSize: 36,
+                          color: bucketColor == context.colors.greyKMK
+                              ? context.colors.resultTextColor
+                              : bucketColor,
+                          fontSize: 42,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.02,
                         ),

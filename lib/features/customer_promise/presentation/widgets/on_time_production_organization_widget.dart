@@ -512,7 +512,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
           Container(
             margin: const EdgeInsets.only(top: 34),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.colors.cardColor,
               border: Border.all(color: context.colors.borderColor, width: 0.7),
               borderRadius: BorderRadius.circular(10),
               boxShadow: [

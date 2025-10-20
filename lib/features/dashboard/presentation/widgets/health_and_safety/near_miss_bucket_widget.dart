@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../core/configs/assets/app_vectors.dart';
 import '../../../../../core/configs/router/app_router.dart';
+import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../domain/entities/summary_entity.dart';
@@ -39,8 +41,6 @@ class NearMissBucketWidget extends StatelessWidget {
               e.thresholdName.toLowerCase() == 'nearmiss');
           final criticalNearMiss = state.summaries
               .firstWhere((e) => e.name.toLowerCase() == 'criticalnearmiss');
-          final bucketColor =
-              MapColorUtil.instance.mapColor(criticalNearMiss.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessNearMiss
@@ -49,8 +49,8 @@ class NearMissBucketWidget extends StatelessWidget {
             child: Stack(
               children: [
                 _BucketCard(
-                  bucketColor: bucketColor,
                   criticalNearMiss: criticalNearMiss,
+                  threshold: threshold,
                 ),
                 if (!canAccessNearMiss) const AccessLockedWidget(),
               ],
@@ -67,8 +67,6 @@ class NearMissBucketWidget extends StatelessWidget {
           final threshold = state.thresholds.firstWhere((e) =>
               e.category.toLowerCase() == 'hse' &&
               e.thresholdName.toLowerCase() == 'nearmiss');
-          final bucketColor =
-              MapColorUtil.instance.mapColor(criticalNearMiss.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessNearMiss
@@ -77,8 +75,8 @@ class NearMissBucketWidget extends StatelessWidget {
             child: Stack(
               children: [
                 _BucketCard(
-                  bucketColor: bucketColor,
                   criticalNearMiss: criticalNearMiss,
+                  threshold: threshold,
                 ),
                 if (!canAccessNearMiss) const AccessLockedWidget(),
               ],
@@ -94,15 +92,20 @@ class NearMissBucketWidget extends StatelessWidget {
 
 class _BucketCard extends StatelessWidget {
   const _BucketCard({
-    this.bucketColor,
     this.criticalNearMiss,
+    this.threshold,
   });
 
-  final Color? bucketColor;
   final SummaryEntity? criticalNearMiss;
+  final ThresholdEntity? threshold;
 
   @override
   Widget build(BuildContext context) {
+    final isDataNull = criticalNearMiss == null && threshold == null;
+    final bucketColor = !isDataNull
+        ? MapColorUtil.instance.mapColor(criticalNearMiss!.rate, threshold!)
+        : context.colors.greyKMK;
+
     return Container(
       decoration: BoxDecoration(
         border: Border.all(
@@ -111,13 +114,17 @@ class _BucketCard extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
+          // BoxShadow(
+          //   offset: const Offset(0, 5),
+          //   color: context.colors.greyShadow1Color.withValues(alpha: 0.2),
+          //   blurRadius: 30,
+          // ),
+          // BoxShadow(
+          //   color: context.colors.greyShadow2Color.withValues(alpha: 0.25),
+          //   blurRadius: 20,
+          // ),
           BoxShadow(
-            offset: const Offset(0, 5),
-            color: context.colors.greyShadow1Color.withValues(alpha: 0.2),
-            blurRadius: 30,
-          ),
-          BoxShadow(
-            color: context.colors.greyShadow2Color.withValues(alpha: 0.25),
+            color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
             blurRadius: 20,
           ),
         ],
@@ -174,7 +181,7 @@ class _BucketCard extends StatelessWidget {
                         criticalNearMiss!.result,
                         style: TextStyle(
                           color: context.colors.onSurface,
-                          fontSize: 24,
+                          fontSize: 30,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.02,
                         ),

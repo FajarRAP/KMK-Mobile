@@ -31,7 +31,7 @@ class BuildingModel extends BuildingEntity {
     return BuildingModel(
       building: json['building'] as String? ?? '',
       rate: json['rate'] as String? ?? '',
-      result: (json['result'] as int? ?? 0.0).toDouble(),
+      result: (json['result'] as num? ?? 0.0).toDouble(),
       plan: (json['plan'] as int? ?? 0.0).toDouble(),
     );
   }

@@ -226,7 +226,7 @@ class AccidentsDetailWidget extends StatelessWidget {
             margin: const EdgeInsets.only(top: 34),
             padding: const EdgeInsets.only(left: 15),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.colors.cardColor,
               border: Border.all(color: context.colors.borderColor, width: 0.7),
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
@@ -433,8 +433,8 @@ class AccidentsDetailWidget extends StatelessWidget {
               child: Container(
                 width: 24,
                 height: 24,
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: context.colors.cardSurface,
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(Icons.close_rounded, size: 20),

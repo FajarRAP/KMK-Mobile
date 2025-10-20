@@ -21,7 +21,7 @@ class SettingRatioByBuildingModel extends SettingRatioByBuildingEntity {
     return SettingRatioByBuildingModel(
       line: map['line'] as String? ?? '',
       rate: map['rate'] as String? ?? '',
-      result: (map['result'] as int? ?? 0.0).toDouble(),
+      result: (map['result'] as num? ?? 0.0).toDouble(),
       plan: (map['plan'] as int? ?? 0.0).toDouble(),
     );
   }

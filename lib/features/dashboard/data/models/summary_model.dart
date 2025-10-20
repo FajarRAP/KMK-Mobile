@@ -15,7 +15,7 @@ class SummaryModel extends SummaryEntity with HiveObjectMixin {
     return SummaryModel(
       name: name,
       rate: json['rate'],
-      result: '${json['result']}',
+      result: _parseToString(json['result']),
       target: json['target'],
       lastResult: json['lastResult'],
     );
@@ -39,5 +39,12 @@ class SummaryModel extends SummaryEntity with HiveObjectMixin {
       target: target,
       lastResult: lastResult,
     );
+  }
+
+  static String _parseToString(dynamic value) {
+    if (value == null) return '';
+    if (value is num) return value.toString();
+    if (value is String) return value;
+    return value.toString();
   }
 }

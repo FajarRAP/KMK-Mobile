@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../common/utils/map_color_util.dart';
-import '../../../../common/utils/number_util.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/shared/shared_methods.dart';
@@ -20,17 +19,7 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
   final ThresholdEntity threshold;
   final void Function() onTap;
 
-  double _calculateAverageSettingDays() {
-    if (building.result == 0 && building.plan == 0) {
-      return 0.0;
-    }
-
-    return (building.result / building.plan);
-  }
-
   Container _buildTotal(BuildContext context) {
-    final averageSettingDays = _calculateAverageSettingDays();
-
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: 5.w,
@@ -73,10 +62,7 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                     TweenAnimationBuilder<double>(
                       tween: Tween<double>(
                         begin: 0.0,
-                        end: NumberUtil.calculateDecimalRatio(
-                          building.result.toString(),
-                          building.plan.toString(),
-                        ),
+                        end: building.result,
                       ),
                       duration: const Duration(milliseconds: 800),
                       curve: Curves.easeOut,
@@ -92,9 +78,7 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                       },
                     ),
                     Text(
-                      averageSettingDays == 0
-                          ? averageSettingDays.toInt().toString()
-                          : '${averageSettingDays.toStringAsFixed(1)} Days',
+                      building.result == 0.0 ? '0' : '${building.result} Days',
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w500,
@@ -113,8 +97,6 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
   }
 
   GestureDetector _buildOthers(BuildContext context) {
-    final averageSettingDays = _calculateAverageSettingDays();
-
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -203,10 +185,7 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                             TweenAnimationBuilder<double>(
                               tween: Tween<double>(
                                 begin: 0.0,
-                                end: NumberUtil.calculateDecimalRatio(
-                                  building.result.toString(),
-                                  building.plan.toString(),
-                                ),
+                                end: building.result,
                               ),
                               duration: const Duration(milliseconds: 800),
                               curve: Curves.easeOut,
@@ -227,9 +206,9 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                               },
                             ),
                             Text(
-                              averageSettingDays == 0
-                                  ? averageSettingDays.toInt().toString()
-                                  : '${averageSettingDays.toStringAsFixed(1)} Days',
+                              building.result == 0.0
+                                  ? '0'
+                                  : '${building.result} Days',
                               style: TextStyle(
                                 color: Colors.white,
                                 fontWeight: FontWeight.w500,

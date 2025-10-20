@@ -3,7 +3,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../common/utils/map_color_util.dart';
-import '../../../../../common/utils/number_util.dart';
 import '../../../../../common/widgets/divider_widget.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
@@ -175,7 +174,9 @@ class _BucketCard extends StatelessWidget {
                       Text(
                         settingRatio?.rate ?? 'N/A',
                         style: TextStyle(
-                          color: settingRatioColor,
+                          color: settingRatioColor == context.colors.greyKMK
+                              ? context.colors.resultTextColor
+                              : settingRatioColor,
                           fontSize: 36,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.02,
@@ -198,10 +199,10 @@ class _BucketCard extends StatelessWidget {
                             color: settingRatioColor,
                           ),
                           Text(
-                            NumberUtil.calculateDays(
-                              settingRatio?.result ?? '0',
-                              settingRatio?.target ?? '0',
-                            ),
+                            settingRatio == null ||
+                                    settingRatio?.result == '0.0'
+                                ? '0'
+                                : '${settingRatio!.result} Days',
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w500,
@@ -252,7 +253,9 @@ class _BucketCard extends StatelessWidget {
                       ? 'N/A'
                       : spkAccuracy?.rate ?? 'N/A',
                   style: TextStyle(
-                    color: spkAccuracyColor,
+                    color: spkAccuracyColor == context.colors.greyKMK
+                        ? context.colors.resultTextColor
+                        : spkAccuracyColor,
                     fontSize: 36,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.02,

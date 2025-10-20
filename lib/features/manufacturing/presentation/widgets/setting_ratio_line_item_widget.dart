@@ -18,15 +18,6 @@ class SettingRatioLineItemWidget extends StatelessWidget {
   final SettingRatioByBuildingEntity settingRatioByBuilding;
   final ThresholdEntity threshold;
 
-  double _calculateAverageSettingDays() {
-    if (settingRatioByBuilding.result == 0 &&
-        settingRatioByBuilding.plan == 0) {
-      return 0.0;
-    }
-
-    return (settingRatioByBuilding.result / settingRatioByBuilding.plan);
-  }
-
   Container _buildTotal() {
     return Container(
       margin: EdgeInsets.symmetric(vertical: 10.h),
@@ -117,7 +108,9 @@ class SettingRatioLineItemWidget extends StatelessWidget {
                       },
                     ),
                     Text(
-                      '${_calculateAverageSettingDays()} Days',
+                      settingRatioByBuilding.result == 0.0
+                          ? '0'
+                          : '${settingRatioByBuilding.result} Days',
                       style: TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w500,
@@ -136,8 +129,6 @@ class SettingRatioLineItemWidget extends StatelessWidget {
   }
 
   Container _buildOthers(BuildContext context) {
-    final averageSettingDays = _calculateAverageSettingDays();
-
     return Container(
       margin: EdgeInsets.only(top: 10.h),
       decoration: BoxDecoration(
@@ -250,10 +241,7 @@ class SettingRatioLineItemWidget extends StatelessWidget {
                           TweenAnimationBuilder<double>(
                             tween: Tween<double>(
                               begin: 0.0,
-                              end: NumberUtil.calculateDecimalRatio(
-                                settingRatioByBuilding.result.toString(),
-                                settingRatioByBuilding.plan.toString(),
-                              ),
+                              end: settingRatioByBuilding.result,
                             ),
                             duration: const Duration(milliseconds: 800),
                             curve: Curves.easeOut,
@@ -274,9 +262,9 @@ class SettingRatioLineItemWidget extends StatelessWidget {
                             },
                           ),
                           Text(
-                            averageSettingDays == 0
-                                ? averageSettingDays.toInt().toString()
-                                : '${averageSettingDays.toStringAsFixed(1)} Days',
+                            settingRatioByBuilding.result == 0.0
+                                ? '0'
+                                : '${settingRatioByBuilding.result} Days',
                             style: TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w500,

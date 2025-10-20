@@ -145,7 +145,7 @@ class _ProductionPageState extends State<ProductionPage> {
       return;
     }
 
-    _dateFilterBloc.add(ChangeDate(
+    _dateFilterBloc.add(ChangeDateEvent(
       startDate: range.startDate!,
       endDate: range.endDate!,
     ));
@@ -180,7 +180,7 @@ class ProductionOrganizationCardWidget extends StatelessWidget {
       ),
       padding: EdgeInsets.only(bottom: 10.h),
       decoration: BoxDecoration(
-        color: context.colors.primaryBackgroundColor ,
+        color: context.colors.primaryBackgroundColor,
         border: Border.all(
           color: context.colors.borderColor,
           width: 0.7,

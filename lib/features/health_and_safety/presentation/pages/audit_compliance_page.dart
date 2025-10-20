@@ -62,7 +62,10 @@ class _AuditCompliancePageState extends State<AuditCompliancePage> {
 
           if (state is FetchAuditComplianceLoaded) {
             return RefreshIndicator(
-              onRefresh: () async => _healthSafetyBloc.add(_event),
+              onRefresh: () async => _healthSafetyBloc.add(_event.copyWith(
+                startDate: _dateFilterBloc.startDate,
+                endDate: _dateFilterBloc.endDate,
+              )),
               child: CustomScrollView(
                 slivers: [
                   SliverPadding(
@@ -145,7 +148,7 @@ class _AuditCompliancePageState extends State<AuditCompliancePage> {
   void _onRangePicked(PickerDateRange range) {
     if (range.startDate == null || range.endDate == null) return;
 
-    _dateFilterBloc.add(ChangeDate(
+    _dateFilterBloc.add(ChangeDateEvent(
       startDate: range.startDate!,
       endDate: range.endDate!,
     ));

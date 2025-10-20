@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../core/configs/assets/app_vectors.dart';
 import '../../../../../core/configs/router/app_router.dart';
+import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../domain/entities/summary_entity.dart';
@@ -145,13 +146,17 @@ class _BucketCard extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
+          // BoxShadow(
+          //   offset: const Offset(0, 5),
+          //   color: context.colors.greyShadow1Color.withValues(alpha: 0.2),
+          //   blurRadius: 30,
+          // ),
+          // BoxShadow(
+          //   color: context.colors.greyShadow2Color.withValues(alpha: 0.25),
+          //   blurRadius: 20,
+          // ),
           BoxShadow(
-            offset: const Offset(0, 5),
-            color: context.colors.greyShadow1Color.withValues(alpha: 0.2),
-            blurRadius: 30,
-          ),
-          BoxShadow(
-            color: context.colors.greyShadow2Color.withValues(alpha: 0.25),
+            color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
             blurRadius: 20,
           ),
         ],
@@ -259,7 +264,7 @@ class _BucketItem extends StatelessWidget {
                 accident!.result,
                 style: TextStyle(
                   color: context.colors.onSurface,
-                  fontSize: 24,
+                  fontSize: 30,
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.02,
                 ),

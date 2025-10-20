@@ -84,7 +84,10 @@ class _FirstTimeThroughDetailPageState
 
           if (state is FetchFirstTimeThroughCategoryLoaded) {
             return RefreshIndicator(
-              onRefresh: () async => _customerPromiseBloc.add(_event),
+              onRefresh: () async => _customerPromiseBloc.add(_event.copyWith(
+                startDate: _dateFilterBloc.startDate,
+                endDate: _dateFilterBloc.endDate,
+              )),
               child: CustomScrollView(
                 slivers: [
                   SliverPadding(
@@ -146,7 +149,7 @@ class _FirstTimeThroughDetailPageState
       return;
     }
 
-    _dateFilterBloc.add(ChangeDate(
+    _dateFilterBloc.add(ChangeDateEvent(
       startDate: range.startDate!,
       endDate: range.endDate!,
     ));

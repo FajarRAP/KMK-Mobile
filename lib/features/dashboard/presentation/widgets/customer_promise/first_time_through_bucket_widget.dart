@@ -6,6 +6,7 @@ import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../common/utils/number_util.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
@@ -39,8 +40,6 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
               state.summaries.firstWhere((e) => e.name.toLowerCase() == 'ftt');
           final threshold = state.thresholds
               .firstWhere((e) => e.thresholdName.toLowerCase() == 'ftt');
-          final bucketColor =
-              MapColorUtil.instance.mapColor(firstTimeThrough.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessFtt
@@ -49,8 +48,8 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
             child: Stack(
               children: [
                 _BucketCard(
-                  bucketColor: bucketColor,
                   firstTimeThrough: firstTimeThrough,
+                  threshold: threshold,
                 ),
                 if (!canAccessFtt) const AccessLockedWidget(),
               ],
@@ -66,8 +65,6 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
           final firstTimeThrough = state.summaries['ftt']!;
           final threshold = state.thresholds
               .firstWhere((e) => e.thresholdName.toLowerCase() == 'ftt');
-          final bucketColor =
-              MapColorUtil.instance.mapColor(firstTimeThrough.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessFtt
@@ -76,8 +73,8 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
             child: Stack(
               children: [
                 _BucketCard(
-                  bucketColor: bucketColor,
                   firstTimeThrough: firstTimeThrough,
+                  threshold: threshold,
                 ),
                 if (!canAccessFtt) const AccessLockedWidget(),
               ],
@@ -93,24 +90,33 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
 
 class _BucketCard extends StatelessWidget {
   const _BucketCard({
-    this.bucketColor,
     this.firstTimeThrough,
+    this.threshold,
   });
 
-  final Color? bucketColor;
   final SummaryEntity? firstTimeThrough;
+  final ThresholdEntity? threshold;
 
   @override
   Widget build(BuildContext context) {
+    final isDataNull = firstTimeThrough == null && threshold == null;
+    final bucketColor = !isDataNull
+        ? MapColorUtil.instance.mapColor(firstTimeThrough!.rate, threshold!)
+        : context.colors.greyKMK;
+
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: context.colors.borderColor, width: 0.7),
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
+          // BoxShadow(
+          //   offset: const Offset(0, 4),
+          //   color: AppColors.blackShadowColor.withValues(alpha: 0.07),
+          //   blurRadius: 100,
+          // ),
           BoxShadow(
-            offset: const Offset(0, 4),
-            color: AppColors.blackShadowColor.withValues(alpha: 0.07),
-            blurRadius: 100,
+            color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+            blurRadius: 20,
           ),
         ],
         color: context.colors.cardSurfaceSoft,
@@ -155,8 +161,10 @@ class _BucketCard extends StatelessWidget {
                       Text(
                         firstTimeThrough?.rate ?? 'N/A',
                         style: TextStyle(
-                          color: bucketColor,
-                          fontSize: 36,
+                          color: bucketColor == context.colors.greyKMK
+                              ? context.colors.resultTextColor
+                              : bucketColor,
+                          fontSize: 42,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.02,
                         ),

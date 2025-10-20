@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../core/configs/router/app_router.dart';
+import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../domain/entities/summary_entity.dart';
@@ -36,8 +38,6 @@ class SustainabilityBucketWidget extends StatelessWidget {
               .firstWhere((e) => e.name.toLowerCase() == 'sustainability');
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'sustainability');
-          final bucketColor =
-              MapColorUtil.instance.mapColor(sustainability.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessSustainability
@@ -46,8 +46,8 @@ class SustainabilityBucketWidget extends StatelessWidget {
             child: Stack(
               children: [
                 _BucketCard(
-                  bucketColor: bucketColor,
                   sustainability: sustainability,
+                  threshold: threshold,
                 ),
                 if (!canAccessSustainability) const AccessLockedWidget()
               ],
@@ -63,8 +63,6 @@ class SustainabilityBucketWidget extends StatelessWidget {
           final sustainability = state.summaries['sustainability']!;
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'sustainability');
-          final bucketColor =
-              MapColorUtil.instance.mapColor(sustainability.rate, threshold);
 
           return GestureDetector(
             onTap: !canAccessSustainability
@@ -73,8 +71,8 @@ class SustainabilityBucketWidget extends StatelessWidget {
             child: Stack(
               children: [
                 _BucketCard(
-                  bucketColor: bucketColor,
                   sustainability: sustainability,
+                  threshold: threshold,
                 ),
                 if (!canAccessSustainability) const AccessLockedWidget()
               ],
@@ -90,15 +88,20 @@ class SustainabilityBucketWidget extends StatelessWidget {
 
 class _BucketCard extends StatelessWidget {
   const _BucketCard({
-    this.bucketColor,
     this.sustainability,
+    this.threshold,
   });
 
-  final Color? bucketColor;
   final SummaryEntity? sustainability;
+  final ThresholdEntity? threshold;
 
   @override
   Widget build(BuildContext context) {
+    final isDataNull = sustainability == null && threshold == null;
+    final bucketColor = !isDataNull
+        ? MapColorUtil.instance.mapColor(sustainability!.rate, threshold!)
+        : context.colors.greyKMK;
+
     return Container(
       decoration: BoxDecoration(
         border: Border.all(
@@ -107,10 +110,14 @@ class _BucketCard extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
+          // BoxShadow(
+          //   offset: const Offset(0, 4),
+          //   color: context.colors.blackShadowColor.withValues(alpha: .07),
+          //   blurRadius: 100,
+          // ),
           BoxShadow(
-            offset: const Offset(0, 4),
-            color: context.colors.blackShadowColor.withValues(alpha: .07),
-            blurRadius: 100,
+            color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+            blurRadius: 20,
           ),
         ],
         color: context.colors.cardSurfaceSoft,
@@ -151,10 +158,10 @@ class _BucketCard extends StatelessWidget {
                 Text(
                   sustainability?.rate ?? 'N/A',
                   style: TextStyle(
-                    color: context.isDarkMode
-                        ? Colors.white
-                        : bucketColor ?? context.colors.blackKMK,
-                    fontSize: 36,
+                    color: bucketColor == context.colors.greyKMK
+                        ? context.colors.resultTextColor
+                        : bucketColor,
+                    fontSize: 42,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.02,
                   ),

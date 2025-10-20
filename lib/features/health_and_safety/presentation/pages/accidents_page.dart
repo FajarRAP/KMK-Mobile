@@ -45,7 +45,7 @@ class _AccidentsPageState extends State<AccidentsPage> {
   void _onRangePicked(PickerDateRange range) {
     if (range.startDate == null || range.endDate == null) return;
 
-    _dateFilterBloc.add(ChangeDate(
+    _dateFilterBloc.add(ChangeDateEvent(
       startDate: range.startDate!,
       endDate: range.endDate!,
     ));
@@ -113,7 +113,10 @@ class _AccidentsPageState extends State<AccidentsPage> {
                             CustomCardWidget(
                               title: 'K1',
                               color: AccidentsUtil.mapBucketColor(
-                                  k1Accidents!, k1Threshold!),
+                                context,
+                                k1Accidents!,
+                                k1Threshold!,
+                              ),
                               children: [
                                 AccidentsSeverityStatusWidget(
                                   medium: k1Accidents.medium,
@@ -129,7 +132,10 @@ class _AccidentsPageState extends State<AccidentsPage> {
                             CustomCardWidget(
                               title: 'K6',
                               color: AccidentsUtil.mapBucketColor(
-                                  k6Accidents!, k6Threshold!),
+                                context,
+                                k6Accidents!,
+                                k6Threshold!,
+                              ),
                               children: [
                                 AccidentsSeverityStatusWidget(
                                   medium: k1Accidents.medium,

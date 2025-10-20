@@ -82,7 +82,10 @@ class _CriticalNearMissDetailPageState
 
             return RefreshIndicator(
               onRefresh: () async =>
-                  _healthSafetyBloc.add(_fetchNearMissDetailsEvent),
+                  _healthSafetyBloc.add(_fetchNearMissDetailsEvent.copyWith(
+                startDate: _dateFilterBloc.startDate,
+                endDate: _dateFilterBloc.endDate,
+              )),
               child: CustomScrollView(
                 slivers: [
                   SliverToBoxAdapter(
@@ -248,7 +251,7 @@ class _CriticalNearMissDetailPageState
   void _onRangePicked(PickerDateRange range) {
     if (range.startDate == null || range.endDate == null) return;
 
-    _dateFilterBloc.add(ChangeDate(
+    _dateFilterBloc.add(ChangeDateEvent(
       startDate: range.startDate!,
       endDate: range.endDate!,
     ));
