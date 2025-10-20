@@ -174,7 +174,7 @@ class _CostDefectDetailPageState extends State<CostDefectDetailPage> {
       return;
     }
 
-    _dateFilterBloc.add(ChangeDate(
+    _dateFilterBloc.add(ChangeDateEvent(
       startDate: range.startDate!,
       endDate: range.endDate!,
     ));

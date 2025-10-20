@@ -108,7 +108,7 @@ class _AuditComplianceDetailPageState extends State<AuditFindingsPage> {
   void _onRangePicked(PickerDateRange range) {
     if (range.startDate == null || range.endDate == null) return;
 
-    _dateFilterBloc.add(ChangeDate(
+    _dateFilterBloc.add(ChangeDateEvent(
       startDate: range.startDate!,
       endDate: range.endDate!,
     ));

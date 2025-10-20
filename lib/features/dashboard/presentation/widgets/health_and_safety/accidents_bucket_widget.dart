@@ -264,7 +264,7 @@ class _BucketItem extends StatelessWidget {
                 accident!.result,
                 style: TextStyle(
                   color: context.colors.onSurface,
-                  fontSize: 24,
+                  fontSize: 30,
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.02,
                 ),

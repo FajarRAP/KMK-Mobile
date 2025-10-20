@@ -47,7 +47,7 @@ class _CostBudgetPageState extends State<CostBudgetPage> {
       return;
     }
 
-    _dateFilterBloc.add(ChangeDate(
+    _dateFilterBloc.add(ChangeDateEvent(
       startDate: range.startDate!,
       endDate: range.endDate!,
     ));

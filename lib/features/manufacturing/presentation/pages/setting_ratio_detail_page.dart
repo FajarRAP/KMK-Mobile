@@ -128,7 +128,7 @@ class _SettingRatioDetailPageState extends State<SettingRatioDetailPage> {
       return;
     }
 
-    _dateFilterBloc.add(ChangeDate(
+    _dateFilterBloc.add(ChangeDateEvent(
       startDate: range.startDate!,
       endDate: range.endDate!,
     ));
