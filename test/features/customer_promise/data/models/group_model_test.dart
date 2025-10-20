@@ -7,7 +7,7 @@ import 'package:kmk/features/customer_promise/domain/entities/group_entity.dart'
 import '../../../../fixtures/fixture_reader.dart';
 
 void main() {
-  const tGroupModel = GroupModel(
+  final tGroupModel = GroupModel(
     achievement: 'achievement',
     actual: 'actual',
     format: 'format',
@@ -30,7 +30,8 @@ void main() {
       test(
         'should return a valid model from JSON',
         () {
-          final jsonString = fixtureReader('customer_promise/models/group.json');
+          final jsonString =
+              fixtureReader('customer_promise/models/group.json');
           final json = jsonDecode(jsonString);
 
           final result = GroupModel.fromJson(json);

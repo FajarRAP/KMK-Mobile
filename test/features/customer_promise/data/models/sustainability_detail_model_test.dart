@@ -56,7 +56,7 @@ void main() {
         achievement: '40.00%',
       ),
     ];
-    const tSustainabilityDetailModel = SustainabilityDetailModel(
+    final tSustainabilityDetailModel = SustainabilityDetailModel(
       categoryName: 'Leadership Engagement and Accountability',
       total: '10.0000',
       format: '%',

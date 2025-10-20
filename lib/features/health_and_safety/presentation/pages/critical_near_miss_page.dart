@@ -5,7 +5,9 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/footer_widget.dart';
+import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../domain/entities/near_miss_by_org/near_miss_entity.dart';
 import '../bloc/health_safety_bloc.dart';
 import '../widgets/near_miss_organization_item_card.dart';
 
@@ -59,9 +61,9 @@ class _CriticalNearMissPageState extends State<CriticalNearMissPage> {
 
           if (state is FetchNearMissLoaded) {
             final k1NearMiss = state.k1NearMiss;
-            final k1NearMissThreshold = state.k1Threshold;
+            final k1NearMissThresholds = state.k1Thresholds;
             final k6NearMiss = state.k6NearMiss;
-            final k6NearMissThreshold = state.k6Threshold;
+            final k6NearMissThresholds = state.k6Thresholds;
 
             return RefreshIndicator(
               onRefresh: () async => _healthSafetyBloc.add(_event),
@@ -74,13 +76,53 @@ class _CriticalNearMissPageState extends State<CriticalNearMissPage> {
                         NearMissOrganizationItemCard(
                           organizationId: 'K1',
                           nearMiss: k1NearMiss,
-                          threshold: k1NearMissThreshold,
+                          thresholds: k1NearMissThresholds,
                         ),
                         const SizedBox(height: 10),
                         NearMissOrganizationItemCard(
                           organizationId: 'K6',
                           nearMiss: k6NearMiss,
-                          threshold: k6NearMissThreshold,
+                          thresholds: k6NearMissThresholds,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: FooterWidget(
+                        text: 'KPI Master Plan Footer Information',
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          if (state is FetchNearMissError && state.failure is NotFoundFailure) {
+            final k1NearMiss = NearMissEntity.empty('K1');
+            final k6NearMiss = NearMissEntity.empty('K6');
+
+            return RefreshIndicator(
+              onRefresh: () async => _healthSafetyBloc.add(_event),
+              child: CustomScrollView(
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    sliver: SliverList.list(
+                      children: [
+                        NearMissOrganizationItemCard(
+                          organizationId: 'K1',
+                          nearMiss: k1NearMiss,
+                          thresholds: [],
+                        ),
+                        const SizedBox(height: 10),
+                        NearMissOrganizationItemCard(
+                          organizationId: 'K6',
+                          nearMiss: k6NearMiss,
+                          thresholds: [],
                         ),
                       ],
                     ),

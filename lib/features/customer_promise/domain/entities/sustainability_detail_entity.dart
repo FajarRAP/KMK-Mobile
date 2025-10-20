@@ -16,5 +16,5 @@ class SustainabilityDetailEntity extends Equatable {
   final List<SustainabilityDetailIndexEntity> indices;
 
   @override
-  List<Object?> get props => [categoryName, indices];
+  List<Object?> get props => [categoryName, total, format, indices];
 }

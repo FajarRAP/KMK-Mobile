@@ -1,6 +1,8 @@
+import 'package:hive_ce_flutter/hive_flutter.dart';
+
 import '../../domain/entities/threshold_entity.dart';
 
-class ThresholdModel extends ThresholdEntity {
+class ThresholdModel extends ThresholdEntity with HiveObjectMixin {
   ThresholdModel({
     required super.orgId,
     required super.periodMonth,
@@ -22,6 +24,19 @@ class ThresholdModel extends ThresholdEntity {
       min: map['min'] as int,
       mid: map['mid'] as int,
       max: map['max'] as int,
+    );
+  }
+
+  factory ThresholdModel.fromEntity(ThresholdEntity entity) {
+    return ThresholdModel(
+      orgId: entity.orgId,
+      periodMonth: entity.periodMonth,
+      category: entity.category,
+      thresholdName: entity.thresholdName,
+      thresholdType: entity.thresholdType,
+      min: entity.min,
+      mid: entity.mid,
+      max: entity.max,
     );
   }
 

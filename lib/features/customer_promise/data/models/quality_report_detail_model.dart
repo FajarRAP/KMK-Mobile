@@ -29,6 +29,16 @@ class QualityReportDetailModel extends QualityReportDetailEntity
     );
   }
 
+  factory QualityReportDetailModel.fromEntity(
+      QualityReportDetailEntity entity) {
+    return QualityReportDetailModel(
+      name: entity.name,
+      rate: entity.rate,
+      result: entity.result,
+      plan: entity.plan,
+    );
+  }
+
   QualityReportDetailEntity toEntity() {
     return QualityReportDetailEntity(
       name: name,

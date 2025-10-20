@@ -68,11 +68,13 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
       organizationId: 'K1',
       startDate: event.startDate,
       endDate: event.endDate,
+      boxKey: 'L1.AUDIT.K1.THRESHOLDS',
     );
     final k6ThresholdParams = GetThresholdByCategoryUseCaseParams(
       organizationId: 'K6',
       startDate: event.startDate,
       endDate: event.endDate,
+      boxKey: 'L1.AUDIT.K6.THRESHOLDS',
     );
     final k1Params = FetchNearMissUseCaseParams(
       organizationId: 'K1',
@@ -91,30 +93,39 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
       _fetchNearMissUseCase(k6Params),
     ).wait;
 
-    final thresholds = [
-      k1Threshold.getOrElse(() => []),
-      k6Threshold.getOrElse(() => [])
-    ];
+    final k1Thresholds = k1Threshold.getOrElse(() => []);
+    final k6Thresholds = k6Threshold.getOrElse(() => []);
+
     final nearMisses = <NearMissEntity>[];
+    final failures = <Failure>[];
+    k1Result.fold(failures.add, nearMisses.add);
+    k6Result.fold(failures.add, nearMisses.add);
 
-    k1Result.fold(
-      (failure) => emit(FetchNearMissError(failure)),
-      (nearMiss) => nearMisses.add(nearMiss),
-    );
-    k6Result.fold(
-      (failure) => emit(FetchNearMissError(failure)),
-      (nearMiss) => nearMisses.add(nearMiss),
-    );
+    final isNotFound =
+        (failures.every((e) => e is NotFoundFailure) && failures.isNotEmpty) ||
+            (k1Thresholds.isEmpty && k6Thresholds.isEmpty);
 
-    bool _condition(ThresholdEntity e) => e.thresholdName == 'Nearmiss';
-
-    if (nearMisses.length == 2) {
-      emit(FetchNearMissLoaded(
-          k1NearMiss: nearMisses.first,
-          k1Threshold: thresholds.first.singleWhere(_condition),
-          k6NearMiss: nearMisses.last,
-          k6Threshold: thresholds.last.singleWhere(_condition)));
+    if (isNotFound) {
+      // Special case with L1 Near Miss, even when threshold are empty data is available
+      return emit(FetchNearMissLoaded(
+        k1NearMiss: nearMisses.first,
+        k1Thresholds: [],
+        k6NearMiss: nearMisses.last,
+        k6Thresholds: [],
+      ));
     }
+
+    if (nearMisses.length < 2) {
+      return emit(
+          const FetchNearMissError(Failure(message: 'An error occurred')));
+    }
+
+    emit(FetchNearMissLoaded(
+      k1NearMiss: nearMisses.first,
+      k1Thresholds: k1Thresholds,
+      k6NearMiss: nearMisses.last,
+      k6Thresholds: k6Thresholds,
+    ));
   }
 
   Future<void> _fetchNearMissDetails(
@@ -148,11 +159,13 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
       organizationId: 'K1',
       startDate: event.startDate,
       endDate: event.endDate,
+      boxKey: 'L1.AUDIT.K1.THRESHOLDS',
     );
     final k6ThresholdParams = GetThresholdByCategoryUseCaseParams(
       organizationId: 'K6',
       startDate: event.startDate,
       endDate: event.endDate,
+      boxKey: 'L1.AUDIT.K6.THRESHOLDS',
     );
     final k1Params = FetchAuditComplianceUseCaseParams(
       organizationId: 'K1',
@@ -176,24 +189,28 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
     final k6Thresholds = k6ThresholdsResult.getOrElse(() => []);
 
     final auditCompliances = <AuditComplianceSummaryEntity>[];
-    k1Result.fold(
-      (failure) => emit(FetchAuditComplianceError(failure)),
-      (auditCompliance) => auditCompliances.add(auditCompliance),
-    );
-    k6Result.fold(
-      (failure) => emit(FetchAuditComplianceError(failure)),
-      (auditCompliance) => auditCompliances.add(auditCompliance),
-    );
+    final failures = <Failure>[];
+    k1Result.fold(failures.add, auditCompliances.add);
+    k6Result.fold(failures.add, auditCompliances.add);
 
-    if (auditCompliances.length == 2) {
-      emit(FetchAuditComplianceLoaded(
-        (auditCompliances.first, k1Thresholds),
-        (auditCompliances.last, k6Thresholds),
-      ));
-    } else {
-      emit(const FetchAuditComplianceError(
-          Failure(message: 'Unknown error occured')));
+    final isNotFound =
+        (failures.every((e) => e is NotFoundFailure) && failures.isNotEmpty) ||
+            (k1Thresholds.isEmpty && k6Thresholds.isEmpty);
+
+    if (isNotFound) {
+      return emit(const FetchAuditComplianceError(
+          NotFoundFailure(message: 'Data Not Found')));
     }
+
+    if (auditCompliances.length < 2) {
+      return emit(const FetchAuditComplianceError(
+          Failure(message: 'An error occurred')));
+    }
+
+    emit(FetchAuditComplianceLoaded(
+      (auditCompliances.first, k1Thresholds),
+      (auditCompliances.last, k6Thresholds),
+    ));
   }
 
   FutureOr<void> _fetchAuditFindings(

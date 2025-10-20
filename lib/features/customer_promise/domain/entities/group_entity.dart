@@ -10,6 +10,17 @@ class GroupEntity extends Equatable {
     required this.details,
   });
 
+  factory GroupEntity.empty(String name, List<String> details) {
+    return GroupEntity(
+      achievement: 'N/A',
+      actual: '0',
+      format: '',
+      name: name,
+      target: '0',
+      details: details,
+    );
+  }
+
   final String achievement;
   final String actual;
   final String format;

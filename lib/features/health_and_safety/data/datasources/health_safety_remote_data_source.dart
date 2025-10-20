@@ -93,13 +93,15 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
           .map((e) => AuditFindingModel.fromJson(e).toEntity())
           .toList();
     } on DioException catch (de) {
-      throw handleDioException(de);
-    } on NotFoundException catch (_) {
-      rethrow;
-    } on ServerException catch (_) {
-      rethrow;
-    } on SocketException catch (_) {
-      rethrow;
+      const message = 'data compliance not found';
+      final exception = handleDioException(de);
+
+      switch (exception) {
+        case NotFoundException():
+          throw NotFoundException(message: message.toUpperCase());
+        default:
+          throw exception;
+      }
     } catch (e) {
       throw InternalException(message: '$e');
     }

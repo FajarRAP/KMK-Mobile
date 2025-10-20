@@ -9,6 +9,14 @@ class BucketEntity extends Equatable {
     required this.groups,
   });
 
+  factory BucketEntity.empty(String name, List<GroupEntity> groups) {
+    return BucketEntity(
+      name: name,
+      rate: 'N/A',
+      groups: groups,
+    );
+  }
+
   final String name;
   final String rate;
   final List<GroupEntity> groups;

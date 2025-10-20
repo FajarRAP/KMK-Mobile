@@ -17,22 +17,26 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
     required this.organizationId,
     required this.auditComplianceSummary,
     required this.thresholds,
+    this.errorMessage,
   });
 
   final String organizationId;
   final AuditComplianceSummaryEntity auditComplianceSummary;
   final List<ThresholdEntity> thresholds;
+  final String? errorMessage;
 
   @override
   Widget build(BuildContext context) {
     final [monthlyAudit, quarterlyAudit, yearlyAudit] =
         auditComplianceSummary.otherAudits;
     final [auditEvent, majorFindings] = auditComplianceSummary.dailyAudits;
-    final majorFindingsColor = MapColorUtil.instance.mapColor(
-      majorFindings.achievement,
-      thresholds
-          .firstWhere((e) => e.thresholdName.toLowerCase() == 'internal audit'),
-    );
+    final majorFindingsColor = thresholds.isNotEmpty
+        ? MapColorUtil.instance.mapColor(
+            majorFindings.achievement,
+            thresholds.firstWhere(
+                (e) => e.thresholdName.toLowerCase() == 'internal audit'),
+          )
+        : context.colors.greyKMK;
 
     return Column(
       children: [
@@ -83,6 +87,7 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
               _MonthlyCard(
                 itemBuilder: (context, index) =>
                     _itemBuilder(index, monthlyAudit),
+                errorMessage: errorMessage?.toUpperCase(),
                 monthlyAudit: monthlyAudit,
               ),
               const SizedBox(height: 10),
@@ -90,6 +95,7 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
               _QuarterlyCard(
                 itemBuilder: (context, index) =>
                     _itemBuilder(index, quarterlyAudit),
+                errorMessage: errorMessage?.toUpperCase(),
                 quarterlyAudit: quarterlyAudit,
               ),
               const SizedBox(height: 10),
@@ -100,6 +106,7 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
         // Yearly Card
         _YearlyCard(
           itemBuilder: (context, index) => _itemBuilder(index, yearlyAudit),
+          errorMessage: errorMessage,
           yearlyAudit: yearlyAudit,
         ),
       ],
@@ -141,15 +148,20 @@ class _DailyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final [auditEvent, majorFindings] = dailyAudits;
-    final auditEventColor = MapColorUtil.instance.mapColor(
-      auditEvent.achievement,
-      thresholds.firstWhere((e) => e.thresholdName.toLowerCase() == 'audit'),
-    );
-    final majorFindingsColor = MapColorUtil.instance.mapColor(
-      majorFindings.achievement,
-      thresholds
-          .firstWhere((e) => e.thresholdName.toLowerCase() == 'internal audit'),
-    );
+    final auditEventColor = thresholds.isNotEmpty
+        ? MapColorUtil.instance.mapColor(
+            auditEvent.achievement,
+            thresholds
+                .firstWhere((e) => e.thresholdName.toLowerCase() == 'audit'),
+          )
+        : context.colors.greyKMK;
+    final majorFindingsColor = thresholds.isNotEmpty
+        ? MapColorUtil.instance.mapColor(
+            majorFindings.achievement,
+            thresholds.firstWhere(
+                (e) => e.thresholdName.toLowerCase() == 'internal audit'),
+          )
+        : context.colors.greyKMK;
 
     return Container(
       decoration: BoxDecoration(
@@ -271,10 +283,12 @@ class _MonthlyCard extends StatelessWidget {
   const _MonthlyCard({
     required this.itemBuilder,
     required this.monthlyAudit,
+    this.errorMessage,
   });
 
   final Widget Function(BuildContext, int) itemBuilder;
   final AuditComplianceEntity monthlyAudit;
+  final String? errorMessage;
 
   @override
   Widget build(BuildContext context) {
@@ -286,7 +300,7 @@ class _MonthlyCard extends StatelessWidget {
       ),
       margin: const EdgeInsets.symmetric(horizontal: 10),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(
@@ -307,13 +321,22 @@ class _MonthlyCard extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.all(10),
-            child: ListView.separated(
-              itemBuilder: itemBuilder,
-              separatorBuilder: (context, index) => const SizedBox(height: 15),
-              itemCount: (monthlyAudit.details.length / 2).ceil(),
-              physics: const NeverScrollableScrollPhysics(),
-              shrinkWrap: true,
-            ),
+            child: errorMessage != null
+                ? Text(
+                    errorMessage!,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w600,
+                    ),
+                    textAlign: TextAlign.center,
+                  )
+                : ListView.separated(
+                    itemBuilder: itemBuilder,
+                    separatorBuilder: (context, index) =>
+                        const SizedBox(height: 15),
+                    itemCount: (monthlyAudit.details.length / 2).ceil(),
+                    physics: const NeverScrollableScrollPhysics(),
+                    shrinkWrap: true,
+                  ),
           ),
         ],
       ),
@@ -325,10 +348,12 @@ class _QuarterlyCard extends StatelessWidget {
   const _QuarterlyCard({
     required this.itemBuilder,
     required this.quarterlyAudit,
+    this.errorMessage,
   });
 
   final Widget Function(BuildContext, int) itemBuilder;
   final AuditComplianceEntity quarterlyAudit;
+  final String? errorMessage;
 
   @override
   Widget build(BuildContext context) {
@@ -340,7 +365,7 @@ class _QuarterlyCard extends StatelessWidget {
       ),
       margin: const EdgeInsets.symmetric(horizontal: 10),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(
@@ -359,40 +384,52 @@ class _QuarterlyCard extends StatelessWidget {
             color: context.colors.borderColor,
             height: 1,
           ),
-          Container(
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: context.colors.borderColor,
+          if (errorMessage != null)
+            Padding(
+              padding: const EdgeInsets.all(10),
+              child: Text(
+                errorMessage!.toUpperCase(),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w600,
+                ),
+                textAlign: TextAlign.center,
               ),
-              borderRadius: BorderRadius.circular(5),
-            ),
-            margin: const EdgeInsets.all(10),
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 5,
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  quarterlyAudit.category,
-                  style: TextStyle(
-                    color: context.colors.onSurface,
-                    fontWeight: FontWeight.w600,
+            )
+          else
+            Container(
+              decoration: BoxDecoration(
+                border: Border.all(
+                  color: context.colors.borderColor,
+                ),
+                borderRadius: BorderRadius.circular(5),
+              ),
+              margin: const EdgeInsets.all(10),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 10,
+                vertical: 5,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    quarterlyAudit.category,
+                    style: TextStyle(
+                      color: context.colors.onSurface,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 10),
-                ListView.separated(
-                  itemBuilder: itemBuilder,
-                  separatorBuilder: (context, index) =>
-                      const SizedBox(height: 15),
-                  itemCount: (quarterlyAudit.details.length / 2).ceil(),
-                  physics: const NeverScrollableScrollPhysics(),
-                  shrinkWrap: true,
-                ),
-              ],
-            ),
-          )
+                  const SizedBox(height: 10),
+                  ListView.separated(
+                    itemBuilder: itemBuilder,
+                    separatorBuilder: (context, index) =>
+                        const SizedBox(height: 15),
+                    itemCount: (quarterlyAudit.details.length / 2).ceil(),
+                    physics: const NeverScrollableScrollPhysics(),
+                    shrinkWrap: true,
+                  ),
+                ],
+              ),
+            )
         ],
       ),
     );
@@ -403,10 +440,12 @@ class _YearlyCard extends StatelessWidget {
   const _YearlyCard({
     required this.itemBuilder,
     required this.yearlyAudit,
+    this.errorMessage,
   });
 
   final Widget Function(BuildContext, int) itemBuilder;
   final AuditComplianceEntity yearlyAudit;
+  final String? errorMessage;
 
   @override
   Widget build(BuildContext context) {
@@ -422,7 +461,7 @@ class _YearlyCard extends StatelessWidget {
       ),
       margin: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(
@@ -441,17 +480,29 @@ class _YearlyCard extends StatelessWidget {
             color: context.colors.borderColor,
             height: 1,
           ),
-          ListView.separated(
-            itemBuilder: itemBuilder,
-            separatorBuilder: (context, index) => const SizedBox(height: 15),
-            itemCount: (yearlyAudit.details.length / 2).ceil(),
-            padding: const EdgeInsets.symmetric(
-              horizontal: 20,
-              vertical: 14,
+          if (errorMessage != null)
+            Padding(
+              padding: const EdgeInsets.all(10),
+              child: Text(
+                errorMessage!.toUpperCase(),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w600,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            )
+          else
+            ListView.separated(
+              itemBuilder: itemBuilder,
+              separatorBuilder: (context, index) => const SizedBox(height: 15),
+              itemCount: (yearlyAudit.details.length / 2).ceil(),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20,
+                vertical: 14,
+              ),
+              physics: const NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
             ),
-            physics: const NeverScrollableScrollPhysics(),
-            shrinkWrap: true,
-          ),
         ],
       ),
     );

@@ -20,6 +20,14 @@ class FirstTimeThroughModel extends FirstTimeThroughEntity
     );
   }
 
+  factory FirstTimeThroughModel.fromEntity(FirstTimeThroughEntity entity) {
+    return FirstTimeThroughModel(
+      organizationId: entity.organizationId,
+      firstTimeThrough: entity.firstTimeThrough,
+      bottom: entity.bottom,
+    );
+  }
+
   FirstTimeThroughEntity toEntity() {
     return FirstTimeThroughEntity(
       organizationId: organizationId,
