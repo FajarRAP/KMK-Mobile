@@ -96,7 +96,26 @@ class _AuditComplianceDetailPageState extends State<AuditFindingsPage> {
 
           if (state is FetchAuditFindingsError &&
               state.failure is NotFoundFailure) {
-            return DataNotFound(message: state.failure.message);
+            return RefreshIndicator(
+              onRefresh: () async => _healthSafetyBloc.add(_event),
+              child: CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: DataNotFound(
+                      title: '${widget.organizationId} - Information',
+                      message: state.failure.message,
+                    ),
+                  ),
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: FooterWidget(text: '-'),
+                    ),
+                  ),
+                ],
+              ),
+            );
           }
 
           return const SizedBox();

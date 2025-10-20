@@ -98,12 +98,14 @@ class CustomerPromiseBloc
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'FTT',
+      boxKey: 'L1.FTT.K1.THRESHOLDS',
     );
     final k6ThresholdParams = GetThresholdByCategoryUseCaseParams(
       organizationId: 'K6',
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'FTT',
+      boxKey: 'L1.FTT.K6.THRESHOLDS',
     );
     final k1params = FetchFirstTimeThroughUseCaseParams(
       organizationId: 'K1',
@@ -127,20 +129,30 @@ class CustomerPromiseBloc
     final k6Thresholds = k6ThresholdsResult.getOrElse(() => []);
 
     final firstTimeThroughs = <FirstTimeThroughEntity>[];
-    k1Result.fold((failure) => emit(FetchFirstTimeThroughError(failure)),
+    final failures = <Failure>[];
+    k1Result.fold(failures.add,
         (firstTimeThrough) => firstTimeThroughs.add(firstTimeThrough));
-    k6Result.fold((failure) => emit(FetchFirstTimeThroughError(failure)),
+    k6Result.fold(failures.add,
         (firstTimeThrough) => firstTimeThroughs.add(firstTimeThrough));
 
-    if (firstTimeThroughs.length == 2) {
-      emit(FetchFirstTimeThroughLoaded(
-        (firstTimeThroughs.first, k1Thresholds),
-        (firstTimeThroughs.last, k6Thresholds),
-      ));
-    } else {
-      emit(const FetchFirstTimeThroughError(
+    final isNotFound =
+        (failures.every((e) => e is NotFoundFailure) && failures.isNotEmpty) ||
+            (k1Thresholds.isEmpty && k6Thresholds.isEmpty);
+
+    if (isNotFound) {
+      return emit(const FetchFirstTimeThroughError(
+          NotFoundFailure(message: 'Data Not Found')));
+    }
+
+    if (firstTimeThroughs.length < 2) {
+      return emit(const FetchFirstTimeThroughError(
           Failure(message: 'An error occurred')));
     }
+
+    emit(FetchFirstTimeThroughLoaded(
+      (firstTimeThroughs.first, k1Thresholds),
+      (firstTimeThroughs.last, k6Thresholds),
+    ));
   }
 
   FutureOr<void> _fetchFirstTimeThroughCategory(
@@ -153,6 +165,8 @@ class CustomerPromiseBloc
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'FTT',
+      boxKey:
+          'L2.FTT.${event.organizationId}.${event.dataType}.${event.category}.THRESHOLDS',
     );
     final params = FetchFirstTimeThroughCategoriesUseCaseParams(
       organizationId: event.organizationId,
@@ -168,6 +182,13 @@ class CustomerPromiseBloc
     ).wait;
 
     final thresholds = thresholdResult.getOrElse(() => []);
+
+    if (thresholds.isEmpty) {
+      final message =
+          'data ${event.organizationId} ${event.dataType} ${event.category} not found';
+      return emit(FetchFirstTimeThroughCategoryError(
+          NotFoundFailure(message: message.toUpperCase())));
+    }
 
     result.fold(
       (failure) => emit(FetchFirstTimeThroughCategoryError(failure)),
@@ -185,12 +206,14 @@ class CustomerPromiseBloc
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'Sustainability',
+      boxKey: 'L1.SUSTAINABILITY.K1.THRESHOLDS',
     );
     final k6ThresholdParams = GetThresholdByCategoryUseCaseParams(
       organizationId: 'K6',
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'Sustainability',
+      boxKey: 'L1.SUSTAINABILITY.K6.THRESHOLDS',
     );
     final k1Params = FetchSustainabilityUseCaseParams(
       organizationId: 'K1',
@@ -213,20 +236,30 @@ class CustomerPromiseBloc
     final k6Thresholds = k6ThresholdsResult.getOrElse(() => []);
 
     final sustainabilities = <SustainabilityEntity>[];
-    k1Result.fold((failure) => emit(FetchSustainabilityError(failure)),
+    final failures = <Failure>[];
+    k1Result.fold(failures.add,
         (firstTimeThrough) => sustainabilities.add(firstTimeThrough));
-    k6Result.fold((failure) => emit(FetchSustainabilityError(failure)),
+    k6Result.fold(failures.add,
         (firstTimeThrough) => sustainabilities.add(firstTimeThrough));
 
-    if (sustainabilities.length == 2) {
-      emit(FetchSustainabilityLoaded(
-        (sustainabilities.first, k1Thresholds),
-        (sustainabilities.last, k6Thresholds),
-      ));
-    } else {
-      emit(const FetchSustainabilityError(
+    final isNotFound =
+        (failures.every((e) => e is NotFoundFailure) && failures.isNotEmpty) ||
+            (k1Thresholds.isEmpty && k6Thresholds.isEmpty);
+
+    if (isNotFound) {
+      return emit(const FetchSustainabilityError(
+          NotFoundFailure(message: 'Data Not Found')));
+    }
+
+    if (sustainabilities.length < 2) {
+      return emit(const FetchSustainabilityError(
           Failure(message: 'An error occurred')));
     }
+
+    emit(FetchSustainabilityLoaded(
+      (sustainabilities.first, k1Thresholds),
+      (sustainabilities.last, k6Thresholds),
+    ));
   }
 
   FutureOr<void> _fetchSustainabilityDetail(
@@ -239,6 +272,8 @@ class CustomerPromiseBloc
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'Sustainability',
+      boxKey:
+          'L2.SUSTAINABILITY.${event.organizationId}.${event.bucketName}.${event.groupName}.THRESHOLDS',
     );
     final params = FetchSustainabilityDetailUseCaseParams(
       organizationId: event.organizationId,
@@ -253,10 +288,14 @@ class CustomerPromiseBloc
       _fetchSustainabilityDetailUseCase(params)
     ).wait;
 
-    final thresholds = thresholdResult
-        .getOrElse(() => [])
-        .where((e) => !e.thresholdName.toLowerCase().contains('index rate'))
-        .toList();
+    final thresholds = thresholdResult.getOrElse(() => []);
+
+    if (thresholds.isEmpty) {
+      final message =
+          'data ${event.organizationId} ${event.groupName} not found';
+      return emit(FetchSustainabilityDetailError(
+          NotFoundFailure(message: message.toUpperCase())));
+    }
 
     result.fold(
       (failure) => emit(FetchSustainabilityDetailError(failure)),

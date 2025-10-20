@@ -8,7 +8,7 @@ import '../../../../fixtures/fixture_reader.dart';
 
 void main() {
   group('sustainability detail index model test', () {
-    const tSustainabilityDetailIndexModel = SustainabilityDetailIndexModel(
+    final tSustainabilityDetailIndexModel = SustainabilityDetailIndexModel(
       indexName: 'Leadership acknowledgement of Hoshin Kanri process ',
       target: '10.0000',
       result: '6.0000',
@@ -16,7 +16,8 @@ void main() {
     );
 
     test('should be a subclass of SustainabilityDetailIndexEntity', () {
-      expect(tSustainabilityDetailIndexModel, isA<SustainabilityDetailIndexEntity>());
+      expect(tSustainabilityDetailIndexModel,
+          isA<SustainabilityDetailIndexEntity>());
     });
 
     test('should not bring implementation details', () {
@@ -28,8 +29,8 @@ void main() {
 
     test('should return valid model from json', () {
       // arrange
-      final jsonString =
-          fixtureReader('customer_promise/models/sustainability_detail_index.json');
+      final jsonString = fixtureReader(
+          'customer_promise/models/sustainability_detail_index.json');
       final json = jsonDecode(jsonString);
 
       // act

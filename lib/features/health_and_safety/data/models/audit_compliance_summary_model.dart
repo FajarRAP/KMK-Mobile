@@ -1,11 +1,14 @@
+import 'package:hive_ce/hive.dart';
+
 import '../../domain/entities/audit_compliance_entity.dart';
 import '../../domain/entities/audit_compliance_summary_entity.dart';
 import '../../domain/entities/daily_audit_compliance_entity.dart';
 import 'audit_compliance_model.dart';
 import 'daily_audit_compliance_model.dart';
 
-class AuditComplianceSummaryModel extends AuditComplianceSummaryEntity {
-  const AuditComplianceSummaryModel({
+class AuditComplianceSummaryModel extends AuditComplianceSummaryEntity
+    with HiveObjectMixin {
+  AuditComplianceSummaryModel({
     required super.organizationId,
     required super.dailyAudits,
     required super.otherAudits,
@@ -41,6 +44,17 @@ class AuditComplianceSummaryModel extends AuditComplianceSummaryEntity {
       organizationId: organizationId,
       dailyAudits: dailyAudits,
       otherAudits: otherAudits,
+    );
+  }
+
+  factory AuditComplianceSummaryModel.fromEntity(
+      AuditComplianceSummaryEntity entity) {
+    return AuditComplianceSummaryModel(
+      organizationId: entity.organizationId,
+      dailyAudits:
+          entity.dailyAudits.map(DailyAuditComplianceModel.fromEntity).toList(),
+      otherAudits:
+          entity.otherAudits.map(AuditComplianceModel.fromEntity).toList(),
     );
   }
 

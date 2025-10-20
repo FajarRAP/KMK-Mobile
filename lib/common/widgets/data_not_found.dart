@@ -1,23 +1,61 @@
 import 'package:flutter/material.dart';
 
+import '../../core/shared/shared_methods.dart';
+
 class DataNotFound extends StatelessWidget {
   const DataNotFound({
     super.key,
+    required this.title,
     required this.message,
   });
 
+  final String title;
   final String message;
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Text(
-        message,
-        style: const TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.w500,
-        ),
-        textAlign: TextAlign.center,
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: context.colors.borderColor),
+        color: context.colors.cardSurface,
+      ),
+      margin: const EdgeInsets.symmetric(
+        horizontal: 10,
+        vertical: 20,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 4,
+            ),
+            child: Text(
+              title,
+              style: TextStyle(
+                color: context.colors.onSurface,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          Divider(
+            height: 1,
+            color: context.colors.borderColor,
+          ),
+          Padding(
+            padding: const EdgeInsets.all(15),
+            child: Text(
+              message,
+              style: TextStyle(
+                color: context.colors.onSurface,
+                fontWeight: FontWeight.w600,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ],
       ),
     );
   }

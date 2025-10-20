@@ -1,8 +1,10 @@
+import 'package:hive_ce/hive.dart';
+
 import '../../domain/entities/audit_compliance_entity.dart';
 import 'audit_compliance_detail_model.dart';
 
-class AuditComplianceModel extends AuditComplianceEntity {
-  const AuditComplianceModel({
+class AuditComplianceModel extends AuditComplianceEntity with HiveObjectMixin {
+  AuditComplianceModel({
     required super.category,
     required super.details,
   });
@@ -15,6 +17,14 @@ class AuditComplianceModel extends AuditComplianceEntity {
       details: details
           .map((e) => AuditComplianceDetailModel.fromJson(e).toEntity())
           .toList(),
+    );
+  }
+
+  factory AuditComplianceModel.fromEntity(AuditComplianceEntity entity) {
+    return AuditComplianceModel(
+      category: entity.category,
+      details:
+          entity.details.map(AuditComplianceDetailModel.fromEntity).toList(),
     );
   }
 

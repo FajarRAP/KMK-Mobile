@@ -6,7 +6,7 @@ import 'package:kmk/features/customer_promise/data/models/sustainability_model.d
 import '../../../../fixtures/fixture_reader.dart';
 
 void main() {
-  const tSustainabilityModel = SustainabilityModel(
+  final tSustainabilityModel = SustainabilityModel(
     organizationId: 'K1',
     index: 'index',
     buckets: [],

@@ -7,6 +7,14 @@ class NearMissDetailEntity extends Equatable {
     required this.closed,
   });
 
+  factory NearMissDetailEntity.empty(String location) {
+    return NearMissDetailEntity(
+      location: location,
+      opened: 0,
+      closed: 0,
+    );
+  }
+
   final String location;
   final int opened;
   final int closed;

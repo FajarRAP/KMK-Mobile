@@ -21,6 +21,8 @@ class HiveService {
     // Open normal box
     await Hive.openBox(HiveBox.employeeBox);
     await Hive.openBox(HiveBox.userBox);
+    await Hive.openBox(HiveBox.dataBox);
+    await Hive.openBox(HiveBox.thresholdBox);
 
     // Open encrypted box
     await _openEncryptedBox(HiveBox.accessTokenBox);

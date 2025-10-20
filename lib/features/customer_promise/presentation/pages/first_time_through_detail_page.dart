@@ -9,6 +9,7 @@ import '../../../../common/widgets/data_not_found.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../bloc/customer_promise_bloc.dart';
 import '../widgets/first_time_through_detail_card_item_widget.dart';
 
@@ -64,10 +65,16 @@ class _FirstTimeThroughDetailPageState
           hasBackButton: true,
         ),
       ),
-      body: BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
+      body: BlocConsumer<CustomerPromiseBloc, CustomerPromiseState>(
         bloc: _customerPromiseBloc,
         buildWhen: (previous, current) =>
             current is FetchFirstTimeThroughCategory,
+        listener: (context, state) {
+          if (state is FetchFirstTimeThroughCategoryError &&
+              state.failure is NotFoundFailure) {
+            dangerFlushbar(state.failure.message).show(context);
+          }
+        },
         builder: (context, state) {
           if (state is FetchFirstTimeThroughCategoryLoading) {
             return const Center(
@@ -99,9 +106,7 @@ class _FirstTimeThroughDetailPageState
                     hasScrollBody: false,
                     child: Align(
                       alignment: Alignment.bottomCenter,
-                      child: FooterWidget(
-                        text: 'KPI Master Plan Footer Information',
-                      ),
+                      child: FooterWidget(text: '-'),
                     ),
                   ),
                 ],
@@ -111,7 +116,26 @@ class _FirstTimeThroughDetailPageState
 
           if (state is FetchFirstTimeThroughCategoryError &&
               state.failure is NotFoundFailure) {
-            return DataNotFound(message: state.failure.message);
+            return RefreshIndicator(
+              onRefresh: () async => _customerPromiseBloc.add(_event),
+              child: CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: DataNotFound(
+                      title: '${widget.organizationId} - ${widget.dataType}',
+                      message: state.failure.message,
+                    ),
+                  ),
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: FooterWidget(text: '-'),
+                    ),
+                  ),
+                ],
+              ),
+            );
           }
 
           return const SizedBox();

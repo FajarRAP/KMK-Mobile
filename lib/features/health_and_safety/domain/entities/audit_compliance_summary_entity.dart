@@ -10,6 +10,20 @@ class AuditComplianceSummaryEntity extends Equatable {
     required this.otherAudits,
   });
 
+  factory AuditComplianceSummaryEntity.empty(String organizationId) =>
+      AuditComplianceSummaryEntity(
+        organizationId: organizationId,
+        dailyAudits: [
+          DailyAuditComplianceEntity.empty(),
+          DailyAuditComplianceEntity.empty(),
+        ],
+        otherAudits: [
+          AuditComplianceEntity.empty(),
+          AuditComplianceEntity.empty(),
+          AuditComplianceEntity.empty(),
+        ],
+      );
+
   final String organizationId;
 
   /// this daily variable contains audit event and major finding

@@ -4,10 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
-import '../../../../common/widgets/data_not_found.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../domain/entities/audit_compliance_summary_entity.dart';
 import '../bloc/health_safety_bloc.dart';
 import '../widgets/audit_compliance_organization_card.dart';
 
@@ -90,9 +90,7 @@ class _AuditCompliancePageState extends State<AuditCompliancePage> {
                     hasScrollBody: false,
                     child: Align(
                       alignment: Alignment.bottomCenter,
-                      child: FooterWidget(
-                        text: 'KPI Master Plan Footer Information',
-                      ),
+                      child: FooterWidget(text: '-'),
                     ),
                   ),
                 ],
@@ -102,7 +100,43 @@ class _AuditCompliancePageState extends State<AuditCompliancePage> {
 
           if (state is FetchAuditComplianceError &&
               state.failure is NotFoundFailure) {
-            return DataNotFound(message: state.failure.message);
+            final k1Datas = AuditComplianceSummaryEntity.empty('K1');
+            final k6Datas = AuditComplianceSummaryEntity.empty('K6');
+
+            return RefreshIndicator(
+              onRefresh: () async => _healthSafetyBloc.add(_event),
+              child: CustomScrollView(
+                slivers: [
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(vertical: 20),
+                    sliver: SliverList.list(
+                      children: [
+                        AuditComplianceOrganizationCard(
+                          organizationId: 'K1',
+                          auditComplianceSummary: k1Datas,
+                          thresholds: [],
+                          errorMessage: 'data compliance not found',
+                        ),
+                        const SizedBox(height: 20),
+                        AuditComplianceOrganizationCard(
+                          organizationId: 'K6',
+                          auditComplianceSummary: k6Datas,
+                          thresholds: [],
+                          errorMessage: 'data compliance not found',
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: FooterWidget(text: '-'),
+                    ),
+                  ),
+                ],
+              ),
+            );
           }
 
           return const SizedBox();

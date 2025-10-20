@@ -7,7 +7,7 @@ import 'package:kmk/features/customer_promise/domain/entities/bucket_entity.dart
 import '../../../../fixtures/fixture_reader.dart';
 
 void main() {
-  const tBucketModel = BucketModel(
+  final tBucketModel = BucketModel(
     name: 'name',
     rate: 'rate',
     groups: [],
@@ -26,7 +26,8 @@ void main() {
       test(
         'should return a valid model from JSON',
         () {
-          final jsonString = fixtureReader('customer_promise/models/bucket.json');
+          final jsonString =
+              fixtureReader('customer_promise/models/bucket.json');
           final json = jsonDecode(jsonString);
 
           final result = BucketModel.fromJson(json);
