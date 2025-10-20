@@ -4,10 +4,7 @@ class HiveBox {
   static const accessTokenBox = 'access_token_box';
   static const userBox = 'user_box';
   static const themeBox = 'theme_box';
-  static const dashboardBox = 'dashboard_box';
-  static const manufacturingBox = 'manufacturing_box';
-  static const customerPromiseBox = 'customer_promise_box';
-  static const healthSafetyBox = 'health_safety_box';
+  static const dataBox = 'data_box';
   static const thresholdBox = 'threshold_box';
 
   // Keys

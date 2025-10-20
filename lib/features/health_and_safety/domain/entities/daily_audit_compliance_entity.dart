@@ -8,6 +8,15 @@ class DailyAuditComplianceEntity extends Equatable {
     required this.achievement,
   });
 
+  factory DailyAuditComplianceEntity.empty() {
+    return const DailyAuditComplianceEntity(
+      category: '-',
+      target: '0',
+      result: '0',
+      achievement: '0',
+    );
+  }
+
   final String category;
   final String target;
   final String result;

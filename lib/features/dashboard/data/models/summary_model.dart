@@ -1,7 +1,9 @@
+import 'package:hive_ce/hive.dart';
+
 import '../../domain/entities/summary_entity.dart';
 
-class SummaryModel extends SummaryEntity {
-  const SummaryModel({
+class SummaryModel extends SummaryEntity with HiveObjectMixin {
+  SummaryModel({
     required super.name,
     required super.rate,
     required super.result,
@@ -13,9 +15,19 @@ class SummaryModel extends SummaryEntity {
     return SummaryModel(
       name: name,
       rate: json['rate'],
-      result: json['result'],
+      result: '${json['result']}',
       target: json['target'],
       lastResult: json['lastResult'],
+    );
+  }
+
+  factory SummaryModel.fromEntity(SummaryEntity entity) {
+    return SummaryModel(
+      name: entity.name,
+      rate: entity.rate,
+      result: entity.result,
+      target: entity.target,
+      lastResult: entity.lastResult,
     );
   }
 

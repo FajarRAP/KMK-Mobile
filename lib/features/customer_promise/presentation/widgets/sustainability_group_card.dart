@@ -33,8 +33,10 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
   @override
   Widget build(BuildContext context) {
     final groupName = widget.group.name.toLowerCase();
-    final bucketColor = MapColorUtil.instance.mapColor(widget.group.actual,
-        widget.thresholds.firstWhere((e) => _condition(e, groupName)));
+    final bucketColor = widget.thresholds.isNotEmpty
+        ? MapColorUtil.instance.mapColor(widget.group.actual,
+            widget.thresholds.firstWhere((e) => _condition(e, groupName)))
+        : context.colors.greyKMK;
 
     return GestureDetector(
       onTap: widget.onTap,

@@ -7,7 +7,7 @@ import 'package:kmk/features/health_and_safety/domain/entities/near_miss_by_org/
 import '../../../../fixtures/fixture_reader.dart';
 
 void main() {
-  const tNearMisslModel = NearMissModel(
+  final tNearMisslModel = NearMissModel(
     opened: 0,
     closed: 0,
     details: [],

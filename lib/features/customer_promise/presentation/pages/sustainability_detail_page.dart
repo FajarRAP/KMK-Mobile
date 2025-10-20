@@ -7,7 +7,6 @@ import '../../../../common/utils/map_color_util.dart';
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/data_not_found.dart';
 import '../../../../common/widgets/footer_widget.dart';
-// import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
@@ -72,9 +71,15 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
           title: '${widget.organizationId} - ${widget.groupName}',
         ),
       ),
-      body: BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
+      body: BlocConsumer<CustomerPromiseBloc, CustomerPromiseState>(
         bloc: _customerPromiseBloc,
         buildWhen: (previous, current) => current is FetchSustainabilityDetail,
+        listener: (context, state) {
+          if (state is FetchSustainabilityDetailError &&
+              state.failure is NotFoundFailure) {
+            dangerFlushbar(state.failure.message).show(context);
+          }
+        },
         builder: (context, state) {
           if (state is FetchSustainabilityDetailLoading) {
             return const Center(
@@ -150,9 +155,7 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
                     hasScrollBody: false,
                     child: Align(
                       alignment: Alignment.bottomCenter,
-                      child: FooterWidget(
-                        text: 'KPI Master Plan Footer Information',
-                      ),
+                      child: FooterWidget(text: '-'),
                     ),
                   ),
                 ],
@@ -162,7 +165,26 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
 
           if (state is FetchSustainabilityDetailError &&
               state.failure is NotFoundFailure) {
-            return DataNotFound(message: state.failure.message);
+            return RefreshIndicator(
+              onRefresh: () async => _customerPromiseBloc.add(_event),
+              child: CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: DataNotFound(
+                      title: '${widget.organizationId} - ${widget.groupName}',
+                      message: state.failure.message,
+                    ),
+                  ),
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: FooterWidget(text: '-'),
+                    ),
+                  ),
+                ],
+              ),
+            );
           }
 
           return const SizedBox();

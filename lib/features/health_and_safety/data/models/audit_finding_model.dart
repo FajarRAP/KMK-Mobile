@@ -1,7 +1,9 @@
+import 'package:hive_ce/hive.dart';
+
 import '../../domain/entities/audit_finding_entity.dart';
 
-class AuditFindingModel extends AuditFindingEntity {
-  const AuditFindingModel({
+class AuditFindingModel extends AuditFindingEntity with HiveObjectMixin {
+  AuditFindingModel({
     required super.order,
     required super.description,
     required super.area,
@@ -22,6 +24,19 @@ class AuditFindingModel extends AuditFindingEntity {
       status: json['status'],
       date: DateTime.parse(json['date']),
       dueDate: DateTime.parse(json['dueDate']),
+    );
+  }
+
+  factory AuditFindingModel.fromEntity(AuditFindingEntity entity) {
+    return AuditFindingModel(
+      order: entity.order,
+      description: entity.description,
+      area: entity.area,
+      actionPlan: entity.actionPlan,
+      personInCharge: entity.personInCharge,
+      status: entity.status,
+      date: entity.date,
+      dueDate: entity.dueDate,
     );
   }
 

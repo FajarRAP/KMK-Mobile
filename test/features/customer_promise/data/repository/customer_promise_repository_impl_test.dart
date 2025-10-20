@@ -39,122 +39,145 @@ void main() {
     );
   });
   group('fetch first time through repository', () {
-    const tQualityReport = QualityReportEntity(
-      rate: 'rate',
-      result: 0,
-      plan: 0,
-      details: [],
-    );
-    const tFirstTimeThroughEntity = FirstTimeThroughEntity(
-      organizationId: 'K1',
-      firstTimeThrough: tQualityReport,
-      bottom: tQualityReport,
-    );
-    final params = FetchFirstTimeThroughUseCaseParams(
-      organizationId: 'K1',
-      startDate: DateTime.parse('2023-01-01'),
-      endDate: DateTime.parse('2023-01-31'),
-    );
-    test('should return FirstTimeThroughEntity when successful', () async {
-      // Arrange
-      when(() => mockRemoteDataSource.fetchFirstTimeThrough(params))
-          .thenAnswer((_) async => tFirstTimeThroughEntity);
+    group('when has internet connection', () {
+      const tQualityReport = QualityReportEntity(
+        rate: 'rate',
+        result: 0,
+        plan: 0,
+        details: [],
+      );
+      const tFirstTimeThroughEntity = FirstTimeThroughEntity(
+        organizationId: 'K1',
+        firstTimeThrough: tQualityReport,
+        bottom: tQualityReport,
+      );
+      final params = FetchFirstTimeThroughUseCaseParams(
+        organizationId: 'K1',
+        startDate: DateTime.parse('2023-01-01'),
+        endDate: DateTime.parse('2023-01-31'),
+      );
 
-      // Act
-      final result = await repository.fetchFirstTimeThrough(params);
+      setUp(() {
+        when(() => mockNetworkInfo.hasConnection).thenAnswer((_) async => true);
+      });
 
-      // Assert
-      expect(result, const Right(tFirstTimeThroughEntity));
-    });
+      test('should return FirstTimeThroughEntity when successful', () async {
+        // Arrange
+        when(() => mockRemoteDataSource.fetchFirstTimeThrough(params))
+            .thenAnswer((_) async => tFirstTimeThroughEntity);
+        when(() => mockLocalDataSource.cacheFirstTimeThrough(
+            params, tFirstTimeThroughEntity)).thenAnswer((_) async => {});
 
-    test('should return ServerFailure when a ServerException is thrown',
-        () async {
-      // Arrange
-      when(() => mockRemoteDataSource.fetchFirstTimeThrough(params))
-          .thenThrow(const ServerException());
+        // Act
+        final result = await repository.fetchFirstTimeThrough(params);
 
-      // Act
-      final result = await repository.fetchFirstTimeThrough(params);
+        // Assert
+        expect(result, const Right(tFirstTimeThroughEntity));
+        verify(() => mockLocalDataSource.cacheFirstTimeThrough(
+            params, tFirstTimeThroughEntity));
+        verifyNoMoreInteractions(mockLocalDataSource);
+      });
 
-      // Assert
-      expect(result.isLeft(), isTrue);
-      expect(result.fold((l) => l, (r) => null), isA<ServerFailure>());
-    });
+      test('should return ServerFailure when a ServerException is thrown',
+          () async {
+        // Arrange
+        when(() => mockRemoteDataSource.fetchFirstTimeThrough(params))
+            .thenThrow(const ServerException());
 
-    test('should return Failure when an InternalException is thrown', () async {
-      // Arrange
-      when(() => mockRemoteDataSource.fetchFirstTimeThrough(params))
-          .thenThrow(const InternalException());
+        // Act
+        final result = await repository.fetchFirstTimeThrough(params);
 
-      // Act
-      final result = await repository.fetchFirstTimeThrough(params);
+        // Assert
+        expect(result.isLeft(), isTrue);
+        expect(result.fold((l) => l, (r) => null), isA<ServerFailure>());
+      });
 
-      // Assert
-      expect(result.isLeft(), isTrue);
-      expect(result.fold((l) => l, (r) => null), isA<Failure>());
+      test('should return Failure when an InternalException is thrown',
+          () async {
+        // Arrange
+        when(() => mockRemoteDataSource.fetchFirstTimeThrough(params))
+            .thenThrow(const InternalException());
+
+        // Act
+        final result = await repository.fetchFirstTimeThrough(params);
+
+        // Assert
+        expect(result.isLeft(), isTrue);
+        expect(result.fold((l) => l, (r) => null), isA<Failure>());
+      });
     });
   });
 
   group('fetch first time through category repository', () {
-    const tQualityReportDetail = QualityReportDetailEntity(
-      name: 'name',
-      rate: 'rate',
-      result: 0,
-      plan: 0,
-    );
-    const tFirstTimeThroughCategoryEntity = FirstTimeThroughCategoryEntity(
-      report: tQualityReportDetail,
-      details: [],
-    );
-    const tListFirstTimeThroughCategoryEntity = [
-      tFirstTimeThroughCategoryEntity
-    ];
-    final params = FetchFirstTimeThroughCategoriesUseCaseParams(
-      organizationId: 'org123',
-      startDate: DateTime.parse('2023-01-01'),
-      endDate: DateTime.parse('2023-01-31'),
-      category: 'category',
-      dataType: 'dataType',
-    );
+    group('when has internet connection', () {
+      const tQualityReportDetail = QualityReportDetailEntity(
+        name: 'name',
+        rate: 'rate',
+        result: 0,
+        plan: 0,
+      );
+      const tFirstTimeThroughCategoryEntity = FirstTimeThroughCategoryEntity(
+        report: tQualityReportDetail,
+        details: [],
+      );
+      const tListFirstTimeThroughCategoryEntity = [
+        tFirstTimeThroughCategoryEntity
+      ];
+      final params = FetchFirstTimeThroughCategoriesUseCaseParams(
+        organizationId: 'org123',
+        startDate: DateTime.parse('2023-01-01'),
+        endDate: DateTime.parse('2023-01-31'),
+        category: 'category',
+        dataType: 'dataType',
+      );
 
-    test('should return List<FirstTimeThroughCategoryEntity> when successful',
-        () async {
-      // Arrange
-      when(() => mockRemoteDataSource.fetchFirstTimeThroughCategories(params))
-          .thenAnswer((_) async => tListFirstTimeThroughCategoryEntity);
+      setUp(() {
+        when(() => mockNetworkInfo.hasConnection).thenAnswer((_) async => true);
+      });
 
-      // Act
-      final result = await repository.fetchFirstTimeThroughCategories(params);
+      test('should return List<FirstTimeThroughCategoryEntity> when successful',
+          () async {
+        // Arrange
+        when(() => mockRemoteDataSource.fetchFirstTimeThroughCategories(params))
+            .thenAnswer((_) async => tListFirstTimeThroughCategoryEntity);
+        when(() => mockLocalDataSource.cacheFirstTimeThroughCategory(
+                params, tListFirstTimeThroughCategoryEntity))
+            .thenAnswer((_) async => {});
 
-      // Assert
-      expect(result, const Right(tListFirstTimeThroughCategoryEntity));
-    });
+        // Act
+        final result = await repository.fetchFirstTimeThroughCategories(params);
 
-    test('should return ServerFailure when a ServerException is thrown',
-        () async {
-      // Arrange
-      when(() => mockRemoteDataSource.fetchFirstTimeThroughCategories(params))
-          .thenThrow(const ServerException());
+        // Assert
+        expect(result, const Right(tListFirstTimeThroughCategoryEntity));
+      });
 
-      // Act
-      final result = await repository.fetchFirstTimeThroughCategories(params);
+      test('should return ServerFailure when a ServerException is thrown',
+          () async {
+        // Arrange
+        when(() => mockRemoteDataSource.fetchFirstTimeThroughCategories(params))
+            .thenThrow(const ServerException());
 
-      // Assert
-      expect(result.isLeft(), isTrue);
-      expect(result.fold((l) => l, (r) => null), isA<ServerFailure>());
-    });
+        // Act
+        final result = await repository.fetchFirstTimeThroughCategories(params);
 
-    test('should return Failure when an InternalException is thrown', () async {
-      // Arrange
-      when(() => mockRemoteDataSource.fetchFirstTimeThroughCategories(params))
-          .thenThrow(const InternalException());
+        // Assert
+        expect(result.isLeft(), isTrue);
+        expect(result.fold((l) => l, (r) => null), isA<ServerFailure>());
+      });
 
-      // Act
-      final result = await repository.fetchFirstTimeThroughCategories(params);
+      test('should return Failure when an InternalException is thrown',
+          () async {
+        // Arrange
+        when(() => mockRemoteDataSource.fetchFirstTimeThroughCategories(params))
+            .thenThrow(const InternalException());
 
-      // Assert
-      expect(result.isLeft(), isTrue);
-      expect(result.fold((l) => l, (r) => null), isA<Failure>());
+        // Act
+        final result = await repository.fetchFirstTimeThroughCategories(params);
+
+        // Assert
+        expect(result.isLeft(), isTrue);
+        expect(result.fold((l) => l, (r) => null), isA<Failure>());
+      });
     });
   });
 }

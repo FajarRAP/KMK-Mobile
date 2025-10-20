@@ -125,13 +125,16 @@ class CustomerPromiseRemoteDataSourceImpl
           .map((e) => FirstTimeThroughCategoryModel.fromJson(e).toEntity())
           .toList();
     } on DioException catch (de) {
-      throw handleDioException(de);
-    } on NotFoundException catch (_) {
-      rethrow;
-    } on ServerException catch (_) {
-      rethrow;
-    } on SocketException catch (_) {
-      rethrow;
+      final message =
+          'data ${params.organizationId} ${params.dataType} ${params.category} not found';
+      final exception = handleDioException(de);
+
+      switch (exception) {
+        case NotFoundException():
+          throw NotFoundException(message: message.toUpperCase());
+        default:
+          throw exception;
+      }
     } catch (e) {
       throw InternalException(message: '$e');
     }
@@ -234,13 +237,16 @@ class CustomerPromiseRemoteDataSourceImpl
           .map((e) => SustainabilityDetailModel.fromJson(e).toEntity())
           .toList();
     } on DioException catch (de) {
-      throw handleDioException(de);
-    } on NotFoundException catch (_) {
-      rethrow;
-    } on ServerException catch (_) {
-      rethrow;
-    } on SocketException catch (_) {
-      rethrow;
+      final exception = handleDioException(de);
+
+      switch (exception) {
+        case NotFoundException():
+          final message =
+              'data ${params.organizationId} ${params.groupName} not found';
+          throw NotFoundException(message: message.toUpperCase());
+        default:
+          throw exception;
+      }
     } catch (e) {
       throw InternalException(message: '$e');
     }

@@ -22,8 +22,7 @@ class ThresholdLocalDataSourceImpl implements ThresholdLocalDataSource {
       String? boxKey, List<ThresholdEntity> thresholds) async {
     try {
       final box = hive.box(HiveBox.thresholdBox);
-      await box.put(
-          boxKey, thresholds.map((e) => ThresholdModel.fromEntity(e)).toList());
+      await box.put(boxKey, thresholds.map(ThresholdModel.fromEntity).toList());
     } catch (e) {
       throw CacheException(message: '$e');
     }

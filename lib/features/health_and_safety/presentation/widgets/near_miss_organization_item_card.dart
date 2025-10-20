@@ -15,15 +15,17 @@ class NearMissOrganizationItemCard extends StatelessWidget {
     super.key,
     required this.organizationId,
     required this.nearMiss,
-    required this.threshold,
+    required this.thresholds,
   });
 
   final String organizationId;
   final NearMissEntity nearMiss;
-  final ThresholdEntity threshold;
+  final List<ThresholdEntity> thresholds;
 
   @override
   Widget build(BuildContext context) {
+    // bool _condition(ThresholdEntity e) => e.thresholdName == 'Nearmiss';
+
     return Container(
       decoration: BoxDecoration(
         border: Border.all(

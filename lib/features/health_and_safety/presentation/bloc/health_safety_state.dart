@@ -77,27 +77,27 @@ class FetchNearMissLoading extends FetchNearMiss {}
 class FetchNearMissLoaded extends FetchNearMiss {
   FetchNearMissLoaded({
     required this.k1NearMiss,
-    required this.k1Threshold,
+    required this.k1Thresholds,
     required this.k6NearMiss,
-    required this.k6Threshold,
+    required this.k6Thresholds,
   });
 
   final NearMissEntity k1NearMiss;
-  final ThresholdEntity k1Threshold;
+  final List<ThresholdEntity> k1Thresholds;
   final NearMissEntity k6NearMiss;
-  final ThresholdEntity k6Threshold;
+  final List<ThresholdEntity> k6Thresholds;
 
   @override
   List<Object> get props => [
         k1NearMiss,
-        k1Threshold,
+        k1Thresholds,
         k6NearMiss,
-        k6Threshold,
+        k6Thresholds,
       ];
 }
 
 class FetchNearMissError extends FetchNearMiss {
-  FetchNearMissError(this.failure);
+  const FetchNearMissError(this.failure);
 
   final Failure failure;
 

@@ -7,7 +7,7 @@ import 'package:kmk/features/health_and_safety/domain/entities/daily_audit_compl
 import '../../../../fixtures/fixture_reader.dart';
 
 void main() {
-  const tDailyAuditCompliance = DailyAuditComplianceModel(
+  final tDailyAuditCompliance = DailyAuditComplianceModel(
     category: 'category',
     target: 'target',
     result: 'result',

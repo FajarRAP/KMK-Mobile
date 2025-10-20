@@ -28,17 +28,19 @@ class SustainabilityBucketCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bucketColor = switch (bucket.name) {
-      'Health & Safety Improvement' => MapColorUtil.instance.mapColor(
-          bucket.rate,
-          thresholds.firstWhere((e) =>
-              e.thresholdName.toLowerCase() == 'health & safety bucket')),
-      'HRM PERFORMANCE' => MapColorUtil.instance.mapColor(
-          bucket.rate,
-          thresholds.firstWhere(
-              (e) => e.thresholdName.toLowerCase() == 'hrm bucket')),
-      _ => context.colors.greyKMK,
-    };
+    final bucketColor = thresholds.isNotEmpty
+        ? switch (bucket.name) {
+            'Health & Safety Improvement' => MapColorUtil.instance.mapColor(
+                bucket.rate,
+                thresholds.firstWhere((e) =>
+                    e.thresholdName.toLowerCase() == 'health & safety bucket')),
+            'HRM PERFORMANCE' => MapColorUtil.instance.mapColor(
+                bucket.rate,
+                thresholds.firstWhere(
+                    (e) => e.thresholdName.toLowerCase() == 'hrm bucket')),
+            _ => context.colors.greyKMK,
+          }
+        : context.colors.greyKMK;
 
     return Container(
       decoration: showBucketName

@@ -1,8 +1,11 @@
+import 'package:hive_ce/hive.dart';
+
 import '../../domain/entities/sustainability_detail_entity.dart';
 import 'sustainability_detail_index_model.dart';
 
-class SustainabilityDetailModel extends SustainabilityDetailEntity {
-  const SustainabilityDetailModel({
+class SustainabilityDetailModel extends SustainabilityDetailEntity
+    with HiveObjectMixin {
+  SustainabilityDetailModel({
     required super.categoryName,
     required super.total,
     required super.format,
@@ -18,6 +21,18 @@ class SustainabilityDetailModel extends SustainabilityDetailEntity {
       format: json['format'],
       indices: indices
           .map((e) => SustainabilityDetailIndexModel.fromJson(e).toEntity())
+          .toList(),
+    );
+  }
+
+  factory SustainabilityDetailModel.fromEntity(
+      SustainabilityDetailEntity entity) {
+    return SustainabilityDetailModel(
+      categoryName: entity.categoryName,
+      total: entity.total,
+      format: entity.format,
+      indices: entity.indices
+          .map(SustainabilityDetailIndexModel.fromEntity)
           .toList(),
     );
   }
