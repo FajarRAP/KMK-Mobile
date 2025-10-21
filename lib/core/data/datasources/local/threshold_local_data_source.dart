@@ -33,7 +33,11 @@ class ThresholdLocalDataSourceImpl implements ThresholdLocalDataSource {
       GetThresholdByCategoryUseCaseParams params) async {
     try {
       final box = hive.box(HiveBox.thresholdBox);
-      return box.get(params.boxKey, defaultValue: <ThresholdModel>[]);
+      final result = box.get(params.boxKey, defaultValue: <ThresholdEntity>[]);
+
+      return List<ThresholdModel>.from(result)
+          .map((e) => e.toEntity())
+          .toList();
     } catch (e) {
       throw CacheException(message: '$e');
     }

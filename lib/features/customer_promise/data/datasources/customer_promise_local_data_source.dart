@@ -101,9 +101,7 @@ class CustomerPromiseLocalDataSourceImpl
       return List<FirstTimeThroughCategoryModel>.from(result)
           .map((e) => e.toEntity())
           .toList();
-    } catch (e, s) {
-      print(e);
-      print(s);
+    } catch (e) {
       throw CacheException(message: '$e');
     }
   }
