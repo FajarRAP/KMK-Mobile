@@ -116,20 +116,26 @@ class FetchCostDefectByOrganizationLoading
 
 class FetchCostDefectByOrganizationSuccess
     extends FetchCostDefectByOrganizationState {
-  final Map<String, List<CostDefectOrganizationEntity>> allCostDefects;
-  final Map<String, List<ThresholdEntity>> allThresholds;
-
-  FetchCostDefectByOrganizationSuccess({
-    required this.allCostDefects,
-    required this.allThresholds,
+  const FetchCostDefectByOrganizationSuccess({
+    required this.k1Datas,
+    required this.k6Datas,
   });
+
+  final (List<CostDefectOrganizationEntity>, List<ThresholdEntity>) k1Datas;
+  final (List<CostDefectOrganizationEntity>, List<ThresholdEntity>) k6Datas;
+
+  @override
+  List<Object> get props => [k1Datas, k6Datas];
 }
 
 class FetchCostDefectByOrganizationFailure
     extends FetchCostDefectByOrganizationState {
+  const FetchCostDefectByOrganizationFailure({required this.failure});
+
   final Failure failure;
 
-  FetchCostDefectByOrganizationFailure({required this.failure});
+  @override
+  List<Object> get props => [failure];
 }
 
 class FetchCostDefectDetailsLoading extends FetchCostDefectDetailsState {}

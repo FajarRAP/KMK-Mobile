@@ -312,10 +312,26 @@ class CustomerPromiseRepositoryImpl implements CustomerPromiseRepository {
       fetchCostDefectByOrganization(
           FetchCostDefectByOrganizationUseCaseParams params) async {
     try {
-      final result = await customerPromiseRemoteDataSource
-          .fetchCostDefectByOrganization(params);
+      final hasConnection = await networkInfoService.hasConnection;
 
-      return Right(result);
+      if (hasConnection) {
+        final result = await customerPromiseRemoteDataSource
+            .fetchCostDefectByOrganization(params);
+        await customerPromiseLocalDataSource.cacheCostDefectByOrganization(
+            params, result);
+
+        return Right(result);
+      } else {
+        final result = await customerPromiseLocalDataSource
+            .getCostDefectByOrganization(params);
+
+        return Right(result);
+      }
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
     } on NotFoundException catch (ne) {
       return Left(NotFoundFailure(
         message: ne.message,

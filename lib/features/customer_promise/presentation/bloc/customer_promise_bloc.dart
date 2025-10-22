@@ -377,70 +377,68 @@ class CustomerPromiseBloc
   ) async {
     emit(FetchCostDefectByOrganizationLoading());
 
-    final allCostDefects = <String, List<CostDefectOrganizationEntity>>{};
-    final allThresholds = <String, List<ThresholdEntity>>{};
+    bool _condition(ThresholdEntity e) =>
+        e.thresholdName.toLowerCase() == 'concp' ||
+        e.thresholdName.toLowerCase() == 'qc detection' ||
+        e.thresholdName.toLowerCase() == 'qc accuracy';
 
-    for (var organizationId in organizationIds) {
-      final fetchCostDefectByOrganizationUseCaseParams =
-          FetchCostDefectByOrganizationUseCaseParams(
-        organizationId: organizationId,
-        startDate: event.startDate,
-        endDate: event.endDate,
-      );
+    final k1ThresholdsParams = GetThresholdByCategoryUseCaseParams(
+      organizationId: 'K1',
+      startDate: event.startDate,
+      endDate: event.endDate,
+      boxKey: 'L1.COST_DEFECT.K1.THRESHOLDS',
+    );
+    final k6ThresholdsParams = GetThresholdByCategoryUseCaseParams(
+      organizationId: 'K6',
+      startDate: event.startDate,
+      endDate: event.endDate,
+      boxKey: 'L1.COST_DEFECT.K6.THRESHOLDS',
+    );
 
-      final getThresholdByCategoryUseCaseParams =
-          GetThresholdByCategoryUseCaseParams(
-        organizationId: organizationId,
-        startDate: event.startDate,
-        endDate: event.endDate,
-      );
+    final k1Params = FetchCostDefectByOrganizationUseCaseParams(
+      organizationId: 'K1',
+      startDate: event.startDate,
+      endDate: event.endDate,
+    );
+    final k6Params = FetchCostDefectByOrganizationUseCaseParams(
+      organizationId: 'K6',
+      startDate: event.startDate,
+      endDate: event.endDate,
+    );
 
-      final (costDefectsEither, thresholdsResult) = await (
-        _fetchCostDefectByOrganizationUseCase(
-            fetchCostDefectByOrganizationUseCaseParams),
-        _getThresholdByCategoryUseCase(getThresholdByCategoryUseCaseParams),
-      ).wait;
+    final (k1ThresholdsResult, k6ThresholdsResult, k1Result, k6Result) = await (
+      _getThresholdByCategoryUseCase(k1ThresholdsParams),
+      _getThresholdByCategoryUseCase(k6ThresholdsParams),
+      _fetchCostDefectByOrganizationUseCase(k1Params),
+      _fetchCostDefectByOrganizationUseCase(k6Params),
+    ).wait;
 
-      thresholdsResult.fold(
-        (l) {
-          emit(FetchOnTimeProductionFailure(failure: l));
-          return;
-        },
-        (r) {
-          allThresholds[organizationId] = r
-              .where((e) =>
-                  e.thresholdName == 'CoNCP' ||
-                  e.thresholdName == 'QC Detection' ||
-                  e.thresholdName == 'QC Accuracy')
-              .toList();
-        },
-      );
+    final k1Thresholds = k1ThresholdsResult.getOrElse(() => []);
+    final k6Thresholds = k6ThresholdsResult.getOrElse(() => []);
 
-      costDefectsEither.fold(
-        (l) {
-          emit(FetchOnTimeProductionFailure(failure: l));
-          return;
-        },
-        (r) {
-          allCostDefects[organizationId] = r;
-        },
-      );
+    final costDefects = <List<CostDefectOrganizationEntity>>[];
+    final failures = <Failure>[];
+    k1Result.fold(failures.add, costDefects.add);
+    k6Result.fold(failures.add, costDefects.add);
+
+    final isNotFound =
+        (failures.every((e) => e is NotFoundFailure) && failures.isNotEmpty) ||
+            (k1Thresholds.isEmpty && k6Thresholds.isEmpty);
+
+    if (isNotFound) {
+      return emit(const FetchCostDefectByOrganizationFailure(
+          failure: NotFoundFailure(message: 'Data Not Found')));
     }
 
-    log('result _fetchCostDefectByOrganizationEvent: $allCostDefects, $allThresholds');
-
-    if (allCostDefects.isNotEmpty && allThresholds.isNotEmpty) {
-      emit(FetchCostDefectByOrganizationSuccess(
-        allCostDefects: allCostDefects,
-        allThresholds: allThresholds,
-      ));
-    } else {
-      emit(FetchCostDefectByOrganizationFailure(
-        failure: const NotFoundFailure(
-          message: 'Cost Defect Data Not Found',
-        ),
-      ));
+    if (costDefects.length < 2) {
+      return emit(const FetchCostDefectByOrganizationFailure(
+          failure: Failure(message: 'An error occurred')));
     }
+
+    emit(FetchCostDefectByOrganizationSuccess(
+      k1Datas: (costDefects.first, k1Thresholds.where(_condition).toList()),
+      k6Datas: (costDefects.last, k6Thresholds.where(_condition).toList()),
+    ));
   }
 
   FutureOr<void> _fetchCostDefectDetailsEvent(
