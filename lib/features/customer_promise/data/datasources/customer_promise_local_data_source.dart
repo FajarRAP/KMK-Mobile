@@ -192,7 +192,7 @@ class CustomerPromiseLocalDataSourceImpl
       final box = hive.box(HiveBox.dataBox);
       await box.put(
         'L1.COSTING_MI_SCORE.${params.organizationId}',
-        entities,
+        entities.map(CostingMiScoreModel.fromEntity).toList(),
       );
     } catch (e) {
       throw CacheException(message: '$e');

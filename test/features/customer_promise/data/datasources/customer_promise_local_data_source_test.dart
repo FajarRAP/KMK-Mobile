@@ -227,16 +227,22 @@ void main() {
         () async {
       // Arrange
       when(() => mockHive.box(HiveBox.dataBox)).thenReturn(mockBox);
-      when(() => mockBox.put('L1.COSTING_MI_SCORE.${params.organizationId}',
-          tCostingMiScoreEntity)).thenAnswer((_) async {});
+      when(() => mockBox.put(
+          'L1.COSTING_MI_SCORE.${params.organizationId}',
+          tCostingMiScoreEntity
+              .map(CostingMiScoreModel.fromEntity)
+              .toList())).thenAnswer((_) async {});
 
       // Act
       await dataSource.cacheCostingMiScore(params, tCostingMiScoreEntity);
 
       // Assert
       verify(() => mockHive.box(HiveBox.dataBox)).called(1);
-      verify(() => mockBox.put('L1.COSTING_MI_SCORE.${params.organizationId}',
-          tCostingMiScoreEntity)).called(1);
+      verify(() => mockBox.put(
+          'L1.COSTING_MI_SCORE.${params.organizationId}',
+          tCostingMiScoreEntity
+              .map(CostingMiScoreModel.fromEntity)
+              .toList())).called(1);
       verifyNoMoreInteractions(mockHive);
       verifyNoMoreInteractions(mockBox);
     });
