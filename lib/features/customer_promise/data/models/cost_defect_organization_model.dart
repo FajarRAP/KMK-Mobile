@@ -1,7 +1,10 @@
+import 'package:hive_ce/hive.dart';
+
 import '../../domain/entities/cost_defect_organization_entity.dart';
 import 'cost_defect_organization_detail_model.dart';
 
-class CostDefectOrganizationModel extends CostDefectOrganizationEntity {
+class CostDefectOrganizationModel extends CostDefectOrganizationEntity
+    with HiveObjectMixin {
   CostDefectOrganizationModel({
     required super.type,
     required super.rate,
@@ -25,8 +28,35 @@ class CostDefectOrganizationModel extends CostDefectOrganizationEntity {
     );
   }
 
+  factory CostDefectOrganizationModel.fromEntity(
+      CostDefectOrganizationEntity entity) {
+    return CostDefectOrganizationModel(
+      type: entity.type,
+      rate: entity.rate,
+      actual: entity.actual,
+      target: entity.target,
+      copq: entity.copq,
+      details: entity.details
+          .map(CostDefectOrganizationDetailModel.fromEntity)
+          .toList(),
+    );
+  }
+
   static List<CostDefectOrganizationModel> fromList(List data) {
     if (data.isEmpty) return [];
     return data.map((e) => CostDefectOrganizationModel.fromMap(e)).toList();
+  }
+
+  CostDefectOrganizationEntity toEntity() {
+    return CostDefectOrganizationEntity(
+      type: type,
+      rate: rate,
+      actual: actual,
+      target: target,
+      copq: copq,
+      details: details
+          .map((e) => (e as CostDefectOrganizationDetailModel).toEntity())
+          .toList(),
+    );
   }
 }
