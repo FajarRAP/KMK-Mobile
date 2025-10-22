@@ -9,7 +9,10 @@ import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../common/utils/map_color_util.dart';
+import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/error/failure.dart';
+import '../../../dashboard/presentation/widgets/bucket_header.dart';
 import '../../domain/entities/costing_mi_score_entity.dart';
 import '../bloc/customer_promise_bloc.dart';
 
@@ -57,6 +60,7 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
         ),
       ),
       body: BlocConsumer<CustomerPromiseBloc, CustomerPromiseState>(
+        buildWhen: (previous, current) => current is FetchCostingMiScoreState,
         listener: (context, state) {
           if (state is FetchCostingMiScoreFailure) {
             dangerFlushbar(state.failure.message).show(context);
@@ -67,116 +71,228 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
             return const Center(
               child: CircularProgressIndicator.adaptive(),
             );
-          } else if (state is FetchCostingMiScoreSuccess) {
+          }
+
+          if (state is FetchCostingMiScoreSuccess) {
             final costingMiScores = state.costingMiScores;
             final threshold = state.threshold;
-
-            final totalScore = costingMiScores
-                .map((costingMiScore) =>
-                    double.tryParse(costingMiScore.finalScore) ?? 0.0)
+            final finalScores = costingMiScores
+                .map((costingMiScore) => costingMiScore.finalScore.toDouble);
+            final totalScore = finalScores
                 .fold(0.0, (sum, item) => sum + item)
                 .toStringAsFixed(0);
-            final color = MapColorUtil.instance.mapColor(totalScore, threshold);
+            final color = state.thresholds.isNotEmpty
+                ? MapColorUtil.instance.mapColor(totalScore, threshold)
+                : context.colors.greyKMK;
 
-            return LayoutBuilder(
-              builder: (context, constraints) {
-                return RefreshIndicator(
-                  onRefresh: () async => _customerPromiseBloc
-                      .add(_fetchCostingMiScoreEvent.copyWith(
-                    startDate: _dateFilterBloc.startDate,
-                    endDate: _dateFilterBloc.endDate,
-                  )),
-                  child: SingleChildScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minHeight: constraints.maxHeight,
-                      ),
-                      child: IntrinsicHeight(
-                        child: Column(
-                          children: [
-                            Container(
-                              width: 520.w,
-                              margin: EdgeInsets.symmetric(
-                                horizontal: 10.w,
-                                vertical: 20.h,
-                              ),
-                              decoration: BoxDecoration(
-                                color: context.colors.cardSurface,
-                                border: Border.all(
-                                  color: context.colors.borderColor,
-                                  width: 0.7,
-                                ),
-                                borderRadius: BorderRadius.circular(10),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withValues(
-                                      alpha: 0.2,
-                                    ),
-                                    blurRadius: 15.r,
-                                  ),
-                                  BoxShadow(
-                                    color: Colors.black.withValues(
-                                      alpha: 0.05,
-                                    ),
-                                    blurRadius: 10.r,
-                                  ),
-                                ],
-                              ),
-                              child: Column(
-                                children: [
-                                  Container(
-                                    height: 35,
-                                    padding: const EdgeInsets.only(
-                                      left: 12,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: MapColorUtil.instance
-                                          .mapColor(totalScore, threshold),
-                                      borderRadius: const BorderRadius.only(
-                                        topLeft: Radius.circular(8),
-                                        topRight: Radius.circular(8),
-                                      ),
-                                    ),
-                                    child: Align(
-                                      alignment: Alignment.centerLeft,
-                                      child: Text(
-                                        'Costing (${costingMiScores.first.month})',
-                                        style: const TextStyle(
-                                          fontSize: 16,
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  _buildTable(
-                                    costingMiScores,
-                                    threshold,
-                                    color,
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const Spacer(),
-                            const FooterWidget(text: '-'),
-                          ],
+            return RefreshIndicator(
+              onRefresh: () async =>
+                  _customerPromiseBloc.add(_fetchCostingMiScoreEvent.copyWith(
+                startDate: _dateFilterBloc.startDate,
+                endDate: _dateFilterBloc.endDate,
+              )),
+              child: CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: context.colors.cardSurface,
+                        border: Border.all(
+                          color: context.colors.borderColor,
+                          width: 0.7,
                         ),
+                        borderRadius: BorderRadius.circular(10),
+                        boxShadow: cardBoxShadow,
+                      ),
+                      margin: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 20.h,
+                      ),
+                      child: Column(
+                        children: [
+                          BucketHeader(
+                            bucketColor: color,
+                            title: 'Costing (${costingMiScores.first.month})',
+                          ),
+                          _buildTable(
+                            costingMiScores,
+                            threshold,
+                            color,
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                );
-              },
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: FooterWidget(text: '-'),
+                    ),
+                  ),
+                ],
+              ),
             );
-          } else {
-            return const SizedBox();
           }
+
+          if (state is FetchCostingMiScoreFailure &&
+              state.failure is NotFoundFailure) {
+            return RefreshIndicator(
+              onRefresh: () async =>
+                  _customerPromiseBloc.add(_fetchCostingMiScoreEvent.copyWith(
+                startDate: _dateFilterBloc.startDate,
+                endDate: _dateFilterBloc.endDate,
+              )),
+              child: CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: context.colors.cardSurface,
+                        border: Border.all(
+                          color: context.colors.borderColor,
+                          width: 0.7,
+                        ),
+                        borderRadius: BorderRadius.circular(10),
+                        boxShadow: cardBoxShadow,
+                      ),
+                      margin: EdgeInsets.symmetric(
+                        horizontal: 10.w,
+                        vertical: 20.h,
+                      ),
+                      child: Column(
+                        children: [
+                          const BucketHeader(title: 'Costing'),
+                          _buildEmptyTable(),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: FooterWidget(text: '-'),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          return const SizedBox();
         },
       ),
     );
   }
 
-  Padding _buildTable(
+  Widget _buildEmptyTable() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 15,
+        vertical: 10,
+      ),
+      child: Table(
+        defaultVerticalAlignment: TableCellVerticalAlignment.middle,
+        columnWidths: const {
+          0: FlexColumnWidth(1.5),
+          1: FlexColumnWidth(),
+          2: FlexColumnWidth(),
+          3: FlexColumnWidth(),
+        },
+        children: [
+          TableRow(
+            decoration: BoxDecoration(
+              border: Border(
+                bottom: BorderSide(
+                  width: 0.5,
+                  color: context.colors.borderColor,
+                ),
+              ),
+            ),
+            children: [
+              _buildTableCell(
+                text: 'Name',
+                textAlign: TextAlign.start,
+                color: Colors.black,
+              ),
+              _buildTableCell(
+                text: 'Weight',
+                textAlign: TextAlign.center,
+                color: Colors.black,
+              ),
+              _buildTableCell(
+                text: 'Score',
+                textAlign: TextAlign.center,
+                color: Colors.black,
+              ),
+              _buildTableCell(
+                text: 'Final Score',
+                textAlign: TextAlign.center,
+                color: Colors.black,
+              ),
+            ],
+          ),
+          TableRow(
+            decoration: BoxDecoration(
+              border: Border(
+                bottom: BorderSide(
+                  width: 0.5,
+                  color: context.colors.borderColor,
+                ),
+              ),
+            ),
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Text(
+                  'Data Not Found',
+                  style: TextStyle(
+                    color: context.colors.onSurface,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              const SizedBox.shrink(),
+              const SizedBox.shrink(),
+              const SizedBox.shrink(),
+            ],
+          ),
+          TableRow(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Text(
+                  'Total Final Score',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: context.colors.blackKMK,
+                  ),
+                ),
+              ),
+              const SizedBox.shrink(),
+              const SizedBox.shrink(),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Text(
+                  'N/A',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: context.colors.greyKMK,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTable(
     List<CostingMiScoreEntity> costingMiScores,
     ThresholdEntity threshold,
     Color color,
@@ -307,7 +423,7 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
     );
   }
 
-  TableCell _buildTableCell({
+  Widget _buildTableCell({
     bool isHeading = true,
     bool isScore = false,
     required Color color,

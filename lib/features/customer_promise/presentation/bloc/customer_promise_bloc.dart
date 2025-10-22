@@ -603,47 +603,44 @@ class CustomerPromiseBloc
   ) async {
     emit(FetchCostingMiScoreLoading());
 
-    final fetchCostingMiScoreUseCaseParams = FetchCostingMiScoreUseCaseParams(
+    final params = FetchCostingMiScoreUseCaseParams(
       organizationId: event.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
     );
 
-    final getThresholdByCategoryUseCaseParams =
-        GetThresholdByCategoryUseCaseParams(
+    final threholdsParams = GetThresholdByCategoryUseCaseParams(
       organizationId: event.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
+      boxKey: 'L1.COSTING_MI_SCORE.${event.organizationId}.THRESHOLDS',
     );
 
-    final (costDefectsEither, thresholdsResult) = await (
-      _fetchCostingMiScoreUseCase(fetchCostingMiScoreUseCaseParams),
-      _getThresholdByCategoryUseCase(getThresholdByCategoryUseCaseParams),
+    final (thresholdsResults, result) = await (
+      _getThresholdByCategoryUseCase(threholdsParams),
+      _fetchCostingMiScoreUseCase(params),
     ).wait;
 
-    ThresholdEntity? threshold;
+    final thresholds = thresholdsResults.getOrElse(() => []);
 
-    thresholdsResult.fold(
-      (l) {
-        emit(FetchCostingMiScoreFailure(failure: l));
-        return;
-      },
-      (r) {
-        threshold = r.singleWhere((e) => e.thresholdName == 'MI Score');
-      },
-    );
+    final costingMiScores = <CostingMiScoreEntity>[];
+    final failures = <Failure>[];
 
-    costDefectsEither.fold(
-      (l) {
-        emit(FetchCostingMiScoreFailure(failure: l));
-        return;
-      },
-      (r) {
-        emit(FetchCostingMiScoreSuccess(
-          costingMiScores: r,
-          threshold: threshold!,
-        ));
-      },
-    );
+    result.fold(failures.add, costingMiScores.addAll);
+
+    final isNotFound =
+        (failures.every((e) => e is NotFoundFailure) && failures.isNotEmpty) ||
+            thresholds.isEmpty;
+
+    if (isNotFound) {
+      return emit(const FetchCostingMiScoreFailure(
+          failure: NotFoundFailure(message: 'Data Not Found')));
+    }
+
+    emit(FetchCostingMiScoreSuccess(
+      costingMiScores: costingMiScores,
+      thresholds: thresholds,
+      threshold: thresholds.first,
+    ));
   }
 }

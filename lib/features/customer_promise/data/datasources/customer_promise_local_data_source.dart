@@ -2,14 +2,17 @@ import 'package:hive_ce/hive.dart';
 
 import '../../../../core/configs/constants/hive_box.dart';
 import '../../../../core/exceptions/exceptions.dart';
+import '../../domain/entities/costing_mi_score_entity.dart';
 import '../../domain/entities/first_time_through_category_entity.dart';
 import '../../domain/entities/first_time_through_entity.dart';
 import '../../domain/entities/sustainability_detail_entity.dart';
 import '../../domain/entities/sustainability_entity.dart';
+import '../../domain/usecases/fetch_costing_mi_score_use_case.dart';
 import '../../domain/usecases/fetch_first_time_through_categories_use_case.dart';
 import '../../domain/usecases/fetch_first_time_through_use_case.dart';
 import '../../domain/usecases/fetch_sustainability_detail_use_case.dart';
 import '../../domain/usecases/fetch_sustainability_use_case.dart';
+import '../models/costing_mi_score_model.dart';
 import '../models/first_time_through_category_model.dart';
 import '../models/first_time_through_model.dart';
 import '../models/sustainability_detail_model.dart';
@@ -34,6 +37,10 @@ abstract interface class CustomerPromiseLocalDataSource {
       List<SustainabilityDetailEntity> entities);
   Future<List<SustainabilityDetailEntity>> getSustainabilityDetail(
       FetchSustainabilityDetailUseCaseParams params);
+  Future<void> cacheCostingMiScore(FetchCostingMiScoreUseCaseParams params,
+      List<CostingMiScoreEntity> entities);
+  Future<List<CostingMiScoreEntity>> getCostingMiScore(
+      FetchCostingMiScoreUseCaseParams params);
 }
 
 class CustomerPromiseLocalDataSourceImpl
@@ -163,6 +170,38 @@ class CustomerPromiseLocalDataSourceImpl
       );
 
       return List<SustainabilityDetailModel>.from(result)
+          .map((e) => e.toEntity())
+          .toList();
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<void> cacheCostingMiScore(FetchCostingMiScoreUseCaseParams params,
+      List<CostingMiScoreEntity> entities) async {
+    try {
+      final box = hive.box(HiveBox.dataBox);
+      await box.put(
+        'L1.COSTING_MI_SCORE.${params.organizationId}',
+        entities,
+      );
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<List<CostingMiScoreEntity>> getCostingMiScore(
+      FetchCostingMiScoreUseCaseParams params) async {
+    try {
+      final box = hive.box(HiveBox.dataBox);
+      final result = box.get(
+        'L1.COSTING_MI_SCORE.${params.organizationId}',
+        defaultValue: <CostingMiScoreEntity>[],
+      );
+
+      return List<CostingMiScoreModel>.from(result)
           .map((e) => e.toEntity())
           .toList();
     } catch (e) {

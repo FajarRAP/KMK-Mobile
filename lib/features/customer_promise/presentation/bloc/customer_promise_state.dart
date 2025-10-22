@@ -168,19 +168,27 @@ class FetchCostDefectDetailsFailure extends FetchCostDefectDetailsState {
 class FetchCostingMiScoreLoading extends FetchCostingMiScoreState {}
 
 class FetchCostingMiScoreSuccess extends FetchCostingMiScoreState {
-  final List<CostingMiScoreEntity> costingMiScores;
-  final ThresholdEntity threshold;
-
-  FetchCostingMiScoreSuccess({
+  const FetchCostingMiScoreSuccess({
     required this.costingMiScores,
     required this.threshold,
+    required this.thresholds,
   });
+
+  final List<CostingMiScoreEntity> costingMiScores;
+  final List<ThresholdEntity> thresholds;
+  final ThresholdEntity threshold;
+
+  @override
+  List<Object> get props => [costingMiScores, thresholds, threshold];
 }
 
 class FetchCostingMiScoreFailure extends FetchCostingMiScoreState {
+  const FetchCostingMiScoreFailure({required this.failure});
+
   final Failure failure;
 
-  FetchCostingMiScoreFailure({required this.failure});
+  @override
+  List<Object> get props => [failure];
 }
 
 class FetchSustainabilityLoading extends FetchSustainability {}

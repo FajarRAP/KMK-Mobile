@@ -264,10 +264,26 @@ class CustomerPromiseRepositoryImpl implements CustomerPromiseRepository {
   Future<Either<Failure, List<CostingMiScoreEntity>>> fetchCostingMiScore(
       FetchCostingMiScoreUseCaseParams params) async {
     try {
-      final result =
-          await customerPromiseRemoteDataSource.fetchCostingMiScore(params);
+      final hasConnection = await networkInfoService.hasConnection;
 
-      return Right(result);
+      if (hasConnection) {
+        final result =
+            await customerPromiseRemoteDataSource.fetchCostingMiScore(params);
+        await customerPromiseLocalDataSource.cacheCostingMiScore(
+            params, result);
+
+        return Right(result);
+      } else {
+        final result =
+            await customerPromiseLocalDataSource.getCostingMiScore(params);
+
+        return Right(result);
+      }
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
     } on NotFoundException catch (ne) {
       return Left(NotFoundFailure(
         message: ne.message,
