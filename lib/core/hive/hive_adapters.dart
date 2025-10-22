@@ -1,6 +1,7 @@
 import 'package:hive_ce_flutter/hive_flutter.dart';
 
 import '../../features/customer_promise/data/models/bucket_model.dart';
+import '../../features/customer_promise/data/models/costing_mi_score_model.dart';
 import '../../features/customer_promise/data/models/first_time_through_category_model.dart';
 import '../../features/customer_promise/data/models/first_time_through_model.dart';
 import '../../features/customer_promise/data/models/group_model.dart';
@@ -55,6 +56,8 @@ import '../data/models/threshold_model.dart';
     AdapterSpec<AuditComplianceDetailModel>(),
     // L2 Audit Compliance (Findings)
     AdapterSpec<AuditFindingModel>(),
+    // L1 Costing Mi Score
+    AdapterSpec<CostingMiScoreModel>(),
   ],
 )
 part 'hive_adapters.g.dart';
