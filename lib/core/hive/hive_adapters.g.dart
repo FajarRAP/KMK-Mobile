@@ -829,3 +829,94 @@ class CostingMiScoreModelAdapter extends TypeAdapter<CostingMiScoreModel> {
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
+
+class CostDefectOrganizationDetailModelAdapter
+    extends TypeAdapter<CostDefectOrganizationDetailModel> {
+  @override
+  final typeId = 25;
+
+  @override
+  CostDefectOrganizationDetailModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return CostDefectOrganizationDetailModel(
+      type: fields[0] as String,
+      concp: fields[1] as String,
+      pairs: fields[2] as String,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, CostDefectOrganizationDetailModel obj) {
+    writer
+      ..writeByte(3)
+      ..writeByte(0)
+      ..write(obj.type)
+      ..writeByte(1)
+      ..write(obj.concp)
+      ..writeByte(2)
+      ..write(obj.pairs);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CostDefectOrganizationDetailModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class CostDefectOrganizationModelAdapter
+    extends TypeAdapter<CostDefectOrganizationModel> {
+  @override
+  final typeId = 26;
+
+  @override
+  CostDefectOrganizationModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return CostDefectOrganizationModel(
+      type: fields[0] as String,
+      rate: fields[1] as String,
+      actual: fields[2] as String,
+      target: fields[3] as String,
+      copq: fields[4] as String,
+      details: (fields[5] as List).cast<CostDefectOrganizationDetailEntity>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, CostDefectOrganizationModel obj) {
+    writer
+      ..writeByte(6)
+      ..writeByte(0)
+      ..write(obj.type)
+      ..writeByte(1)
+      ..write(obj.rate)
+      ..writeByte(2)
+      ..write(obj.actual)
+      ..writeByte(3)
+      ..write(obj.target)
+      ..writeByte(4)
+      ..write(obj.copq)
+      ..writeByte(5)
+      ..write(obj.details);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CostDefectOrganizationModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
