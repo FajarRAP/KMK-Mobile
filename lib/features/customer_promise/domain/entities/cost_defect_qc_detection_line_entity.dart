@@ -1,5 +1,7 @@
-class CostDefectQcDetectionLineEntity {
-  CostDefectQcDetectionLineEntity({
+import 'package:equatable/equatable.dart';
+
+class CostDefectQcDetectionLineEntity extends Equatable {
+  const CostDefectQcDetectionLineEntity({
     required this.line,
     required this.aGrade,
     required this.rework,
@@ -10,4 +12,7 @@ class CostDefectQcDetectionLineEntity {
   final String aGrade;
   final String rework;
   final String achievement;
+
+  @override
+  List<Object?> get props => [line, aGrade, rework, achievement];
 }

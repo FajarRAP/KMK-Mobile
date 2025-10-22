@@ -1,7 +1,9 @@
+import 'package:equatable/equatable.dart';
+
 import 'cost_defect_qc_accuracy_line_entity .dart';
 
-class CostDefectQcAccuracyDetailEntity {
-  CostDefectQcAccuracyDetailEntity({
+class CostDefectQcAccuracyDetailEntity extends Equatable {
+  const CostDefectQcAccuracyDetailEntity({
     required this.accuracy,
     required this.target,
     required this.achievement,
@@ -12,4 +14,7 @@ class CostDefectQcAccuracyDetailEntity {
   final String target;
   final String achievement;
   final List<CostDefectQcAccuracyLineEntity> lines;
+
+  @override
+  List<Object?> get props => [accuracy, target, achievement, lines];
 }
