@@ -2,19 +2,28 @@ import 'package:hive_ce/hive.dart';
 
 import '../../../../core/configs/constants/hive_box.dart';
 import '../../../../core/exceptions/exceptions.dart';
+import '../../domain/entities/cost_defect_details_entity.dart';
 import '../../domain/entities/cost_defect_organization_entity.dart';
+import '../../domain/entities/cost_defect_qc_accuracy_entity.dart';
+import '../../domain/entities/cost_defect_qc_detection_entity.dart';
 import '../../domain/entities/costing_mi_score_entity.dart';
 import '../../domain/entities/first_time_through_category_entity.dart';
 import '../../domain/entities/first_time_through_entity.dart';
 import '../../domain/entities/sustainability_detail_entity.dart';
 import '../../domain/entities/sustainability_entity.dart';
 import '../../domain/usecases/fetch_cost_defect_by_organization_use_case.dart';
+import '../../domain/usecases/fetch_cost_defect_details_use_case.dart';
+import '../../domain/usecases/fetch_cost_defect_qc_accuracy_use_case.dart';
+import '../../domain/usecases/fetch_cost_defect_qc_detection_use_case.dart';
 import '../../domain/usecases/fetch_costing_mi_score_use_case.dart';
 import '../../domain/usecases/fetch_first_time_through_categories_use_case.dart';
 import '../../domain/usecases/fetch_first_time_through_use_case.dart';
 import '../../domain/usecases/fetch_sustainability_detail_use_case.dart';
 import '../../domain/usecases/fetch_sustainability_use_case.dart';
+import '../models/cost_defect_details_model.dart';
 import '../models/cost_defect_organization_model.dart';
+import '../models/cost_defect_qc_accuracy_model.dart';
+import '../models/cost_defect_qc_detection_model.dart';
 import '../models/costing_mi_score_model.dart';
 import '../models/first_time_through_category_model.dart';
 import '../models/first_time_through_model.dart';
@@ -49,6 +58,21 @@ abstract interface class CustomerPromiseLocalDataSource {
       List<CostDefectOrganizationEntity> entities);
   Future<List<CostDefectOrganizationEntity>> getCostDefectByOrganization(
       FetchCostDefectByOrganizationUseCaseParams params);
+  Future<void> cacheCostDefectDetails(
+      FetchCostDefectDetailsUseCaseParams params,
+      CostDefectDetailsEntity entity);
+  Future<CostDefectDetailsEntity> getCostDefectDetails(
+      FetchCostDefectDetailsUseCaseParams params);
+  Future<void> cacheCostDefectQcDetection(
+      FetchCostDefectQcDetectionUseCaseParams params,
+      CostDefectQcDetectionEntity entity);
+  Future<CostDefectQcDetectionEntity> getCostDefectQcDetection(
+      FetchCostDefectQcDetectionUseCaseParams params);
+  Future<void> cacheCostDefectQcAccuracy(
+      FetchCostDefectQcAccuracyUseCaseParams params,
+      CostDefectQcAccuracyEntity entity);
+  Future<CostDefectQcAccuracyEntity> getCostDefectQcAccuracy(
+      FetchCostDefectQcAccuracyUseCaseParams params);
 }
 
 class CustomerPromiseLocalDataSourceImpl
@@ -220,7 +244,7 @@ class CustomerPromiseLocalDataSourceImpl
   @override
   Future<void> cacheCostDefectByOrganization(
       FetchCostDefectByOrganizationUseCaseParams params,
-      List<CostDefectOrganizationEntity> entities) {
+      List<CostDefectOrganizationEntity> entities) async {
     try {
       final box = hive.box(HiveBox.dataBox);
       return box.put(
@@ -245,6 +269,96 @@ class CustomerPromiseLocalDataSourceImpl
       return List<CostDefectOrganizationModel>.from(result)
           .map((e) => e.toEntity())
           .toList();
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<void> cacheCostDefectDetails(
+      FetchCostDefectDetailsUseCaseParams params,
+      CostDefectDetailsEntity entity) async {
+    try {
+      final box = Hive.box(HiveBox.dataBox);
+      await box.put('L2.COST_DEFECT.${params.organizationId}.CONCP',
+          CostDefectDetailsModel.fromEntity(entity));
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<void> cacheCostDefectQcAccuracy(
+      FetchCostDefectQcAccuracyUseCaseParams params,
+      CostDefectQcAccuracyEntity entity) async {
+    try {
+      final box = Hive.box(HiveBox.dataBox);
+      await box.put('L2.COST_DEFECT.${params.organizationId}.HFPA',
+          CostDefectQcAccuracyModel.fromEntity(entity));
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<void> cacheCostDefectQcDetection(
+      FetchCostDefectQcDetectionUseCaseParams params,
+      CostDefectQcDetectionEntity entity) async {
+    try {
+      final box = Hive.box(HiveBox.dataBox);
+      await box.put('L2.COST_DEFECT.${params.organizationId}.QC',
+          CostDefectQcDetectionModel.fromEntity(entity));
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<CostDefectDetailsEntity> getCostDefectDetails(
+      FetchCostDefectDetailsUseCaseParams params) async {
+    try {
+      final box = hive.box(HiveBox.dataBox);
+      final result = box.get(
+        'L2.COST_DEFECT.${params.organizationId}.CONCP',
+        defaultValue:
+            CostDefectDetailsModel.fromEntity(CostDefectDetailsEntity.empty()),
+      );
+
+      return (result as CostDefectDetailsModel).toEntity();
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<CostDefectQcAccuracyEntity> getCostDefectQcAccuracy(
+      FetchCostDefectQcAccuracyUseCaseParams params) async {
+    try {
+      final box = hive.box(HiveBox.dataBox);
+      final result = box.get(
+        'L2.COST_DEFECT.${params.organizationId}.HFPA',
+        defaultValue: CostDefectQcAccuracyModel.fromEntity(
+            CostDefectQcAccuracyEntity.empty()),
+      );
+
+      return (result as CostDefectQcAccuracyModel).toEntity();
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<CostDefectQcDetectionEntity> getCostDefectQcDetection(
+      FetchCostDefectQcDetectionUseCaseParams params) async {
+    try {
+      final box = hive.box(HiveBox.dataBox);
+      final result = box.get(
+        'L2.COST_DEFECT.${params.organizationId}.QC',
+        defaultValue: CostDefectQcDetectionModel.fromEntity(
+            CostDefectQcDetectionEntity.empty()),
+      );
+
+      return (result as CostDefectQcDetectionModel).toEntity();
     } catch (e) {
       throw CacheException(message: '$e');
     }
