@@ -207,10 +207,21 @@ class HealthSafetyRepositoryImpl implements HealthSafetyRepository {
   Future<Either<Failure, AccidentsSummaryEntity>> getAccidentsByOrganization(
       GetAccidentsByOrganizationUseCaseParams params) async {
     try {
-      final result =
-          await healthSafetyRemoteDataSource.getAccidentsByOrganization(params);
+      final hasConnection = await networkInfoService.hasConnection;
 
-      return Right(result);
+      if (hasConnection) {
+        final result = await healthSafetyRemoteDataSource
+            .getAccidentsByOrganization(params);
+        await healthSafetyLocalDataSource.cacheAccidentsByOrganization(
+            params, result);
+
+        return Right(result);
+      } else {
+        final result = await healthSafetyLocalDataSource
+            .getAccidentsByOrganization(params);
+
+        return Right(result);
+      }
     } on NotFoundException catch (ne) {
       return Left(NotFoundFailure(
         message: ne.message,

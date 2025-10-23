@@ -37,13 +37,18 @@ class GetAccidentsDetails extends HealthSafetyState {
 class GetAccidentsByOrganizationLoading extends GetAccidentsByOrganization {}
 
 class GetAccidentsByOrganizationSuccess extends GetAccidentsByOrganization {
-  GetAccidentsByOrganizationSuccess({
+  const GetAccidentsByOrganizationSuccess({
     required this.allAccidents,
     required this.allThresholds,
+    required this.datas,
   });
 
   final Map<String, AccidentsSummaryEntity> allAccidents;
   final Map<String, ThresholdEntity> allThresholds;
+  final List<(AccidentsSummaryEntity, ThresholdEntity)> datas;
+
+  @override
+  List<Object> get props => [allAccidents, allThresholds, datas];
 }
 
 class GetAccidentsByOrganizationFailure extends GetAccidentsByOrganization {

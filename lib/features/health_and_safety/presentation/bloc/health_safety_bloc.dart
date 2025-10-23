@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
@@ -33,6 +32,7 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
     required GetAccidentsByOrganizationUseCase
         getAccidentsByOrganizationUseCase,
     required GetAccidentsDetailsUseCase getAccidentsDetailsUseCase,
+    required this.organizationIds,
   })  : _fetchAuditComplianceUseCase = fetchAuditComplianceUseCase,
         _fetchAuditFindingsUseCase = fetchAuditFindingsUseCase,
         _fetchNearMissUseCase = fetchNearMissUseCase,
@@ -57,6 +57,7 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
   final GetThresholdByCategoryUseCase _getThresholdByCategoryUseCase;
   final GetAccidentsByOrganizationUseCase _getAccidentsByOrganizationUseCase;
   final GetAccidentsDetailsUseCase _getAccidentsDetailsUseCase;
+  final List<String> organizationIds;
 
   Future<void> _fetchNearMiss(
     FetchNearMissEvent event,
@@ -243,64 +244,81 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
     Emitter<HealthSafetyState> emit,
   ) async {
     emit(GetAccidentsByOrganizationLoading());
-    final organizationIds = ['K1', 'K6'];
+    final datas = <(
+      GetThresholdByCategoryUseCaseParams,
+      GetAccidentsByOrganizationUseCaseParams
+    )>[];
 
-    final Map<String, AccidentsSummaryEntity> allAccidents = {};
-    final Map<String, ThresholdEntity> allThresholds = {};
+    for (final organizationId in organizationIds) {
+      final thresholdParams = GetThresholdByCategoryUseCaseParams(
+        organizationId: organizationId,
+        startDate: event.startDate,
+        endDate: event.endDate,
+        category: 'hse',
+        boxKey: 'L1.ACCIDENTS.${organizationId}.THRESHOLDS',
+      );
+      final accidentsParams = GetAccidentsByOrganizationUseCaseParams(
+        organizationId: organizationId,
+        startDate: event.startDate,
+        endDate: event.endDate,
+      );
+      datas.add((thresholdParams, accidentsParams));
+    }
 
-    await Future.wait(organizationIds.map((organizationId) async {
-      final (accidentsResult, thresholdsResult) = await (
-        _getAccidentsByOrganizationUseCase(
-          GetAccidentsByOrganizationUseCaseParams(
-            organizationId: organizationId,
-            startDate: event.startDate,
-            endDate: event.endDate,
-          ),
-        ),
-        _getThresholdByCategoryUseCase(
-          GetThresholdByCategoryUseCaseParams(
-            organizationId: organizationId,
-            startDate: event.startDate,
-            endDate: event.endDate,
-            category: 'hse',
-          ),
-        ),
-      ).wait;
+    final results = await Future.wait([
+      for (final data in datas)
+        (
+          _getThresholdByCategoryUseCase(data.$1),
+          _getAccidentsByOrganizationUseCase(data.$2)
+        ).wait,
+    ]);
 
-      thresholdsResult.fold(
-        (failure) {
-          emit(GetAccidentsByOrganizationFailure(
-            failure: failure,
-          ));
-        },
-        (thresholds) {
-          allThresholds[organizationId] = thresholds.singleWhere(
-            (threshold) => threshold.thresholdName == 'Accidents',
-          );
+    final allAccidents = <String, AccidentsSummaryEntity>{};
+    final allThresholds = <String, ThresholdEntity>{};
+    final combinedDatas = <(AccidentsSummaryEntity, ThresholdEntity)>[];
+    final failures = <Failure>[];
+    bool _condition(ThresholdEntity e) =>
+        e.thresholdName.toLowerCase() == 'accidents';
+
+    for (var i = 0; i < organizationIds.length; i++) {
+      final orgId = organizationIds[i];
+      final (thresholdResult, accidentResult) = results[i];
+
+      final thresholds = thresholdResult.getOrElse(() => []);
+
+      final threshold =
+          thresholds.firstWhere(_condition, orElse: ThresholdEntity.empty);
+
+      if (threshold == ThresholdEntity.empty()) {
+        failures
+            .add(NotFoundFailure(message: 'Threshold for $orgId not found'));
+        continue;
+      }
+
+      accidentResult.fold(
+        failures.add,
+        (accident) {
+          allAccidents[orgId] = accident;
+          allThresholds[orgId] = threshold;
+          combinedDatas.add((accident, threshold));
         },
       );
+    }
 
-      accidentsResult.fold(
-        (failure) {
-          emit(GetAccidentsByOrganizationFailure(
-            failure: failure,
-          ));
-        },
-        (accidents) {
-          allAccidents[organizationId] = accidents;
-        },
-      );
-    }));
+    if (failures.isNotEmpty) {
+      final failureToEmit = failures.firstWhere((f) => f is! NotFoundFailure,
+          orElse: () => failures.first);
 
-    log('allAccidents: $allAccidents');
-    log('allThresholds: $allThresholds');
+      return emit(GetAccidentsByOrganizationFailure(failure: failureToEmit));
+    }
 
-    if (allAccidents.isNotEmpty && allThresholds.isNotEmpty) {
-      emit(GetAccidentsByOrganizationSuccess(
+    emit(
+      GetAccidentsByOrganizationSuccess(
         allAccidents: allAccidents,
         allThresholds: allThresholds,
-      ));
-    }
+        datas: combinedDatas,
+      ),
+    );
   }
 
   FutureOr<void> _onGetAccidentsDetailsEvent(
@@ -310,12 +328,14 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
     emit(GetAccidentsDetailsLoading());
 
     final (accidentsDetailsResult, thresholdsResult) = await (
-      _getAccidentsDetailsUseCase(GetAccidentsDetailsUseCaseParams(
-        organizationId: event.organizationId,
-        startDate: event.startDate,
-        endDate: event.endDate,
-        location: event.location,
-      )),
+      _getAccidentsDetailsUseCase(
+        GetAccidentsDetailsUseCaseParams(
+          organizationId: event.organizationId,
+          startDate: event.startDate,
+          endDate: event.endDate,
+          location: event.location,
+        ),
+      ),
       _getThresholdByCategoryUseCase(
         GetThresholdByCategoryUseCaseParams(
           organizationId: event.organizationId,
