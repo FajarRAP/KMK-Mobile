@@ -7,7 +7,6 @@ import '../../../../../common/widgets/app_bar_widget.dart';
 import '../../../../../common/widgets/custom_card_widget.dart';
 import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
-import '../../../../common/widgets/data_not_found.dart';
 import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/shared/shared_methods.dart';
@@ -104,18 +103,18 @@ class _AccidentsPageState extends State<AccidentsPage> {
                         title: Constants.organizationIds[index],
                         color: AccidentsUtil.mapBucketColor(
                           context,
-                          state.datas[index].$1,
-                          state.datas[index].$2,
+                          state.combinedDatas[index].$1,
+                          state.combinedDatas[index].$2,
                         ),
                         children: [
                           AccidentsSeverityStatusWidget(
-                            medium: state.datas[index].$1.medium,
-                            serious: state.datas[index].$1.serious,
-                            fatality: state.datas[index].$1.fatality,
+                            medium: state.combinedDatas[index].$1.medium,
+                            serious: state.combinedDatas[index].$1.serious,
+                            fatality: state.combinedDatas[index].$1.fatality,
                           ),
                           AccidentsSeverityTableWidget(
                             orgId: Constants.organizationIds[index],
-                            details: state.datas[index].$1.details,
+                            details: state.combinedDatas[index].$1.details,
                           ),
                         ],
                       ),

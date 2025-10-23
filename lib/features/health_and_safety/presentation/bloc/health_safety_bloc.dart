@@ -273,8 +273,6 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
         ).wait,
     ]);
 
-    final allAccidents = <String, AccidentsSummaryEntity>{};
-    final allThresholds = <String, ThresholdEntity>{};
     final combinedDatas = <(AccidentsSummaryEntity, ThresholdEntity)>[];
     final failures = <Failure>[];
     bool _condition(ThresholdEntity e) =>
@@ -297,11 +295,7 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
 
       accidentResult.fold(
         failures.add,
-        (accident) {
-          allAccidents[orgId] = accident;
-          allThresholds[orgId] = threshold;
-          combinedDatas.add((accident, threshold));
-        },
+        (accident) => combinedDatas.add((accident, threshold)),
       );
     }
 
@@ -312,13 +306,7 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
       return emit(GetAccidentsByOrganizationFailure(failure: failureToEmit));
     }
 
-    emit(
-      GetAccidentsByOrganizationSuccess(
-        allAccidents: allAccidents,
-        allThresholds: allThresholds,
-        datas: combinedDatas,
-      ),
-    );
+    emit(GetAccidentsByOrganizationSuccess(combinedDatas: combinedDatas));
   }
 
   FutureOr<void> _onGetAccidentsDetailsEvent(
