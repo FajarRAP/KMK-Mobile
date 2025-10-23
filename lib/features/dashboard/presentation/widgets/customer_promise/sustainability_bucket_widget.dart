@@ -29,33 +29,11 @@ class SustainabilityBucketWidget extends StatelessWidget {
           return const _BucketCard();
         }
 
-        if (state is FetchDashboardSummariesLoaded) {
-          final isUserAccessNull = authBloc.userAccess == null;
-          final canAccessSustainability = isUserAccessNull
-              ? authBloc.user.access.sustainability
-              : authBloc.userAccess!.sustainability;
-          final sustainability = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'sustainability');
-          final threshold = state.thresholds
-              .firstWhere((e) => e.category.toLowerCase() == 'sustainability');
-
-          return GestureDetector(
-            onTap: !canAccessSustainability
-                ? null
-                : () => context.pushNamed(sustainabilityRoute),
-            child: Stack(
-              children: [
-                _BucketCard(
-                  sustainability: sustainability,
-                  threshold: threshold,
-                ),
-                if (!canAccessSustainability) const AccessLockedWidget()
-              ],
-            ),
-          );
-        }
-
         if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
           final isUserAccessNull = authBloc.userAccess == null;
           final canAccessSustainability = isUserAccessNull
               ? authBloc.user.access.sustainability
@@ -120,7 +98,7 @@ class _BucketCard extends StatelessWidget {
             blurRadius: 20,
           ),
         ],
-        color: context.colors.cardSurfaceSoft,
+        color: context.colors.cardColor,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../common/utils/map_color_util.dart';
@@ -29,35 +30,11 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
           return const _BucketCard();
         }
 
-        if (state is FetchDashboardSummariesLoaded) {
-          final isUserAccessNull = authBloc.userAccess == null;
-          final canAcessConcp = isUserAccessNull
-              ? authBloc.user.access.concp
-              : authBloc.userAccess!.concp;
-          final threshold = state.thresholds.firstWhere(
-              (element) => element.category.toLowerCase() == 'concp');
-          final concp = state.summaries
-              .firstWhere((element) => element.name.toLowerCase() == 'concp');
-          final bucketColor =
-              MapColorUtil.instance.mapColor(concp.rate, threshold);
-
-          return GestureDetector(
-            onTap: !canAcessConcp
-                ? null
-                : () => context.pushNamed(costOfDefectRoute),
-            child: Stack(
-              children: [
-                _BucketCard(
-                  costOfDefect: concp,
-                  threshold: threshold,
-                ),
-                if (!canAcessConcp) const AccessLockedWidget(),
-              ],
-            ),
-          );
-        }
-
         if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
           final isUserAccessNull = authBloc.userAccess == null;
           final canAcessConcp = isUserAccessNull
               ? authBloc.user.access.concp
@@ -65,8 +42,6 @@ class CostOfDefectReworkBucketWidget extends StatelessWidget {
           final concp = state.summaries['concp']!;
           final threshold = state.thresholds.firstWhere(
               (element) => element.category.toLowerCase() == 'concp');
-          final bucketColor =
-              MapColorUtil.instance.mapColor(concp.rate, threshold);
 
           return GestureDetector(
             onTap: !canAcessConcp
@@ -124,7 +99,7 @@ class _BucketCard extends StatelessWidget {
             blurRadius: 20,
           ),
         ],
-        color: context.colors.cardSurfaceSoft,
+        color: context.colors.cardColor,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -140,6 +115,7 @@ class _BucketCard extends StatelessWidget {
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              spacing: 2.w,
               children: [
                 // Left Section
                 Column(
@@ -186,7 +162,7 @@ class _BucketCard extends StatelessWidget {
                           style: TextStyle(
                             fontFamily: 'Inter',
                             fontWeight: FontWeight.w600,
-                            color: context.colors.onSurface,
+                            color: context.colors.resultTextColor,
                             fontSize: 14,
                             letterSpacing: -0.02,
                           ),
@@ -195,7 +171,7 @@ class _BucketCard extends StatelessWidget {
                           text: ' / ',
                           style: TextStyle(
                             fontFamily: 'Inter',
-                            fontWeight: FontWeight.w400,
+                            fontWeight: FontWeight.w600,
                             color: context.colors.softGreyColor,
                             fontSize: 14,
                             letterSpacing: -0.02,
@@ -204,7 +180,8 @@ class _BucketCard extends StatelessWidget {
                         TextSpan(
                           text: '\$${costOfDefect?.target ?? '0.0000'}',
                           style: TextStyle(
-                            fontWeight: FontWeight.w400,
+                            fontFamily: 'Inter',
+                            fontWeight: FontWeight.w600,
                             color: context.colors.softGreyColor,
                             fontSize: 14,
                             letterSpacing: -0.02,

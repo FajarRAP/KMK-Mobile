@@ -91,6 +91,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'production',
+      boxKey: 'L1.PRODUCTION.${event.organizationId}.THRESHOLD',
     );
 
     final (productionByOrganizationEither, productionThresholdEither) = await (
@@ -152,6 +153,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'production',
+      boxKey: 'L2.PRODUCTION.${event.organizationId}.THRESHOLD',
     );
 
     final (productionByBuildingEither, productionThresholdEither) = await (
@@ -207,7 +209,6 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
 
     settingRatioByOrganizationEither.fold(
       (failure) {
-        print('server: ${failure}');
         emit(SettingRatioByOrganizationFailure(errorMessage: failure.message));
       },
       (settingRatioByOrganizations) {
@@ -321,6 +322,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
             startDate: event.startDate,
             endDate: event.endDate,
             category: 'cost and budget',
+            boxKey: 'L1.PRODUCTION.$organizationId.THRESHOLD',
           ),
         ),
       ).wait;
@@ -380,6 +382,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
           startDate: event.startDate,
           endDate: event.endDate,
           category: 'cost and budget',
+          boxKey: 'L2.PRODUCTION.${event.organizationId}.THRESHOLD',
         ),
       ),
     ).wait;

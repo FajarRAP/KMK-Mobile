@@ -326,6 +326,7 @@ class CustomerPromiseBloc
         organizationId: organizationId,
         startDate: event.startDate,
         endDate: event.endDate,
+        boxKey: 'L1.ONTIMEPRODUCTION.$organizationId.THRESHOLD',
       );
 
       final (onTimeProductionsEither, thresholdsResult) = await (
@@ -393,6 +394,7 @@ class CustomerPromiseBloc
         organizationId: organizationId,
         startDate: event.startDate,
         endDate: event.endDate,
+        boxKey: 'L1.COSTDEFECT.${organizationId}.THRESHOLD',
       );
 
       final (costDefectsEither, thresholdsResult) = await (
@@ -403,7 +405,7 @@ class CustomerPromiseBloc
 
       thresholdsResult.fold(
         (l) {
-          emit(FetchOnTimeProductionFailure(failure: l));
+          emit(FetchCostDefectByOrganizationFailure(failure: l));
           return;
         },
         (r) {
@@ -418,7 +420,7 @@ class CustomerPromiseBloc
 
       costDefectsEither.fold(
         (l) {
-          emit(FetchOnTimeProductionFailure(failure: l));
+          emit(FetchCostDefectByOrganizationFailure(failure: l));
           return;
         },
         (r) {
@@ -434,13 +436,15 @@ class CustomerPromiseBloc
         allCostDefects: allCostDefects,
         allThresholds: allThresholds,
       ));
-    } else {
-      emit(FetchCostDefectByOrganizationFailure(
-        failure: const NotFoundFailure(
-          message: 'Cost Defect Data Not Found',
-        ),
-      ));
     }
+
+    // else {
+    //   emit(FetchCostDefectByOrganizationFailure(
+    //     failure: const NotFoundFailure(
+    //       message: 'Cost Defect Data Not Found',
+    //     ),
+    //   ));
+    // }
   }
 
   FutureOr<void> _fetchCostDefectDetailsEvent(
@@ -461,6 +465,7 @@ class CustomerPromiseBloc
       organizationId: event.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
+      boxKey: 'L2.COSTDEFECT.DETAILS.${event.organizationId}.THRESHOLD',
     );
 
     final (costDefectsEither, thresholdsResult) = await (
@@ -512,6 +517,7 @@ class CustomerPromiseBloc
       organizationId: event.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
+      boxKey: 'L2.COSTDEFECT.QCDETECTION.${event.organizationId}.THRESHOLD',
     );
 
     final (costDefectsEither, thresholdsResult) = await (
@@ -564,6 +570,7 @@ class CustomerPromiseBloc
       organizationId: event.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
+      boxKey: 'L2.COSTDEFECT.QCACCURACY.${event.organizationId}.THRESHOLD',
     );
 
     final (costDefectsEither, thresholdsResult) = await (
@@ -614,6 +621,7 @@ class CustomerPromiseBloc
       organizationId: event.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
+      boxKey: 'L1.COSTINGMISCORE.${event.organizationId}.THRESHOLD',
     );
 
     final (costDefectsEither, thresholdsResult) = await (

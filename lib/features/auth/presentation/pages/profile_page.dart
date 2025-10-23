@@ -139,7 +139,7 @@ class _EmployeeProfile extends StatelessWidget {
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.w600,
-            color: context.colors.notifTextColor,
+            color: context.colors.resultTextColor,
           ),
         ),
         SizedBox(height: 10.h),
@@ -189,7 +189,7 @@ class _EmployeeProfile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w500,
-                      color: context.colors.notifTextColor,
+                      color: context.colors.resultTextColor,
                     ),
                   ),
                 ],
@@ -220,7 +220,7 @@ class _EmployeeProfile extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w500,
-                      color: context.colors.notifTextColor,
+                      color: context.colors.resultTextColor,
                     ),
                   ),
                 ],

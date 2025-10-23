@@ -27,33 +27,11 @@ class CostingMiScoreCardWidget extends StatelessWidget {
           return const _BucketCard();
         }
 
-        if (state is FetchDashboardSummariesLoaded) {
-          final isUserAccessNull = authBloc.userAccess == null;
-          final canAccessMiScore = isUserAccessNull
-              ? authBloc.user.access.miScore
-              : authBloc.userAccess!.miScore;
-          final threshold = state.thresholds
-              .firstWhere((e) => e.category.toLowerCase() == 'mi score');
-          final miScore = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'miscore');
-
-          return GestureDetector(
-            onTap: !canAccessMiScore
-                ? null
-                : () => context.pushNamed(costingMiScoreRoute),
-            child: Stack(
-              children: [
-                _BucketCard(
-                  miScore: miScore,
-                  threshold: threshold,
-                ),
-                if (!canAccessMiScore) const AccessLockedWidget(),
-              ],
-            ),
-          );
-        }
-
         if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
           final isUserAccessNull = authBloc.userAccess == null;
           final canAccessMiScore = isUserAccessNull
               ? authBloc.user.access.miScore
@@ -118,7 +96,7 @@ class _BucketCard extends StatelessWidget {
             blurRadius: 20,
           ),
         ],
-        color: context.colors.cardSurfaceSoft,
+        color: context.colors.cardColor,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

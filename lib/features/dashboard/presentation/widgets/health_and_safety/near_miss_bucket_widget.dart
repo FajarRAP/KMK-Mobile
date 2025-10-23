@@ -31,34 +31,11 @@ class NearMissBucketWidget extends StatelessWidget {
           return const _BucketCard();
         }
 
-        if (state is FetchDashboardSummariesLoaded) {
-          final isUserAccessNull = authBloc.userAccess == null;
-          final canAccessNearMiss = isUserAccessNull
-              ? authBloc.user.access.nearmiss
-              : authBloc.userAccess!.nearmiss;
-          final threshold = state.thresholds.firstWhere((e) =>
-              e.category.toLowerCase() == 'hse' &&
-              e.thresholdName.toLowerCase() == 'nearmiss');
-          final criticalNearMiss = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'criticalnearmiss');
-
-          return GestureDetector(
-            onTap: !canAccessNearMiss
-                ? null
-                : () => context.pushNamed(nearMissRoute),
-            child: Stack(
-              children: [
-                _BucketCard(
-                  criticalNearMiss: criticalNearMiss,
-                  threshold: threshold,
-                ),
-                if (!canAccessNearMiss) const AccessLockedWidget(),
-              ],
-            ),
-          );
-        }
-
         if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
           final isUserAccessNull = authBloc.userAccess == null;
           final canAccessNearMiss = isUserAccessNull
               ? authBloc.user.access.nearmiss
@@ -128,7 +105,7 @@ class _BucketCard extends StatelessWidget {
             blurRadius: 20,
           ),
         ],
-        color: context.colors.cardSurfaceSoft,
+        color: context.colors.cardColor,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -167,7 +144,7 @@ class _BucketCard extends StatelessWidget {
                   Text(
                     'N/A',
                     style: TextStyle(
-                      color: context.colors.onSurface,
+                      color: context.colors.resultTextColor,
                       fontSize: 24,
                       fontWeight: FontWeight.w700,
                       letterSpacing: -0.02,
@@ -180,7 +157,7 @@ class _BucketCard extends StatelessWidget {
                       Text(
                         criticalNearMiss!.result,
                         style: TextStyle(
-                          color: context.colors.onSurface,
+                          color: context.colors.resultTextColor,
                           fontSize: 30,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.02,

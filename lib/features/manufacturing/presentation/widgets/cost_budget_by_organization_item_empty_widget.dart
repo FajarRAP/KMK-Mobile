@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../common/utils/formatter_util.dart';
 import '../../../../core/configs/assets/app_vectors.dart';
 import '../../../../core/configs/router/app_router.dart';
-import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/shared/shared_methods.dart';
 
 class CostBudgetByOrganizationItemEmptyWidget extends StatelessWidget {
   const CostBudgetByOrganizationItemEmptyWidget({
@@ -32,8 +32,8 @@ class CostBudgetByOrganizationItemEmptyWidget extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.fromLTRB(10, 10, 10, 0),
         decoration: BoxDecoration(
-          color: Colors.white,
-          border: Border.all(color: AppColors.borderColor, width: 0.7),
+          color: context.colors.cardColor,
+          border: Border.all(color: context.colors.borderColor, width: 0.7),
           borderRadius: BorderRadius.circular(10),
           boxShadow: [
             BoxShadow(
@@ -48,11 +48,12 @@ class CostBudgetByOrganizationItemEmptyWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Container(
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 border: Border(
-                  bottom: BorderSide(color: AppColors.borderColor, width: 0.5),
+                  bottom:
+                      BorderSide(color: context.colors.borderColor, width: 0.5),
                 ),
-                borderRadius: BorderRadius.only(
+                borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(10),
                   topRight: Radius.circular(10),
                 ),
@@ -62,10 +63,10 @@ class CostBudgetByOrganizationItemEmptyWidget extends StatelessWidget {
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 child: Text(
                   FormatterUtil.capitalizeFirstLetter(type),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w600,
-                    color: AppColors.blackKMK,
+                    color: context.colors.resultTextColor,
                   ),
                 ),
               ),
@@ -81,7 +82,7 @@ class CostBudgetByOrganizationItemEmptyWidget extends StatelessWidget {
                         width: 50.w,
                         height: 50.h,
                         decoration: BoxDecoration(
-                          color: AppColors.neutral100KMKColor,
+                          color: context.colors.neutral100KMKColor,
                           borderRadius: BorderRadius.circular(6.48.r),
                         ),
                         child: Center(
@@ -89,14 +90,26 @@ class CostBudgetByOrganizationItemEmptyWidget extends StatelessWidget {
                           'labor' => SvgPicture.asset(
                               AppVectors.laborIcon,
                               width: 30.dg,
+                              colorFilter: const ColorFilter.mode(
+                                Colors.white,
+                                BlendMode.srcIn,
+                              ),
                             ),
                           'material' => SvgPicture.asset(
                               AppVectors.materialIcon,
                               width: 24.dg,
+                              colorFilter: const ColorFilter.mode(
+                                Colors.white,
+                                BlendMode.srcIn,
+                              ),
                             ),
                           'overhead' => SvgPicture.asset(
                               AppVectors.overheadIcon,
                               width: 18.dg,
+                              colorFilter: const ColorFilter.mode(
+                                Colors.white,
+                                BlendMode.srcIn,
+                              ),
                             ),
                           _ => const SizedBox.shrink()
                         }),
@@ -107,7 +120,7 @@ class CostBudgetByOrganizationItemEmptyWidget extends StatelessWidget {
                         child: Text(
                           'N/A',
                           style: TextStyle(
-                            color: AppColors.greyKMK,
+                            color: context.colors.resultTextColor,
                             fontWeight: FontWeight.w600,
                             fontSize: 18.sp,
                           ),
@@ -124,7 +137,7 @@ class CostBudgetByOrganizationItemEmptyWidget extends StatelessWidget {
                               'Actual / Budget',
                               style: TextStyle(
                                 fontSize: 12.sp,
-                                color: AppColors.blackKMK,
+                                color: context.colors.resultTextColor,
                               ),
                             ),
                             Stack(
@@ -140,13 +153,12 @@ class CostBudgetByOrganizationItemEmptyWidget extends StatelessWidget {
                                   builder: (context, value, child) {
                                     return LinearProgressIndicator(
                                       backgroundColor:
-                                          AppColors.linearProgressBgColor,
+                                          context.colors.linearProgressBgColor,
                                       minHeight: 14,
                                       borderRadius: BorderRadius.circular(20),
                                       value: value,
-                                      valueColor:
-                                          const AlwaysStoppedAnimation<Color>(
-                                        AppColors.greyKMK,
+                                      valueColor: AlwaysStoppedAnimation<Color>(
+                                        context.colors.greyKMK,
                                       ),
                                     );
                                   },

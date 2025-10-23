@@ -31,36 +31,11 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
           return const _BucketCard();
         }
 
-        if (state is FetchDashboardSummariesLoaded) {
-          final isUserAccessNull = authBloc.userAccess == null;
-          final canAccessFotp = isUserAccessNull
-              ? authBloc.user.access.fotp
-              : authBloc.userAccess!.fotp;
-          final fotp = state.summaries.firstWhere((e) => e.name == 'fotp');
-          final overtimeCost = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'costovertime');
-          final threshold = state.thresholds.firstWhere((e) =>
-              e.category.toLowerCase() == 'fotp' &&
-              e.thresholdName.toLowerCase() == 'fotp');
-
-          return GestureDetector(
-            onTap: !canAccessFotp
-                ? null
-                : () => context.pushNamed(onTimeProductionRoute),
-            child: Stack(
-              children: [
-                _BucketCard(
-                  onTimeProduction: fotp,
-                  overtimeCost: overtimeCost,
-                  threshold: threshold,
-                ),
-                if (!canAccessFotp) const AccessLockedWidget(),
-              ],
-            ),
-          );
-        }
-
         if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
           final isUserAccessNull = authBloc.userAccess == null;
           final canAccessFotp = isUserAccessNull
               ? authBloc.user.access.fotp
@@ -138,7 +113,7 @@ class _BucketCard extends StatelessWidget {
             blurRadius: 20,
           ),
         ],
-        color: context.colors.cardSurfaceSoft,
+        color: context.colors.cardColor,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -208,7 +183,7 @@ class _BucketCard extends StatelessWidget {
                               style: TextStyle(
                                 fontFamily: 'Inter',
                                 fontWeight: FontWeight.w600,
-                                color: context.colors.onSurface,
+                                color: context.colors.resultTextColor,
                                 fontSize: 14,
                                 letterSpacing: -0.02,
                               ),
@@ -216,7 +191,7 @@ class _BucketCard extends StatelessWidget {
                             TextSpan(
                               text: ' / ',
                               style: TextStyle(
-                                fontWeight: FontWeight.w400,
+                                fontWeight: FontWeight.w600,
                                 color: context.colors.softGreyColor,
                                 fontSize: 14,
                                 letterSpacing: -0.02,

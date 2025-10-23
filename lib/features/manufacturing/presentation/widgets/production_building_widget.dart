@@ -88,7 +88,7 @@ class ProductionBuildingWidget extends StatelessWidget {
                   curve: Curves.easeOut,
                   builder: (context, value, child) {
                     return LinearProgressIndicator(
-                      backgroundColor: AppColors.linearProgressBgColor,
+                      backgroundColor: context.colors.linearProgressBgColor,
                       minHeight: 14,
                       borderRadius: BorderRadius.circular(20),
                       value: value,
@@ -110,6 +110,11 @@ class ProductionBuildingWidget extends StatelessWidget {
   }
 
   GestureDetector _buildOthers(BuildContext context) {
+    final textColor = MapColorUtil.instance.mapColor(
+      building.rate,
+      productionThreshold,
+    );
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -169,10 +174,9 @@ class ProductionBuildingWidget extends StatelessWidget {
                     child: Text(
                       building.rate,
                       style: TextStyle(
-                        color: MapColorUtil.instance.mapColor(
-                          building.rate,
-                          productionThreshold,
-                        ),
+                        color: textColor == context.colors.greyKMK
+                            ? context.colors.resultTextColor
+                            : textColor,
                         fontSize: 30.sp,
                         fontWeight: FontWeight.w600,
                         letterSpacing: -0.02,
@@ -200,6 +204,7 @@ class ProductionBuildingWidget extends StatelessWidget {
                                 text:
                                     '/ ${FormatterUtil.formatNumberToString(building.plan.toDouble())}',
                                 style: const TextStyle(
+                                  fontWeight: FontWeight.w500,
                                   color: AppColors.softGreyColor,
                                   fontSize: 12,
                                   letterSpacing: -0.03,
@@ -222,7 +227,8 @@ class ProductionBuildingWidget extends StatelessWidget {
                           curve: Curves.easeOut,
                           builder: (context, value, child) {
                             return LinearProgressIndicator(
-                              backgroundColor: AppColors.linearProgressBgColor,
+                              backgroundColor:
+                                  context.colors.linearProgressBgColor,
                               minHeight: 14,
                               borderRadius: BorderRadius.circular(20),
                               value: value,

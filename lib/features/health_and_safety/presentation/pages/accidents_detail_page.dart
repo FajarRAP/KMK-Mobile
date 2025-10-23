@@ -108,7 +108,7 @@ class _AccidentsDetailPageState extends State<AccidentsDetailPage> {
                       CustomCardWidget(
                         title:
                             '${widget.organizationId} - ${widget.location.toTitleCase} - Accidents',
-                        color: AppColors.greyKMK,
+                        color: context.colors.greyKMK,
                         children: const [
                           AccidentsDetailEmptyWidget(),
                         ],

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,6 +10,7 @@ import '../../../../../common/widgets/app_bar_widget.dart';
 import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
+import '../../../../common/widgets/data_not_found.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../domain/entities/cost_defect_organization_entity.dart';
 import '../bloc/customer_promise_bloc.dart';
@@ -59,6 +62,7 @@ class _CostDefectPageState extends State<CostDefectPage> {
       body: BlocConsumer<CustomerPromiseBloc, CustomerPromiseState>(
         listener: (context, state) {
           if (state is FetchCostDefectByOrganizationFailure) {
+            log('erroraw: ${state.failure.message}');
             dangerFlushbar(state.failure.message).show(context);
           }
         },
@@ -72,8 +76,29 @@ class _CostDefectPageState extends State<CostDefectPage> {
                   ),
                 );
               } else if (state is FetchCostDefectByOrganizationFailure) {
-                return Center(
-                  child: Text(state.failure.message),
+                return RefreshIndicator(
+                  onRefresh: () async => _customerPromiseBloc
+                      .add(_fetchCostDefectByOrganizationEvent.copyWith(
+                    startDate: _dateFilterBloc.startDate,
+                    endDate: _dateFilterBloc.endDate,
+                  )),
+                  child: CustomScrollView(
+                    slivers: [
+                      SliverToBoxAdapter(
+                        child: DataNotFound(
+                          title: 'K1',
+                          message: state.failure.message,
+                        ),
+                      ),
+                      const SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: Align(
+                          alignment: Alignment.bottomCenter,
+                          child: FooterWidget(text: '-'),
+                        ),
+                      ),
+                    ],
+                  ),
                 );
               } else if (state is FetchCostDefectByOrganizationSuccess) {
                 final k1CostDefects = state.allCostDefects['K1'];

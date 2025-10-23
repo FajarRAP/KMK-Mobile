@@ -31,36 +31,11 @@ class SettingRatioBucketWidget extends StatelessWidget {
           return const _BucketCard();
         }
 
-        if (state is FetchDashboardSummariesLoaded) {
-          final isUserAccessNull = authBloc.userAccess == null;
-          final canAccessSettingRatio = isUserAccessNull
-              ? authBloc.user.access.settingRatio
-              : authBloc.userAccess!.settingRatio;
-          final threshold = state.thresholds
-              .firstWhere((e) => e.category.toLowerCase() == 'setting ratio');
-          final settingRatio = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'settingratio');
-          final spkAccuracy = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'spkaccuracy');
-
-          return GestureDetector(
-            onTap: !canAccessSettingRatio
-                ? null
-                : () => context.pushNamed(settingRatioRoute),
-            child: Stack(
-              children: [
-                _BucketCard(
-                  settingRatio: settingRatio,
-                  spkAccuracy: spkAccuracy,
-                  threshold: threshold,
-                ),
-                if (!canAccessSettingRatio) const AccessLockedWidget(),
-              ],
-            ),
-          );
-        }
-
         if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
           final isUserAccessNull = authBloc.userAccess == null;
           final canAccessSettingRatio = isUserAccessNull
               ? authBloc.user.access.settingRatio

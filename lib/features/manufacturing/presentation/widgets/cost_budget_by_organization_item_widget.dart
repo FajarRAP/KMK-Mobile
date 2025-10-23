@@ -8,7 +8,6 @@ import '../../../../common/utils/map_color_util.dart';
 import '../../../../common/utils/number_util.dart';
 import '../../../../core/configs/assets/app_vectors.dart';
 import '../../../../core/configs/router/app_router.dart';
-import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/cost_budget_entity.dart';
@@ -27,6 +26,11 @@ class CostBudgetByOrganizationItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textColor = MapColorUtil.instance.mapColor(
+      costBudget.rate,
+      threshold,
+    );
+
     return GestureDetector(
       onTap: () {
         context.pushNamed(
@@ -90,7 +94,7 @@ class CostBudgetByOrganizationItemWidget extends StatelessWidget {
                         width: 50.w,
                         height: 50.h,
                         decoration: BoxDecoration(
-                          color: AppColors.neutral100KMKColor,
+                          color: context.colors.neutral100KMKColor,
                           borderRadius: BorderRadius.circular(6.48.r),
                         ),
                         child: Center(
@@ -98,14 +102,26 @@ class CostBudgetByOrganizationItemWidget extends StatelessWidget {
                           'labor' => SvgPicture.asset(
                               AppVectors.laborIcon,
                               width: 30.dg,
+                              colorFilter: const ColorFilter.mode(
+                                Colors.white,
+                                BlendMode.srcIn,
+                              ),
                             ),
                           'material' => SvgPicture.asset(
                               AppVectors.materialIcon,
                               width: 24.dg,
+                              colorFilter: const ColorFilter.mode(
+                                Colors.white,
+                                BlendMode.srcIn,
+                              ),
                             ),
                           'overhead' => SvgPicture.asset(
                               AppVectors.overheadIcon,
                               width: 18.dg,
+                              colorFilter: const ColorFilter.mode(
+                                Colors.white,
+                                BlendMode.srcIn,
+                              ),
                             ),
                           _ => const SizedBox.shrink()
                         }),
@@ -116,10 +132,9 @@ class CostBudgetByOrganizationItemWidget extends StatelessWidget {
                         child: Text(
                           costBudget.rate,
                           style: TextStyle(
-                            color: MapColorUtil.instance.mapColor(
-                              costBudget.rate,
-                              threshold,
-                            ),
+                            color: textColor == context.colors.greyKMK
+                                ? context.colors.resultTextColor
+                                : textColor,
                             fontWeight: FontWeight.w600,
                             fontSize: 18.sp,
                           ),
@@ -154,7 +169,7 @@ class CostBudgetByOrganizationItemWidget extends StatelessWidget {
                                   builder: (context, value, child) {
                                     return LinearProgressIndicator(
                                       backgroundColor:
-                                          AppColors.linearProgressBgColor,
+                                          context.colors.linearProgressBgColor,
                                       minHeight: 14,
                                       borderRadius: BorderRadius.circular(20),
                                       value: value,

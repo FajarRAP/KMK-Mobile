@@ -40,7 +40,7 @@ class CustomFormFieldWidget extends StatelessWidget {
           Text(
             title,
             style: TextStyle(
-              color: context.colors.notifTitleColor,
+              color: context.colors.resultTextColor,
               fontSize: 12,
               fontWeight: FontWeight.w500,
             ),

@@ -263,6 +263,7 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
             startDate: event.startDate,
             endDate: event.endDate,
             category: 'hse',
+            boxKey: 'L1.ACCIDENTS.$organizationId.THRESHOLD',
           ),
         ),
       ).wait;
@@ -322,6 +323,7 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
           startDate: event.startDate,
           endDate: event.endDate,
           category: 'hse',
+          boxKey: 'L2.ACCIDENTS.${event.organizationId}.THRESHOLD',
         ),
       ),
     ).wait;

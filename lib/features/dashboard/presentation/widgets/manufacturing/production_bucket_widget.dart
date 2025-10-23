@@ -31,33 +31,11 @@ class ProductionBucketWidget extends StatelessWidget {
           return const _BucketCard();
         }
 
-        if (state is FetchDashboardSummariesLoaded) {
-          final isUserAccessNull = authBloc.userAccess == null;
-          final canAccessProduction = isUserAccessNull
-              ? authBloc.user.access.production
-              : authBloc.userAccess!.production;
-          final threshold = state.thresholds
-              .firstWhere((e) => e.category.toLowerCase() == 'production');
-          final production = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'production');
-
-          return GestureDetector(
-            onTap: !canAccessProduction
-                ? null
-                : () => context.pushNamed(productionRoute),
-            child: Stack(
-              children: [
-                _BucketCard(
-                  summary: production,
-                  threshold: threshold,
-                ),
-                if (!canAccessProduction) const AccessLockedWidget(),
-              ],
-            ),
-          );
-        }
-
         if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
           final isUserAccessNull = authBloc.userAccess == null;
           final canAccessProduction = isUserAccessNull
               ? authBloc.user.access.production
@@ -198,7 +176,7 @@ class _BucketCard extends StatelessWidget {
                             const TextSpan(
                               text: ' / ',
                               style: const TextStyle(
-                                fontWeight: FontWeight.w400,
+                                fontWeight: FontWeight.w600,
                                 color: AppColors.softGreyColor,
                                 fontSize: 14,
                                 letterSpacing: -0.02,
@@ -209,7 +187,7 @@ class _BucketCard extends StatelessWidget {
                                   summary?.target.toThousandSeparator ?? '\$0',
                               style: const TextStyle(
                                 fontFamily: 'Inter',
-                                fontWeight: FontWeight.w400,
+                                fontWeight: FontWeight.w600,
                                 color: AppColors.softGreyColor,
                                 fontSize: 14,
                                 letterSpacing: -0.02,
