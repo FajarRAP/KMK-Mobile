@@ -36,6 +36,7 @@ import '../../features/customer_promise/domain/entities/sustainability_detail_in
 import '../../features/dashboard/data/models/summary_model.dart';
 import '../../features/health_and_safety/data/models/accidents_by_organization/accidents_detail_model.dart';
 import '../../features/health_and_safety/data/models/accidents_by_organization/accidents_summary_model.dart';
+import '../../features/health_and_safety/data/models/accidents_details/accidents_detail_model.dart';
 import '../../features/health_and_safety/data/models/audit_compliance_detail_model.dart';
 import '../../features/health_and_safety/data/models/audit_compliance_model.dart';
 import '../../features/health_and_safety/data/models/audit_compliance_summary_model.dart';
@@ -97,6 +98,8 @@ import '../data/models/threshold_model.dart';
     // L1 Accidents
     AdapterSpec<AccidentsDetailModel>(),
     AdapterSpec<AccidentsSummaryModel>(),
+    // L2 Accidents
+    AdapterSpec<AccidentsDetailL2Model>(),
   ],
 )
 part 'hive_adapters.g.dart';

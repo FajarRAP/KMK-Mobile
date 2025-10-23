@@ -7,6 +7,7 @@ import 'package:kmk/core/hive/hive_adapters.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
+    registerAdapter(AccidentsDetailL2ModelAdapter());
     registerAdapter(AccidentsDetailModelAdapter());
     registerAdapter(AccidentsSummaryModelAdapter());
     registerAdapter(AuditComplianceDetailModelAdapter());
@@ -44,6 +45,7 @@ extension HiveRegistrar on HiveInterface {
 
 extension IsolatedHiveRegistrar on IsolatedHiveInterface {
   void registerAdapters() {
+    registerAdapter(AccidentsDetailL2ModelAdapter());
     registerAdapter(AccidentsDetailModelAdapter());
     registerAdapter(AccidentsSummaryModelAdapter());
     registerAdapter(AuditComplianceDetailModelAdapter());

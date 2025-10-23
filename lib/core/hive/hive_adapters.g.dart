@@ -1312,9 +1312,9 @@ class AccidentsDetailModelAdapter extends TypeAdapter<AccidentsDetailModel> {
     };
     return AccidentsDetailModel(
       location: fields[0] as String,
-      medium: (fields[1] as num).toInt(),
-      serious: (fields[2] as num).toInt(),
-      fatality: (fields[3] as num).toInt(),
+      medium: (fields[12] as num).toInt(),
+      serious: (fields[13] as num).toInt(),
+      fatality: (fields[14] as num).toInt(),
     );
   }
 
@@ -1324,11 +1324,11 @@ class AccidentsDetailModelAdapter extends TypeAdapter<AccidentsDetailModel> {
       ..writeByte(4)
       ..writeByte(0)
       ..write(obj.location)
-      ..writeByte(1)
+      ..writeByte(12)
       ..write(obj.medium)
-      ..writeByte(2)
+      ..writeByte(13)
       ..write(obj.serious)
-      ..writeByte(3)
+      ..writeByte(14)
       ..write(obj.fatality);
   }
 
@@ -1382,6 +1382,65 @@ class AccidentsSummaryModelAdapter extends TypeAdapter<AccidentsSummaryModel> {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is AccidentsSummaryModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class AccidentsDetailL2ModelAdapter
+    extends TypeAdapter<AccidentsDetailL2Model> {
+  @override
+  final typeId = 38;
+
+  @override
+  AccidentsDetailL2Model read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return AccidentsDetailL2Model(
+      no: (fields[0] as num).toInt(),
+      caseId: fields[1] as String,
+      occuredDate: fields[2] as String,
+      caseDescription: fields[3] as String,
+      location: fields[4] as String,
+      type: fields[5] as String,
+      personInvolve: fields[6] as String,
+      status: fields[7] as String,
+      updates: fields[8] as String,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, AccidentsDetailL2Model obj) {
+    writer
+      ..writeByte(9)
+      ..writeByte(0)
+      ..write(obj.no)
+      ..writeByte(1)
+      ..write(obj.caseId)
+      ..writeByte(2)
+      ..write(obj.occuredDate)
+      ..writeByte(3)
+      ..write(obj.caseDescription)
+      ..writeByte(4)
+      ..write(obj.location)
+      ..writeByte(5)
+      ..write(obj.type)
+      ..writeByte(6)
+      ..write(obj.personInvolve)
+      ..writeByte(7)
+      ..write(obj.status)
+      ..writeByte(8)
+      ..write(obj.updates);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AccidentsDetailL2ModelAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
