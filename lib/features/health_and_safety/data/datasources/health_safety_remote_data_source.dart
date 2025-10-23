@@ -33,7 +33,7 @@ abstract class HealthSafetyRemoteDataSource {
       FetchNearMissDetailsUseCaseParams params);
   Future<AccidentsSummaryEntity> getAccidentsByOrganization(
       GetAccidentsByOrganizationUseCaseParams params);
-  Future<List<AccidentsDetailEntity>> getAccidentsDetails(
+  Future<List<AccidentsDetailL2Entity>> getAccidentsDetails(
       GetAccidentsDetailsUseCaseParams params);
 }
 
@@ -198,7 +198,7 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
   }
 
   @override
-  Future<List<AccidentsDetailEntity>> getAccidentsDetails(
+  Future<List<AccidentsDetailL2Entity>> getAccidentsDetails(
       GetAccidentsDetailsUseCaseParams params) async {
     try {
       final response = await client.post(
@@ -213,7 +213,7 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
 
       final contents = List.from(response.data['data']);
 
-      return contents.map((e) => AccidentsDetailModel.fromJson(e)).toList();
+      return contents.map((e) => AccidentsDetailL2Model.fromJson(e)).toList();
     } on DioException catch (de) {
       throw handleDioException(de);
     } on NotFoundException catch (_) {

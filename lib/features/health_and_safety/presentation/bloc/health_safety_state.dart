@@ -57,9 +57,16 @@ class GetAccidentsByOrganizationFailure extends GetAccidentsByOrganization {
 class GetAccidentsDetailsLoading extends GetAccidentsDetails {}
 
 class GetAccidentsDetailsSuccess extends GetAccidentsDetails {
-  GetAccidentsDetailsSuccess({required this.accidentsDetails});
+  const GetAccidentsDetailsSuccess({
+    required this.accidentsDetails,
+    required this.threshold,
+  });
 
-  final List<AccidentsDetailEntity> accidentsDetails;
+  final List<AccidentsDetailL2Entity> accidentsDetails;
+  final ThresholdEntity threshold;
+
+  @override
+  List<Object> get props => [accidentsDetails];
 }
 
 class GetAccidentsDetailsFailure extends GetAccidentsDetails {

@@ -6,7 +6,7 @@ import '../../../../core/usecase/usecase.dart';
 import '../entities/accidents_details/accidents_detail_entity.dart';
 import '../repositories/health_safety_repository.dart';
 
-class GetAccidentsDetailsUseCase extends UseCase<List<AccidentsDetailEntity>,
+class GetAccidentsDetailsUseCase extends UseCase<List<AccidentsDetailL2Entity>,
     GetAccidentsDetailsUseCaseParams> {
   GetAccidentsDetailsUseCase({required HealthSafetyRepository repository})
       : _repository = repository;
@@ -14,7 +14,7 @@ class GetAccidentsDetailsUseCase extends UseCase<List<AccidentsDetailEntity>,
   final HealthSafetyRepository _repository;
 
   @override
-  Future<Either<Failure, List<AccidentsDetailEntity>>> call(
+  Future<Either<Failure, List<AccidentsDetailL2Entity>>> call(
       GetAccidentsDetailsUseCaseParams params) async {
     return await _repository.getAccidentsDetails(params);
   }
