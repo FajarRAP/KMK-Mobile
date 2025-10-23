@@ -47,6 +47,7 @@ import '../../features/health_and_safety/domain/usecases/fetch_near_miss_use_cas
 import '../../features/health_and_safety/domain/usecases/get_accidents_by_organization_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/get_accidents_details_use_case.dart';
 import '../../features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
+import '../../features/manufacturing/data/datasources/local/manufacturing_local_data_source.dart';
 import '../../features/manufacturing/data/datasources/remote/manufacturing_remote_data_source.dart';
 import '../../features/manufacturing/data/repositories/manufacturing_repository_impl.dart';
 import '../../features/manufacturing/domain/repositories/manufacturing_repository.dart';
@@ -56,7 +57,6 @@ import '../../features/manufacturing/domain/usecases/get_production_by_building_
 import '../../features/manufacturing/domain/usecases/get_production_by_organization_use_case.dart';
 import '../../features/manufacturing/domain/usecases/get_setting_ratio_by_building_use_case.dart';
 import '../../features/manufacturing/domain/usecases/get_setting_ratio_by_organization_use_case.dart';
-import '../../features/manufacturing/domain/usecases/get_setting_ratio_threshold_use_case.dart';
 import '../../features/manufacturing/presentation/bloc/manufacturing_bloc.dart';
 import '../configs/constants/api_endpoints.dart';
 import '../data/datasources/local/threshold_local_data_source.dart';
@@ -279,10 +279,15 @@ void injectHealthAndSafety() {
 
 void injectManufacturing() {
   injection
+    ..registerLazySingleton<ManufacturingLocalDataSource>(
+        () => ManufacturingLocalDataSourceImpl(hive: injection()))
     ..registerLazySingleton<ManufacturingRemoteDataSource>(
         () => ManufacturingRemoteDataSourceImpl(client: injection()))
     ..registerLazySingleton<ManufacturingRepository>(() =>
-        ManufacturingRepositoryImpl(manufacturingRemoteDataSource: injection()))
+        ManufacturingRepositoryImpl(
+            manufacturingLocalDataSource: injection(),
+            manufacturingRemoteDataSource: injection(),
+            networkInfoService: injection()))
     ..registerLazySingleton<GetProductionByOrganizationUseCase>(() =>
         GetProductionByOrganizationUseCase(
             manufacturingRepository: injection()))
@@ -292,8 +297,8 @@ void injectManufacturing() {
         () => GetSettingRatioByOrganizationUseCase(repository: injection()))
     ..registerLazySingleton<GetSettingRatioByBuildingUseCase>(
         () => GetSettingRatioByBuildingUseCase(repository: injection()))
-    ..registerLazySingleton<GetSettingRatioThresholdUseCase>(
-        () => GetSettingRatioThresholdUseCase(repository: injection()))
+    // ..registerLazySingleton<GetSettingRatioThresholdUseCase>(
+    //     () => GetSettingRatioThresholdUseCase(repository: injection()))
     ..registerLazySingleton<GetCostBudgetByOrganizationUseCase>(
         () => GetCostBudgetByOrganizationUseCase(repository: injection()))
     ..registerLazySingleton<GetCostBudgetByCategoryUseCase>(
@@ -305,7 +310,7 @@ void injectManufacturing() {
         getThresholdByCategoryUseCase: injection(),
         getSettingRatioByOrganizationUseCase: injection(),
         getSettingRatioByBuildingUseCase: injection(),
-        getSettingRatioThresholdUseCase: injection(),
+        // getSettingRatioThresholdUseCase: injection(),
         getCostBudgetByOrganizationUseCase: injection(),
         getCostBudgetByCategoryUseCase: injection(),
       ),

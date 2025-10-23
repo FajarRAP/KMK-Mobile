@@ -6,6 +6,13 @@ class ProductionByOrganizationEntity {
     required this.buildings,
   });
 
+  factory ProductionByOrganizationEntity.empty(String organizationId) {
+    return ProductionByOrganizationEntity(
+      organizationId: organizationId,
+      buildings: [],
+    );
+  }
+
   final String organizationId;
   final List<ProductionBuildingEntity> buildings;
 }

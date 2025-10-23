@@ -4,6 +4,13 @@ class SettingRatioByOrganizationEntity {
     required this.buildings,
   });
 
+  factory SettingRatioByOrganizationEntity.empty(String organizationId) {
+    return SettingRatioByOrganizationEntity(
+      organizationId: organizationId,
+      buildings: [],
+    );
+  }
+
   final String organizationId;
   final List<BuildingEntity> buildings;
 }

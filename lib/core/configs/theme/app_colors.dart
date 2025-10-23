@@ -143,6 +143,7 @@ abstract interface class AppColorsInterface {
   Color get dateFilterForegroundColor;
   Color get dateFilterBorderColor;
   Color get buttonDisabledColor;
+  Color get costBudgetIconColor;
 }
 
 class AppColorsLight implements AppColorsInterface {
@@ -404,6 +405,9 @@ class AppColorsLight implements AppColorsInterface {
 
   @override
   Color get buttonDisabledColor => const Color(0xffAAAAAA);
+
+  @override
+  Color get costBudgetIconColor => const Color(0xFF414141);
 }
 
 class AppColorsDark implements AppColorsInterface {
@@ -668,4 +672,7 @@ class AppColorsDark implements AppColorsInterface {
 
   @override
   Color get buttonDisabledColor => const Color(0xff9292A3);
+
+  @override
+  Color get costBudgetIconColor => const Color(0xFFFFFFFF);
 }

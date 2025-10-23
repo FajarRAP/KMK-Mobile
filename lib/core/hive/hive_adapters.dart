@@ -26,12 +26,34 @@ import '../../features/health_and_safety/domain/entities/audit_compliance_detail
 import '../../features/health_and_safety/domain/entities/audit_compliance_entity.dart';
 import '../../features/health_and_safety/domain/entities/daily_audit_compliance_entity.dart';
 import '../../features/health_and_safety/domain/entities/near_miss_by_org/near_miss_detail_entity.dart';
+import '../../features/manufacturing/data/models/cost_budget_model.dart';
+import '../../features/manufacturing/data/models/production_building_model.dart';
+import '../../features/manufacturing/data/models/production_by_building_model.dart';
+import '../../features/manufacturing/data/models/production_by_organization_model.dart';
+import '../../features/manufacturing/data/models/setting_ratio_by_building_model.dart';
+import '../../features/manufacturing/data/models/setting_ratio_by_organization_model.dart';
+import '../../features/manufacturing/domain/entities/production_building_entity.dart';
+import '../../features/manufacturing/domain/entities/setting_ratio_by_organization_entity.dart';
 import '../data/models/threshold_model.dart';
 
 @GenerateAdapters(
   [
     AdapterSpec<ThresholdModel>(),
     AdapterSpec<SummaryModel>(),
+
+    // L1 Production
+    AdapterSpec<ProductionByOrganizationModel>(),
+    AdapterSpec<ProductionBuildingModel>(),
+    // L2 Production
+    AdapterSpec<ProductionByBuildingModel>(),
+    // L1 Setting Ratio,
+    AdapterSpec<SettingRatioByOrganizationModel>(),
+    AdapterSpec<SettingRatioBuildingModel>(),
+    // L2 Setting Ratio,
+    AdapterSpec<SettingRatioByBuildingModel>(),
+    // L1 & L2 Cost Budget
+    AdapterSpec<CostBudgetModel>(),
+
     // L1 First Time Through
     AdapterSpec<FirstTimeThroughModel>(),
     AdapterSpec<QualityReportModel>(),

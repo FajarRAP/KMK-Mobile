@@ -90,24 +90,24 @@ class CostBudgetByOrganizationItemEmptyWidget extends StatelessWidget {
                           'labor' => SvgPicture.asset(
                               AppVectors.laborIcon,
                               width: 30.dg,
-                              colorFilter: const ColorFilter.mode(
-                                Colors.white,
+                              colorFilter: ColorFilter.mode(
+                                context.colors.costBudgetIconColor,
                                 BlendMode.srcIn,
                               ),
                             ),
                           'material' => SvgPicture.asset(
                               AppVectors.materialIcon,
                               width: 24.dg,
-                              colorFilter: const ColorFilter.mode(
-                                Colors.white,
+                              colorFilter: ColorFilter.mode(
+                                context.colors.costBudgetIconColor,
                                 BlendMode.srcIn,
                               ),
                             ),
                           'overhead' => SvgPicture.asset(
                               AppVectors.overheadIcon,
                               width: 18.dg,
-                              colorFilter: const ColorFilter.mode(
-                                Colors.white,
+                              colorFilter: ColorFilter.mode(
+                                context.colors.costBudgetIconColor,
                                 BlendMode.srcIn,
                               ),
                             ),
