@@ -2,6 +2,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
+class Constants {
+  const Constants._();
+
+  static const organizationIds = ['K1', 'K6'];
+}
+
 const cardBoxShadow = [
   BoxShadow(
     color: Color(0x33000000),
