@@ -91,7 +91,7 @@ class _AccidentsPageState extends State<AccidentsPage> {
               onRefresh: () async => _healthSafetyBloc
                   .add(_getAccidentsByOrganizationEvent.copyWith(
                 startDate: _dateFilterBloc.startDate,
-                endDate: _dateFilterBloc.startDate,
+                endDate: _dateFilterBloc.endDate,
               )),
               child: CustomScrollView(
                 slivers: [
@@ -161,7 +161,7 @@ class _AccidentsPageState extends State<AccidentsPage> {
               onRefresh: () async => _healthSafetyBloc
                   .add(_getAccidentsByOrganizationEvent.copyWith(
                 startDate: _dateFilterBloc.startDate,
-                endDate: _dateFilterBloc.startDate,
+                endDate: _dateFilterBloc.endDate,
               )),
               child: CustomScrollView(
                 slivers: [
