@@ -1299,3 +1299,89 @@ class CostDefectQcDetectionModelAdapter
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
+
+class AccidentsDetailModelAdapter extends TypeAdapter<AccidentsDetailModel> {
+  @override
+  final typeId = 36;
+
+  @override
+  AccidentsDetailModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return AccidentsDetailModel(
+      location: fields[0] as String,
+      medium: (fields[1] as num).toInt(),
+      serious: (fields[2] as num).toInt(),
+      fatality: (fields[3] as num).toInt(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, AccidentsDetailModel obj) {
+    writer
+      ..writeByte(4)
+      ..writeByte(0)
+      ..write(obj.location)
+      ..writeByte(1)
+      ..write(obj.medium)
+      ..writeByte(2)
+      ..write(obj.serious)
+      ..writeByte(3)
+      ..write(obj.fatality);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AccidentsDetailModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class AccidentsSummaryModelAdapter extends TypeAdapter<AccidentsSummaryModel> {
+  @override
+  final typeId = 37;
+
+  @override
+  AccidentsSummaryModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return AccidentsSummaryModel(
+      medium: (fields[0] as num).toInt(),
+      serious: (fields[1] as num).toInt(),
+      fatality: (fields[2] as num).toInt(),
+      details: (fields[3] as List).cast<AccidentsDetailEntity>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, AccidentsSummaryModel obj) {
+    writer
+      ..writeByte(4)
+      ..writeByte(0)
+      ..write(obj.medium)
+      ..writeByte(1)
+      ..write(obj.serious)
+      ..writeByte(2)
+      ..write(obj.fatality)
+      ..writeByte(3)
+      ..write(obj.details);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AccidentsSummaryModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}

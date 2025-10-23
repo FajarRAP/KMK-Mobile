@@ -34,6 +34,8 @@ import '../../features/customer_promise/domain/entities/quality_report_detail_en
 import '../../features/customer_promise/domain/entities/quality_report_entity.dart';
 import '../../features/customer_promise/domain/entities/sustainability_detail_index_entity.dart';
 import '../../features/dashboard/data/models/summary_model.dart';
+import '../../features/health_and_safety/data/models/accidents_by_organization/accidents_detail_model.dart';
+import '../../features/health_and_safety/data/models/accidents_by_organization/accidents_summary_model.dart';
 import '../../features/health_and_safety/data/models/audit_compliance_detail_model.dart';
 import '../../features/health_and_safety/data/models/audit_compliance_model.dart';
 import '../../features/health_and_safety/data/models/audit_compliance_summary_model.dart';
@@ -41,6 +43,7 @@ import '../../features/health_and_safety/data/models/audit_finding_model.dart';
 import '../../features/health_and_safety/data/models/daily_audit_compliance_model.dart';
 import '../../features/health_and_safety/data/models/near_miss_by_org/near_miss_detail_model.dart';
 import '../../features/health_and_safety/data/models/near_miss_by_org/near_miss_model.dart';
+import '../../features/health_and_safety/domain/entities/accidents_by_organization/accidents_detail_entity.dart';
 import '../../features/health_and_safety/domain/entities/audit_compliance_detail_entity.dart';
 import '../../features/health_and_safety/domain/entities/audit_compliance_entity.dart';
 import '../../features/health_and_safety/domain/entities/daily_audit_compliance_entity.dart';
@@ -91,6 +94,9 @@ import '../data/models/threshold_model.dart';
     AdapterSpec<CostDefectQcDetectionLineModel>(),
     AdapterSpec<CostDefectQcDetectionDetailModel>(),
     AdapterSpec<CostDefectQcDetectionModel>(),
+    // L1 Accidents
+    AdapterSpec<AccidentsDetailModel>(),
+    AdapterSpec<AccidentsSummaryModel>(),
   ],
 )
 part 'hive_adapters.g.dart';
