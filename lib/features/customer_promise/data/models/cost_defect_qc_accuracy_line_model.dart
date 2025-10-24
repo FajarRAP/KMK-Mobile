@@ -1,6 +1,9 @@
+import 'package:hive_ce/hive.dart';
+
 import '../../domain/entities/cost_defect_qc_accuracy_line_entity .dart';
 
-class CostDefectQcAccuracyLineModel extends CostDefectQcAccuracyLineEntity {
+class CostDefectQcAccuracyLineModel extends CostDefectQcAccuracyLineEntity
+    with HiveObjectMixin {
   CostDefectQcAccuracyLineModel({
     required super.line,
     required super.accuracy,
@@ -14,6 +17,25 @@ class CostDefectQcAccuracyLineModel extends CostDefectQcAccuracyLineEntity {
       accuracy: map['accuracy'] as String? ?? '',
       target: map['target'] as String? ?? '',
       achievement: map['achievement'] as String? ?? '',
+    );
+  }
+
+  factory CostDefectQcAccuracyLineModel.fromEntity(
+      CostDefectQcAccuracyLineEntity entity) {
+    return CostDefectQcAccuracyLineModel(
+      line: entity.line,
+      accuracy: entity.accuracy,
+      target: entity.target,
+      achievement: entity.achievement,
+    );
+  }
+
+  CostDefectQcAccuracyLineEntity toEntity() {
+    return CostDefectQcAccuracyLineEntity(
+      line: line,
+      accuracy: accuracy,
+      target: target,
+      achievement: achievement,
     );
   }
 }

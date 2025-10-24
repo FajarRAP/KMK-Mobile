@@ -2,7 +2,6 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
@@ -12,6 +11,7 @@ import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../common/widgets/data_not_found.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/error/failure.dart';
 import '../../domain/entities/cost_defect_organization_entity.dart';
 import '../bloc/customer_promise_bloc.dart';
 import '../widgets/type_card_widget.dart';
@@ -67,86 +67,105 @@ class _CostDefectPageState extends State<CostDefectPage> {
           }
         },
         builder: (context, state) {
-          return LayoutBuilder(
-            builder: (context, constraints) {
-              if (state is FetchCostDefectByOrganizationLoading) {
-                return const Center(
-                  child: Center(
-                    child: CircularProgressIndicator.adaptive(),
-                  ),
-                );
-              } else if (state is FetchCostDefectByOrganizationFailure) {
-                return RefreshIndicator(
-                  onRefresh: () async => _customerPromiseBloc
-                      .add(_fetchCostDefectByOrganizationEvent.copyWith(
-                    startDate: _dateFilterBloc.startDate,
-                    endDate: _dateFilterBloc.endDate,
-                  )),
-                  child: CustomScrollView(
-                    slivers: [
-                      SliverToBoxAdapter(
-                        child: DataNotFound(
-                          title: 'K1',
-                          message: state.failure.message,
-                        ),
-                      ),
-                      const SliverFillRemaining(
-                        hasScrollBody: false,
-                        child: Align(
-                          alignment: Alignment.bottomCenter,
-                          child: FooterWidget(text: '-'),
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              } else if (state is FetchCostDefectByOrganizationSuccess) {
-                final k1CostDefects = state.allCostDefects['K1'];
-                final k6CostDefects = state.allCostDefects['K6'];
-                final k1CostDefectThresholds = state.allThresholds['K1'];
-                final k6CostDefectThresholds = state.allThresholds['K6'];
+          if (state is FetchCostDefectByOrganizationLoading) {
+            return const Center(
+              child: Center(
+                child: CircularProgressIndicator.adaptive(),
+              ),
+            );
+          }
 
-                return RefreshIndicator(
-                  onRefresh: () async {
-                    _customerPromiseBloc
-                        .add(_fetchCostDefectByOrganizationEvent.copyWith(
-                      startDate: _dateFilterBloc.startDate,
-                      endDate: _dateFilterBloc.endDate,
-                    ));
-                  },
-                  child: SingleChildScrollView(
-                    child: ConstrainedBox(
-                      constraints:
-                          BoxConstraints(minHeight: constraints.maxHeight),
-                      child: IntrinsicHeight(
-                        child: Column(
-                          children: [
-                            SizedBox(height: 20.h),
-                            _buildOrgCard(
-                              'K1',
-                              k1CostDefects!,
-                              k1CostDefectThresholds!,
-                            ),
-                            SizedBox(height: 20.h),
-                            _buildOrgCard(
-                              'K6',
-                              k6CostDefects!,
-                              k6CostDefectThresholds!,
-                            ),
-                            SizedBox(height: 36.h),
-                            const Spacer(),
-                            const FooterWidget(text: '-'),
-                          ],
-                        ),
-                      ),
+          if (state is FetchCostDefectByOrganizationSuccess) {
+            return RefreshIndicator(
+              onRefresh: () async {
+                _customerPromiseBloc
+                    .add(_fetchCostDefectByOrganizationEvent.copyWith(
+                  startDate: _dateFilterBloc.startDate,
+                  endDate: _dateFilterBloc.endDate,
+                ));
+              },
+              child: CustomScrollView(
+                slivers: [
+                  const SliverToBoxAdapter(child: SizedBox(height: 20)),
+                  SliverToBoxAdapter(
+                    child: _buildOrgCard(
+                      'K1',
+                      state.k1Datas.$1,
+                      state.k1Datas.$2,
                     ),
                   ),
-                );
-              } else {
-                return const SizedBox.shrink();
-              }
-            },
-          );
+                  const SliverToBoxAdapter(child: SizedBox(height: 20)),
+                  SliverToBoxAdapter(
+                    child: _buildOrgCard(
+                      'K6',
+                      state.k6Datas.$1,
+                      state.k6Datas.$2,
+                    ),
+                  ),
+                  const SliverToBoxAdapter(child: SizedBox(height: 36)),
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: FooterWidget(text: '-'),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          if (state is FetchCostDefectByOrganizationFailure &&
+              state.failure is NotFoundFailure) {
+            final datas = (
+              [
+                CostDefectOrganizationEntity.emptyWithDetails('concp'),
+                CostDefectOrganizationEntity.empty('hfpapassrate'),
+                CostDefectOrganizationEntity.empty('qcdataaccuracy'),
+              ],
+              <ThresholdEntity>[],
+            );
+
+            return RefreshIndicator(
+              onRefresh: () async {
+                _customerPromiseBloc
+                    .add(_fetchCostDefectByOrganizationEvent.copyWith(
+                  startDate: _dateFilterBloc.startDate,
+                  endDate: _dateFilterBloc.endDate,
+                ));
+              },
+              child: CustomScrollView(
+                slivers: [
+                  const SliverToBoxAdapter(child: SizedBox(height: 20)),
+                  SliverToBoxAdapter(
+                    child: _buildOrgCard(
+                      'K1',
+                      datas.$1,
+                      datas.$2,
+                    ),
+                  ),
+                  const SliverToBoxAdapter(child: SizedBox(height: 20)),
+                  SliverToBoxAdapter(
+                    child: _buildOrgCard(
+                      'K6',
+                      datas.$1,
+                      datas.$2,
+                    ),
+                  ),
+                  const SliverToBoxAdapter(child: SizedBox(height: 36)),
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: FooterWidget(text: '-'),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          return const SizedBox();
         },
       ),
     );
@@ -165,7 +184,9 @@ class _CostDefectPageState extends State<CostDefectPage> {
             index: index,
             organizationId: organizationId,
             costDefect: costDefects[index],
-            threshold: costDefectThresholds[index],
+            threshold: costDefectThresholds.isNotEmpty
+                ? costDefectThresholds[index]
+                : null,
           );
         },
       ),

@@ -21,7 +21,7 @@ class TypeCardWidget extends StatefulWidget {
   final int index;
   final String organizationId;
   final CostDefectOrganizationEntity costDefect;
-  final ThresholdEntity threshold;
+  final ThresholdEntity? threshold;
 
   @override
   State<TypeCardWidget> createState() => _TypeCardWidgetState();
@@ -32,8 +32,10 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final color = MapColorUtil.instance
-        .mapColor(widget.costDefect.rate, widget.threshold);
+    final color = widget.threshold != null
+        ? MapColorUtil.instance
+            .mapColor(widget.costDefect.rate, widget.threshold!)
+        : context.colors.greyKMK;
 
     return Container(
       margin: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 10.h),

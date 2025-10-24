@@ -10,7 +10,7 @@ class AccidentsDetailWidget extends StatelessWidget {
     required this.accidentsDetail,
   });
 
-  final AccidentsDetailEntity accidentsDetail;
+  final AccidentsDetailL2Entity accidentsDetail;
 
   @override
   Widget build(BuildContext context) {
@@ -214,7 +214,7 @@ class AccidentsDetailWidget extends StatelessWidget {
 
   Dialog _buildDialog(
     BuildContext context,
-    AccidentsDetailEntity accidentDetail,
+    AccidentsDetailL2Entity accidentDetail,
   ) {
     return Dialog(
       backgroundColor: Colors.transparent,

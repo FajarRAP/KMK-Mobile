@@ -6,136 +6,9 @@ part of 'hive_adapters.dart';
 // AdaptersGenerator
 // **************************************************************************
 
-class FirstTimeThroughModelAdapter extends TypeAdapter<FirstTimeThroughModel> {
-  @override
-  final typeId = 6;
-
-  @override
-  FirstTimeThroughModel read(BinaryReader reader) {
-    final numOfFields = reader.readByte();
-    final fields = <int, dynamic>{
-      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
-    };
-    return FirstTimeThroughModel(
-      organizationId: fields[0] as String,
-      firstTimeThrough: fields[1] as QualityReportEntity,
-      bottom: fields[2] as QualityReportEntity,
-    );
-  }
-
-  @override
-  void write(BinaryWriter writer, FirstTimeThroughModel obj) {
-    writer
-      ..writeByte(3)
-      ..writeByte(0)
-      ..write(obj.organizationId)
-      ..writeByte(1)
-      ..write(obj.firstTimeThrough)
-      ..writeByte(2)
-      ..write(obj.bottom);
-  }
-
-  @override
-  int get hashCode => typeId.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is FirstTimeThroughModelAdapter &&
-          runtimeType == other.runtimeType &&
-          typeId == other.typeId;
-}
-
-class QualityReportModelAdapter extends TypeAdapter<QualityReportModel> {
-  @override
-  final typeId = 7;
-
-  @override
-  QualityReportModel read(BinaryReader reader) {
-    final numOfFields = reader.readByte();
-    final fields = <int, dynamic>{
-      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
-    };
-    return QualityReportModel(
-      rate: fields[0] as String,
-      result: fields[1] as num,
-      plan: fields[2] as num,
-      details: (fields[3] as List).cast<QualityReportDetailEntity>(),
-    );
-  }
-
-  @override
-  void write(BinaryWriter writer, QualityReportModel obj) {
-    writer
-      ..writeByte(4)
-      ..writeByte(0)
-      ..write(obj.rate)
-      ..writeByte(1)
-      ..write(obj.result)
-      ..writeByte(2)
-      ..write(obj.plan)
-      ..writeByte(3)
-      ..write(obj.details);
-  }
-
-  @override
-  int get hashCode => typeId.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is QualityReportModelAdapter &&
-          runtimeType == other.runtimeType &&
-          typeId == other.typeId;
-}
-
-class QualityReportDetailModelAdapter
-    extends TypeAdapter<QualityReportDetailModel> {
-  @override
-  final typeId = 8;
-
-  @override
-  QualityReportDetailModel read(BinaryReader reader) {
-    final numOfFields = reader.readByte();
-    final fields = <int, dynamic>{
-      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
-    };
-    return QualityReportDetailModel(
-      name: fields[0] as String,
-      rate: fields[1] as String,
-      result: fields[2] as num,
-      plan: fields[3] as num,
-    );
-  }
-
-  @override
-  void write(BinaryWriter writer, QualityReportDetailModel obj) {
-    writer
-      ..writeByte(4)
-      ..writeByte(0)
-      ..write(obj.name)
-      ..writeByte(1)
-      ..write(obj.rate)
-      ..writeByte(2)
-      ..write(obj.result)
-      ..writeByte(3)
-      ..write(obj.plan);
-  }
-
-  @override
-  int get hashCode => typeId.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is QualityReportDetailModelAdapter &&
-          runtimeType == other.runtimeType &&
-          typeId == other.typeId;
-}
-
 class ThresholdModelAdapter extends TypeAdapter<ThresholdModel> {
   @override
-  final typeId = 9;
+  final typeId = 0;
 
   @override
   ThresholdModel read(BinaryReader reader) {
@@ -188,10 +61,478 @@ class ThresholdModelAdapter extends TypeAdapter<ThresholdModel> {
           typeId == other.typeId;
 }
 
+class SummaryModelAdapter extends TypeAdapter<SummaryModel> {
+  @override
+  final typeId = 1;
+
+  @override
+  SummaryModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return SummaryModel(
+      name: fields[0] as String,
+      rate: fields[1] as String,
+      result: fields[2] as String,
+      target: fields[3] as String,
+      lastResult: fields[4] as String,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, SummaryModel obj) {
+    writer
+      ..writeByte(5)
+      ..writeByte(0)
+      ..write(obj.name)
+      ..writeByte(1)
+      ..write(obj.rate)
+      ..writeByte(2)
+      ..write(obj.result)
+      ..writeByte(3)
+      ..write(obj.target)
+      ..writeByte(4)
+      ..write(obj.lastResult);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SummaryModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class ProductionByOrganizationModelAdapter
+    extends TypeAdapter<ProductionByOrganizationModel> {
+  @override
+  final typeId = 2;
+
+  @override
+  ProductionByOrganizationModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return ProductionByOrganizationModel(
+      organizationId: fields[0] as String,
+      buildings: (fields[1] as List).cast<ProductionBuildingEntity>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, ProductionByOrganizationModel obj) {
+    writer
+      ..writeByte(2)
+      ..writeByte(0)
+      ..write(obj.organizationId)
+      ..writeByte(1)
+      ..write(obj.buildings);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ProductionByOrganizationModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class ProductionBuildingModelAdapter
+    extends TypeAdapter<ProductionBuildingModel> {
+  @override
+  final typeId = 3;
+
+  @override
+  ProductionBuildingModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return ProductionBuildingModel(
+      building: fields[0] as String,
+      rate: fields[1] as String,
+      result: (fields[2] as num).toInt(),
+      plan: (fields[3] as num).toInt(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, ProductionBuildingModel obj) {
+    writer
+      ..writeByte(4)
+      ..writeByte(0)
+      ..write(obj.building)
+      ..writeByte(1)
+      ..write(obj.rate)
+      ..writeByte(2)
+      ..write(obj.result)
+      ..writeByte(3)
+      ..write(obj.plan);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ProductionBuildingModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class ProductionByBuildingModelAdapter
+    extends TypeAdapter<ProductionByBuildingModel> {
+  @override
+  final typeId = 4;
+
+  @override
+  ProductionByBuildingModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return ProductionByBuildingModel(
+      line: fields[0] as String,
+      rate: fields[1] as String,
+      result: (fields[2] as num).toInt(),
+      plan: (fields[3] as num).toInt(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, ProductionByBuildingModel obj) {
+    writer
+      ..writeByte(4)
+      ..writeByte(0)
+      ..write(obj.line)
+      ..writeByte(1)
+      ..write(obj.rate)
+      ..writeByte(2)
+      ..write(obj.result)
+      ..writeByte(3)
+      ..write(obj.plan);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ProductionByBuildingModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class SettingRatioByOrganizationModelAdapter
+    extends TypeAdapter<SettingRatioByOrganizationModel> {
+  @override
+  final typeId = 5;
+
+  @override
+  SettingRatioByOrganizationModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return SettingRatioByOrganizationModel(
+      organizationId: fields[0] as String,
+      buildings: (fields[1] as List).cast<BuildingEntity>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, SettingRatioByOrganizationModel obj) {
+    writer
+      ..writeByte(2)
+      ..writeByte(0)
+      ..write(obj.organizationId)
+      ..writeByte(1)
+      ..write(obj.buildings);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SettingRatioByOrganizationModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class SettingRatioBuildingModelAdapter
+    extends TypeAdapter<SettingRatioBuildingModel> {
+  @override
+  final typeId = 6;
+
+  @override
+  SettingRatioBuildingModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return SettingRatioBuildingModel(
+      building: fields[0] as String,
+      rate: fields[1] as String,
+      result: (fields[2] as num).toDouble(),
+      plan: (fields[3] as num).toDouble(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, SettingRatioBuildingModel obj) {
+    writer
+      ..writeByte(4)
+      ..writeByte(0)
+      ..write(obj.building)
+      ..writeByte(1)
+      ..write(obj.rate)
+      ..writeByte(2)
+      ..write(obj.result)
+      ..writeByte(3)
+      ..write(obj.plan);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SettingRatioBuildingModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class SettingRatioByBuildingModelAdapter
+    extends TypeAdapter<SettingRatioByBuildingModel> {
+  @override
+  final typeId = 7;
+
+  @override
+  SettingRatioByBuildingModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return SettingRatioByBuildingModel(
+      line: fields[0] as String,
+      rate: fields[1] as String,
+      result: (fields[2] as num).toDouble(),
+      plan: (fields[3] as num).toDouble(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, SettingRatioByBuildingModel obj) {
+    writer
+      ..writeByte(4)
+      ..writeByte(0)
+      ..write(obj.line)
+      ..writeByte(1)
+      ..write(obj.rate)
+      ..writeByte(2)
+      ..write(obj.result)
+      ..writeByte(3)
+      ..write(obj.plan);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SettingRatioByBuildingModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class CostBudgetModelAdapter extends TypeAdapter<CostBudgetModel> {
+  @override
+  final typeId = 8;
+
+  @override
+  CostBudgetModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return CostBudgetModel(
+      type: fields[0] as String,
+      rate: fields[1] as String,
+      result: fields[2] as String,
+      plan: fields[3] as String,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, CostBudgetModel obj) {
+    writer
+      ..writeByte(4)
+      ..writeByte(0)
+      ..write(obj.type)
+      ..writeByte(1)
+      ..write(obj.rate)
+      ..writeByte(2)
+      ..write(obj.result)
+      ..writeByte(3)
+      ..write(obj.plan);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CostBudgetModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class FirstTimeThroughModelAdapter extends TypeAdapter<FirstTimeThroughModel> {
+  @override
+  final typeId = 9;
+
+  @override
+  FirstTimeThroughModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return FirstTimeThroughModel(
+      organizationId: fields[0] as String,
+      firstTimeThrough: fields[1] as QualityReportEntity,
+      bottom: fields[2] as QualityReportEntity,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, FirstTimeThroughModel obj) {
+    writer
+      ..writeByte(3)
+      ..writeByte(0)
+      ..write(obj.organizationId)
+      ..writeByte(1)
+      ..write(obj.firstTimeThrough)
+      ..writeByte(2)
+      ..write(obj.bottom);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is FirstTimeThroughModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class QualityReportModelAdapter extends TypeAdapter<QualityReportModel> {
+  @override
+  final typeId = 10;
+
+  @override
+  QualityReportModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return QualityReportModel(
+      rate: fields[0] as String,
+      result: fields[1] as num,
+      plan: fields[2] as num,
+      details: (fields[3] as List).cast<QualityReportDetailEntity>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, QualityReportModel obj) {
+    writer
+      ..writeByte(4)
+      ..writeByte(0)
+      ..write(obj.rate)
+      ..writeByte(1)
+      ..write(obj.result)
+      ..writeByte(2)
+      ..write(obj.plan)
+      ..writeByte(3)
+      ..write(obj.details);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is QualityReportModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class QualityReportDetailModelAdapter
+    extends TypeAdapter<QualityReportDetailModel> {
+  @override
+  final typeId = 11;
+
+  @override
+  QualityReportDetailModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return QualityReportDetailModel(
+      name: fields[0] as String,
+      rate: fields[1] as String,
+      result: fields[2] as num,
+      plan: fields[3] as num,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, QualityReportDetailModel obj) {
+    writer
+      ..writeByte(4)
+      ..writeByte(0)
+      ..write(obj.name)
+      ..writeByte(1)
+      ..write(obj.rate)
+      ..writeByte(2)
+      ..write(obj.result)
+      ..writeByte(3)
+      ..write(obj.plan);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is QualityReportDetailModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
 class FirstTimeThroughCategoryModelAdapter
     extends TypeAdapter<FirstTimeThroughCategoryModel> {
   @override
-  final typeId = 10;
+  final typeId = 12;
 
   @override
   FirstTimeThroughCategoryModel read(BinaryReader reader) {
@@ -228,7 +569,7 @@ class FirstTimeThroughCategoryModelAdapter
 
 class SustainabilityModelAdapter extends TypeAdapter<SustainabilityModel> {
   @override
-  final typeId = 11;
+  final typeId = 13;
 
   @override
   SustainabilityModel read(BinaryReader reader) {
@@ -268,7 +609,7 @@ class SustainabilityModelAdapter extends TypeAdapter<SustainabilityModel> {
 
 class BucketModelAdapter extends TypeAdapter<BucketModel> {
   @override
-  final typeId = 12;
+  final typeId = 14;
 
   @override
   BucketModel read(BinaryReader reader) {
@@ -308,7 +649,7 @@ class BucketModelAdapter extends TypeAdapter<BucketModel> {
 
 class GroupModelAdapter extends TypeAdapter<GroupModel> {
   @override
-  final typeId = 13;
+  final typeId = 15;
 
   @override
   GroupModel read(BinaryReader reader) {
@@ -358,7 +699,7 @@ class GroupModelAdapter extends TypeAdapter<GroupModel> {
 class SustainabilityDetailModelAdapter
     extends TypeAdapter<SustainabilityDetailModel> {
   @override
-  final typeId = 14;
+  final typeId = 16;
 
   @override
   SustainabilityDetailModel read(BinaryReader reader) {
@@ -402,7 +743,7 @@ class SustainabilityDetailModelAdapter
 class SustainabilityDetailIndexModelAdapter
     extends TypeAdapter<SustainabilityDetailIndexModel> {
   @override
-  final typeId = 15;
+  final typeId = 17;
 
   @override
   SustainabilityDetailIndexModel read(BinaryReader reader) {
@@ -445,7 +786,7 @@ class SustainabilityDetailIndexModelAdapter
 
 class NearMissDetailModelAdapter extends TypeAdapter<NearMissDetailModel> {
   @override
-  final typeId = 16;
+  final typeId = 18;
 
   @override
   NearMissDetailModel read(BinaryReader reader) {
@@ -485,7 +826,7 @@ class NearMissDetailModelAdapter extends TypeAdapter<NearMissDetailModel> {
 
 class NearMissModelAdapter extends TypeAdapter<NearMissModel> {
   @override
-  final typeId = 17;
+  final typeId = 19;
 
   @override
   NearMissModel read(BinaryReader reader) {
@@ -526,7 +867,7 @@ class NearMissModelAdapter extends TypeAdapter<NearMissModel> {
 class AuditComplianceSummaryModelAdapter
     extends TypeAdapter<AuditComplianceSummaryModel> {
   @override
-  final typeId = 18;
+  final typeId = 20;
 
   @override
   AuditComplianceSummaryModel read(BinaryReader reader) {
@@ -564,48 +905,10 @@ class AuditComplianceSummaryModelAdapter
           typeId == other.typeId;
 }
 
-class AuditComplianceDetailModelAdapter
-    extends TypeAdapter<AuditComplianceDetailModel> {
-  @override
-  final typeId = 19;
-
-  @override
-  AuditComplianceDetailModel read(BinaryReader reader) {
-    final numOfFields = reader.readByte();
-    final fields = <int, dynamic>{
-      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
-    };
-    return AuditComplianceDetailModel(
-      name: fields[0] as String,
-      result: fields[1] as String,
-    );
-  }
-
-  @override
-  void write(BinaryWriter writer, AuditComplianceDetailModel obj) {
-    writer
-      ..writeByte(2)
-      ..writeByte(0)
-      ..write(obj.name)
-      ..writeByte(1)
-      ..write(obj.result);
-  }
-
-  @override
-  int get hashCode => typeId.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is AuditComplianceDetailModelAdapter &&
-          runtimeType == other.runtimeType &&
-          typeId == other.typeId;
-}
-
 class DailyAuditComplianceModelAdapter
     extends TypeAdapter<DailyAuditComplianceModel> {
   @override
-  final typeId = 20;
+  final typeId = 21;
 
   @override
   DailyAuditComplianceModel read(BinaryReader reader) {
@@ -648,7 +951,7 @@ class DailyAuditComplianceModelAdapter
 
 class AuditComplianceModelAdapter extends TypeAdapter<AuditComplianceModel> {
   @override
-  final typeId = 21;
+  final typeId = 22;
 
   @override
   AuditComplianceModel read(BinaryReader reader) {
@@ -683,9 +986,47 @@ class AuditComplianceModelAdapter extends TypeAdapter<AuditComplianceModel> {
           typeId == other.typeId;
 }
 
+class AuditComplianceDetailModelAdapter
+    extends TypeAdapter<AuditComplianceDetailModel> {
+  @override
+  final typeId = 23;
+
+  @override
+  AuditComplianceDetailModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return AuditComplianceDetailModel(
+      name: fields[0] as String,
+      result: fields[1] as String,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, AuditComplianceDetailModel obj) {
+    writer
+      ..writeByte(2)
+      ..writeByte(0)
+      ..write(obj.name)
+      ..writeByte(1)
+      ..write(obj.result);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AuditComplianceDetailModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
 class AuditFindingModelAdapter extends TypeAdapter<AuditFindingModel> {
   @override
-  final typeId = 22;
+  final typeId = 24;
 
   @override
   AuditFindingModel read(BinaryReader reader) {
@@ -738,39 +1079,39 @@ class AuditFindingModelAdapter extends TypeAdapter<AuditFindingModel> {
           typeId == other.typeId;
 }
 
-class SummaryModelAdapter extends TypeAdapter<SummaryModel> {
+class CostingMiScoreModelAdapter extends TypeAdapter<CostingMiScoreModel> {
   @override
-  final typeId = 23;
+  final typeId = 25;
 
   @override
-  SummaryModel read(BinaryReader reader) {
+  CostingMiScoreModel read(BinaryReader reader) {
     final numOfFields = reader.readByte();
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return SummaryModel(
-      name: fields[0] as String,
-      rate: fields[1] as String,
-      result: fields[2] as String,
-      target: fields[3] as String,
-      lastResult: fields[4] as String,
+    return CostingMiScoreModel(
+      month: fields[0] as String,
+      indexName: fields[1] as String,
+      weight: fields[2] as String,
+      score: fields[3] as String,
+      finalScore: fields[4] as String,
     );
   }
 
   @override
-  void write(BinaryWriter writer, SummaryModel obj) {
+  void write(BinaryWriter writer, CostingMiScoreModel obj) {
     writer
       ..writeByte(5)
       ..writeByte(0)
-      ..write(obj.name)
+      ..write(obj.month)
       ..writeByte(1)
-      ..write(obj.rate)
+      ..write(obj.indexName)
       ..writeByte(2)
-      ..write(obj.result)
+      ..write(obj.weight)
       ..writeByte(3)
-      ..write(obj.target)
+      ..write(obj.score)
       ..writeByte(4)
-      ..write(obj.lastResult);
+      ..write(obj.finalScore);
   }
 
   @override
@@ -779,124 +1120,39 @@ class SummaryModelAdapter extends TypeAdapter<SummaryModel> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is SummaryModelAdapter &&
+      other is CostingMiScoreModelAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
 
-class ProductionByOrganizationModelAdapter
-    extends TypeAdapter<ProductionByOrganizationModel> {
+class CostDefectOrganizationDetailModelAdapter
+    extends TypeAdapter<CostDefectOrganizationDetailModel> {
   @override
-  final typeId = 37;
+  final typeId = 26;
 
   @override
-  ProductionByOrganizationModel read(BinaryReader reader) {
+  CostDefectOrganizationDetailModel read(BinaryReader reader) {
     final numOfFields = reader.readByte();
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return ProductionByOrganizationModel(
-      organizationId: fields[0] as String,
-      buildings: (fields[1] as List).cast<ProductionBuildingEntity>(),
+    return CostDefectOrganizationDetailModel(
+      type: fields[0] as String,
+      concp: fields[1] as String,
+      pairs: fields[2] as String,
     );
   }
 
   @override
-  void write(BinaryWriter writer, ProductionByOrganizationModel obj) {
+  void write(BinaryWriter writer, CostDefectOrganizationDetailModel obj) {
     writer
-      ..writeByte(2)
-      ..writeByte(0)
-      ..write(obj.organizationId)
-      ..writeByte(1)
-      ..write(obj.buildings);
-  }
-
-  @override
-  int get hashCode => typeId.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ProductionByOrganizationModelAdapter &&
-          runtimeType == other.runtimeType &&
-          typeId == other.typeId;
-}
-
-class ProductionBuildingModelAdapter
-    extends TypeAdapter<ProductionBuildingModel> {
-  @override
-  final typeId = 38;
-
-  @override
-  ProductionBuildingModel read(BinaryReader reader) {
-    final numOfFields = reader.readByte();
-    final fields = <int, dynamic>{
-      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
-    };
-    return ProductionBuildingModel(
-      building: fields[0] as String,
-      rate: fields[1] as String,
-      result: (fields[2] as num).toInt(),
-      plan: (fields[3] as num).toInt(),
-    );
-  }
-
-  @override
-  void write(BinaryWriter writer, ProductionBuildingModel obj) {
-    writer
-      ..writeByte(4)
-      ..writeByte(0)
-      ..write(obj.building)
-      ..writeByte(1)
-      ..write(obj.rate)
-      ..writeByte(2)
-      ..write(obj.result)
       ..writeByte(3)
-      ..write(obj.plan);
-  }
-
-  @override
-  int get hashCode => typeId.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ProductionBuildingModelAdapter &&
-          runtimeType == other.runtimeType &&
-          typeId == other.typeId;
-}
-
-class ProductionByBuildingModelAdapter
-    extends TypeAdapter<ProductionByBuildingModel> {
-  @override
-  final typeId = 39;
-
-  @override
-  ProductionByBuildingModel read(BinaryReader reader) {
-    final numOfFields = reader.readByte();
-    final fields = <int, dynamic>{
-      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
-    };
-    return ProductionByBuildingModel(
-      line: fields[0] as String,
-      rate: fields[1] as String,
-      result: (fields[2] as num).toInt(),
-      plan: (fields[3] as num).toInt(),
-    );
-  }
-
-  @override
-  void write(BinaryWriter writer, ProductionByBuildingModel obj) {
-    writer
-      ..writeByte(4)
       ..writeByte(0)
-      ..write(obj.line)
+      ..write(obj.type)
       ..writeByte(1)
-      ..write(obj.rate)
+      ..write(obj.concp)
       ..writeByte(2)
-      ..write(obj.result)
-      ..writeByte(3)
-      ..write(obj.plan);
+      ..write(obj.pairs);
   }
 
   @override
@@ -905,123 +1161,48 @@ class ProductionByBuildingModelAdapter
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is ProductionByBuildingModelAdapter &&
+      other is CostDefectOrganizationDetailModelAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
 
-class SettingRatioByOrganizationModelAdapter
-    extends TypeAdapter<SettingRatioByOrganizationModel> {
+class CostDefectOrganizationModelAdapter
+    extends TypeAdapter<CostDefectOrganizationModel> {
   @override
-  final typeId = 40;
+  final typeId = 27;
 
   @override
-  SettingRatioByOrganizationModel read(BinaryReader reader) {
+  CostDefectOrganizationModel read(BinaryReader reader) {
     final numOfFields = reader.readByte();
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return SettingRatioByOrganizationModel(
-      organizationId: fields[0] as String,
-      buildings: (fields[1] as List).cast<BuildingEntity>(),
-    );
-  }
-
-  @override
-  void write(BinaryWriter writer, SettingRatioByOrganizationModel obj) {
-    writer
-      ..writeByte(2)
-      ..writeByte(0)
-      ..write(obj.organizationId)
-      ..writeByte(1)
-      ..write(obj.buildings);
-  }
-
-  @override
-  int get hashCode => typeId.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is SettingRatioByOrganizationModelAdapter &&
-          runtimeType == other.runtimeType &&
-          typeId == other.typeId;
-}
-
-class SettingRatioByBuildingModelAdapter
-    extends TypeAdapter<SettingRatioByBuildingModel> {
-  @override
-  final typeId = 42;
-
-  @override
-  SettingRatioByBuildingModel read(BinaryReader reader) {
-    final numOfFields = reader.readByte();
-    final fields = <int, dynamic>{
-      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
-    };
-    return SettingRatioByBuildingModel(
-      line: fields[0] as String,
-      rate: fields[1] as String,
-      result: (fields[2] as num).toDouble(),
-      plan: (fields[3] as num).toDouble(),
-    );
-  }
-
-  @override
-  void write(BinaryWriter writer, SettingRatioByBuildingModel obj) {
-    writer
-      ..writeByte(4)
-      ..writeByte(0)
-      ..write(obj.line)
-      ..writeByte(1)
-      ..write(obj.rate)
-      ..writeByte(2)
-      ..write(obj.result)
-      ..writeByte(3)
-      ..write(obj.plan);
-  }
-
-  @override
-  int get hashCode => typeId.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is SettingRatioByBuildingModelAdapter &&
-          runtimeType == other.runtimeType &&
-          typeId == other.typeId;
-}
-
-class CostBudgetModelAdapter extends TypeAdapter<CostBudgetModel> {
-  @override
-  final typeId = 43;
-
-  @override
-  CostBudgetModel read(BinaryReader reader) {
-    final numOfFields = reader.readByte();
-    final fields = <int, dynamic>{
-      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
-    };
-    return CostBudgetModel(
+    return CostDefectOrganizationModel(
       type: fields[0] as String,
       rate: fields[1] as String,
-      result: fields[2] as String,
-      plan: fields[3] as String,
+      actual: fields[2] as String,
+      target: fields[3] as String,
+      copq: fields[4] as String,
+      details: (fields[5] as List).cast<CostDefectOrganizationDetailEntity>(),
     );
   }
 
   @override
-  void write(BinaryWriter writer, CostBudgetModel obj) {
+  void write(BinaryWriter writer, CostDefectOrganizationModel obj) {
     writer
-      ..writeByte(4)
+      ..writeByte(6)
       ..writeByte(0)
       ..write(obj.type)
       ..writeByte(1)
       ..write(obj.rate)
       ..writeByte(2)
-      ..write(obj.result)
+      ..write(obj.actual)
       ..writeByte(3)
-      ..write(obj.plan);
+      ..write(obj.target)
+      ..writeByte(4)
+      ..write(obj.copq)
+      ..writeByte(5)
+      ..write(obj.details);
   }
 
   @override
@@ -1030,42 +1211,42 @@ class CostBudgetModelAdapter extends TypeAdapter<CostBudgetModel> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is CostBudgetModelAdapter &&
+      other is CostDefectOrganizationModelAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
 
-class SettingRatioBuildingModelAdapter
-    extends TypeAdapter<SettingRatioBuildingModel> {
+class CostDefectDetailsLineModelAdapter
+    extends TypeAdapter<CostDefectDetailsLineModel> {
   @override
-  final typeId = 44;
+  final typeId = 28;
 
   @override
-  SettingRatioBuildingModel read(BinaryReader reader) {
+  CostDefectDetailsLineModel read(BinaryReader reader) {
     final numOfFields = reader.readByte();
     final fields = <int, dynamic>{
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
-    return SettingRatioBuildingModel(
-      building: fields[0] as String,
-      rate: fields[1] as String,
-      result: (fields[2] as num).toDouble(),
-      plan: (fields[3] as num).toDouble(),
+    return CostDefectDetailsLineModel(
+      line: fields[0] as String,
+      copq: fields[1] as String,
+      concp: fields[2] as String,
+      achievement: fields[3] as String,
     );
   }
 
   @override
-  void write(BinaryWriter writer, SettingRatioBuildingModel obj) {
+  void write(BinaryWriter writer, CostDefectDetailsLineModel obj) {
     writer
       ..writeByte(4)
       ..writeByte(0)
-      ..write(obj.building)
+      ..write(obj.line)
       ..writeByte(1)
-      ..write(obj.rate)
+      ..write(obj.copq)
       ..writeByte(2)
-      ..write(obj.result)
+      ..write(obj.concp)
       ..writeByte(3)
-      ..write(obj.plan);
+      ..write(obj.achievement);
   }
 
   @override
@@ -1074,7 +1255,487 @@ class SettingRatioBuildingModelAdapter
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is SettingRatioBuildingModelAdapter &&
+      other is CostDefectDetailsLineModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class CostDefectDetailsDetailModelAdapter
+    extends TypeAdapter<CostDefectDetailsDetailModel> {
+  @override
+  final typeId = 29;
+
+  @override
+  CostDefectDetailsDetailModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return CostDefectDetailsDetailModel(
+      copq: fields[0] as String,
+      concp: fields[1] as String,
+      plan: fields[2] as String,
+      target: fields[3] as String,
+      achievement: fields[4] as String,
+      lines: (fields[5] as List).cast<CostDefectDetailsLineEntity>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, CostDefectDetailsDetailModel obj) {
+    writer
+      ..writeByte(6)
+      ..writeByte(0)
+      ..write(obj.copq)
+      ..writeByte(1)
+      ..write(obj.concp)
+      ..writeByte(2)
+      ..write(obj.plan)
+      ..writeByte(3)
+      ..write(obj.target)
+      ..writeByte(4)
+      ..write(obj.achievement)
+      ..writeByte(5)
+      ..write(obj.lines);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CostDefectDetailsDetailModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class CostDefectDetailsModelAdapter
+    extends TypeAdapter<CostDefectDetailsModel> {
+  @override
+  final typeId = 30;
+
+  @override
+  CostDefectDetailsModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return CostDefectDetailsModel(
+      data: (fields[0] as Map).cast<String, CostDefectDetailsDetailEntity>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, CostDefectDetailsModel obj) {
+    writer
+      ..writeByte(1)
+      ..writeByte(0)
+      ..write(obj.data);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CostDefectDetailsModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class CostDefectQcAccuracyLineModelAdapter
+    extends TypeAdapter<CostDefectQcAccuracyLineModel> {
+  @override
+  final typeId = 31;
+
+  @override
+  CostDefectQcAccuracyLineModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return CostDefectQcAccuracyLineModel(
+      line: fields[0] as String,
+      accuracy: fields[1] as String,
+      target: fields[2] as String,
+      achievement: fields[3] as String,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, CostDefectQcAccuracyLineModel obj) {
+    writer
+      ..writeByte(4)
+      ..writeByte(0)
+      ..write(obj.line)
+      ..writeByte(1)
+      ..write(obj.accuracy)
+      ..writeByte(2)
+      ..write(obj.target)
+      ..writeByte(3)
+      ..write(obj.achievement);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CostDefectQcAccuracyLineModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class CostDefectQcAccuracyDetailModelAdapter
+    extends TypeAdapter<CostDefectQcAccuracyDetailModel> {
+  @override
+  final typeId = 32;
+
+  @override
+  CostDefectQcAccuracyDetailModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return CostDefectQcAccuracyDetailModel(
+      accuracy: fields[0] as String,
+      target: fields[1] as String,
+      achievement: fields[2] as String,
+      lines: (fields[3] as List).cast<CostDefectQcAccuracyLineEntity>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, CostDefectQcAccuracyDetailModel obj) {
+    writer
+      ..writeByte(4)
+      ..writeByte(0)
+      ..write(obj.accuracy)
+      ..writeByte(1)
+      ..write(obj.target)
+      ..writeByte(2)
+      ..write(obj.achievement)
+      ..writeByte(3)
+      ..write(obj.lines);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CostDefectQcAccuracyDetailModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class CostDefectQcAccuracyModelAdapter
+    extends TypeAdapter<CostDefectQcAccuracyModel> {
+  @override
+  final typeId = 33;
+
+  @override
+  CostDefectQcAccuracyModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return CostDefectQcAccuracyModel(
+      data: (fields[0] as Map).cast<String, CostDefectQcAccuracyDetailEntity>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, CostDefectQcAccuracyModel obj) {
+    writer
+      ..writeByte(1)
+      ..writeByte(0)
+      ..write(obj.data);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CostDefectQcAccuracyModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class CostDefectQcDetectionLineModelAdapter
+    extends TypeAdapter<CostDefectQcDetectionLineModel> {
+  @override
+  final typeId = 34;
+
+  @override
+  CostDefectQcDetectionLineModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return CostDefectQcDetectionLineModel(
+      line: fields[0] as String,
+      aGrade: fields[1] as String,
+      rework: fields[2] as String,
+      achievement: fields[3] as String,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, CostDefectQcDetectionLineModel obj) {
+    writer
+      ..writeByte(4)
+      ..writeByte(0)
+      ..write(obj.line)
+      ..writeByte(1)
+      ..write(obj.aGrade)
+      ..writeByte(2)
+      ..write(obj.rework)
+      ..writeByte(3)
+      ..write(obj.achievement);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CostDefectQcDetectionLineModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class CostDefectQcDetectionDetailModelAdapter
+    extends TypeAdapter<CostDefectQcDetectionDetailModel> {
+  @override
+  final typeId = 35;
+
+  @override
+  CostDefectQcDetectionDetailModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return CostDefectQcDetectionDetailModel(
+      aGrade: fields[0] as String,
+      rework: fields[1] as String,
+      target: fields[2] as String,
+      achievement: fields[3] as String,
+      lines: (fields[4] as List).cast<CostDefectQcDetectionLineEntity>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, CostDefectQcDetectionDetailModel obj) {
+    writer
+      ..writeByte(5)
+      ..writeByte(0)
+      ..write(obj.aGrade)
+      ..writeByte(1)
+      ..write(obj.rework)
+      ..writeByte(2)
+      ..write(obj.target)
+      ..writeByte(3)
+      ..write(obj.achievement)
+      ..writeByte(4)
+      ..write(obj.lines);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CostDefectQcDetectionDetailModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class CostDefectQcDetectionModelAdapter
+    extends TypeAdapter<CostDefectQcDetectionModel> {
+  @override
+  final typeId = 36;
+
+  @override
+  CostDefectQcDetectionModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return CostDefectQcDetectionModel(
+      data:
+          (fields[0] as Map).cast<String, CostDefectQcDetectionDetailEntity>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, CostDefectQcDetectionModel obj) {
+    writer
+      ..writeByte(1)
+      ..writeByte(0)
+      ..write(obj.data);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CostDefectQcDetectionModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class AccidentsDetailModelAdapter extends TypeAdapter<AccidentsDetailModel> {
+  @override
+  final typeId = 37;
+
+  @override
+  AccidentsDetailModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return AccidentsDetailModel(
+      location: fields[0] as String,
+      medium: (fields[1] as num).toInt(),
+      serious: (fields[2] as num).toInt(),
+      fatality: (fields[3] as num).toInt(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, AccidentsDetailModel obj) {
+    writer
+      ..writeByte(4)
+      ..writeByte(0)
+      ..write(obj.location)
+      ..writeByte(1)
+      ..write(obj.medium)
+      ..writeByte(2)
+      ..write(obj.serious)
+      ..writeByte(3)
+      ..write(obj.fatality);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AccidentsDetailModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class AccidentsSummaryModelAdapter extends TypeAdapter<AccidentsSummaryModel> {
+  @override
+  final typeId = 38;
+
+  @override
+  AccidentsSummaryModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return AccidentsSummaryModel(
+      medium: (fields[0] as num).toInt(),
+      serious: (fields[1] as num).toInt(),
+      fatality: (fields[2] as num).toInt(),
+      details: (fields[3] as List).cast<AccidentsDetailEntity>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, AccidentsSummaryModel obj) {
+    writer
+      ..writeByte(4)
+      ..writeByte(0)
+      ..write(obj.medium)
+      ..writeByte(1)
+      ..write(obj.serious)
+      ..writeByte(2)
+      ..write(obj.fatality)
+      ..writeByte(3)
+      ..write(obj.details);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AccidentsSummaryModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class AccidentsDetailL2ModelAdapter
+    extends TypeAdapter<AccidentsDetailL2Model> {
+  @override
+  final typeId = 39;
+
+  @override
+  AccidentsDetailL2Model read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return AccidentsDetailL2Model(
+      no: (fields[0] as num).toInt(),
+      caseId: fields[1] as String,
+      occuredDate: fields[2] as String,
+      caseDescription: fields[3] as String,
+      location: fields[4] as String,
+      type: fields[5] as String,
+      personInvolve: fields[6] as String,
+      status: fields[7] as String,
+      updates: fields[8] as String,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, AccidentsDetailL2Model obj) {
+    writer
+      ..writeByte(9)
+      ..writeByte(0)
+      ..write(obj.no)
+      ..writeByte(1)
+      ..write(obj.caseId)
+      ..writeByte(2)
+      ..write(obj.occuredDate)
+      ..writeByte(3)
+      ..write(obj.caseDescription)
+      ..writeByte(4)
+      ..write(obj.location)
+      ..writeByte(5)
+      ..write(obj.type)
+      ..writeByte(6)
+      ..write(obj.personInvolve)
+      ..writeByte(7)
+      ..write(obj.status)
+      ..writeByte(8)
+      ..write(obj.updates);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AccidentsDetailL2ModelAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }

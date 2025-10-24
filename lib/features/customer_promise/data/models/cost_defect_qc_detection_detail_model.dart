@@ -1,8 +1,10 @@
+import 'package:hive_ce/hive.dart';
+
 import '../../domain/entities/cost_defect_qc_detection_detail_entity.dart';
 import 'cost_defect_qc_detection_line_model.dart';
 
-class CostDefectQcDetectionDetailModel
-    extends CostDefectQcDetectionDetailEntity {
+class CostDefectQcDetectionDetailModel extends CostDefectQcDetectionDetailEntity
+    with HiveObjectMixin {
   CostDefectQcDetectionDetailModel({
     required super.aGrade,
     required super.rework,
@@ -21,6 +23,30 @@ class CostDefectQcDetectionDetailModel
               ?.map((e) => CostDefectQcDetectionLineModel.fromMap(e))
               .toList() ??
           [],
+    );
+  }
+
+  factory CostDefectQcDetectionDetailModel.fromEntity(
+      CostDefectQcDetectionDetailEntity entity) {
+    return CostDefectQcDetectionDetailModel(
+      aGrade: entity.aGrade,
+      rework: entity.rework,
+      target: entity.target,
+      achievement: entity.achievement,
+      lines:
+          entity.lines.map(CostDefectQcDetectionLineModel.fromEntity).toList(),
+    );
+  }
+
+  CostDefectQcDetectionDetailEntity toEntity() {
+    return CostDefectQcDetectionDetailEntity(
+      aGrade: aGrade,
+      rework: rework,
+      target: target,
+      achievement: achievement,
+      lines: lines
+          .map((e) => (e as CostDefectQcDetectionLineModel).toEntity())
+          .toList(),
     );
   }
 }

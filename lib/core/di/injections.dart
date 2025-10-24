@@ -59,6 +59,7 @@ import '../../features/manufacturing/domain/usecases/get_setting_ratio_by_buildi
 import '../../features/manufacturing/domain/usecases/get_setting_ratio_by_organization_use_case.dart';
 import '../../features/manufacturing/presentation/bloc/manufacturing_bloc.dart';
 import '../configs/constants/api_endpoints.dart';
+import '../configs/constants/constants.dart';
 import '../data/datasources/local/threshold_local_data_source.dart';
 import '../data/datasources/remote/threshold_remote_data_source.dart';
 import '../data/repositories/threshold_repository_impl.dart';
@@ -267,14 +268,14 @@ void injectHealthAndSafety() {
         GetAccidentsByOrganizationUseCase(repository: injection()))
     ..registerSingleton(GetAccidentsDetailsUseCase(repository: injection()))
     ..registerLazySingleton<HealthSafetyBloc>(() => HealthSafetyBloc(
-          fetchAuditComplianceUseCase: injection(),
-          fetchAuditFindingsUseCase: injection(),
-          fetchNearMissUseCase: injection(),
-          fetchNearMissDetailsUseCase: injection(),
-          getThresholdByCategoryUseCase: injection(),
-          getAccidentsByOrganizationUseCase: injection(),
-          getAccidentsDetailsUseCase: injection(),
-        ));
+        fetchAuditComplianceUseCase: injection(),
+        fetchAuditFindingsUseCase: injection(),
+        fetchNearMissUseCase: injection(),
+        fetchNearMissDetailsUseCase: injection(),
+        getThresholdByCategoryUseCase: injection(),
+        getAccidentsByOrganizationUseCase: injection(),
+        getAccidentsDetailsUseCase: injection(),
+        organizationIds: Constants.organizationIds));
 }
 
 void injectManufacturing() {

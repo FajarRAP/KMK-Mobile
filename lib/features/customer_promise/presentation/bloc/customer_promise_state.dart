@@ -116,71 +116,78 @@ class FetchCostDefectByOrganizationLoading
 
 class FetchCostDefectByOrganizationSuccess
     extends FetchCostDefectByOrganizationState {
-  final Map<String, List<CostDefectOrganizationEntity>> allCostDefects;
-  final Map<String, List<ThresholdEntity>> allThresholds;
-
-  FetchCostDefectByOrganizationSuccess({
-    required this.allCostDefects,
-    required this.allThresholds,
+  const FetchCostDefectByOrganizationSuccess({
+    required this.k1Datas,
+    required this.k6Datas,
   });
+
+  final (List<CostDefectOrganizationEntity>, List<ThresholdEntity>) k1Datas;
+  final (List<CostDefectOrganizationEntity>, List<ThresholdEntity>) k6Datas;
+
+  @override
+  List<Object> get props => [k1Datas, k6Datas];
 }
 
 class FetchCostDefectByOrganizationFailure
     extends FetchCostDefectByOrganizationState {
+  const FetchCostDefectByOrganizationFailure({required this.failure});
+
   final Failure failure;
 
-  FetchCostDefectByOrganizationFailure({required this.failure});
+  @override
+  List<Object> get props => [failure];
 }
 
 class FetchCostDefectDetailsLoading extends FetchCostDefectDetailsState {}
 
 class FetchCostDefectDetailsSuccess extends FetchCostDefectDetailsState {
-  final dynamic costDefects;
-  final ThresholdEntity threshold;
-
-  FetchCostDefectDetailsSuccess({
+  const FetchCostDefectDetailsSuccess({
     required this.costDefects,
     required this.threshold,
+    required this.thresholds,
   });
+
+  final dynamic costDefects;
+  final ThresholdEntity threshold;
+  final List<ThresholdEntity> thresholds;
+
+  @override
+  List<Object> get props => [costDefects, threshold, thresholds];
 }
 
 class FetchCostDefectDetailsFailure extends FetchCostDefectDetailsState {
+  const FetchCostDefectDetailsFailure({required this.failure});
+
   final Failure failure;
 
-  FetchCostDefectDetailsFailure({required this.failure});
+  @override
+  List<Object> get props => [failure];
 }
-
-// class FetchCostDefectQcDetectionLoading
-//     extends FetchCostDefectQcDetectionState {}
-
-// class FetchCostDefectQcDetectionSuccess
-//     extends FetchCostDefectQcDetectionState {}
-
-// class FetchCostDefectQcDetectionFailure
-//     extends FetchCostDefectQcDetectionState {}
-
-// class FetchCostDefectQcAccuracyLoading extends FetchCostDefectQcAccuracyState {}
-
-// class FetchCostDefectQcAccuracySuccess extends FetchCostDefectQcAccuracyState {}
-
-// class FetchCostDefectQcAccuracyFailure extends FetchCostDefectQcAccuracyState {}
 
 class FetchCostingMiScoreLoading extends FetchCostingMiScoreState {}
 
 class FetchCostingMiScoreSuccess extends FetchCostingMiScoreState {
-  final List<CostingMiScoreEntity> costingMiScores;
-  final ThresholdEntity threshold;
-
-  FetchCostingMiScoreSuccess({
+  const FetchCostingMiScoreSuccess({
     required this.costingMiScores,
     required this.threshold,
+    required this.thresholds,
   });
+
+  final List<CostingMiScoreEntity> costingMiScores;
+  final List<ThresholdEntity> thresholds;
+  final ThresholdEntity threshold;
+
+  @override
+  List<Object> get props => [costingMiScores, thresholds, threshold];
 }
 
 class FetchCostingMiScoreFailure extends FetchCostingMiScoreState {
+  const FetchCostingMiScoreFailure({required this.failure});
+
   final Failure failure;
 
-  FetchCostingMiScoreFailure({required this.failure});
+  @override
+  List<Object> get props => [failure];
 }
 
 class FetchSustainabilityLoading extends FetchSustainability {}

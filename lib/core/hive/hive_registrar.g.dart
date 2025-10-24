@@ -7,12 +7,27 @@ import 'package:kmk/core/hive/hive_adapters.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
+    registerAdapter(AccidentsDetailL2ModelAdapter());
+    registerAdapter(AccidentsDetailModelAdapter());
+    registerAdapter(AccidentsSummaryModelAdapter());
     registerAdapter(AuditComplianceDetailModelAdapter());
     registerAdapter(AuditComplianceModelAdapter());
     registerAdapter(AuditComplianceSummaryModelAdapter());
     registerAdapter(AuditFindingModelAdapter());
     registerAdapter(BucketModelAdapter());
     registerAdapter(CostBudgetModelAdapter());
+    registerAdapter(CostDefectDetailsDetailModelAdapter());
+    registerAdapter(CostDefectDetailsLineModelAdapter());
+    registerAdapter(CostDefectDetailsModelAdapter());
+    registerAdapter(CostDefectOrganizationDetailModelAdapter());
+    registerAdapter(CostDefectOrganizationModelAdapter());
+    registerAdapter(CostDefectQcAccuracyDetailModelAdapter());
+    registerAdapter(CostDefectQcAccuracyLineModelAdapter());
+    registerAdapter(CostDefectQcAccuracyModelAdapter());
+    registerAdapter(CostDefectQcDetectionDetailModelAdapter());
+    registerAdapter(CostDefectQcDetectionLineModelAdapter());
+    registerAdapter(CostDefectQcDetectionModelAdapter());
+    registerAdapter(CostingMiScoreModelAdapter());
     registerAdapter(DailyAuditComplianceModelAdapter());
     registerAdapter(FirstTimeThroughCategoryModelAdapter());
     registerAdapter(FirstTimeThroughModelAdapter());
@@ -37,12 +52,27 @@ extension HiveRegistrar on HiveInterface {
 
 extension IsolatedHiveRegistrar on IsolatedHiveInterface {
   void registerAdapters() {
+    registerAdapter(AccidentsDetailL2ModelAdapter());
+    registerAdapter(AccidentsDetailModelAdapter());
+    registerAdapter(AccidentsSummaryModelAdapter());
     registerAdapter(AuditComplianceDetailModelAdapter());
     registerAdapter(AuditComplianceModelAdapter());
     registerAdapter(AuditComplianceSummaryModelAdapter());
     registerAdapter(AuditFindingModelAdapter());
     registerAdapter(BucketModelAdapter());
     registerAdapter(CostBudgetModelAdapter());
+    registerAdapter(CostDefectDetailsDetailModelAdapter());
+    registerAdapter(CostDefectDetailsLineModelAdapter());
+    registerAdapter(CostDefectDetailsModelAdapter());
+    registerAdapter(CostDefectOrganizationDetailModelAdapter());
+    registerAdapter(CostDefectOrganizationModelAdapter());
+    registerAdapter(CostDefectQcAccuracyDetailModelAdapter());
+    registerAdapter(CostDefectQcAccuracyLineModelAdapter());
+    registerAdapter(CostDefectQcAccuracyModelAdapter());
+    registerAdapter(CostDefectQcDetectionDetailModelAdapter());
+    registerAdapter(CostDefectQcDetectionLineModelAdapter());
+    registerAdapter(CostDefectQcDetectionModelAdapter());
+    registerAdapter(CostingMiScoreModelAdapter());
     registerAdapter(DailyAuditComplianceModelAdapter());
     registerAdapter(FirstTimeThroughCategoryModelAdapter());
     registerAdapter(FirstTimeThroughModelAdapter());
