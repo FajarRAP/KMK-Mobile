@@ -138,7 +138,7 @@ class CostBudgetByCategoryItemWidget extends StatelessWidget {
                       curve: Curves.easeOut,
                       builder: (context, value, child) {
                         return LinearProgressIndicator(
-                          backgroundColor: AppColors.linearProgressBgColor,
+                          backgroundColor: context.colors.linearProgressBgColor,
                           minHeight: 14.sp,
                           borderRadius: BorderRadius.circular(20.r),
                           value: value,

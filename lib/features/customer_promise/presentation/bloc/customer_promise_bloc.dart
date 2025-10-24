@@ -326,6 +326,7 @@ class CustomerPromiseBloc
         organizationId: organizationId,
         startDate: event.startDate,
         endDate: event.endDate,
+        boxKey: 'L1.ONTIMEPRODUCTION.$organizationId.THRESHOLD',
       );
 
       final (onTimeProductionsEither, thresholdsResult) = await (

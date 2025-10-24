@@ -15,6 +15,7 @@ extension HiveRegistrar on HiveInterface {
     registerAdapter(AuditComplianceSummaryModelAdapter());
     registerAdapter(AuditFindingModelAdapter());
     registerAdapter(BucketModelAdapter());
+    registerAdapter(CostBudgetModelAdapter());
     registerAdapter(CostDefectDetailsDetailModelAdapter());
     registerAdapter(CostDefectDetailsLineModelAdapter());
     registerAdapter(CostDefectDetailsModelAdapter());
@@ -33,8 +34,14 @@ extension HiveRegistrar on HiveInterface {
     registerAdapter(GroupModelAdapter());
     registerAdapter(NearMissDetailModelAdapter());
     registerAdapter(NearMissModelAdapter());
+    registerAdapter(ProductionBuildingModelAdapter());
+    registerAdapter(ProductionByBuildingModelAdapter());
+    registerAdapter(ProductionByOrganizationModelAdapter());
     registerAdapter(QualityReportDetailModelAdapter());
     registerAdapter(QualityReportModelAdapter());
+    registerAdapter(SettingRatioBuildingModelAdapter());
+    registerAdapter(SettingRatioByBuildingModelAdapter());
+    registerAdapter(SettingRatioByOrganizationModelAdapter());
     registerAdapter(SummaryModelAdapter());
     registerAdapter(SustainabilityDetailIndexModelAdapter());
     registerAdapter(SustainabilityDetailModelAdapter());
@@ -53,6 +60,7 @@ extension IsolatedHiveRegistrar on IsolatedHiveInterface {
     registerAdapter(AuditComplianceSummaryModelAdapter());
     registerAdapter(AuditFindingModelAdapter());
     registerAdapter(BucketModelAdapter());
+    registerAdapter(CostBudgetModelAdapter());
     registerAdapter(CostDefectDetailsDetailModelAdapter());
     registerAdapter(CostDefectDetailsLineModelAdapter());
     registerAdapter(CostDefectDetailsModelAdapter());
@@ -71,8 +79,14 @@ extension IsolatedHiveRegistrar on IsolatedHiveInterface {
     registerAdapter(GroupModelAdapter());
     registerAdapter(NearMissDetailModelAdapter());
     registerAdapter(NearMissModelAdapter());
+    registerAdapter(ProductionBuildingModelAdapter());
+    registerAdapter(ProductionByBuildingModelAdapter());
+    registerAdapter(ProductionByOrganizationModelAdapter());
     registerAdapter(QualityReportDetailModelAdapter());
     registerAdapter(QualityReportModelAdapter());
+    registerAdapter(SettingRatioBuildingModelAdapter());
+    registerAdapter(SettingRatioByBuildingModelAdapter());
+    registerAdapter(SettingRatioByOrganizationModelAdapter());
     registerAdapter(SummaryModelAdapter());
     registerAdapter(SustainabilityDetailIndexModelAdapter());
     registerAdapter(SustainabilityDetailModelAdapter());

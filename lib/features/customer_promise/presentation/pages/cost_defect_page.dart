@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +9,7 @@ import '../../../../../common/widgets/app_bar_widget.dart';
 import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
+import '../../../../common/widgets/data_not_found.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/error/failure.dart';
 import '../../domain/entities/cost_defect_organization_entity.dart';
@@ -59,6 +62,7 @@ class _CostDefectPageState extends State<CostDefectPage> {
       body: BlocConsumer<CustomerPromiseBloc, CustomerPromiseState>(
         listener: (context, state) {
           if (state is FetchCostDefectByOrganizationFailure) {
+            log('erroraw: ${state.failure.message}');
             dangerFlushbar(state.failure.message).show(context);
           }
         },

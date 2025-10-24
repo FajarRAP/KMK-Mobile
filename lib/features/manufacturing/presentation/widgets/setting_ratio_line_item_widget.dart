@@ -129,6 +129,11 @@ class SettingRatioLineItemWidget extends StatelessWidget {
   }
 
   Container _buildOthers(BuildContext context) {
+    final textColor = MapColorUtil.instance.mapColor(
+      settingRatioByBuilding.rate,
+      threshold,
+    );
+
     return Container(
       margin: EdgeInsets.only(top: 10.h),
       decoration: BoxDecoration(
@@ -186,10 +191,9 @@ class SettingRatioLineItemWidget extends StatelessWidget {
                   child: Text(
                     settingRatioByBuilding.rate,
                     style: TextStyle(
-                      color: MapColorUtil.instance.mapColor(
-                        settingRatioByBuilding.rate,
-                        threshold,
-                      ),
+                      color: textColor == context.colors.greyKMK
+                          ? context.colors.resultTextColor
+                          : textColor,
                       fontSize: 30.sp,
                       fontWeight: FontWeight.w600,
                       letterSpacing: -0.02,
@@ -200,32 +204,6 @@ class SettingRatioLineItemWidget extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // Text.rich(
-                      //   TextSpan(
-                      //     children: [
-                      //       TextSpan(
-                      //         text:
-                      //             '${FormatterUtil.formatNumberToString(settingRatioByBuilding.result)} ',
-                      //         style: TextStyle(
-                      //           fontWeight: FontWeight.w500,
-                      //           color: AppColors.blackColor,
-                      //           fontSize: 16.sp,
-                      //           letterSpacing: -0.03,
-                      //         ),
-                      //       ),
-                      //       TextSpan(
-                      //         text:
-                      //             '/ ${FormatterUtil.formatNumberToString(settingRatioByBuilding.plan)}',
-                      //         style: TextStyle(
-                      //           color: AppColors.softGreyColor,
-                      //           fontSize: 12.sp,
-                      //           letterSpacing: -0.03,
-                      //         ),
-                      //       ),
-                      //     ],
-                      //   ),
-                      //   textAlign: TextAlign.center,
-                      // ),
                       Text(
                         'Average Setting Days',
                         style: TextStyle(
@@ -248,7 +226,7 @@ class SettingRatioLineItemWidget extends StatelessWidget {
                             builder: (context, value, child) {
                               return LinearProgressIndicator(
                                 backgroundColor:
-                                    AppColors.linearProgressBgColor,
+                                    context.colors.linearProgressBgColor,
                                 minHeight: 14.h,
                                 borderRadius: BorderRadius.circular(20.r),
                                 value: value,

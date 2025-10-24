@@ -6,7 +6,9 @@ import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../common/utils/number_util.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/configs/theme/app_theme.dart';
 import '../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
 import '../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
@@ -31,33 +33,11 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
           return const _BucketCard();
         }
 
-        if (state is FetchDashboardSummariesLoaded) {
-          final isUserAccessNull = authBloc.userAccess == null;
-          final canAccessFtt = isUserAccessNull
-              ? authBloc.user.access.ftt
-              : authBloc.userAccess!.ftt;
-          final firstTimeThrough =
-              state.summaries.firstWhere((e) => e.name.toLowerCase() == 'ftt');
-          final threshold = state.thresholds
-              .firstWhere((e) => e.thresholdName.toLowerCase() == 'ftt');
-
-          return GestureDetector(
-            onTap: !canAccessFtt
-                ? null
-                : () => context.pushNamed(firstTimeThroughRoute),
-            child: Stack(
-              children: [
-                _BucketCard(
-                  firstTimeThrough: firstTimeThrough,
-                  threshold: threshold,
-                ),
-                if (!canAccessFtt) const AccessLockedWidget(),
-              ],
-            ),
-          );
-        }
-
         if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
           final isUserAccessNull = authBloc.userAccess == null;
           final canAccessFtt = isUserAccessNull
               ? authBloc.user.access.ftt
@@ -108,18 +88,15 @@ class _BucketCard extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border.all(color: context.colors.borderColor, width: 0.7),
         borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          // BoxShadow(
-          //   offset: const Offset(0, 4),
-          //   color: AppColors.blackShadowColor.withValues(alpha: 0.07),
-          //   blurRadius: 100,
-          // ),
-          BoxShadow(
-            color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
-            blurRadius: 20,
-          ),
-        ],
-        color: context.colors.cardSurfaceSoft,
+        boxShadow: context.read<ThemeBloc>().theme == AppTheme.lightTheme
+            ? [
+                BoxShadow(
+                  color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+                  blurRadius: 20,
+                ),
+              ]
+            : null,
+        color: context.colors.cardColor,
       ),
       child: Column(
         children: [
@@ -187,7 +164,7 @@ class _BucketCard extends StatelessWidget {
                               style: TextStyle(
                                 fontFamily: 'Inter',
                                 fontWeight: FontWeight.w600,
-                                color: context.colors.onSurface,
+                                color: context.colors.resultTextColor,
                                 fontSize: 14,
                                 letterSpacing: -0.02,
                               ),
@@ -195,7 +172,7 @@ class _BucketCard extends StatelessWidget {
                             const TextSpan(
                               text: ' / ',
                               style: TextStyle(
-                                fontWeight: FontWeight.w400,
+                                fontWeight: FontWeight.w600,
                                 color: AppColors.softGreyColor,
                                 fontSize: 14,
                                 letterSpacing: -0.02,
@@ -207,7 +184,7 @@ class _BucketCard extends StatelessWidget {
                                   '0',
                               style: const TextStyle(
                                 fontFamily: 'Inter',
-                                fontWeight: FontWeight.w400,
+                                fontWeight: FontWeight.w600,
                                 color: AppColors.softGreyColor,
                                 fontSize: 14,
                                 letterSpacing: -0.02,

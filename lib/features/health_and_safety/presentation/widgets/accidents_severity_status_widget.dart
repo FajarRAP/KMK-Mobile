@@ -21,7 +21,7 @@ class AccidentsSeverityStatusWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: context.colors.cardSurfaceSoft,
+        color: context.colors.cardColor,
         border: Border.all(width: 0.7, color: context.colors.borderColor),
         borderRadius: BorderRadius.circular(10),
         boxShadow: cardBoxShadow,

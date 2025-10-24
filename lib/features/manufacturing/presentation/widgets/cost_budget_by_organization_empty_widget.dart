@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/shared/shared_methods.dart';
 import 'cost_budget_by_organization_item_empty_widget.dart';
 
 class CostBudgetByOrganizationEmptyWidget extends StatelessWidget {
@@ -20,9 +20,9 @@ class CostBudgetByOrganizationEmptyWidget extends StatelessWidget {
       margin: EdgeInsets.symmetric(horizontal: 10.w),
       padding: EdgeInsets.only(bottom: 10.h),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: context.colors.cardColor,
         border: Border.all(
-          color: AppColors.borderColor,
+          color: context.colors.borderColor,
           width: 0.7,
         ),
         borderRadius: BorderRadius.circular(8),
@@ -39,9 +39,9 @@ class CostBudgetByOrganizationEmptyWidget extends StatelessWidget {
           Container(
             height: 35.h,
             padding: const EdgeInsets.only(left: 12),
-            decoration: const BoxDecoration(
-              color: AppColors.greyKMK,
-              borderRadius: BorderRadius.only(
+            decoration: BoxDecoration(
+              color: context.colors.greyKMK,
+              borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(8),
                 topRight: Radius.circular(8),
               ),

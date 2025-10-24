@@ -84,6 +84,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 14.sp,
                                   fontWeight: FontWeight.w600,
+                                  color: context.colors.resultTextColor,
                                 ),
                               ),
                               Text(
@@ -91,6 +92,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                                 style: TextStyle(
                                   fontSize: 18.sp,
                                   fontWeight: FontWeight.w600,
+                                  color: context.colors.resultTextColor,
                                 ),
                               ),
                             ],
@@ -103,6 +105,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                                 'Overtime',
                                 style: TextStyle(
                                   fontSize: 14.sp,
+                                  color: context.colors.resultTextColor,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -114,7 +117,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                                           '\$${overtime.result.toThousandSeparator}/',
                                       style: TextStyle(
                                         fontWeight: FontWeight.w600,
-                                        color: context.colors.blackColor,
+                                        color: context.colors.resultTextColor,
                                         fontSize: 18.sp,
                                       ),
                                     ),
@@ -437,7 +440,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                       'DATA DETAIL FOTP NOT FOUND',
                       style: TextStyle(
                         fontSize: 12.sp,
-                        color: context.colors.onSurface,
+                        color: context.colors.blackKMK,
                         fontWeight: FontWeight.w500,
                       ),
                       textAlign: TextAlign.center,

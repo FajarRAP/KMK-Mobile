@@ -118,7 +118,10 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
                                     style: TextStyle(
                                       fontSize: 14.sp,
                                       fontWeight: FontWeight.w600,
-                                      color: bucketColor,
+                                      color:
+                                          bucketColor == context.colors.greyKMK
+                                              ? context.colors.onSurface
+                                              : bucketColor,
                                     ),
                                   );
                                 },

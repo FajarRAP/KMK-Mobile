@@ -102,6 +102,9 @@ class ProductionByBuildingCardWidget extends StatelessWidget {
   }
 
   Container _buildOthers(BuildContext context) {
+    final textColor = MapColorUtil.instance
+        .mapColor(productionByBuilding.rate, productionThreshold);
+
     return Container(
       margin: EdgeInsets.only(top: 10.h),
       decoration: BoxDecoration(
@@ -132,7 +135,7 @@ class ProductionByBuildingCardWidget extends StatelessWidget {
                   width: 0.5,
                 ),
               ),
-              borderRadius: BorderRadius.only(
+              borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(8),
                 topRight: Radius.circular(8),
               ),
@@ -159,10 +162,9 @@ class ProductionByBuildingCardWidget extends StatelessWidget {
                   child: Text(
                     productionByBuilding.rate,
                     style: TextStyle(
-                      color: MapColorUtil.instance.mapColor(
-                        productionByBuilding.rate,
-                        productionThreshold,
-                      ),
+                      color: textColor == context.colors.greyKMK
+                          ? context.colors.resultTextColor
+                          : textColor,
                       fontSize: 30.sp,
                       fontWeight: FontWeight.w600,
                       letterSpacing: -0.02,
@@ -190,6 +192,7 @@ class ProductionByBuildingCardWidget extends StatelessWidget {
                               text:
                                   '/ ${FormatterUtil.formatNumberToString(productionByBuilding.plan.toDouble())}',
                               style: const TextStyle(
+                                fontWeight: FontWeight.w500,
                                 color: AppColors.softGreyColor,
                                 fontSize: 12,
                                 letterSpacing: -0.03,
@@ -212,7 +215,8 @@ class ProductionByBuildingCardWidget extends StatelessWidget {
                         curve: Curves.easeOut,
                         builder: (context, value, child) {
                           return LinearProgressIndicator(
-                            backgroundColor: AppColors.linearProgressBgColor,
+                            backgroundColor:
+                                context.colors.linearProgressBgColor,
                             minHeight: 14,
                             borderRadius: BorderRadius.circular(20),
                             value: value,

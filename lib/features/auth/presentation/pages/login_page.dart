@@ -55,9 +55,13 @@ class _LoginPageState extends State<LoginPage> {
           const SizedBox(height: 100),
           SvgPicture.asset(AppVectors.loginLogo),
           const SizedBox(height: 18),
-          const Text(
+          Text(
             'Hello! Login to your KMK account',
-            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
+            style: TextStyle(
+              color: context.colors.resultTextColor,
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+            ),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 32),
@@ -145,9 +149,10 @@ class _LoginPageState extends State<LoginPage> {
       child: CheckboxListTile(
         onChanged: (value) => setState(() => _isChecked = value ?? false),
         value: _isChecked,
-        title: const Text(
+        title: Text(
           'Remember me',
           style: TextStyle(
+            color: context.colors.resultTextColor,
             fontSize: 13,
             fontWeight: FontWeight.w400,
           ),
