@@ -22,4 +22,16 @@ class OnTimeProductionIssueModel extends OnTimeProductionIssueEntity {
       resolution: json['resolution'] as String? ?? '',
     );
   }
+
+  OnTimeProductionIssueEntity toEntity() {
+    return OnTimeProductionIssueEntity(
+      no: no,
+      caseId: caseId,
+      rate: rate,
+      pairs: pairs,
+      status: status,
+      issueDesc: issueDesc,
+      resolution: resolution,
+    );
+  }
 }

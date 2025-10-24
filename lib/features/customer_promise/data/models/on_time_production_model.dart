@@ -35,4 +35,26 @@ class OnTimeProductionModel extends OnTimeProductionEntity {
     if (data.isEmpty) return [];
     return data.map((e) => OnTimeProductionModel.fromJson(e)).toList();
   }
+
+  factory OnTimeProductionModel.fromEntity(OnTimeProductionEntity entity) {
+    return OnTimeProductionModel(
+      name: entity.name,
+      rate: entity.rate,
+      result: entity.result,
+      plan: entity.plan,
+      issues: entity.issues,
+      details: entity.details,
+    );
+  }
+
+  OnTimeProductionEntity toEntity() {
+    return OnTimeProductionEntity(
+      name: name,
+      rate: rate,
+      result: result,
+      plan: plan,
+      issues: issues,
+      details: details,
+    );
+  }
 }

@@ -233,10 +233,26 @@ class CustomerPromiseRepositoryImpl implements CustomerPromiseRepository {
   Future<Either<Failure, List<OnTimeProductionEntity>>> fetchOnTimeProduction(
       FetchOnTimeProductionUseCaseParams params) async {
     try {
-      final result =
-          await customerPromiseRemoteDataSource.fetchOnTimeProduction(params);
+      final hasConnection = await networkInfoService.hasConnection;
 
-      return Right(result);
+      if (hasConnection) {
+        final result =
+            await customerPromiseRemoteDataSource.fetchOnTimeProduction(params);
+        await customerPromiseLocalDataSource.cacheOnTimeProduction(
+            params, result);
+
+        return Right(result);
+      } else {
+        final result =
+            await customerPromiseLocalDataSource.getOnTimeProduction(params);
+
+        return Right(result);
+      }
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
     } on NotFoundException catch (ne) {
       return Left(NotFoundFailure(
         message: '',

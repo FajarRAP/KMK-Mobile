@@ -9,6 +9,7 @@ import '../../domain/entities/cost_defect_qc_detection_entity.dart';
 import '../../domain/entities/costing_mi_score_entity.dart';
 import '../../domain/entities/first_time_through_category_entity.dart';
 import '../../domain/entities/first_time_through_entity.dart';
+import '../../domain/entities/on_time_production_entity.dart';
 import '../../domain/entities/sustainability_detail_entity.dart';
 import '../../domain/entities/sustainability_entity.dart';
 import '../../domain/usecases/fetch_cost_defect_by_organization_use_case.dart';
@@ -18,6 +19,7 @@ import '../../domain/usecases/fetch_cost_defect_qc_detection_use_case.dart';
 import '../../domain/usecases/fetch_costing_mi_score_use_case.dart';
 import '../../domain/usecases/fetch_first_time_through_categories_use_case.dart';
 import '../../domain/usecases/fetch_first_time_through_use_case.dart';
+import '../../domain/usecases/fetch_on_time_production_use_case.dart';
 import '../../domain/usecases/fetch_sustainability_detail_use_case.dart';
 import '../../domain/usecases/fetch_sustainability_use_case.dart';
 import '../models/cost_defect_details_model.dart';
@@ -27,6 +29,7 @@ import '../models/cost_defect_qc_detection_model.dart';
 import '../models/costing_mi_score_model.dart';
 import '../models/first_time_through_category_model.dart';
 import '../models/first_time_through_model.dart';
+import '../models/on_time_production_model.dart';
 import '../models/sustainability_detail_model.dart';
 import '../models/sustainability_model.dart';
 
@@ -40,6 +43,10 @@ abstract interface class CustomerPromiseLocalDataSource {
       List<FirstTimeThroughCategoryEntity> entities);
   Future<List<FirstTimeThroughCategoryEntity>> getFirstTimeThroughCategory(
       FetchFirstTimeThroughCategoriesUseCaseParams params);
+  Future<void> cacheOnTimeProduction(FetchOnTimeProductionUseCaseParams params,
+      List<OnTimeProductionEntity> entities);
+  Future<List<OnTimeProductionEntity>> getOnTimeProduction(
+      FetchOnTimeProductionUseCaseParams params);
   Future<void> cacheSustainability(
       FetchSustainabilityUseCaseParams params, SustainabilityEntity entity);
   Future<SustainabilityEntity> getSustainability(
@@ -138,6 +145,36 @@ class CustomerPromiseLocalDataSourceImpl
       );
 
       return List<FirstTimeThroughCategoryModel>.from(result)
+          .map((e) => e.toEntity())
+          .toList();
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<void> cacheOnTimeProduction(FetchOnTimeProductionUseCaseParams params,
+      List<OnTimeProductionEntity> entities) async {
+    try {
+      final box = hive.box(HiveBox.dataBox);
+      await box.put('L1.ONTIMEPRODUCTION.${params.organizationId}',
+          entities.map((e) => OnTimeProductionModel.fromEntity(e)).toList());
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<List<OnTimeProductionEntity>> getOnTimeProduction(
+      FetchOnTimeProductionUseCaseParams params) async {
+    try {
+      final box = hive.box(HiveBox.dataBox);
+      final result = box.get(
+        'L1.ONTIMEPRODUCTION.${params.organizationId}',
+        defaultValue: <OnTimeProductionEntity>[],
+      );
+
+      return List<OnTimeProductionModel>.from(result)
           .map((e) => e.toEntity())
           .toList();
     } catch (e) {

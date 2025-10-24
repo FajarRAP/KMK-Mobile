@@ -34,6 +34,9 @@ extension HiveRegistrar on HiveInterface {
     registerAdapter(GroupModelAdapter());
     registerAdapter(NearMissDetailModelAdapter());
     registerAdapter(NearMissModelAdapter());
+    registerAdapter(OnTimeProductionDetailModelAdapter());
+    registerAdapter(OnTimeProductionIssueModelAdapter());
+    registerAdapter(OnTimeProductionModelAdapter());
     registerAdapter(ProductionBuildingModelAdapter());
     registerAdapter(ProductionByBuildingModelAdapter());
     registerAdapter(ProductionByOrganizationModelAdapter());
@@ -79,6 +82,9 @@ extension IsolatedHiveRegistrar on IsolatedHiveInterface {
     registerAdapter(GroupModelAdapter());
     registerAdapter(NearMissDetailModelAdapter());
     registerAdapter(NearMissModelAdapter());
+    registerAdapter(OnTimeProductionDetailModelAdapter());
+    registerAdapter(OnTimeProductionIssueModelAdapter());
+    registerAdapter(OnTimeProductionModelAdapter());
     registerAdapter(ProductionBuildingModelAdapter());
     registerAdapter(ProductionByBuildingModelAdapter());
     registerAdapter(ProductionByOrganizationModelAdapter());
