@@ -60,10 +60,15 @@ import '../../features/manufacturing/domain/usecases/get_setting_ratio_by_organi
 import '../../features/manufacturing/presentation/bloc/manufacturing_bloc.dart';
 import '../configs/constants/api_endpoints.dart';
 import '../configs/constants/constants.dart';
+import '../data/datasources/local/theme_local_data_source.dart';
 import '../data/datasources/local/threshold_local_data_source.dart';
 import '../data/datasources/remote/threshold_remote_data_source.dart';
+import '../data/repositories/theme_repository_impl.dart';
 import '../data/repositories/threshold_repository_impl.dart';
+import '../domain/repositories/theme_repository.dart';
 import '../domain/repositories/threshold_repository.dart';
+import '../domain/usecases/cache_theme_mode_use_case.dart';
+import '../domain/usecases/get_theme_mode_use_case.dart';
 import '../domain/usecases/get_threshold_by_category_use_case.dart';
 import '../network/interceptors.dart';
 import '../presentation/blocs/date_filter/date_filter_bloc.dart';
@@ -107,9 +112,15 @@ Future<void> initDependencies() async {
     () => DateFilterBloc(),
   );
 
-  injection.registerLazySingleton<ThemeBloc>(
-    () => ThemeBloc(),
-  );
+  injection
+    ..registerLazySingleton<ThemeLocalDataSource>(
+        () => ThemeLocalDataSourceImpl(hive: injection()))
+    ..registerLazySingleton<ThemeRepository>(
+        () => ThemeRepositoryImpl(themeLocalDataSource: injection()))
+    ..registerSingleton(CacheThemeModeUseCase(themeRepository: injection()))
+    ..registerSingleton(GetThemeModeUseCase(themeRepository: injection()))
+    ..registerLazySingleton(() => ThemeBloc(
+        cacheThemeModeUseCase: injection(), getThemeModeUseCase: injection()));
 
   injection
     ..registerLazySingleton<ThresholdLocalDataSource>(

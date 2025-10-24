@@ -4,8 +4,9 @@ import 'package:device_preview/device_preview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'common/bloc/theme_mode_switch_cubit.dart';
 import 'core/configs/router/app_router.dart';
+
+import 'core/configs/theme/app_theme.dart';
 import 'core/di/injections.dart';
 import 'core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import 'core/presentation/blocs/network_info/network_info_cubit.dart';
@@ -23,7 +24,6 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (context) => ThemeModeSwitchCubit()),
         BlocProvider(create: (context) => injection<ThemeBloc>()),
         BlocProvider(create: (context) => injection<NetworkInfoCubit>()),
         BlocProvider(create: (context) => injection<AuthBloc>()),
@@ -33,9 +33,9 @@ class App extends StatelessWidget {
         BlocProvider(create: (context) => injection<HealthSafetyBloc>()),
         BlocProvider(create: (context) => injection<DateFilterBloc>()),
       ],
-      child: BlocBuilder<ThemeBloc, ThemeData>(
-        builder: (context, theme) {
-          log('theme: $theme');
+      child: BlocBuilder<ThemeBloc, ThemeMode>(
+        builder: (context, themeMode) {
+          log('theme: $themeMode');
           return GestureDetector(
             onTap: () => FocusScope.of(context).unfocus(),
             child: MaterialApp.router(
@@ -43,7 +43,9 @@ class App extends StatelessWidget {
               debugShowCheckedModeBanner: false,
               locale: DevicePreview.locale(context),
               routerConfig: AppRouter.router,
-              theme: theme,
+              theme: AppTheme.lightTheme,
+              darkTheme: AppTheme.darkTheme,
+              themeMode: themeMode,
             ),
           );
         },
