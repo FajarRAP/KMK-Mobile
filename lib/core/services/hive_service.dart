@@ -23,6 +23,7 @@ class HiveService {
     await Hive.openBox(HiveBox.userBox);
     await Hive.openBox(HiveBox.dataBox);
     await Hive.openBox(HiveBox.thresholdBox);
+    await Hive.openBox(HiveBox.themeBox);
 
     // Open encrypted box
     await _openEncryptedBox(HiveBox.accessTokenBox);
