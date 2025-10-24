@@ -110,7 +110,7 @@ class _BucketCard extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: 15,
-              vertical: 10,
+              vertical: 12,
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -119,12 +119,13 @@ class _BucketCard extends StatelessWidget {
                 // Left Section
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 8,
                   children: [
                     Row(
                       spacing: 3,
                       children: [
                         Text(
-                          'Rate',
+                          'CoNCP',
                           style: TextStyle(
                             color: context.colors.softGreyColor,
                             fontSize: 12,
@@ -138,58 +139,37 @@ class _BucketCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    Text(
-                      costOfDefect?.rate ?? 'N/A',
-                      style: TextStyle(
-                        color: bucketColor == context.colors.greyKMK
-                            ? context.colors.resultTextColor
-                            : bucketColor,
-                        fontSize: 42,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.02,
+                    RichText(
+                      text: TextSpan(
+                        children: [
+                          TextSpan(
+                            text: '\$${costOfDefect?.result ?? '0.0000'}',
+                            style: TextStyle(
+                              fontFamily: 'Inter',
+                              fontWeight: FontWeight.w700,
+                              // color: context.colors.resultTextColor,
+                              color: bucketColor == context.colors.greyKMK
+                                  ? context.colors.resultTextColor
+                                  : bucketColor,
+                              fontSize: 34.sp,
+                              letterSpacing: -0.02,
+                            ),
+                          ),
+                          TextSpan(
+                            text: ' / \$${costOfDefect?.target ?? '0.0000'}',
+                            style: TextStyle(
+                              fontFamily: 'Inter',
+                              fontWeight: FontWeight.w500,
+                              color: context.colors.softGreyColor,
+                              fontSize: 16.sp,
+                              letterSpacing: -0.02,
+                            ),
+                          ),
+                        ],
                       ),
+                      textAlign: TextAlign.center,
                     ),
                   ],
-                ),
-                // Middle Section
-                Expanded(
-                  child: RichText(
-                    text: TextSpan(
-                      children: [
-                        TextSpan(
-                          text: '\$${costOfDefect?.result ?? '0.0000'}',
-                          style: TextStyle(
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w600,
-                            color: context.colors.resultTextColor,
-                            fontSize: 14,
-                            letterSpacing: -0.02,
-                          ),
-                        ),
-                        TextSpan(
-                          text: ' / ',
-                          style: TextStyle(
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w600,
-                            color: context.colors.softGreyColor,
-                            fontSize: 14,
-                            letterSpacing: -0.02,
-                          ),
-                        ),
-                        TextSpan(
-                          text: '\$${costOfDefect?.target ?? '0.0000'}',
-                          style: TextStyle(
-                            fontFamily: 'Inter',
-                            fontWeight: FontWeight.w600,
-                            color: context.colors.softGreyColor,
-                            fontSize: 14,
-                            letterSpacing: -0.02,
-                          ),
-                        ),
-                      ],
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
                 ),
                 // Right Section
                 Text(
