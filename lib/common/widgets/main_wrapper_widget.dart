@@ -7,6 +7,7 @@ import '../../core/configs/assets/app_vectors.dart';
 import '../../core/configs/router/app_router.dart';
 import '../../core/configs/theme/app_colors.dart';
 import '../../core/presentation/blocs/network_info/network_info_cubit.dart';
+import '../../core/presentation/blocs/theme/theme_bloc.dart';
 import '../../core/shared/shared_methods.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
@@ -54,10 +55,15 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
       listeners: [
         BlocListener<AuthBloc, AuthState>(
           bloc: context.read<AuthBloc>(),
-          listenWhen: (previous, current) => current is TokenExpired,
+          listenWhen: (previous, current) =>
+              current is TokenExpired || current is LogoutLoaded,
           listener: (context, state) {
             if (state is TokenExpired) {
               context.goNamed(loginRoute);
+            }
+
+            if (state is TokenExpired || state is LogoutLoaded) {
+              context.read<ThemeBloc>().add(ResetThemeEvent());
             }
           },
         ),
