@@ -34,7 +34,7 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
   Widget build(BuildContext context) {
     final groupName = widget.group.name.toLowerCase();
     final bucketColor = widget.thresholds.isNotEmpty
-        ? MapColorUtil.instance.mapColor(widget.group.actual,
+        ? MapColorUtil.instance.mapColor(widget.group.achievement,
             widget.thresholds.firstWhere((e) => _condition(e, groupName)))
         : context.colors.greyKMK;
 
