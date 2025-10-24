@@ -61,7 +61,9 @@ class FTTDetailItem extends StatelessWidget {
                     rate,
                     style: TextStyle(
                       fontSize: 30,
-                      color: color,
+                      color: color == context.colors.greyKMK
+                          ? context.colors.resultTextColor
+                          : color,
                       fontWeight: FontWeight.w600,
                       letterSpacing: -0.03,
                     ),

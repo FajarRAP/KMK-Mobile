@@ -6,7 +6,9 @@ import 'package:go_router/go_router.dart';
 import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/configs/theme/app_theme.dart';
 import '../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../domain/entities/summary_entity.dart';
@@ -30,40 +32,11 @@ class AuditComplianceBucketWidget extends StatelessWidget {
           return const _BucketCard();
         }
 
-        if (state is FetchDashboardSummariesLoaded) {
-          final isUserAccessNull = authBloc.userAccess == null;
-          final canAccessCompliance = isUserAccessNull
-              ? authBloc.user.access.compliance
-              : authBloc.userAccess!.compliance;
-          final threshold = state.thresholds.firstWhere((e) =>
-              e.category.toLowerCase() == 'compliance' &&
-              e.thresholdName.toLowerCase() == 'audit');
-          final auditCompliance = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'auditcompliance');
-          final selfAssesment = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'selfassesment');
-          final majorFinding = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'majorfinding');
-
-          return GestureDetector(
-            onTap: !canAccessCompliance
-                ? null
-                : () => context.pushNamed(auditComplianceRoute),
-            child: Stack(
-              children: [
-                _BucketCard(
-                  auditCompliance: auditCompliance,
-                  selfAssessment: selfAssesment,
-                  majorFindings: majorFinding,
-                  threshold: threshold,
-                ),
-                if (!canAccessCompliance) const AccessLockedWidget()
-              ],
-            ),
-          );
-        }
-
         if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
           final isUserAccessNull = authBloc.userAccess == null;
           final canAccessCompliance = isUserAccessNull
               ? authBloc.user.access.compliance
@@ -126,22 +99,15 @@ class _BucketCard extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border.all(color: context.colors.borderColor, width: .8),
         borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          // BoxShadow(
-          //   offset: const Offset(0, 5),
-          //   color: context.colors.greyShadow1Color.withValues(alpha: 0.2),
-          //   blurRadius: 30,
-          // ),
-          // BoxShadow(
-          //   color: context.colors.greyShadow2Color.withValues(alpha: 0.25),
-          //   blurRadius: 20,
-          // ),
-          BoxShadow(
-            color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
-            blurRadius: 20,
-          ),
-        ],
-        color: context.colors.cardSurfaceSoft,
+        boxShadow: context.read<ThemeBloc>().theme == AppTheme.lightTheme
+            ? [
+                BoxShadow(
+                  color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+                  blurRadius: 20,
+                ),
+              ]
+            : null,
+        color: context.colors.cardColor,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -183,7 +149,7 @@ class _BucketCard extends StatelessWidget {
                     Text(
                       auditCompliance?.rate ?? 'N/A',
                       style: TextStyle(
-                        color: context.colors.onSurface,
+                        color: context.colors.resultTextColor,
                         fontSize: 36,
                         fontWeight: FontWeight.w700,
                         letterSpacing: -0.02,
@@ -246,7 +212,7 @@ class _BucketCard extends StatelessWidget {
                 Text(
                   selfAssessment?.rate ?? 'N/A',
                   style: TextStyle(
-                    color: context.colors.onSurface,
+                    color: context.colors.resultTextColor,
                     fontSize: 36,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.02,
@@ -296,7 +262,7 @@ class _BucketCard extends StatelessWidget {
                           fontWeight: FontWeight.w700,
                           color: (majorFindings?.result.toDouble ?? -1) == 0
                               ? context.colors.greenKMK
-                              : context.colors.blackKMK,
+                              : context.colors.resultTextColor,
                           fontSize: 36,
                           letterSpacing: -0.03,
                         ),

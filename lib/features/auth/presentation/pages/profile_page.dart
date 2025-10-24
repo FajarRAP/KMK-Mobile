@@ -135,17 +135,17 @@ class _EmployeeProfile extends StatelessWidget {
         SizedBox(height: 10.h),
         // Name
         Text(
-          user?.employeeName ?? '',
+          user?.employeeName != '' ? user?.employeeName ?? '-' : '-',
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.w600,
-            color: context.colors.notifTextColor,
+            color: context.colors.resultTextColor,
           ),
         ),
         SizedBox(height: 10.h),
         // Position,
         Text(
-          '${user?.departmentName ?? ''} | ${(user?.departmentDetail ?? '').toTitleCase}',
+          '${user?.departmentName != '' ? user?.departmentName ?? '-' : '-'} | ${(user?.departmentDetail != '' ? user?.departmentDetail ?? '-' : '-').toTitleCase}',
           style: TextStyle(
             fontSize: 14.sp,
             fontWeight: FontWeight.w400,
@@ -155,7 +155,7 @@ class _EmployeeProfile extends StatelessWidget {
         SizedBox(height: 5.h),
         // Telephone number
         Text(
-          user?.employeeNumber ?? '',
+          user?.employeeNumber != '' ? user?.employeeNumber ?? '-' : '-',
           style: TextStyle(
             fontSize: 16.sp,
             fontWeight: FontWeight.w400,
@@ -185,11 +185,13 @@ class _EmployeeProfile extends StatelessWidget {
                     style: TextStyle(fontSize: 14.sp),
                   ),
                   Text(
-                    user?.organizationId ?? '',
+                    user?.organizationId != ''
+                        ? user?.organizationId ?? '-'
+                        : '-',
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w500,
-                      color: context.colors.notifTextColor,
+                      color: context.colors.resultTextColor,
                     ),
                   ),
                 ],
@@ -198,15 +200,32 @@ class _EmployeeProfile extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Employee Status:',
+                    'Job Role:',
                     style: TextStyle(fontSize: 14.sp),
                   ),
                   Text(
-                    'Active',
+                    user?.jobName != '' ? user?.jobName ?? '-' : '-',
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w500,
-                      color: AppColors.greenKMK,
+                      color: context.colors.resultTextColor,
+                    ),
+                  ),
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Level:',
+                    style: TextStyle(fontSize: 14.sp),
+                  ),
+                  Text(
+                    user?.levelName != '' ? user?.levelName ?? '-' : '-',
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w500,
+                      color: context.colors.resultTextColor,
                     ),
                   ),
                 ],
@@ -216,11 +235,11 @@ class _EmployeeProfile extends StatelessWidget {
                 children: [
                   Text('Sex:', style: TextStyle(fontSize: 14.sp)),
                   Text(
-                    (user?.sex ?? '').toTitleCase,
+                    (user?.sex != '' ? user?.sex ?? '-' : '-').toTitleCase,
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w500,
-                      color: context.colors.notifTextColor,
+                      color: context.colors.resultTextColor,
                     ),
                   ),
                 ],

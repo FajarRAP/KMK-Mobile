@@ -185,7 +185,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                     style: TextStyle(
                                       fontSize: 14.sp,
                                       fontWeight: FontWeight.w600,
-                                      color: context.colors.blackColor,
+                                      color: context.colors.blackKMK,
                                     ),
                                   ),
                                 ],
@@ -274,7 +274,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                         ),
                                       ),
                                       Text(
-                                        '\$${widget.costDefect.actual}/ \$${widget.costDefect.target}',
+                                        '\$${widget.costDefect.actual} / \$${widget.costDefect.target}',
                                         style: TextStyle(
                                           fontSize: 12.sp,
                                           color: Colors.white,

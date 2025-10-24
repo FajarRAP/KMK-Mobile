@@ -5,7 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/configs/theme/app_theme.dart';
 import '../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../domain/entities/summary_entity.dart';
@@ -29,33 +31,11 @@ class SustainabilityBucketWidget extends StatelessWidget {
           return const _BucketCard();
         }
 
-        if (state is FetchDashboardSummariesLoaded) {
-          final isUserAccessNull = authBloc.userAccess == null;
-          final canAccessSustainability = isUserAccessNull
-              ? authBloc.user.access.sustainability
-              : authBloc.userAccess!.sustainability;
-          final sustainability = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'sustainability');
-          final threshold = state.thresholds
-              .firstWhere((e) => e.category.toLowerCase() == 'sustainability');
-
-          return GestureDetector(
-            onTap: !canAccessSustainability
-                ? null
-                : () => context.pushNamed(sustainabilityRoute),
-            child: Stack(
-              children: [
-                _BucketCard(
-                  sustainability: sustainability,
-                  threshold: threshold,
-                ),
-                if (!canAccessSustainability) const AccessLockedWidget()
-              ],
-            ),
-          );
-        }
-
         if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
           final isUserAccessNull = authBloc.userAccess == null;
           final canAccessSustainability = isUserAccessNull
               ? authBloc.user.access.sustainability
@@ -109,18 +89,15 @@ class _BucketCard extends StatelessWidget {
           width: .8,
         ),
         borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          // BoxShadow(
-          //   offset: const Offset(0, 4),
-          //   color: context.colors.blackShadowColor.withValues(alpha: .07),
-          //   blurRadius: 100,
-          // ),
-          BoxShadow(
-            color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
-            blurRadius: 20,
-          ),
-        ],
-        color: context.colors.cardSurfaceSoft,
+        boxShadow: context.read<ThemeBloc>().theme == AppTheme.lightTheme
+            ? [
+                BoxShadow(
+                  color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+                  blurRadius: 20,
+                ),
+              ]
+            : null,
+        color: context.colors.cardColor,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

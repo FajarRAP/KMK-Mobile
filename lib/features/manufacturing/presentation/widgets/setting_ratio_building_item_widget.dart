@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../common/utils/map_color_util.dart';
-import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/setting_ratio_by_organization_entity.dart';
@@ -68,7 +67,8 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                       curve: Curves.easeOut,
                       builder: (context, value, child) {
                         return LinearProgressIndicator(
-                            backgroundColor: AppColors.linearProgressBgColor,
+                            backgroundColor:
+                                context.colors.linearProgressBgColor,
                             minHeight: 14,
                             borderRadius: BorderRadius.circular(20),
                             value: value,
@@ -97,6 +97,11 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
   }
 
   GestureDetector _buildOthers(BuildContext context) {
+    final textColor = MapColorUtil.instance.mapColor(
+      building.rate,
+      threshold,
+    );
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -156,10 +161,9 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                     child: Text(
                       building.rate,
                       style: TextStyle(
-                        color: MapColorUtil.instance.mapColor(
-                          building.rate,
-                          threshold,
-                        ),
+                        color: textColor == context.colors.greyKMK
+                            ? context.colors.resultTextColor
+                            : textColor,
                         fontSize: 30.sp,
                         fontWeight: FontWeight.w600,
                         letterSpacing: -0.02,
@@ -192,7 +196,7 @@ class SettingRatioBuildingItemWidget extends StatelessWidget {
                               builder: (context, value, child) {
                                 return LinearProgressIndicator(
                                   backgroundColor:
-                                      AppColors.linearProgressBgColor,
+                                      context.colors.linearProgressBgColor,
                                   minHeight: 14,
                                   borderRadius: BorderRadius.circular(20),
                                   value: value,

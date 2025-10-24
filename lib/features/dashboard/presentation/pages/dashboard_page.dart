@@ -119,7 +119,7 @@ class _DashboardPageState extends State<DashboardPage> {
       ),
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: context.colors.tabBgColor,
+        color: context.colors.cardColor,
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
           BoxShadow(
@@ -188,7 +188,7 @@ class _DashboardPageState extends State<DashboardPage> {
       )),
       child: SingleChildScrollView(
         child: Container(
-          color: context.colors.backgroundColor,
+          color: context.colors.cardColor,
           padding: const EdgeInsets.all(15),
           margin: const EdgeInsets.only(bottom: 20),
           child: const Column(
@@ -214,7 +214,7 @@ class _DashboardPageState extends State<DashboardPage> {
       )),
       child: SingleChildScrollView(
         child: Container(
-          color: context.colors.backgroundColor,
+          color: context.colors.cardColor,
           padding: const EdgeInsets.all(15),
           margin: const EdgeInsets.only(bottom: 20),
           child: const Column(
@@ -244,7 +244,7 @@ class _DashboardPageState extends State<DashboardPage> {
       )),
       child: SingleChildScrollView(
         child: Container(
-          color: context.colors.backgroundColor,
+          color: context.colors.cardColor,
           padding: const EdgeInsets.all(15),
           margin: const EdgeInsets.only(bottom: 20),
           child: const Column(

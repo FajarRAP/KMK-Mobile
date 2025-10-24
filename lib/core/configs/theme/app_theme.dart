@@ -156,6 +156,7 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
   final Color dateFilterForegroundColor;
   final Color dateFilterBorderColor;
   final Color buttonDisabledColor;
+  final Color costBudgetIconColor;
 
   const AppColorExtension({
     required this.primaryBlue,
@@ -244,6 +245,7 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
     required this.dateFilterForegroundColor,
     required this.dateFilterBorderColor,
     required this.buttonDisabledColor,
+    required this.costBudgetIconColor,
   });
 
   factory AppColorExtension.fromInterface(AppColorsInterface colors) {
@@ -334,6 +336,7 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
       primaryBackgroundColor: colors.primaryBackgroundColor,
       accessLockedColor: colors.accessLockedColor,
       buttonDisabledColor: colors.buttonDisabledColor,
+      costBudgetIconColor: colors.costBudgetIconColor,
     );
   }
 
@@ -425,6 +428,7 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
     Color? dateFilterForegroundColor,
     Color? dateFilterBorderColor,
     Color? buttonDisabledColor,
+    Color? costBudgetIconColor,
   }) {
     return AppColorExtension(
       primaryBlue: primaryBlue ?? this.primaryBlue,
@@ -522,6 +526,7 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
       dateFilterBorderColor:
           dateFilterBorderColor ?? this.dateFilterBorderColor,
       buttonDisabledColor: cardSurfaceSoft ?? this.buttonDisabledColor,
+      costBudgetIconColor: costBudgetIconColor ?? this.costBudgetIconColor,
     );
   }
 
@@ -654,6 +659,8 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
           Color.lerp(dateFilterBorderColor, other.dateFilterBorderColor, t)!,
       buttonDisabledColor:
           Color.lerp(buttonDisabledColor, other.buttonDisabledColor, t)!,
+      costBudgetIconColor:
+          Color.lerp(costBudgetIconColor, other.costBudgetIconColor, t)!,
     );
   }
 }

@@ -36,8 +36,8 @@ class PercentageRateWidget extends StatelessWidget {
           TargetName.majorFindings =>
             percentage.trim().startsWith('-') ||
                     percentage.trim().startsWith('0')
-                ? AppColors.softGreenColor
-                : AppColors.softRedColor,
+                ? context.colors.softGreenColor
+                : context.colors.softRedColor,
           TargetName.production ||
           TargetName.settingRatio ||
           TargetName.spkAccuracy ||
@@ -45,8 +45,8 @@ class PercentageRateWidget extends StatelessWidget {
           TargetName.fotp ||
           TargetName.sustainability =>
             percentage.trim().startsWith('-')
-                ? AppColors.softRedColor
-                : AppColors.softGreenColor,
+                ? context.colors.softRedColor
+                : context.colors.softGreenColor,
           _ => AppColors.blackKMK,
         },
         borderRadius: BorderRadius.circular(14),

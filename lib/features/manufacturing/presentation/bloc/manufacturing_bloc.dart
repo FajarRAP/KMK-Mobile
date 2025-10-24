@@ -18,7 +18,6 @@ import '../../domain/usecases/get_production_by_building_use_case .dart';
 import '../../domain/usecases/get_production_by_organization_use_case.dart';
 import '../../domain/usecases/get_setting_ratio_by_building_use_case.dart';
 import '../../domain/usecases/get_setting_ratio_by_organization_use_case.dart';
-import '../../domain/usecases/get_setting_ratio_threshold_use_case.dart';
 
 part 'manufacturing_event.dart';
 part 'manufacturing_state.dart';
@@ -32,7 +31,6 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
     required GetSettingRatioByOrganizationUseCase
         getSettingRatioByOrganizationUseCase,
     required GetSettingRatioByBuildingUseCase getSettingRatioByBuildingUseCase,
-    required GetSettingRatioThresholdUseCase getSettingRatioThresholdUseCase,
     required GetCostBudgetByOrganizationUseCase
         getCostBudgetByOrganizationUseCase,
     required GetCostBudgetByCategoryUseCase getCostBudgetByCategoryUseCase,
@@ -43,7 +41,6 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
         _getSettingRatioByOrganizationUseCase =
             getSettingRatioByOrganizationUseCase,
         _getSettingRatioByBuildingUseCase = getSettingRatioByBuildingUseCase,
-        _getSettingRatioThresholdUseCase = getSettingRatioThresholdUseCase,
         _getCostBudgetByOrganizationUseCase =
             getCostBudgetByOrganizationUseCase,
         _getCostBudgetByCategoryUseCase = getCostBudgetByCategoryUseCase,
@@ -63,7 +60,6 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
   final GetSettingRatioByOrganizationUseCase
       _getSettingRatioByOrganizationUseCase;
   final GetSettingRatioByBuildingUseCase _getSettingRatioByBuildingUseCase;
-  final GetSettingRatioThresholdUseCase _getSettingRatioThresholdUseCase;
   final GetCostBudgetByOrganizationUseCase _getCostBudgetByOrganizationUseCase;
   final GetCostBudgetByCategoryUseCase _getCostBudgetByCategoryUseCase;
 
@@ -91,6 +87,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'production',
+      boxKey: 'L1.PRODUCTION.${event.organizationId}.THRESHOLD',
     );
 
     final (productionByOrganizationEither, productionThresholdEither) = await (
@@ -152,6 +149,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'production',
+      boxKey: 'L2.PRODUCTION.${event.organizationId}.THRESHOLD',
     );
 
     final (productionByBuildingEither, productionThresholdEither) = await (
@@ -188,12 +186,13 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
       endDate: event.endDate,
     );
 
-    final getSettingRatioThresholdUseCaseParams =
-        GetSettingRatioThresholdUseCaseParams(
+    final getThresholdByCategoryUseCaseParams =
+        GetThresholdByCategoryUseCaseParams(
       organizationId: event.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'setting ratio',
+      boxKey: 'L1.SETTINGRATIO.${event.organizationId}.THRESHOLD',
     );
 
     final (
@@ -202,12 +201,11 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
     ) = await (
       _getSettingRatioByOrganizationUseCase(
           getSettingRatioByOrganizationUseCaseParams),
-      _getSettingRatioThresholdUseCase(getSettingRatioThresholdUseCaseParams),
+      _getThresholdByCategoryUseCase(getThresholdByCategoryUseCaseParams),
     ).wait;
 
     settingRatioByOrganizationEither.fold(
       (failure) {
-        print('server: ${failure}');
         emit(SettingRatioByOrganizationFailure(errorMessage: failure.message));
       },
       (settingRatioByOrganizations) {
@@ -227,7 +225,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
                   ),
                   settingRatioThresholds: List.from(
                     _thresholdSummaries
-                      ..add(settingRatioByOrganizationThreshold),
+                      ..add(settingRatioByOrganizationThreshold.first),
                   ),
                 ),
               );
@@ -238,7 +236,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
 
               _thresholdSummaries
                 ..clear()
-                ..add(settingRatioByOrganizationThreshold);
+                ..add(settingRatioByOrganizationThreshold.first);
             }
           },
         );
@@ -260,12 +258,13 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
       building: event.building,
     );
 
-    final getSettingRatioThresholdUseCaseParams =
-        GetSettingRatioThresholdUseCaseParams(
+    final getThresholdByCategoryUseCaseParams =
+        GetThresholdByCategoryUseCaseParams(
       organizationId: event.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
       category: 'setting ratio',
+      boxKey: 'L2.SETTINGRATIO.${event.organizationId}.THRESHOLD',
     );
 
     final (
@@ -273,7 +272,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
       settingRatioByBuildingThresholdEither
     ) = await (
       _getSettingRatioByBuildingUseCase(getSettingRatioByBuildingUseCaseParams),
-      _getSettingRatioThresholdUseCase(getSettingRatioThresholdUseCaseParams),
+      _getThresholdByCategoryUseCase(getThresholdByCategoryUseCaseParams),
     ).wait;
 
     settingRatioByBuildingEither.fold(
@@ -284,10 +283,10 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
           (failure) => emit(
             SettingRatioByBuildingFailure(errorMessage: failure.message),
           ),
-          (settingRatioByOrganizationThreshold) {
+          (settingRatioByBuildingThreshold) {
             emit(SettingRatioByBuildingLoaded(
               settingRatioByBuildings: settingRatioByBuildings,
-              settingRatioThreshold: settingRatioByOrganizationThreshold,
+              settingRatioThreshold: settingRatioByBuildingThreshold.first,
             ));
           },
         );
@@ -321,6 +320,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
             startDate: event.startDate,
             endDate: event.endDate,
             category: 'cost and budget',
+            boxKey: 'L1.COSTBUDGET.$organizationId.THRESHOLD',
           ),
         ),
       ).wait;
@@ -380,6 +380,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
           startDate: event.startDate,
           endDate: event.endDate,
           category: 'cost and budget',
+          boxKey: 'L2.COSTBUDGET.${event.organizationId}.THRESHOLD',
         ),
       ),
     ).wait;

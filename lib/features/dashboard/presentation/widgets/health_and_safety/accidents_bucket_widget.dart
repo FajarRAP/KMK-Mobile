@@ -7,6 +7,8 @@ import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../core/configs/assets/app_vectors.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/configs/theme/app_theme.dart';
+import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../domain/entities/summary_entity.dart';
@@ -30,52 +32,11 @@ class AccidentsBucketWidget extends StatelessWidget {
           return const _BucketCard();
         }
 
-        if (state is FetchDashboardSummariesLoaded) {
-          final isUserAccessNull = authBloc.userAccess == null;
-          final canAccessAccidents = isUserAccessNull
-              ? authBloc.user.access.accidents
-              : authBloc.userAccess!.accidents;
-          final threshold = state.thresholds.firstWhere((e) =>
-              e.category.toLowerCase() == 'hse' &&
-              e.thresholdName.toLowerCase() == 'accidents');
-          final mediumAccidents = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'mediumaccidents');
-          final seriousAccidents = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'seriousaccidents');
-          final fatalityAccidents = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'fatalityaccidents');
-          final colors = [
-            MapColorUtil.instance.mapColor(mediumAccidents.result, threshold),
-            MapColorUtil.instance.mapColor(seriousAccidents.result, threshold),
-            MapColorUtil.instance.mapColor(fatalityAccidents.result, threshold)
-          ];
-          final bucketColor = colors.contains(context.colors.redKMK)
-              ? context.colors.redKMK
-              : colors.contains(context.colors.yellowKMK)
-                  ? context.colors.yellowKMK
-                  : colors.every((e) => e == context.colors.greenKMK)
-                      ? context.colors.greenKMK
-                      : context.colors.greyKMK;
-
-          return GestureDetector(
-            onTap: !canAccessAccidents
-                ? null
-                : () => context.pushNamed(accidentsRoute),
-            child: Stack(
-              children: [
-                _BucketCard(
-                  bucketColor: bucketColor,
-                  mediumAccidents: mediumAccidents,
-                  seriousAccidents: seriousAccidents,
-                  fatalityAccidents: fatalityAccidents,
-                ),
-                if (!canAccessAccidents) const AccessLockedWidget()
-              ],
-            ),
-          );
-        }
-
         if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
           final isUserAccessNull = authBloc.userAccess == null;
           final canAccessAccidents = isUserAccessNull
               ? authBloc.user.access.accidents
@@ -145,22 +106,15 @@ class _BucketCard extends StatelessWidget {
           width: 0.7,
         ),
         borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          // BoxShadow(
-          //   offset: const Offset(0, 5),
-          //   color: context.colors.greyShadow1Color.withValues(alpha: 0.2),
-          //   blurRadius: 30,
-          // ),
-          // BoxShadow(
-          //   color: context.colors.greyShadow2Color.withValues(alpha: 0.25),
-          //   blurRadius: 20,
-          // ),
-          BoxShadow(
-            color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
-            blurRadius: 20,
-          ),
-        ],
-        color: context.colors.cardSurfaceSoft,
+        boxShadow: context.read<ThemeBloc>().theme == AppTheme.lightTheme
+            ? [
+                BoxShadow(
+                  color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+                  blurRadius: 20,
+                ),
+              ]
+            : null,
+        color: context.colors.cardColor,
       ),
       child: Column(
         children: [
@@ -250,7 +204,7 @@ class _BucketItem extends StatelessWidget {
           Text(
             'N/A',
             style: TextStyle(
-              color: context.colors.onSurface,
+              color: context.colors.resultTextColor,
               fontSize: 24,
               fontWeight: FontWeight.w700,
               letterSpacing: -0.02,
@@ -263,7 +217,7 @@ class _BucketItem extends StatelessWidget {
               Text(
                 accident!.result,
                 style: TextStyle(
-                  color: context.colors.onSurface,
+                  color: context.colors.resultTextColor,
                   fontSize: 30,
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.02,

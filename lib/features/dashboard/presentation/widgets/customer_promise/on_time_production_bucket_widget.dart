@@ -6,7 +6,9 @@ import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../common/utils/number_util.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/configs/theme/app_theme.dart';
 import '../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
 import '../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
@@ -31,36 +33,11 @@ class OnTimeProductionBucketWidget extends StatelessWidget {
           return const _BucketCard();
         }
 
-        if (state is FetchDashboardSummariesLoaded) {
-          final isUserAccessNull = authBloc.userAccess == null;
-          final canAccessFotp = isUserAccessNull
-              ? authBloc.user.access.fotp
-              : authBloc.userAccess!.fotp;
-          final fotp = state.summaries.firstWhere((e) => e.name == 'fotp');
-          final overtimeCost = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'costovertime');
-          final threshold = state.thresholds.firstWhere((e) =>
-              e.category.toLowerCase() == 'fotp' &&
-              e.thresholdName.toLowerCase() == 'fotp');
-
-          return GestureDetector(
-            onTap: !canAccessFotp
-                ? null
-                : () => context.pushNamed(onTimeProductionRoute),
-            child: Stack(
-              children: [
-                _BucketCard(
-                  onTimeProduction: fotp,
-                  overtimeCost: overtimeCost,
-                  threshold: threshold,
-                ),
-                if (!canAccessFotp) const AccessLockedWidget(),
-              ],
-            ),
-          );
-        }
-
         if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
           final isUserAccessNull = authBloc.userAccess == null;
           final canAccessFotp = isUserAccessNull
               ? authBloc.user.access.fotp
@@ -123,22 +100,15 @@ class _BucketCard extends StatelessWidget {
           width: 0.8,
         ),
         borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          // BoxShadow(
-          //   offset: const Offset(0, 5),
-          //   color: context.colors.greyShadow1Color.withValues(alpha: 0.2),
-          //   blurRadius: 30,
-          // ),
-          // BoxShadow(
-          //   color: context.colors.greyShadow2Color.withValues(alpha: 0.25),
-          //   blurRadius: 20,
-          // ),
-          BoxShadow(
-            color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
-            blurRadius: 20,
-          ),
-        ],
-        color: context.colors.cardSurfaceSoft,
+        boxShadow: context.read<ThemeBloc>().theme == AppTheme.lightTheme
+            ? [
+                BoxShadow(
+                  color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+                  blurRadius: 20,
+                ),
+              ]
+            : null,
+        color: context.colors.cardColor,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -208,7 +178,7 @@ class _BucketCard extends StatelessWidget {
                               style: TextStyle(
                                 fontFamily: 'Inter',
                                 fontWeight: FontWeight.w600,
-                                color: context.colors.onSurface,
+                                color: context.colors.resultTextColor,
                                 fontSize: 14,
                                 letterSpacing: -0.02,
                               ),
@@ -216,7 +186,7 @@ class _BucketCard extends StatelessWidget {
                             TextSpan(
                               text: ' / ',
                               style: TextStyle(
-                                fontWeight: FontWeight.w400,
+                                fontWeight: FontWeight.w600,
                                 color: context.colors.softGreyColor,
                                 fontSize: 14,
                                 letterSpacing: -0.02,

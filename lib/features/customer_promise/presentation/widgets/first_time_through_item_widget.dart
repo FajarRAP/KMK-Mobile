@@ -54,7 +54,9 @@ class FirstTimeThroughItemWidget extends StatelessWidget {
                 child: Text(
                   qualityReport.rate,
                   style: TextStyle(
-                    color: color,
+                    color: color == context.colors.greyKMK
+                        ? context.colors.resultTextColor
+                        : color,
                     letterSpacing: -0.03,
                     fontSize: 30.sp,
                     fontWeight: FontWeight.w600,
@@ -67,11 +69,11 @@ class FirstTimeThroughItemWidget extends StatelessWidget {
                   spacing: 5.h,
                   children: [
                     Text(
-                      'Total $title / Total Production',
+                      'Total A-Grade / Total Production',
                       style: TextStyle(
                         color: context.colors.onSurface,
                         letterSpacing: -0.03,
-                        fontSize: 14.sp,
+                        fontSize: 12.sp,
                         fontWeight: FontWeight.w400,
                       ),
                     ),

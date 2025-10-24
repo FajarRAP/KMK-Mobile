@@ -455,7 +455,7 @@ class _DateTimeRangePicker extends StatelessWidget {
             blurRadius: 5,
           ),
         ],
-        color: context.colors.dateFilterBackgroundColor,
+        color: context.colors.cardColor,
       ),
       padding: const EdgeInsets.all(10),
       child: Row(
