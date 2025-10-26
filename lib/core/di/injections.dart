@@ -40,6 +40,7 @@ import '../../features/health_and_safety/data/datasources/health_safety_local_da
 import '../../features/health_and_safety/data/datasources/health_safety_remote_data_source.dart';
 import '../../features/health_and_safety/data/repositories/health_safety_repository_impl.dart';
 import '../../features/health_and_safety/domain/repositories/health_safety_repository.dart';
+import '../../features/health_and_safety/domain/usecases/fetch_audit_compliance_details_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_audit_compliance_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_audit_findings_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_details_use_case.dart';
@@ -272,6 +273,8 @@ void injectHealthAndSafety() {
             healthSafetyRemoteDataSource: injection(),
             networkInfoService: injection()))
     ..registerSingleton(FetchAuditComplianceUseCase(repository: injection()))
+    ..registerSingleton(
+        FetchAuditComplianceDetailsUseCase(repository: injection()))
     ..registerSingleton(FetchAuditFindingsUseCase(repository: injection()))
     ..registerSingleton(FetchNearMissUseCase(repository: injection()))
     ..registerSingleton(FetchNearMissDetailsUseCase(repository: injection()))
@@ -280,6 +283,7 @@ void injectHealthAndSafety() {
     ..registerSingleton(GetAccidentsDetailsUseCase(repository: injection()))
     ..registerLazySingleton<HealthSafetyBloc>(() => HealthSafetyBloc(
         fetchAuditComplianceUseCase: injection(),
+        fetchAuditComplianceDetailsUseCase: injection(),
         fetchAuditFindingsUseCase: injection(),
         fetchNearMissUseCase: injection(),
         fetchNearMissDetailsUseCase: injection(),
