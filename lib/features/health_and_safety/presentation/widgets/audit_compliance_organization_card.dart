@@ -86,7 +86,7 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
               // Monthly Card
               _MonthlyCard(
                 itemBuilder: (context, index) =>
-                    _itemBuilder(index, monthlyAudit),
+                    _itemBuilder(context, index, monthlyAudit),
                 errorMessage: errorMessage?.toUpperCase(),
                 monthlyAudit: monthlyAudit,
               ),
@@ -94,7 +94,7 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
               // Quarterly Card
               _QuarterlyCard(
                 itemBuilder: (context, index) =>
-                    _itemBuilder(index, quarterlyAudit),
+                    _itemBuilder(context, index, quarterlyAudit),
                 errorMessage: errorMessage?.toUpperCase(),
                 quarterlyAudit: quarterlyAudit,
               ),
@@ -105,7 +105,8 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
         const SizedBox(height: 10),
         // Yearly Card
         _YearlyCard(
-          itemBuilder: (context, index) => _itemBuilder(index, yearlyAudit),
+          itemBuilder: (context, index) =>
+              _itemBuilder(context, index, yearlyAudit),
           errorMessage: errorMessage,
           yearlyAudit: yearlyAudit,
         ),
@@ -113,7 +114,8 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
     );
   }
 
-  Widget _itemBuilder(int index, AuditComplianceEntity otherAudit) {
+  Widget _itemBuilder(
+      BuildContext context, int index, AuditComplianceEntity otherAudit) {
     final firstIndex = index * 2;
     final secondIndex = firstIndex + 1;
     final isOdd = secondIndex >= otherAudit.details.length;
@@ -122,12 +124,33 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
       spacing: 20,
       children: [
         Expanded(
-          child: OtherAuditCard(otherAudit: otherAudit.details[firstIndex]),
+          child: GestureDetector(
+            onTap: () => context.pushNamed(
+              auditComplianceDetailRoute,
+              extra: {
+                'organizationId': organizationId,
+                'category': otherAudit.category,
+                'name': otherAudit.details[firstIndex].name,
+              },
+            ),
+            child: OtherAuditCard(otherAudit: otherAudit.details[firstIndex]),
+          ),
         ),
         Expanded(
           child: isOdd
               ? const SizedBox()
-              : OtherAuditCard(otherAudit: otherAudit.details[secondIndex]),
+              : GestureDetector(
+                  onTap: () => context.pushNamed(
+                    auditComplianceDetailRoute,
+                    extra: {
+                      'organizationId': organizationId,
+                      'category': otherAudit.category,
+                      'name': otherAudit.details[secondIndex].name,
+                    },
+                  ),
+                  child: OtherAuditCard(
+                      otherAudit: otherAudit.details[secondIndex]),
+                ),
         ),
       ],
     );
