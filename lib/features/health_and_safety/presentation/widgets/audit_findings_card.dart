@@ -4,6 +4,7 @@ import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/audit_finding_entity.dart';
+import 'action_badge.dart';
 
 class AuditFindingsCard extends StatelessWidget {
   const AuditFindingsCard({
@@ -96,7 +97,7 @@ class AuditFindingsCard extends StatelessWidget {
             children: [
               const Expanded(child: Text('Action Status', style: labelStyle)),
               Expanded(
-                child: _ActionBadge(
+                child: ActionBadge(
                   text: auditFinding.status,
                   color: AppColors.greenKMK,
                 ),
@@ -104,35 +105,6 @@ class AuditFindingsCard extends StatelessWidget {
             ],
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _ActionBadge extends StatelessWidget {
-  const _ActionBadge({
-    required this.text,
-    required this.color,
-  });
-
-  final String text;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(20),
-      ),
-      padding: const EdgeInsets.all(8),
-      child: Text(
-        text,
-        style: const TextStyle(
-          color: Colors.white,
-          fontWeight: FontWeight.w500,
-        ),
       ),
     );
   }
