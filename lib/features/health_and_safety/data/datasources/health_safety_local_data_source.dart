@@ -4,9 +4,11 @@ import '../../../../core/configs/constants/hive_box.dart';
 import '../../../../core/exceptions/exceptions.dart';
 import '../../domain/entities/accidents_by_organization/accidents_summary_entity.dart';
 import '../../domain/entities/accidents_details/accidents_detail_entity.dart';
+import '../../domain/entities/audit_compliance_detailed_entity.dart';
 import '../../domain/entities/audit_compliance_summary_entity.dart';
 import '../../domain/entities/audit_finding_entity.dart';
 import '../../domain/entities/near_miss_by_org/near_miss_entity.dart';
+import '../../domain/usecases/fetch_audit_compliance_details_use_case.dart';
 import '../../domain/usecases/fetch_audit_compliance_use_case.dart';
 import '../../domain/usecases/fetch_audit_findings_use_case.dart';
 import '../../domain/usecases/fetch_near_miss_use_case.dart';
@@ -14,6 +16,7 @@ import '../../domain/usecases/get_accidents_by_organization_use_case.dart';
 import '../../domain/usecases/get_accidents_details_use_case.dart';
 import '../models/accidents_by_organization/accidents_summary_model.dart';
 import '../models/accidents_details/accidents_detail_model.dart';
+import '../models/audit_compliance_detailed_model.dart';
 import '../models/audit_compliance_summary_model.dart';
 import '../models/audit_finding_model.dart';
 import '../models/near_miss_by_org/near_miss_model.dart';
@@ -39,6 +42,11 @@ abstract interface class HealthSafetyLocalDataSource {
       List<AccidentsDetailL2Entity> entities);
   Future<List<AccidentsDetailL2Entity>> getAccidentsDetails(
       GetAccidentsDetailsUseCaseParams params);
+  Future<void> cacheAuditComplianceDetails(
+      FetchAuditComplianceDetailsUseCaseParams params,
+      AuditComplianceDetailedEntity entity);
+  Future<AuditComplianceDetailedEntity> getAuditComplianceDetails(
+      FetchAuditComplianceDetailsUseCaseParams params);
 }
 
 class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
@@ -197,6 +205,39 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
       return List<AccidentsDetailL2Model>.from(result)
           .map((e) => e.toEntity())
           .toList();
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<void> cacheAuditComplianceDetails(
+      FetchAuditComplianceDetailsUseCaseParams params,
+      AuditComplianceDetailedEntity entity) async {
+    try {
+      final box = hive.box(HiveBox.dataBox);
+      await box.put(
+        'L2.AUDIT.COMPLIANCE.${params.organizationId}.${params.category}',
+        AuditComplianceDetailedModel.fromEntity(entity),
+      );
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<AuditComplianceDetailedEntity> getAuditComplianceDetails(
+      FetchAuditComplianceDetailsUseCaseParams params) async {
+    try {
+      final box = hive.box(HiveBox.dataBox);
+      final result = box.get(
+        'L2.AUDIT.COMPLIANCE.${params.organizationId}.${params.category}',
+        defaultValue: AuditComplianceDetailedEntity.empty(),
+      );
+
+      return result is AuditComplianceDetailedModel
+          ? result.toEntity()
+          : result;
     } catch (e) {
       throw CacheException(message: '$e');
     }

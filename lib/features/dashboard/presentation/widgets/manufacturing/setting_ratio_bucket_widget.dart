@@ -97,7 +97,7 @@ class _BucketCard extends StatelessWidget {
         color: context.colors.cardColor,
         border: Border.all(color: context.colors.borderColor, width: 0.8),
         borderRadius: BorderRadius.circular(8),
-        boxShadow: context.read<ThemeBloc>().theme == AppTheme.lightTheme
+        boxShadow: context.read<ThemeBloc>().theme == ThemeMode.light
             ? [
                 BoxShadow(
                   color: AppColors.greyShadow2Color.withValues(alpha: 0.25),

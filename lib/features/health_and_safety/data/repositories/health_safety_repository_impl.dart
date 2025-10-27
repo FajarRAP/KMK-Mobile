@@ -7,11 +7,13 @@ import '../../../../core/exceptions/exceptions.dart';
 import '../../../../core/services/network_info_service.dart';
 import '../../domain/entities/accidents_by_organization/accidents_summary_entity.dart';
 import '../../domain/entities/accidents_details/accidents_detail_entity.dart';
+import '../../domain/entities/audit_compliance_detailed_entity.dart';
 import '../../domain/entities/audit_compliance_summary_entity.dart';
 import '../../domain/entities/audit_finding_entity.dart';
 import '../../domain/entities/near_miss_by_org/near_miss_entity.dart';
 import '../../domain/entities/near_miss_details/near_miss_detail_entity.dart';
 import '../../domain/repositories/health_safety_repository.dart';
+import '../../domain/usecases/fetch_audit_compliance_details_use_case.dart';
 import '../../domain/usecases/fetch_audit_compliance_use_case.dart';
 import '../../domain/usecases/fetch_audit_findings_use_case.dart';
 import '../../domain/usecases/fetch_near_miss_details_use_case.dart';
@@ -222,6 +224,11 @@ class HealthSafetyRepositoryImpl implements HealthSafetyRepository {
 
         return Right(result);
       }
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
     } on NotFoundException catch (ne) {
       return Left(NotFoundFailure(
         message: ne.message,
@@ -260,6 +267,56 @@ class HealthSafetyRepositoryImpl implements HealthSafetyRepository {
 
         return Right(result);
       }
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
+    } on NotFoundException catch (ne) {
+      return Left(NotFoundFailure(
+        message: ne.message,
+        code: ne.statusCode,
+      ));
+    } on ServerException catch (se) {
+      return Left(
+        ServerFailure(
+          message: se.message,
+          code: se.statusCode,
+        ),
+      );
+    } on InternalException catch (ie) {
+      return Left(Failure(
+        message: ie.message,
+        code: ie.code,
+      ));
+    }
+  }
+
+  @override
+  Future<Either<Failure, AuditComplianceDetailedEntity>>
+      fetchAuditComplianceDetails(
+          FetchAuditComplianceDetailsUseCaseParams params) async {
+    try {
+      final hasConnection = await networkInfoService.hasConnection;
+
+      if (hasConnection) {
+        final result = await healthSafetyRemoteDataSource
+            .fetchAuditComplianceDetails(params);
+        await healthSafetyLocalDataSource.cacheAuditComplianceDetails(
+            params, result);
+
+        return Right(result);
+      } else {
+        final result =
+            await healthSafetyLocalDataSource.getAuditComplianceDetails(params);
+
+        return Right(result);
+      }
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
     } on NotFoundException catch (ne) {
       return Left(NotFoundFailure(
         message: ne.message,
