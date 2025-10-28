@@ -8,10 +8,14 @@ sealed class ThemeEvent extends Equatable {
 }
 
 class ChangeThemeEvent extends ThemeEvent {
-  const ChangeThemeEvent({required this.isDarkMode});
+  const ChangeThemeEvent({required this.themeMode});
 
-  final bool isDarkMode;
+  final ThemeMode themeMode;
 
   @override
-  List<Object> get props => [isDarkMode];
+  List<Object> get props => [themeMode];
 }
+
+class GetThemeModeEvent extends ThemeEvent {}
+
+class ResetThemeEvent extends ThemeEvent {}

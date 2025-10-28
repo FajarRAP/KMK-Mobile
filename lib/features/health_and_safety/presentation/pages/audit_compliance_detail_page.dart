@@ -1,0 +1,261 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+import 'package:syncfusion_flutter_datepicker/datepicker.dart';
+
+import '../../../../common/widgets/app_bar_widget.dart';
+import '../../../../common/widgets/footer_widget.dart';
+import '../../../../core/configs/constants/constants.dart';
+import '../../../../core/error/failure.dart';
+import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../core/shared/shared_methods.dart';
+import '../../domain/entities/audit_compliance_detailed_entity.dart';
+import '../bloc/health_safety_bloc.dart';
+import '../widgets/action_badge.dart';
+
+class AuditComplianceDetailPage extends StatefulWidget {
+  const AuditComplianceDetailPage({
+    super.key,
+    required this.organizationId,
+    required this.category,
+    required this.name,
+  });
+
+  final String organizationId;
+  final String category;
+  final String name;
+
+  @override
+  State<AuditComplianceDetailPage> createState() =>
+      _AuditComplianceDetailPageState();
+}
+
+class _AuditComplianceDetailPageState extends State<AuditComplianceDetailPage> {
+  late final DateFilterBloc _dateFilterBloc;
+  late final HealthSafetyBloc _healthSafetyBloc;
+  late final FetchAuditComplianceDetailsEvent _event;
+
+  @override
+  void initState() {
+    super.initState();
+    _dateFilterBloc = context.read<DateFilterBloc>();
+    _healthSafetyBloc = context.read<HealthSafetyBloc>();
+
+    _event = FetchAuditComplianceDetailsEvent(
+      organizationId: widget.organizationId,
+      category: widget.category,
+      startDate: _dateFilterBloc.state.startDate,
+      endDate: _dateFilterBloc.state.endDate,
+    );
+
+    _healthSafetyBloc.add(_event);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(140),
+        child: AppBarWidget(
+          onBackButtonPressed: context.pop,
+          onWeeklySubmit: _onRangePicked,
+          onMonthlySelectionChanged: _onRangePicked,
+          onCustomSubmit: _onRangePicked,
+          title: widget.name,
+          hasSwitch: false,
+          hasBackButton: true,
+        ),
+      ),
+      body: BlocBuilder<HealthSafetyBloc, HealthSafetyState>(
+        builder: (context, state) {
+          if (state is FetchAuditComplianceDetailsLoading) {
+            return const Center(
+              child: CircularProgressIndicator.adaptive(),
+            );
+          }
+
+          if (state is FetchAuditComplianceDetailsLoaded) {
+            return const SizedBox();
+          }
+
+          if (state is FetchAuditComplianceDetailsError &&
+              state.failure is NotFoundFailure) {
+            final empty = AuditComplianceDetailedEntity.empty();
+
+            return CustomScrollView(
+              slivers: [
+                SliverToBoxAdapter(
+                  child: _MainCard(
+                    organizationId: widget.organizationId,
+                    data: empty,
+                  ),
+                ),
+                const SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: FooterWidget(text: '-'),
+                  ),
+                ),
+              ],
+            );
+          }
+
+          return const SizedBox();
+        },
+      ),
+    );
+  }
+
+  void _onRangePicked(PickerDateRange range) {
+    if (range.startDate == null || range.endDate == null) return;
+
+    _dateFilterBloc.add(ChangeDateEvent(
+      startDate: range.startDate!,
+      endDate: range.endDate!,
+    ));
+
+    _healthSafetyBloc.add(_event.copyWith(
+      startDate: range.startDate,
+      endDate: range.endDate,
+    ));
+  }
+}
+
+class _MainCard extends StatelessWidget {
+  const _MainCard({
+    required this.organizationId,
+    required this.data,
+  });
+
+  final String organizationId;
+  final AuditComplianceDetailedEntity data;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: context.colors.borderColor),
+        color: context.colors.cardSurface,
+      ),
+      margin: const EdgeInsets.symmetric(
+        horizontal: 10,
+        vertical: 20,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 4,
+            ),
+            child: Text(
+              '${organizationId} Information',
+              style: TextStyle(
+                color: context.colors.onSurface,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          Divider(
+            height: 1,
+            color: context.colors.borderColor,
+          ),
+          Container(
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: context.colors.borderColor,
+                width: .7,
+              ),
+              borderRadius: BorderRadius.circular(10),
+              boxShadow: cardBoxShadow,
+              color: context.colors.cardSurface,
+            ),
+            margin: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 15,
+            ),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 15,
+            ),
+            child: Column(
+              spacing: 30,
+              children: [
+                _InfoRow(label: 'Date', value: data.date),
+                _InfoRow(label: 'Issue', value: data.issue),
+                _InfoRow(label: 'Action Plane', value: data.actionPlane),
+                _InfoRow(label: 'Category', value: data.category),
+                _InfoRow(label: 'Type', value: data.type),
+                _InfoRow(label: 'PIC', value: data.pic),
+                _InfoRow(label: 'Photo', value: data.photo),
+                _InfoRow(label: 'Area', value: data.area),
+                _InfoRow(label: 'Deadline', value: data.deadline),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Action Status',
+                        style: TextStyle(
+                          color: context.colors.softGreyColor,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: ActionBadge(
+                        text: data.actionStatus,
+                        color: context.colors.greenKMK,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+}
+
+class _InfoRow extends StatelessWidget {
+  const _InfoRow({
+    required this.label,
+    required this.value,
+  });
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            label,
+            style: TextStyle(
+              color: context.colors.softGreyColor,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ),
+        Expanded(
+          child: Text(
+            value,
+            style: TextStyle(
+              color: context.colors.onSurface,
+              fontSize: 14,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}

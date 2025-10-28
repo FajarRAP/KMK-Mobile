@@ -14,6 +14,10 @@ class FetchAuditCompliance extends HealthSafetyState {
   const FetchAuditCompliance();
 }
 
+class FetchAuditComplianceDetails extends HealthSafetyState {
+  const FetchAuditComplianceDetails();
+}
+
 class FetchAuditFindings extends HealthSafetyState {
   const FetchAuditFindings();
 }
@@ -125,6 +129,30 @@ class FetchAuditComplianceLoaded extends FetchAuditCompliance {
 
 class FetchAuditComplianceError extends FetchAuditCompliance {
   const FetchAuditComplianceError(this.failure);
+
+  final Failure failure;
+
+  @override
+  List<Object> get props => [failure];
+}
+
+class FetchAuditComplianceDetailsLoading extends FetchAuditComplianceDetails {}
+
+class FetchAuditComplianceDetailsLoaded extends FetchAuditComplianceDetails {
+  const FetchAuditComplianceDetailsLoaded(
+    this.auditComplianceDetail,
+    this.threshold,
+  );
+
+  final AuditComplianceDetailedEntity auditComplianceDetail;
+  final ThresholdEntity threshold;
+
+  @override
+  List<Object> get props => [auditComplianceDetail, threshold];
+}
+
+class FetchAuditComplianceDetailsError extends FetchAuditComplianceDetails {
+  const FetchAuditComplianceDetailsError(this.failure);
 
   final Failure failure;
 

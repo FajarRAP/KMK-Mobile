@@ -40,6 +40,7 @@ import '../../features/health_and_safety/data/datasources/health_safety_local_da
 import '../../features/health_and_safety/data/datasources/health_safety_remote_data_source.dart';
 import '../../features/health_and_safety/data/repositories/health_safety_repository_impl.dart';
 import '../../features/health_and_safety/domain/repositories/health_safety_repository.dart';
+import '../../features/health_and_safety/domain/usecases/fetch_audit_compliance_details_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_audit_compliance_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_audit_findings_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_details_use_case.dart';
@@ -60,10 +61,15 @@ import '../../features/manufacturing/domain/usecases/get_setting_ratio_by_organi
 import '../../features/manufacturing/presentation/bloc/manufacturing_bloc.dart';
 import '../configs/constants/api_endpoints.dart';
 import '../configs/constants/constants.dart';
+import '../data/datasources/local/theme_local_data_source.dart';
 import '../data/datasources/local/threshold_local_data_source.dart';
 import '../data/datasources/remote/threshold_remote_data_source.dart';
+import '../data/repositories/theme_repository_impl.dart';
 import '../data/repositories/threshold_repository_impl.dart';
+import '../domain/repositories/theme_repository.dart';
 import '../domain/repositories/threshold_repository.dart';
+import '../domain/usecases/cache_theme_mode_use_case.dart';
+import '../domain/usecases/get_theme_mode_use_case.dart';
 import '../domain/usecases/get_threshold_by_category_use_case.dart';
 import '../network/interceptors.dart';
 import '../presentation/blocs/date_filter/date_filter_bloc.dart';
@@ -107,9 +113,15 @@ Future<void> initDependencies() async {
     () => DateFilterBloc(),
   );
 
-  injection.registerLazySingleton<ThemeBloc>(
-    () => ThemeBloc(),
-  );
+  injection
+    ..registerLazySingleton<ThemeLocalDataSource>(
+        () => ThemeLocalDataSourceImpl(hive: injection()))
+    ..registerLazySingleton<ThemeRepository>(
+        () => ThemeRepositoryImpl(themeLocalDataSource: injection()))
+    ..registerSingleton(CacheThemeModeUseCase(themeRepository: injection()))
+    ..registerSingleton(GetThemeModeUseCase(themeRepository: injection()))
+    ..registerLazySingleton(() => ThemeBloc(
+        cacheThemeModeUseCase: injection(), getThemeModeUseCase: injection()));
 
   injection
     ..registerLazySingleton<ThresholdLocalDataSource>(
@@ -261,6 +273,8 @@ void injectHealthAndSafety() {
             healthSafetyRemoteDataSource: injection(),
             networkInfoService: injection()))
     ..registerSingleton(FetchAuditComplianceUseCase(repository: injection()))
+    ..registerSingleton(
+        FetchAuditComplianceDetailsUseCase(repository: injection()))
     ..registerSingleton(FetchAuditFindingsUseCase(repository: injection()))
     ..registerSingleton(FetchNearMissUseCase(repository: injection()))
     ..registerSingleton(FetchNearMissDetailsUseCase(repository: injection()))
@@ -269,6 +283,7 @@ void injectHealthAndSafety() {
     ..registerSingleton(GetAccidentsDetailsUseCase(repository: injection()))
     ..registerLazySingleton<HealthSafetyBloc>(() => HealthSafetyBloc(
         fetchAuditComplianceUseCase: injection(),
+        fetchAuditComplianceDetailsUseCase: injection(),
         fetchAuditFindingsUseCase: injection(),
         fetchNearMissUseCase: injection(),
         fetchNearMissDetailsUseCase: injection(),

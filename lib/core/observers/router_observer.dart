@@ -261,6 +261,14 @@ class RouterObserver extends NavigatorObserver {
                   ),
                 );
                 break;
+              case 'L2':
+                healthSafetyBloc.add(
+                  FetchAuditComplianceEvent(
+                    startDate: dateFilterBloc.startDate,
+                    endDate: dateFilterBloc.endDate,
+                  ),
+                );
+                break;
             }
             break;
           case 'audit-compliance':

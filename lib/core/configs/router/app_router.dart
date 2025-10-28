@@ -15,6 +15,7 @@ import '../../../features/customer_promise/presentation/pages/sustainability_pag
 import '../../../features/dashboard/presentation/pages/dashboard_page.dart';
 import '../../../features/health_and_safety/presentation/pages/accidents_detail_page.dart';
 import '../../../features/health_and_safety/presentation/pages/accidents_page.dart';
+import '../../../features/health_and_safety/presentation/pages/audit_compliance_detail_page.dart';
 import '../../../features/health_and_safety/presentation/pages/audit_compliance_page.dart';
 import '../../../features/health_and_safety/presentation/pages/audit_findings_page.dart';
 import '../../../features/health_and_safety/presentation/pages/critical_near_miss_detail_page.dart';
@@ -58,6 +59,7 @@ const accidentsDetailRoute = 'health-safety.accidents.L2';
 const nearMissRoute = 'health-safety.near-miss.L1';
 const nearMissDetailRoute = 'health-safety.near-miss.L2';
 const auditComplianceRoute = 'health-safety.audit-compliance.L1';
+const auditComplianceDetailRoute = 'health-safety.audit-compliance.L2';
 const auditFindingsRoute = 'health-safety.audit-findings.L2';
 
 final navigatorKey = GlobalKey<NavigatorState>();
@@ -297,6 +299,22 @@ class AppRouter {
             builder: (context, state) => AuditFindingsPage(
               organizationId: '${state.extra}',
             ),
+          ),
+          GoRoute(
+            path: '/audit-compliance-detail',
+            name: auditComplianceDetailRoute,
+            builder: (context, state) {
+              final extras = state.extra as Map<String, String>;
+              final organizationId = extras['organizationId'] as String;
+              final category = extras['category'] as String;
+              final name = extras['name'] as String;
+
+              return AuditComplianceDetailPage(
+                organizationId: organizationId,
+                category: category,
+                name: name,
+              );
+            },
           ),
         ],
       ),
