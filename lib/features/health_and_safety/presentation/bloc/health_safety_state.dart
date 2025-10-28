@@ -187,7 +187,7 @@ class FetchNearMissDetailsLoading extends FetchNearMissDetails {}
 class FetchNearMissDetailsLoaded extends FetchNearMissDetails {
   const FetchNearMissDetailsLoaded({required this.nearMissDetails});
 
-  final List<NearMissDetailEntity> nearMissDetails;
+  final List<NearMissDetailsEntity> nearMissDetails;
 
   @override
   List<Object> get props => [nearMissDetails];

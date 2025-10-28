@@ -3,11 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../core/configs/assets/app_vectors.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
-import '../../../../../core/configs/theme/app_theme.dart';
 import '../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
@@ -78,11 +76,27 @@ class _BucketCard extends StatelessWidget {
   final SummaryEntity? criticalNearMiss;
   final ThresholdEntity? threshold;
 
+  Color _getNearMissColor(BuildContext context, double result) {
+    if (result > 0) {
+      return context.colors.yellowKMK;
+    } else if (result == 0) {
+      return context.colors.greenKMK;
+    } else {
+      return context.colors.greyKMK;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final isDataNull = criticalNearMiss == null && threshold == null;
+    // final bucketColor = !isDataNull
+    //     ? MapColorUtil.instance.mapColor(criticalNearMiss!.rate, threshold!)
+    //     : context.colors.greyKMK;
     final bucketColor = !isDataNull
-        ? MapColorUtil.instance.mapColor(criticalNearMiss!.rate, threshold!)
+        ? _getNearMissColor(
+            context,
+            criticalNearMiss!.result.removePercentToDouble,
+          )
         : context.colors.greyKMK;
 
     return Container(
@@ -140,7 +154,7 @@ class _BucketCard extends StatelessWidget {
                     'N/A',
                     style: TextStyle(
                       color: context.colors.resultTextColor,
-                      fontSize: 24,
+                      fontSize: 30,
                       fontWeight: FontWeight.w700,
                       letterSpacing: -0.02,
                     ),
@@ -152,7 +166,11 @@ class _BucketCard extends StatelessWidget {
                       Text(
                         criticalNearMiss!.result,
                         style: TextStyle(
-                          color: context.colors.resultTextColor,
+                          color:
+                              criticalNearMiss?.result.removePercentToDouble ==
+                                      0
+                                  ? context.colors.resultTextColor
+                                  : context.colors.yellowKMK,
                           fontSize: 30,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.02,
@@ -163,9 +181,9 @@ class _BucketCard extends StatelessWidget {
                             ? AppVectors.warningIcon
                             : AppVectors.done1Icon,
                         colorFilter: ColorFilter.mode(
-                          criticalNearMiss!.result.toDouble > 0.0
-                              ? context.colors.redKMK
-                              : context.colors.greenKMK,
+                          criticalNearMiss?.result.removePercentToDouble == 0
+                              ? context.colors.greenKMK
+                              : context.colors.yellowKMK,
                           BlendMode.srcIn,
                         ),
                         width: 18,

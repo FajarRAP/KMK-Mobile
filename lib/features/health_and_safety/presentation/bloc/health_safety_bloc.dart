@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
@@ -154,6 +155,7 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
 
     result.fold(
       (failure) {
+        log('failure nearmiss: ${failure.message}');
         emit(FetchNearMissDetailsError(failure: failure));
       },
       (nearMissDetails) {

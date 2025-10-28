@@ -26,7 +26,7 @@ abstract class HealthSafetyRepository {
           FetchAuditComplianceDetailsUseCaseParams params);
   Future<Either<Failure, NearMissEntity>> fetchNearMiss(
       FetchNearMissUseCaseParams params);
-  Future<Either<Failure, List<NearMissDetailEntity>>> fetchNearMissDetail(
+  Future<Either<Failure, List<NearMissDetailsEntity>>> fetchNearMissDetails(
       FetchNearMissDetailsUseCaseParams params);
   Future<Either<Failure, AccidentsSummaryEntity>> getAccidentsByOrganization(
       GetAccidentsByOrganizationUseCaseParams params);

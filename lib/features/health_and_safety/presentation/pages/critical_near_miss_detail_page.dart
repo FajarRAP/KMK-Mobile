@@ -176,7 +176,7 @@ class _CriticalNearMissDetailPageState
     );
   }
 
-  Padding _buildSliderIndicator(List<NearMissDetailEntity> nearMissDetails) {
+  Padding _buildSliderIndicator(List<NearMissDetailsEntity> nearMissDetails) {
     return Padding(
       padding: EdgeInsets.only(bottom: 15.h),
       child: Row(
@@ -205,7 +205,7 @@ class _CriticalNearMissDetailPageState
     );
   }
 
-  Widget _buildNearMissDetail(List<NearMissDetailEntity> nearMissDetails) {
+  Widget _buildNearMissDetail(List<NearMissDetailsEntity> nearMissDetails) {
     return CarouselSlider(
       carouselController: _carouselController,
       items: List.generate(

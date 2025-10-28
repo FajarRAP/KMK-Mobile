@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
-class NearMissDetailEntity extends Equatable {
-  const NearMissDetailEntity({
+class NearMissDetailsEntity extends Equatable {
+  const NearMissDetailsEntity({
     required this.no,
     required this.caseId,
     required this.occuredDate,
@@ -11,38 +11,11 @@ class NearMissDetailEntity extends Equatable {
     required this.personInvolve,
     required this.status,
     required this.updates,
+    required this.deadline,
   });
 
-  factory NearMissDetailEntity.fromMap(Map<String, dynamic> map) {
-    return NearMissDetailEntity(
-      no: map['no'] as int,
-      caseId: map['caseId'] as int,
-      occuredDate: map['occuredDate'] as String,
-      caseDescription: map['caseDescription'] as String,
-      location: map['location'] as String,
-      type: map['type'] as String,
-      personInvolve: map['personInvolve'] as String,
-      status: map['status'] as String,
-      updates: map['updates'] as String,
-    );
-  }
-
-  Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'no': no,
-      'caseId': caseId,
-      'occuredDate': occuredDate,
-      'caseDescription': caseDescription,
-      'location': location,
-      'type': type,
-      'personInvolve': personInvolve,
-      'status': status,
-      'updates': updates,
-    };
-  }
-
   final int no;
-  final int caseId;
+  final String caseId;
   final String occuredDate;
   final String caseDescription;
   final String location;
@@ -50,6 +23,7 @@ class NearMissDetailEntity extends Equatable {
   final String personInvolve;
   final String status;
   final String updates;
+  final String deadline;
 
   @override
   List<Object?> get props => [
@@ -61,6 +35,7 @@ class NearMissDetailEntity extends Equatable {
         type,
         personInvolve,
         status,
-        updates
+        updates,
+        deadline,
       ];
 }

@@ -8,7 +8,7 @@ import '../../domain/entities/near_miss_details/near_miss_detail_entity.dart';
 class NearMissDetailItemWidget extends StatelessWidget {
   const NearMissDetailItemWidget({super.key, required this.neaMiss});
 
-  final NearMissDetailEntity neaMiss;
+  final NearMissDetailsEntity neaMiss;
 
   @override
   Widget build(BuildContext context) {

@@ -3,7 +3,7 @@
 // Check in to version control
 
 import 'package:hive_ce/hive.dart';
-import 'package:kmk/core/hive/hive_adapters.dart';
+import 'hive_adapters.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
@@ -33,6 +33,7 @@ extension HiveRegistrar on HiveInterface {
     registerAdapter(FirstTimeThroughModelAdapter());
     registerAdapter(GroupModelAdapter());
     registerAdapter(NearMissDetailModelAdapter());
+    registerAdapter(NearMissDetailsModelAdapter());
     registerAdapter(NearMissModelAdapter());
     registerAdapter(OnTimeProductionDetailModelAdapter());
     registerAdapter(OnTimeProductionIssueModelAdapter());
@@ -81,6 +82,7 @@ extension IsolatedHiveRegistrar on IsolatedHiveInterface {
     registerAdapter(FirstTimeThroughModelAdapter());
     registerAdapter(GroupModelAdapter());
     registerAdapter(NearMissDetailModelAdapter());
+    registerAdapter(NearMissDetailsModelAdapter());
     registerAdapter(NearMissModelAdapter());
     registerAdapter(OnTimeProductionDetailModelAdapter());
     registerAdapter(OnTimeProductionIssueModelAdapter());

@@ -49,6 +49,7 @@ import '../../features/health_and_safety/data/models/audit_finding_model.dart';
 import '../../features/health_and_safety/data/models/daily_audit_compliance_model.dart';
 import '../../features/health_and_safety/data/models/near_miss_by_org/near_miss_detail_model.dart';
 import '../../features/health_and_safety/data/models/near_miss_by_org/near_miss_model.dart';
+import '../../features/health_and_safety/data/models/near_miss_details/near_miss_details_model.dart';
 import '../../features/health_and_safety/domain/entities/accidents_by_organization/accidents_detail_entity.dart';
 import '../../features/health_and_safety/domain/entities/audit_compliance_detail_entity.dart';
 import '../../features/health_and_safety/domain/entities/audit_compliance_entity.dart';
@@ -100,6 +101,8 @@ import '../data/models/threshold_model.dart';
     // L1 NearMiss
     AdapterSpec<NearMissDetailModel>(),
     AdapterSpec<NearMissModel>(),
+    // L2 NearMiss
+    AdapterSpec<NearMissDetailsModel>(),
     // L1 Audit Compliance
     AdapterSpec<AuditComplianceSummaryModel>(),
     AdapterSpec<DailyAuditComplianceModel>(),
