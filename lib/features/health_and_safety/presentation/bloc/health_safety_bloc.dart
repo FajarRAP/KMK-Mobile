@@ -153,7 +153,9 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
     final result = await _fetchNearMissDetailsUseCase(params);
 
     result.fold(
-      (failure) => emit(FetchNearMissDetailsError(message: failure.message)),
+      (failure) {
+        emit(FetchNearMissDetailsError(failure: failure));
+      },
       (nearMissDetails) {
         emit(FetchNearMissDetailsLoaded(nearMissDetails: nearMissDetails));
       },

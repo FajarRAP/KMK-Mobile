@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../core/shared/shared_methods.dart';
+import '../../domain/entities/near_miss_details/near_miss_detail_entity.dart';
 
 class NearMissDetailItemWidget extends StatelessWidget {
-  const NearMissDetailItemWidget({super.key});
+  const NearMissDetailItemWidget({super.key, required this.neaMiss});
+
+  final NearMissDetailEntity neaMiss;
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +31,7 @@ class NearMissDetailItemWidget extends StatelessWidget {
                 ),
               ),
               Text(
-                'Guarding mesin jahit PB1R diikat kesamping karena lepas',
+                neaMiss.caseDescription,
                 style: TextStyle(
                   fontSize: 12.sp,
                   color: context.colors.blackKMK,
@@ -52,7 +56,8 @@ class NearMissDetailItemWidget extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    'Feb 05, 2025',
+                    DateFormat('MMM dd, yyyy')
+                        .format(DateTime.parse(neaMiss.occuredDate)),
                     style: TextStyle(
                       fontSize: 12.sp,
                       color: context.colors.blackKMK,
@@ -74,7 +79,7 @@ class NearMissDetailItemWidget extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    'Near Miss',
+                    neaMiss.type,
                     style: TextStyle(
                       fontSize: 12.sp,
                       color: context.colors.blackKMK,
@@ -96,7 +101,7 @@ class NearMissDetailItemWidget extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    'Desy Prihatini (Witness)',
+                    neaMiss.personInvolve,
                     style: TextStyle(
                       fontSize: 12.sp,
                       color: context.colors.blackKMK,
@@ -108,29 +113,32 @@ class NearMissDetailItemWidget extends StatelessWidget {
             ],
           ),
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 25.w,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 5.h,
-                children: [
-                  Text(
-                    'Updates',
-                    style: TextStyle(
-                      fontSize: 12.sp,
-                      color: context.colors.softGreyColor,
-                      fontWeight: FontWeight.w500,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 5.h,
+                  children: [
+                    Text(
+                      'Updates',
+                      style: TextStyle(
+                        fontSize: 12.sp,
+                        color: context.colors.softGreyColor,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
-                  ),
-                  Text(
-                    'Memasang kembali guarding mesin',
-                    style: TextStyle(
-                      fontSize: 12.sp,
-                      color: context.colors.blackKMK,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  )
-                ],
+                    Text(
+                      neaMiss.updates,
+                      style: TextStyle(
+                        fontSize: 12.sp,
+                        color: context.colors.blackKMK,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    )
+                  ],
+                ),
               ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -150,11 +158,13 @@ class NearMissDetailItemWidget extends StatelessWidget {
                       vertical: 5.h,
                     ),
                     decoration: BoxDecoration(
-                      color: context.colors.redKMK,
+                      color: neaMiss.status.toLowerCase() == 'opened'
+                          ? context.colors.redKMK
+                          : context.colors.greenKMK,
                       borderRadius: BorderRadius.circular(5.r),
                     ),
                     child: Text(
-                      'Opened',
+                      neaMiss.status.toTitleCase,
                       style: TextStyle(
                         fontSize: 12.sp,
                         color: Colors.white,

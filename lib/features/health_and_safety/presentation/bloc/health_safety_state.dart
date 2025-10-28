@@ -194,12 +194,12 @@ class FetchNearMissDetailsLoaded extends FetchNearMissDetails {
 }
 
 class FetchNearMissDetailsError extends FetchNearMissDetails {
-  const FetchNearMissDetailsError({required this.message});
+  const FetchNearMissDetailsError({required this.failure});
 
-  final String message;
+  final Failure failure;
 
   @override
-  List<Object> get props => [message];
+  List<Object> get props => [failure];
 }
 
 class NearMissDetailsAction extends HealthSafetyState {
