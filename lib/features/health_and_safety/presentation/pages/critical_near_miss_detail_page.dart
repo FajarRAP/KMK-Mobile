@@ -90,9 +90,7 @@ class _CriticalNearMissDetailPageState
             return const Center(
               child: CircularProgressIndicator.adaptive(),
             );
-          }
-
-          if (state is FetchNearMissDetailsLoaded) {
+          } else if (state is FetchNearMissDetailsLoaded) {
             final nearMissDetails = state.nearMissDetails;
 
             return RefreshIndicator(
@@ -104,26 +102,32 @@ class _CriticalNearMissDetailPageState
               child: CustomScrollView(
                 slivers: [
                   SliverToBoxAdapter(
-                    child: Container(
-                      margin: EdgeInsets.all(15.dg),
-                      decoration: BoxDecoration(
-                        color: context.colors.cardSurface,
-                        border: Border.all(
-                          color: context.colors.borderColor,
-                          width: 0.7,
-                        ),
-                        borderRadius: BorderRadius.circular(10.r),
-                        boxShadow: cardBoxShadow,
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          _buildCardHeader(),
-                          _buildNearMissDetail(nearMissDetails),
-                          _buildSliderIndicator(nearMissDetails),
-                        ],
-                      ),
-                    ),
+                    child: nearMissDetails.isEmpty
+                        ? DataNotFound(
+                            title:
+                                '${widget.organizationId} - ${widget.location}',
+                            message: 'No Data Near Miss',
+                          ) 
+                        : Container(
+                            margin: EdgeInsets.all(15.dg),
+                            decoration: BoxDecoration(
+                              color: context.colors.cardSurface,
+                              border: Border.all(
+                                color: context.colors.borderColor,
+                                width: 0.7,
+                              ),
+                              borderRadius: BorderRadius.circular(10.r),
+                              boxShadow: cardBoxShadow,
+                            ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                _buildCardHeader(),
+                                _buildNearMissDetail(nearMissDetails),
+                                _buildSliderIndicator(nearMissDetails),
+                              ],
+                            ),
+                          ),
                   ),
                   const SliverFillRemaining(
                     hasScrollBody: false,
