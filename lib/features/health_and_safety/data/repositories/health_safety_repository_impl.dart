@@ -308,7 +308,7 @@ class HealthSafetyRepositoryImpl implements HealthSafetyRepository {
   }
 
   @override
-  Future<Either<Failure, AuditComplianceDetailedEntity>>
+  Future<Either<Failure, List<AuditComplianceDetailedEntity>>>
       fetchAuditComplianceDetails(
           FetchAuditComplianceDetailsUseCaseParams params) async {
     try {

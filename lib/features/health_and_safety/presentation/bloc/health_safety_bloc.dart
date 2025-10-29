@@ -245,6 +245,7 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
       startDate: event.startDate,
       endDate: event.endDate,
       category: event.category,
+      name: event.name,
     );
 
     final (thresholdResult, result) = await (
@@ -261,16 +262,15 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
         final threshold =
             thresholdList.firstWhere(_condition, orElse: ThresholdEntity.empty);
 
-        if (threshold == ThresholdEntity.empty()) {
-          return emit(const FetchAuditComplianceDetailsError(
-              NotFoundFailure(message: 'Data Not Found')));
-        }
+        // if (threshold == ThresholdEntity.empty()) {
+        //   return emit(const FetchAuditComplianceDetailsError(
+        //       NotFoundFailure(message: 'Data Not Found')));
+        // }
+
         result.fold(
           (failure) => emit(FetchAuditComplianceDetailsError(failure)),
-          (auditComplianceDetail) {
-            emit(FetchAuditComplianceDetailsLoaded(
-                auditComplianceDetail, threshold));
-          },
+          (auditComplianceDetail) => emit(FetchAuditComplianceDetailsLoaded(
+              auditComplianceDetail, threshold)),
         );
       },
     );

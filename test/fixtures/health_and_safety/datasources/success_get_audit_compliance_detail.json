@@ -1,0 +1,34 @@
+{
+    "kind": "compliance#issuedetails",
+    "error": false,
+    "message": "K1",
+    "code": 200,
+    "data": [
+        {
+            "no": 1,
+            "date": "2025-08-07",
+            "description": "It was found that the UV machine cooling system required repair, and although mechanics had been informed, there was no evidence ensuring that the machine cover was properly installed before operation",
+            "area": "Plant D7",
+            "actionPlan": "Communication to mechanics regarding the repair of the UV machine cooling system could be improved by establishing documented evidence and routine verification to ensure that the machine cover is always installed before operation",
+            "personInCharge": "Mechanic Plant D7",
+            "dueDate": "2025-08-11",
+            "status": "DONE",
+            "photo": "3d80dd20db8eaeb820250908114234.sci",
+            "category": "MESH",
+            "type": "MESH August"
+        },
+        {
+            "no": 2,
+            "date": "2025-08-14",
+            "description": "It was observed that employees handling chemicals were not wearing masks as required. This condition does not comply with the company&rsquo;s PPE procedure and occupational health &amp; safety requirements.",
+            "area": "Plant D5",
+            "actionPlan": "Conducting regular meetings with team members regarding the implementation of PPE could help improve awareness and ensure consistent mask usage when handling chemicals",
+            "personInCharge": "Leader Line UV - Plant D5",
+            "dueDate": "2025-08-22",
+            "status": "DONE",
+            "photo": "77b568ab41ff1ba320250908114417.sci",
+            "category": "MESH",
+            "type": "MESH August"
+        }
+    ]
+}
