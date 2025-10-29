@@ -20,13 +20,16 @@ class AccidentsDetailWidget extends StatelessWidget {
         color: context.colors.cardSurface,
         border: Border.all(color: context.colors.borderColor, width: 0.7),
         borderRadius: BorderRadius.circular(10),
-        boxShadow: [
-          BoxShadow(blurRadius: 25, color: Colors.black.withValues(alpha: 0.2)),
-          BoxShadow(
-            blurRadius: 10,
-            color: Colors.black.withValues(alpha: 0.05),
-          ),
-        ],
+        // boxShadow: [
+        //   BoxShadow(
+        //     blurRadius: 10,
+        //     color: Colors.black.withValues(alpha: 0.2),
+        //   ),
+        //   BoxShadow(
+        //     blurRadius: 10,
+        //     color: Colors.black.withValues(alpha: 0.05),
+        //   ),
+        // ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

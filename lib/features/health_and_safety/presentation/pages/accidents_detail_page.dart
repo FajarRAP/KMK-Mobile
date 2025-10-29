@@ -8,9 +8,9 @@ import '../../../../../common/widgets/custom_card_widget.dart';
 import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/shared/shared_methods.dart';
+import '../../../../common/widgets/data_not_found.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../bloc/health_safety_bloc.dart';
-import '../widgets/accidents_detail_empty_widget.dart';
 import '../widgets/accidents_detail_widget.dart';
 
 class AccidentsDetailPage extends StatefulWidget {
@@ -78,12 +78,7 @@ class _AccidentsDetailPageState extends State<AccidentsDetailPage> {
           onBackButtonPressed: context.pop,
         ),
       ),
-      body: BlocConsumer<HealthSafetyBloc, HealthSafetyState>(
-        listener: (context, state) {
-          if (state is GetAccidentsDetailsFailure) {
-            dangerFlushbar(state.failure.message).show(context);
-          }
-        },
+      body: BlocBuilder<HealthSafetyBloc, HealthSafetyState>(
         builder: (context, state) {
           if (state is GetAccidentsDetailsLoading) {
             return const Center(
@@ -106,21 +101,29 @@ class _AccidentsDetailPageState extends State<AccidentsDetailPage> {
                   SliverPadding(
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     sliver: SliverToBoxAdapter(
-                      child: CustomCardWidget(
-                        title:
-                            '${widget.organizationId} - ${widget.location.toTitleCase} - Accidents',
-                        color: AppColors.redKMK,
-                        children: List.generate(
-                          accidentsDetails.length,
-                          (index) {
-                            final accidentDetail = accidentsDetails[index];
+                      child: accidentsDetails.isEmpty
+                          ? DataNotFound(
+                              title:
+                                  '${widget.organizationId} - ${widget.location}',
+                              message: 'No Data Near Miss',
+                            )
+                          : CustomCardWidget(
+                              isDetailCard: true,
+                              title:
+                                  '${widget.organizationId} - ${widget.location.toTitleCase} - Accidents',
+                              color: AppColors.redKMK,
+                              children: List.generate(
+                                accidentsDetails.length,
+                                (index) {
+                                  final accidentDetail =
+                                      accidentsDetails[index];
 
-                            return AccidentsDetailWidget(
-                              accidentsDetail: accidentDetail,
-                            );
-                          },
-                        ),
-                      ),
+                                  return AccidentsDetailWidget(
+                                    accidentsDetail: accidentDetail,
+                                  );
+                                },
+                              ),
+                            ),
                     ),
                   ),
                   const SliverToBoxAdapter(child: SizedBox(height: 20)),
@@ -145,18 +148,24 @@ class _AccidentsDetailPageState extends State<AccidentsDetailPage> {
               )),
               child: CustomScrollView(
                 slivers: [
-                  const SliverToBoxAdapter(child: SizedBox(height: 20)),
-                  SliverPadding(
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
-                    sliver: SliverToBoxAdapter(
-                      child: CustomCardWidget(
-                        title:
-                            '${widget.organizationId} - ${widget.location.toTitleCase} - Accidents',
-                        color: context.colors.greyKMK,
-                        children: const [AccidentsDetailEmptyWidget()],
-                      ),
+                  SliverToBoxAdapter(
+                    child: DataNotFound(
+                      title:
+                          '${widget.organizationId} - ${widget.location.toTitleCase}',
+                      message: 'No Data Accidents',
                     ),
                   ),
+                  // SliverPadding(
+                  //   padding: const EdgeInsets.symmetric(horizontal: 10),
+                  //   sliver: SliverToBoxAdapter(
+                  //     child: CustomCardWidget(
+                  //       title:
+                  //           '${widget.organizationId} - ${widget.location.toTitleCase} - Accidents',
+                  //       color: context.colors.greyKMK,
+                  //       children: const [AccidentsDetailEmptyWidget()],
+                  //     ),
+                  //   ),
+                  // ),
                   const SliverToBoxAdapter(child: SizedBox(height: 20)),
                   const SliverFillRemaining(
                     hasScrollBody: false,
