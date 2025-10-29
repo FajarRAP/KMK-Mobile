@@ -38,7 +38,7 @@ class ProfilePage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SizedBox(
-                  height: 500.h,
+                  height: 600.h,
                   child: Stack(
                     children: [
                       BlocBuilder<ThemeBloc, ThemeMode>(
