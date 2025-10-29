@@ -8,11 +8,12 @@ import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
+import '../../../../common/widgets/data_not_found.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/configs/constants/constants.dart';
+import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../core/shared/shared_methods.dart';
-import '../../../dashboard/presentation/widgets/bucket_header.dart';
 import '../../domain/entities/near_miss_details/near_miss_detail_entity.dart';
 import '../bloc/health_safety_bloc.dart';
 import '../widgets/near_miss_detail_item_widget.dart';
@@ -53,6 +54,20 @@ class _CriticalNearMissDetailPageState
     _healthSafetyBloc.add(_fetchNearMissDetailsEvent);
   }
 
+  void _onRangePicked(PickerDateRange range) {
+    if (range.startDate == null || range.endDate == null) return;
+
+    _dateFilterBloc.add(ChangeDateEvent(
+      startDate: range.startDate!,
+      endDate: range.endDate!,
+    ));
+
+    _healthSafetyBloc.add(_fetchNearMissDetailsEvent.copyWith(
+      startDate: range.startDate,
+      endDate: range.endDate,
+    ));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -75,9 +90,7 @@ class _CriticalNearMissDetailPageState
             return const Center(
               child: CircularProgressIndicator.adaptive(),
             );
-          }
-
-          if (state is FetchNearMissDetailsLoaded) {
+          } else if (state is FetchNearMissDetailsLoaded) {
             final nearMissDetails = state.nearMissDetails;
 
             return RefreshIndicator(
@@ -89,22 +102,32 @@ class _CriticalNearMissDetailPageState
               child: CustomScrollView(
                 slivers: [
                   SliverToBoxAdapter(
-                    child: Container(
-                      margin: EdgeInsets.all(15.dg),
-                      decoration: BoxDecoration(
-                        color: context.colors.cardSurface,
-                        borderRadius: BorderRadius.circular(10.r),
-                        boxShadow: cardBoxShadow,
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          _buildCardHeader(),
-                          _buildNearMissDetail([]),
-                          _buildSliderIndicator(),
-                        ],
-                      ),
-                    ),
+                    child: nearMissDetails.isEmpty
+                        ? DataNotFound(
+                            title:
+                                '${widget.organizationId} - ${widget.location}',
+                            message: 'No Data Near Miss',
+                          ) 
+                        : Container(
+                            margin: EdgeInsets.all(15.dg),
+                            decoration: BoxDecoration(
+                              color: context.colors.cardSurface,
+                              border: Border.all(
+                                color: context.colors.borderColor,
+                                width: 0.7,
+                              ),
+                              borderRadius: BorderRadius.circular(10.r),
+                              boxShadow: cardBoxShadow,
+                            ),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                _buildCardHeader(),
+                                _buildNearMissDetail(nearMissDetails),
+                                _buildSliderIndicator(nearMissDetails),
+                              ],
+                            ),
+                          ),
                   ),
                   const SliverFillRemaining(
                     hasScrollBody: false,
@@ -118,17 +141,20 @@ class _CriticalNearMissDetailPageState
                 ],
               ),
             );
-          } /* else if (state is FetchNearMissDetailsError) {
-            if (state.message == 'Data not found.') {
+          } else if (state is FetchNearMissDetailsError) {
+            if (state.failure is NotFoundFailure) {
               return RefreshIndicator(
-                onRefresh: () async =>
-                    _healthSafetyBloc..add(_fetchNearMissDetailsEvent),
+                onRefresh: () async => _healthSafetyBloc
+                  ..add(_fetchNearMissDetailsEvent.copyWith(
+                    startDate: _dateFilterBloc.startDate,
+                    endDate: _dateFilterBloc.endDate,
+                  )),
                 child: CustomScrollView(
                   slivers: [
                     SliverToBoxAdapter(
-                      child: ItemNotFoundWidget(
-                        organizationId: widget.organizationId,
-                        category: widget.location,
+                      child: DataNotFound(
+                        title: '${widget.organizationId} - ${widget.location}',
+                        message: 'No Data Near Miss',
                       ),
                     ),
                     const SliverFillRemaining(
@@ -146,54 +172,22 @@ class _CriticalNearMissDetailPageState
             } else {
               return const SizedBox.shrink();
             }
-          } */
-          else {
-            // return const SizedBox.shrink();
-            return CustomScrollView(
-              slivers: [
-                SliverToBoxAdapter(
-                  child: Container(
-                    margin: EdgeInsets.all(15.dg),
-                    decoration: BoxDecoration(
-                      color: context.colors.cardSurface,
-                      borderRadius: BorderRadius.circular(10.r),
-                      boxShadow: cardBoxShadow,
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        _buildCardHeader(),
-                        _buildNearMissDetail([]),
-                        _buildSliderIndicator(),
-                      ],
-                    ),
-                  ),
-                ),
-                const SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: Align(
-                    alignment: Alignment.bottomCenter,
-                    child: FooterWidget(
-                      text: 'KPI Master Plan Footer Information',
-                    ),
-                  ),
-                ),
-              ],
-            );
+          } else {
+            return const SizedBox.shrink();
           }
         },
       ),
     );
   }
 
-  Padding _buildSliderIndicator() {
+  Padding _buildSliderIndicator(List<NearMissDetailsEntity> nearMissDetails) {
     return Padding(
       padding: EdgeInsets.only(bottom: 15.h),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         spacing: 3.w,
         children: List.generate(
-          5,
+          nearMissDetails.length > 5 ? 5 : nearMissDetails.length,
           (indicatorIndex) => BlocBuilder<HealthSafetyBloc, HealthSafetyState>(
             buildWhen: (previous, current) => current is DetailSliderIndexState,
             builder: (context, state) {
@@ -215,23 +209,20 @@ class _CriticalNearMissDetailPageState
     );
   }
 
-  Widget _buildNearMissDetail(List<NearMissDetailEntity> nearMissDetails) {
+  Widget _buildNearMissDetail(List<NearMissDetailsEntity> nearMissDetails) {
     return CarouselSlider(
       carouselController: _carouselController,
-      // items: nearMissDetails.map(
-      //   (nearMissDetail) {
-      //     return const NearMissDetailItemWidget();
-      //   },
-      // ).toList(),
-      items: [
-        NearMissDetailItemWidget(),
-        NearMissDetailItemWidget(),
-        NearMissDetailItemWidget(),
-        NearMissDetailItemWidget(),
-        NearMissDetailItemWidget(),
-      ],
+      items: List.generate(
+        nearMissDetails.length,
+        (index) {
+          return NearMissDetailItemWidget(
+            neaMiss: nearMissDetails[index],
+          );
+        },
+      ),
       options: CarouselOptions(
         viewportFraction: 1,
+        height: 400,
         onPageChanged: (index, reason) {
           log('index: $index');
           _healthSafetyBloc
@@ -242,23 +233,30 @@ class _CriticalNearMissDetailPageState
   }
 
   Widget _buildCardHeader() {
-    return BucketHeader(
-      title: '${widget.organizationId} - ${widget.location}',
-      bucketColor: context.colors.greenKMK,
+    return Container(
+      alignment: Alignment.centerLeft,
+      padding: const EdgeInsets.symmetric(
+        horizontal: 12,
+        vertical: 6,
+      ),
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: context.colors.borderColor,
+          width: 0.7,
+        ),
+        borderRadius: const BorderRadius.vertical(
+          top: Radius.circular(8),
+        ),
+        color: context.colors.cardColor,
+      ),
+      child: Text(
+        '${widget.organizationId} - ${widget.location}',
+        style: TextStyle(
+          fontSize: 14,
+          color: context.colors.onSurface,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
     );
-  }
-
-  void _onRangePicked(PickerDateRange range) {
-    if (range.startDate == null || range.endDate == null) return;
-
-    _dateFilterBloc.add(ChangeDateEvent(
-      startDate: range.startDate!,
-      endDate: range.endDate!,
-    ));
-
-    _healthSafetyBloc.add(_fetchNearMissDetailsEvent.copyWith(
-      startDate: _dateFilterBloc.startDate,
-      endDate: _dateFilterBloc.endDate,
-    ));
   }
 }

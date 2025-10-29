@@ -46,7 +46,7 @@ class NearMissOrganizationItemCard extends StatelessWidget {
                 top: Radius.circular(10),
               ),
               color: nearMiss.opened > 0
-                  ? context.colors.redKMK
+                  ? context.colors.yellowKMK
                   : context.colors.greenKMK,
             ),
             padding: EdgeInsets.symmetric(
@@ -84,6 +84,7 @@ class NearMissOrganizationItemCard extends StatelessWidget {
                       child: NearMissCountCard(
                         text: 'Opened',
                         value: nearMiss.opened,
+                        hasIcon: true,
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -169,31 +170,47 @@ class NearMissOrganizationItemCard extends StatelessWidget {
 
   Row _buildTableRow(NearMissDetailEntity item) {
     final context = navigatorKey.currentContext!;
-    final style = TextStyle(color: context.colors.onSurface, fontSize: 12);
 
     return Row(
       children: [
+        // Location
         Expanded(
           child: Container(
             alignment: Alignment.centerLeft,
             height: 26,
             child: Text(
               item.location,
-              style: style,
+              style: TextStyle(color: context.colors.onSurface, fontSize: 12),
             ),
           ),
         ),
+
+        // Opened
         Expanded(
           child: Text(
             '${item.opened}',
-            style: style,
+            style: TextStyle(
+              color: item.opened > 0
+                  ? context.colors.yellowKMK
+                  : context.colors.onSurface,
+              fontSize: 12,
+              fontWeight: item.opened > 0 ? FontWeight.w600 : FontWeight.w400,
+            ),
             textAlign: TextAlign.center,
           ),
         ),
+
+        // Closed
         Expanded(
           child: Text(
             '${item.closed}',
-            style: style,
+            style: TextStyle(
+              color: item.closed > 0
+                  ? context.colors.greenKMK
+                  : context.colors.onSurface,
+              fontSize: 12,
+              fontWeight: item.closed > 0 ? FontWeight.w600 : FontWeight.w400,
+            ),
             textAlign: TextAlign.center,
           ),
         ),

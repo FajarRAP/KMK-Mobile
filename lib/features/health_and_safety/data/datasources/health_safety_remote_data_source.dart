@@ -24,7 +24,7 @@ import '../models/audit_compliance_detailed_model.dart';
 import '../models/audit_compliance_summary_model.dart';
 import '../models/audit_finding_model.dart';
 import '../models/near_miss_by_org/near_miss_model.dart';
-import '../models/near_miss_details/near_miss_detail_model.dart';
+import '../models/near_miss_details/near_miss_details_model.dart';
 
 abstract class HealthSafetyRemoteDataSource {
   Future<AuditComplianceSummaryEntity> fetchAuditCompliance(
@@ -34,7 +34,7 @@ abstract class HealthSafetyRemoteDataSource {
   Future<AuditComplianceDetailedEntity> fetchAuditComplianceDetails(
       FetchAuditComplianceDetailsUseCaseParams params);
   Future<NearMissEntity> fetchNearMiss(FetchNearMissUseCaseParams params);
-  Future<List<NearMissDetailEntity>> fetchNearMissDetails(
+  Future<List<NearMissDetailsEntity>> fetchNearMissDetails(
       FetchNearMissDetailsUseCaseParams params);
   Future<AccidentsSummaryEntity> getAccidentsByOrganization(
       GetAccidentsByOrganizationUseCaseParams params);
@@ -142,7 +142,7 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
   }
 
   @override
-  Future<List<NearMissDetailEntity>> fetchNearMissDetails(
+  Future<List<NearMissDetailsEntity>> fetchNearMissDetails(
       FetchNearMissDetailsUseCaseParams params) async {
     try {
       final response = await client.post(
@@ -158,7 +158,7 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
       final contents = List.from(response.data['data']);
 
       return contents
-          .map((e) => NearMissDetailModel.fromJson(e).toEntity())
+          .map((e) => NearMissDetailsModel.fromJson(e).toEntity())
           .toList();
     } on DioException catch (de) {
       throw handleDioException(de);

@@ -7,7 +7,6 @@ import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../core/configs/assets/app_vectors.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
-import '../../../../../core/configs/theme/app_theme.dart';
 import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
@@ -124,7 +123,6 @@ class _BucketCard extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: 15,
               vertical: 10,
             ),
             child: Column(
@@ -179,66 +177,71 @@ class _BucketItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          spacing: 3,
-          children: [
-            Text(
-              title,
-              style: TextStyle(
-                color: context.colors.softGreyColor,
-                fontSize: 12,
-                fontWeight: FontWeight.w400,
-                letterSpacing: -0.02,
-              ),
-            ),
-            PercentageRateWidget(
-              targetName: targetName,
-              percentage: accident?.lastResult ?? '0',
-            ),
-          ],
-        ),
-        if (accident == null)
-          Text(
-            'N/A',
-            style: TextStyle(
-              color: context.colors.resultTextColor,
-              fontSize: 24,
-              fontWeight: FontWeight.w700,
-              letterSpacing: -0.02,
-            ),
-          )
-        else
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 15,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
           Row(
-            spacing: 5,
+            spacing: 3,
             children: [
               Text(
-                accident!.result,
+                title,
                 style: TextStyle(
-                  color: context.colors.resultTextColor,
-                  fontSize: 30,
-                  fontWeight: FontWeight.w700,
+                  color: context.colors.softGreyColor,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w400,
                   letterSpacing: -0.02,
                 ),
               ),
-              SvgPicture.asset(
-                accident!.result.toDouble > 0.0
-                    ? AppVectors.warningIcon
-                    : AppVectors.done1Icon,
-                width: 18,
-                height: 18,
-                colorFilter: ColorFilter.mode(
-                  accident!.result.toDouble > 0.0
-                      ? context.colors.redKMK
-                      : context.colors.greenKMK,
-                  BlendMode.srcIn,
-                ),
+              PercentageRateWidget(
+                targetName: targetName,
+                percentage: accident?.lastResult ?? '0',
               ),
             ],
           ),
-      ],
+          if (accident == null)
+            Text(
+              'N/A',
+              style: TextStyle(
+                color: context.colors.resultTextColor,
+                fontSize: 30,
+                fontWeight: FontWeight.w700,
+                letterSpacing: -0.02,
+              ),
+            )
+          else
+            Row(
+              spacing: 5,
+              children: [
+                Text(
+                  accident!.result,
+                  style: TextStyle(
+                    color: context.colors.resultTextColor,
+                    fontSize: 30,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.02,
+                  ),
+                ),
+                SvgPicture.asset(
+                  accident!.result.toDouble > 0.0
+                      ? AppVectors.warningIcon
+                      : AppVectors.done1Icon,
+                  width: 18,
+                  height: 18,
+                  colorFilter: ColorFilter.mode(
+                    accident!.result.toDouble > 0.0
+                        ? context.colors.redKMK
+                        : context.colors.greenKMK,
+                    BlendMode.srcIn,
+                  ),
+                ),
+              ],
+            ),
+        ],
+      ),
     );
   }
 }

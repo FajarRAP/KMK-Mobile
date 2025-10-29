@@ -12,4 +12,11 @@ class OnTimeProductionDetailModel extends OnTimeProductionDetailEntity {
       result: json['result'] as String? ?? '',
     );
   }
+
+  OnTimeProductionDetailEntity toEntity() {
+    return OnTimeProductionDetailEntity(
+      name: name,
+      result: result,
+    );
+  }
 }

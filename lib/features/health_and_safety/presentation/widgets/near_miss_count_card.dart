@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
+import '../../../../core/configs/assets/app_vectors.dart';
 import '../../../../core/shared/shared_methods.dart';
 
 class NearMissCountCard extends StatelessWidget {
@@ -7,10 +9,12 @@ class NearMissCountCard extends StatelessWidget {
     super.key,
     required this.text,
     required this.value,
+    this.hasIcon = false,
   });
 
   final String text;
   final int value;
+  final bool hasIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -36,7 +40,9 @@ class NearMissCountCard extends StatelessWidget {
             child: Text(
               '${value}',
               style: TextStyle(
-                color: context.colors.onSurface,
+                color: text == 'Opened' && value > 0
+                    ? context.colors.yellowKMK
+                    : context.colors.onSurface,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -49,19 +55,22 @@ class NearMissCountCard extends StatelessWidget {
               fontWeight: FontWeight.w500,
             ),
           ),
-          const Spacer(),
-          Container(
-            decoration: BoxDecoration(
-              color: context.colors.greenKMK,
-              shape: BoxShape.circle,
-            ),
-            padding: const EdgeInsets.all(2),
-            child: const Icon(
-              Icons.check,
-              color: Colors.white,
-              size: 12,
-            ),
-          ),
+          ...(hasIcon
+              ? [
+                  const Spacer(),
+                  SvgPicture.asset(
+                    value > 0 ? AppVectors.warningIcon : AppVectors.done1Icon,
+                    colorFilter: ColorFilter.mode(
+                      value > 0
+                          ? context.colors.yellowKMK
+                          : context.colors.greenKMK,
+                      BlendMode.srcIn,
+                    ),
+                    width: 18,
+                    height: 18,
+                  ),
+                ]
+              : []),
         ],
       ),
     );

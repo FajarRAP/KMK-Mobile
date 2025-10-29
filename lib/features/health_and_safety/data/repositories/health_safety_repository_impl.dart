@@ -173,13 +173,28 @@ class HealthSafetyRepositoryImpl implements HealthSafetyRepository {
   }
 
   @override
-  Future<Either<Failure, List<NearMissDetailEntity>>> fetchNearMissDetail(
+  Future<Either<Failure, List<NearMissDetailsEntity>>> fetchNearMissDetails(
       FetchNearMissDetailsUseCaseParams params) async {
     try {
-      final result =
-          await healthSafetyRemoteDataSource.fetchNearMissDetails(params);
+      final hasConnection = await networkInfoService.hasConnection;
 
-      return Right(result);
+      if (hasConnection) {
+        final result =
+            await healthSafetyRemoteDataSource.fetchNearMissDetails(params);
+        await healthSafetyLocalDataSource.cacheNearMissDetails(params, result);
+
+        return Right(result);
+      } else {
+        final result =
+            await healthSafetyLocalDataSource.getNearMissDetails(params);
+
+        return Right(result);
+      }
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
     } on NotFoundException catch (ne) {
       return Left(NotFoundFailure(
         message: ne.message,

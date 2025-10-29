@@ -1739,3 +1739,204 @@ class AccidentsDetailL2ModelAdapter
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
+
+class OnTimeProductionModelAdapter extends TypeAdapter<OnTimeProductionModel> {
+  @override
+  final typeId = 40;
+
+  @override
+  OnTimeProductionModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return OnTimeProductionModel(
+      name: fields[0] as String,
+      rate: fields[1] as String,
+      result: fields[2] as String,
+      plan: fields[3] as String,
+      issues: (fields[4] as List).cast<OnTimeProductionIssueEntity>(),
+      details: (fields[5] as List).cast<OnTimeProductionDetailEntity>(),
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, OnTimeProductionModel obj) {
+    writer
+      ..writeByte(6)
+      ..writeByte(0)
+      ..write(obj.name)
+      ..writeByte(1)
+      ..write(obj.rate)
+      ..writeByte(2)
+      ..write(obj.result)
+      ..writeByte(3)
+      ..write(obj.plan)
+      ..writeByte(4)
+      ..write(obj.issues)
+      ..writeByte(5)
+      ..write(obj.details);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is OnTimeProductionModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class OnTimeProductionDetailModelAdapter
+    extends TypeAdapter<OnTimeProductionDetailModel> {
+  @override
+  final typeId = 41;
+
+  @override
+  OnTimeProductionDetailModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return OnTimeProductionDetailModel(
+      name: fields[0] as String,
+      result: fields[1] as String,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, OnTimeProductionDetailModel obj) {
+    writer
+      ..writeByte(2)
+      ..writeByte(0)
+      ..write(obj.name)
+      ..writeByte(1)
+      ..write(obj.result);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is OnTimeProductionDetailModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class OnTimeProductionIssueModelAdapter
+    extends TypeAdapter<OnTimeProductionIssueModel> {
+  @override
+  final typeId = 42;
+
+  @override
+  OnTimeProductionIssueModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return OnTimeProductionIssueModel(
+      no: fields[0] as String,
+      caseId: fields[1] as String,
+      rate: fields[2] as String,
+      pairs: fields[3] as String,
+      status: fields[4] as String,
+      issueDesc: fields[5] as String,
+      resolution: fields[6] as String,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, OnTimeProductionIssueModel obj) {
+    writer
+      ..writeByte(7)
+      ..writeByte(0)
+      ..write(obj.no)
+      ..writeByte(1)
+      ..write(obj.caseId)
+      ..writeByte(2)
+      ..write(obj.rate)
+      ..writeByte(3)
+      ..write(obj.pairs)
+      ..writeByte(4)
+      ..write(obj.status)
+      ..writeByte(5)
+      ..write(obj.issueDesc)
+      ..writeByte(6)
+      ..write(obj.resolution);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is OnTimeProductionIssueModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class NearMissDetailsModelAdapter extends TypeAdapter<NearMissDetailsModel> {
+  @override
+  final typeId = 43;
+
+  @override
+  NearMissDetailsModel read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return NearMissDetailsModel(
+      no: (fields[0] as num).toInt(),
+      caseId: fields[1] as String,
+      occuredDate: fields[2] as String,
+      caseDescription: fields[3] as String,
+      location: fields[4] as String,
+      type: fields[5] as String,
+      personInvolve: fields[6] as String,
+      status: fields[7] as String,
+      updates: fields[8] as String,
+      deadline: fields[9] as String,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, NearMissDetailsModel obj) {
+    writer
+      ..writeByte(10)
+      ..writeByte(0)
+      ..write(obj.no)
+      ..writeByte(1)
+      ..write(obj.caseId)
+      ..writeByte(2)
+      ..write(obj.occuredDate)
+      ..writeByte(3)
+      ..write(obj.caseDescription)
+      ..writeByte(4)
+      ..write(obj.location)
+      ..writeByte(5)
+      ..write(obj.type)
+      ..writeByte(6)
+      ..write(obj.personInvolve)
+      ..writeByte(7)
+      ..write(obj.status)
+      ..writeByte(8)
+      ..write(obj.updates)
+      ..writeByte(9)
+      ..write(obj.deadline);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is NearMissDetailsModelAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}

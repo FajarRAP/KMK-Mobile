@@ -263,7 +263,7 @@ class RouterObserver extends NavigatorObserver {
                 break;
               case 'L2':
                 healthSafetyBloc.add(
-                  FetchAuditComplianceEvent(
+                  FetchNearMissEvent(
                     startDate: dateFilterBloc.startDate,
                     endDate: dateFilterBloc.endDate,
                   ),

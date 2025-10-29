@@ -8,9 +8,11 @@ import '../../domain/entities/audit_compliance_detailed_entity.dart';
 import '../../domain/entities/audit_compliance_summary_entity.dart';
 import '../../domain/entities/audit_finding_entity.dart';
 import '../../domain/entities/near_miss_by_org/near_miss_entity.dart';
+import '../../domain/entities/near_miss_details/near_miss_detail_entity.dart';
 import '../../domain/usecases/fetch_audit_compliance_details_use_case.dart';
 import '../../domain/usecases/fetch_audit_compliance_use_case.dart';
 import '../../domain/usecases/fetch_audit_findings_use_case.dart';
+import '../../domain/usecases/fetch_near_miss_details_use_case.dart';
 import '../../domain/usecases/fetch_near_miss_use_case.dart';
 import '../../domain/usecases/get_accidents_by_organization_use_case.dart';
 import '../../domain/usecases/get_accidents_details_use_case.dart';
@@ -20,11 +22,16 @@ import '../models/audit_compliance_detailed_model.dart';
 import '../models/audit_compliance_summary_model.dart';
 import '../models/audit_finding_model.dart';
 import '../models/near_miss_by_org/near_miss_model.dart';
+import '../models/near_miss_details/near_miss_details_model.dart';
 
 abstract interface class HealthSafetyLocalDataSource {
   Future<void> cacheNearMiss(
       FetchNearMissUseCaseParams params, NearMissEntity entity);
   Future<NearMissEntity> getNearMiss(FetchNearMissUseCaseParams params);
+  Future<void> cacheNearMissDetails(FetchNearMissDetailsUseCaseParams params,
+      List<NearMissDetailsEntity> entities);
+  Future<List<NearMissDetailsEntity>> getNearMissDetails(
+      FetchNearMissDetailsUseCaseParams params);
   Future<void> cacheAuditCompliance(FetchAuditComplianceUseCaseParams params,
       AuditComplianceSummaryEntity entity);
   Future<AuditComplianceSummaryEntity> getAuditCompliance(
@@ -79,6 +86,38 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
       );
 
       return (result as NearMissModel).toEntity();
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<void> cacheNearMissDetails(FetchNearMissDetailsUseCaseParams params,
+      List<NearMissDetailsEntity> entities) async {
+    try {
+      final box = hive.box(HiveBox.dataBox);
+      await box.put(
+        'L2.NEARMISSDETAILS.${params.organizationId}.${params.location}',
+        entities.map((e) => NearMissDetailsModel.fromEntity(e)).toList(),
+      );
+    } catch (e) {
+      throw CacheException(message: '$e');
+    }
+  }
+
+  @override
+  Future<List<NearMissDetailsEntity>> getNearMissDetails(
+      FetchNearMissDetailsUseCaseParams params) async {
+    try {
+      final box = hive.box(HiveBox.dataBox);
+      final result = box.get(
+        'L2.NEARMISSDETAILS.${params.organizationId}.${params.location}',
+        defaultValue: <NearMissDetailsModel>[],
+      );
+
+      return List<NearMissDetailsModel>.from(result)
+          .map((e) => e.toEntity())
+          .toList();
     } catch (e) {
       throw CacheException(message: '$e');
     }

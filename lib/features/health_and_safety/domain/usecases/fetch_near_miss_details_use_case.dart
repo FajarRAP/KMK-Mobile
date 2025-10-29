@@ -8,15 +8,16 @@ import '../repositories/health_safety_repository.dart';
 
 class FetchNearMissDetailsUseCase
     implements
-        UseCase<List<NearMissDetailEntity>, FetchNearMissDetailsUseCaseParams> {
+        UseCase<List<NearMissDetailsEntity>,
+            FetchNearMissDetailsUseCaseParams> {
   FetchNearMissDetailsUseCase({required this.repository});
 
   final HealthSafetyRepository repository;
 
   @override
-  Future<Either<Failure, List<NearMissDetailEntity>>> call(
+  Future<Either<Failure, List<NearMissDetailsEntity>>> call(
       FetchNearMissDetailsUseCaseParams params) async {
-    return await repository.fetchNearMissDetail(params);
+    return await repository.fetchNearMissDetails(params);
   }
 }
 

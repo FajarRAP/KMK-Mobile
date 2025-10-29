@@ -44,22 +44,23 @@ class _DashboardPageState extends State<DashboardPage> {
       organizationId: _authBloc.user.organizationId,
       startDate: _dateFilterBloc.startDate,
       endDate: _dateFilterBloc.endDate,
-      periodCategory: 'WEEKLY',
+      periodCategory: 'weekly',
     );
     _dashboardBloc.add(_fetchDashboardSummariesMapEvent);
   }
 
-  void _onRangePicked(PickerDateRange range) {
-    if (range.startDate == null || range.endDate == null) return;
+  void _onRangePicked(PickerDateRange dateRange, String periodCategory) {
+    if (dateRange.startDate == null || dateRange.endDate == null) return;
 
     _dateFilterBloc.add(ChangeDateEvent(
-      startDate: range.startDate!,
-      endDate: range.endDate!,
+      startDate: dateRange.startDate!,
+      endDate: dateRange.endDate!,
     ));
 
     _dashboardBloc.add(_fetchDashboardSummariesMapEvent.copyWith(
-      startDate: range.startDate,
-      endDate: range.endDate,
+      startDate: dateRange.startDate,
+      endDate: dateRange.endDate,
+      periodCategory: periodCategory,
     ));
   }
 
@@ -82,9 +83,12 @@ class _DashboardPageState extends State<DashboardPage> {
             child: AppBarWidget(
               title: 'Dashboard',
               fontSize: 22.sp,
-              onWeeklySubmit: _onRangePicked,
-              onMonthlySelectionChanged: _onRangePicked,
-              onCustomSubmit: _onRangePicked,
+              onWeeklySubmit: (dateRange) =>
+                  _onRangePicked(dateRange, 'weekly'),
+              onMonthlySelectionChanged: (dateRange) =>
+                  _onRangePicked(dateRange, 'monthly'),
+              onCustomSubmit: (dateRange) =>
+                  _onRangePicked(dateRange, 'custom'),
             ),
           ),
           body: DefaultTabController(
