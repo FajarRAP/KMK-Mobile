@@ -252,34 +252,17 @@ class _BucketCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                RichText(
-                  text: TextSpan(
-                    children: [
-                      TextSpan(
-                        text: majorFindings?.result ?? '0',
-                        style: TextStyle(
-                          fontFamily: 'Inter',
-                          fontWeight: FontWeight.w700,
-                          color: (majorFindings?.result.toDouble ?? -1) == 0
-                              ? context.colors.greenKMK
-                              : context.colors.resultTextColor,
-                          fontSize: 36,
-                          letterSpacing: -0.03,
-                        ),
-                      ),
-                      TextSpan(
-                        text: ' / ${majorFindings?.target ?? 0}',
-                        style: TextStyle(
-                          fontFamily: 'Inter',
-                          fontWeight: FontWeight.w400,
-                          color: context.colors.softGreyColor,
-                          fontSize: 18,
-                          letterSpacing: -0.04,
-                        ),
-                      ),
-                    ],
+                Text(
+                  majorFindings?.result ?? '0',
+                  style: TextStyle(
+                    fontFamily: 'Inter',
+                    fontWeight: FontWeight.w700,
+                    color: (majorFindings?.result.toDouble ?? -1) == 0
+                        ? context.colors.greenKMK
+                        : context.colors.resultTextColor,
+                    fontSize: 36,
+                    letterSpacing: -0.03,
                   ),
-                  textAlign: TextAlign.center,
                 ),
               ],
             ),
