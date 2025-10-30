@@ -13,23 +13,19 @@ class FirstTimeThroughItemCardWidget extends StatelessWidget {
     super.key,
     this.onTap,
     required this.qualityReportDetail,
-    required this.thresholds,
+    required this.threshold,
   });
 
   final void Function()? onTap;
   final QualityReportDetailEntity qualityReportDetail;
-  final List<ThresholdEntity> thresholds;
+  final ThresholdEntity threshold;
 
   @override
   Widget build(BuildContext context) {
     final resultStr = '${qualityReportDetail.result}';
     final planStr = '${qualityReportDetail.plan}';
-    final color = thresholds.isEmpty
-        ? context.colors.greyKMK
-        : MapColorUtil.instance.mapColor(
-            qualityReportDetail.rate,
-            thresholds
-                .firstWhere((e) => e.thresholdName.toLowerCase() == 'ftt'));
+    final color =
+        MapColorUtil.instance.mapColor(qualityReportDetail.rate, threshold);
 
     return GestureDetector(
       onTap: onTap,

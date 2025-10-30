@@ -45,6 +45,7 @@ class CustomerPromiseBloc
         fetchCostDefectQcDetectionUseCase,
     required FetchCostDefectQcAccuracyUseCase fetchCostDefectQcAccuracyUseCase,
     required FetchCostingMiScoreUseCase fetchCostingMiScoreUseCase,
+    required this.organizationIds,
   })  : _fetchFirstTimeThroughUseCase = fetchFirstTimeThroughUseCase,
         _fetchFirstTimeThroughCategoriesUseCase =
             fetchFirstTimeThroughCategoriesUseCase,
@@ -84,8 +85,7 @@ class CustomerPromiseBloc
   final FetchCostDefectQcDetectionUseCase _fetchCostDefectQcDetectionUseCase;
   final FetchCostDefectQcAccuracyUseCase _fetchCostDefectQcAccuracyUseCase;
   final FetchCostingMiScoreUseCase _fetchCostingMiScoreUseCase;
-
-  final organizationIds = ['K1', 'K6'];
+  final List<String> organizationIds;
 
   FutureOr<void> _fetchFirstTimeThrough(
     FetchFirstTimeThroughEvent event,
@@ -93,66 +93,66 @@ class CustomerPromiseBloc
   ) async {
     emit(FetchFirstTimeThroughLoading());
 
-    final k1ThresholdParams = GetThresholdByCategoryUseCaseParams(
-      organizationId: 'K1',
-      startDate: event.startDate,
-      endDate: event.endDate,
-      category: 'FTT',
-      boxKey: 'L1.FTT.K1.THRESHOLDS',
-    );
-    final k6ThresholdParams = GetThresholdByCategoryUseCaseParams(
-      organizationId: 'K6',
-      startDate: event.startDate,
-      endDate: event.endDate,
-      category: 'FTT',
-      boxKey: 'L1.FTT.K6.THRESHOLDS',
-    );
-    final k1params = FetchFirstTimeThroughUseCaseParams(
-      organizationId: 'K1',
-      startDate: event.startDate,
-      endDate: event.endDate,
-    );
-    final k6params = FetchFirstTimeThroughUseCaseParams(
-      organizationId: 'K6',
-      startDate: event.startDate,
-      endDate: event.endDate,
-    );
+    final datas = <(
+      GetThresholdByCategoryUseCaseParams,
+      FetchFirstTimeThroughUseCaseParams
+    )>[];
 
-    final (k1ThresholdsResult, k6ThresholdsResult, k1Result, k6Result) = await (
-      _getThresholdByCategoryUseCase(k1ThresholdParams),
-      _getThresholdByCategoryUseCase(k6ThresholdParams),
-      _fetchFirstTimeThroughUseCase(k1params),
-      _fetchFirstTimeThroughUseCase(k6params)
-    ).wait;
+    for (final organizationId in organizationIds) {
+      final thresholdParams = GetThresholdByCategoryUseCaseParams(
+        organizationId: organizationId,
+        startDate: event.startDate,
+        endDate: event.endDate,
+        category: 'FTT',
+        boxKey: 'L1.FTT.$organizationId.THRESHOLDS',
+      );
+      final dataParams = FetchFirstTimeThroughUseCaseParams(
+        organizationId: organizationId,
+        startDate: event.startDate,
+        endDate: event.endDate,
+      );
+      datas.add((thresholdParams, dataParams));
+    }
 
-    final k1Thresholds = k1ThresholdsResult.getOrElse(() => []);
-    final k6Thresholds = k6ThresholdsResult.getOrElse(() => []);
+    final result = await Future.wait([
+      for (final data in datas)
+        (
+          _getThresholdByCategoryUseCase(data.$1),
+          _fetchFirstTimeThroughUseCase(data.$2),
+        ).wait,
+    ]);
 
-    final firstTimeThroughs = <FirstTimeThroughEntity>[];
+    final combinedDatas = <(ThresholdEntity, FirstTimeThroughEntity)>[];
     final failures = <Failure>[];
-    k1Result.fold(failures.add,
-        (firstTimeThrough) => firstTimeThroughs.add(firstTimeThrough));
-    k6Result.fold(failures.add,
-        (firstTimeThrough) => firstTimeThroughs.add(firstTimeThrough));
+    bool _condition(ThresholdEntity e) =>
+        e.thresholdName.toLowerCase() == 'ftt';
 
-    final isNotFound =
-        (failures.every((e) => e is NotFoundFailure) && failures.isNotEmpty) ||
-            (k1Thresholds.isEmpty && k6Thresholds.isEmpty);
+    for (var i = 0; i < organizationIds.length; i++) {
+      final orgId = organizationIds[i];
+      final (thresholdsResult, dataResult) = result[i];
 
-    if (isNotFound) {
-      return emit(const FetchFirstTimeThroughError(
-          NotFoundFailure(message: 'Data Not Found')));
+      final thresholds = thresholdsResult.getOrElse(() => []);
+
+      final threshold =
+          thresholds.firstWhere(_condition, orElse: ThresholdEntity.empty);
+
+      if (threshold == ThresholdEntity.empty()) {
+        failures
+            .add(NotFoundFailure(message: 'Threshold for $orgId not found'));
+        continue;
+      }
+
+      dataResult.fold(failures.add, (r) => combinedDatas.add((threshold, r)));
     }
 
-    if (firstTimeThroughs.length < 2) {
-      return emit(const FetchFirstTimeThroughError(
-          Failure(message: 'An error occurred')));
+    if (failures.isNotEmpty) {
+      final failureToEmit = failures.firstWhere((f) => f is! NotFoundFailure,
+          orElse: () => failures.first);
+
+      return emit(FetchFirstTimeThroughError(failureToEmit));
     }
 
-    emit(FetchFirstTimeThroughLoaded(
-      (firstTimeThroughs.first, k1Thresholds),
-      (firstTimeThroughs.last, k6Thresholds),
-    ));
+    emit(FetchFirstTimeThroughLoaded(combinedDatas: combinedDatas));
   }
 
   FutureOr<void> _fetchFirstTimeThroughCategory(

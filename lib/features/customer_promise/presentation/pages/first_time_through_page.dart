@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/footer_widget.dart';
+import '../../../../core/configs/constants/constants.dart';
+import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../domain/entities/first_time_through_entity.dart';
@@ -72,20 +73,16 @@ class _FirstTimeThroughPageState extends State<FirstTimeThroughPage> {
                 slivers: [
                   SliverPadding(
                     padding: const EdgeInsets.symmetric(vertical: 20),
-                    sliver: SliverList.list(
-                      children: [
-                        FirstTimeThroughOrganizationCard(
-                          organizationId: 'K1',
-                          firstTimeThrough: state.k1Datas.$1,
-                          thresholds: state.k1Datas.$2,
-                        ),
-                        SizedBox(height: 27.h),
-                        FirstTimeThroughOrganizationCard(
-                          organizationId: 'K6',
-                          firstTimeThrough: state.k6Datas.$1,
-                          thresholds: state.k6Datas.$2,
-                        ),
-                      ],
+                    sliver: SliverList.separated(
+                      itemBuilder: (context, index) =>
+                          FirstTimeThroughOrganizationCard(
+                        organizationId: Constants.organizationIds[index],
+                        firstTimeThrough: state.combinedDatas[index].$2,
+                        threshold: state.combinedDatas[index].$1,
+                      ),
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: 27),
+                      itemCount: Constants.organizationIds.length,
                     ),
                   ),
                   const SliverFillRemaining(
@@ -104,29 +101,24 @@ class _FirstTimeThroughPageState extends State<FirstTimeThroughPage> {
 
           if (state is FetchFirstTimeThroughError &&
               state.failure is NotFoundFailure) {
-            final k1Datas = FirstTimeThroughEntity.empty('K1');
-            final k6Datas = FirstTimeThroughEntity.empty('K6');
-
             return RefreshIndicator(
               onRefresh: () async => _customerPromiseBloc..add(_event),
               child: CustomScrollView(
                 slivers: [
                   SliverPadding(
                     padding: const EdgeInsets.symmetric(vertical: 20),
-                    sliver: SliverList.list(
-                      children: [
-                        FirstTimeThroughOrganizationCard(
-                          organizationId: 'K1',
-                          firstTimeThrough: k1Datas,
-                          thresholds: [],
+                    sliver: SliverList.separated(
+                      itemBuilder: (context, index) =>
+                          FirstTimeThroughOrganizationCard(
+                        organizationId: Constants.organizationIds[index],
+                        firstTimeThrough: FirstTimeThroughEntity.empty(
+                          Constants.organizationIds[index],
                         ),
-                        SizedBox(height: 27.h),
-                        FirstTimeThroughOrganizationCard(
-                          organizationId: 'K6',
-                          firstTimeThrough: k6Datas,
-                          thresholds: [],
-                        ),
-                      ],
+                        threshold: ThresholdEntity.empty(),
+                      ),
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: 27),
+                      itemCount: Constants.organizationIds.length,
                     ),
                   ),
                   const SliverFillRemaining(
@@ -140,12 +132,6 @@ class _FirstTimeThroughPageState extends State<FirstTimeThroughPage> {
                   )
                 ],
               ),
-            );
-          }
-
-          if (state is FetchFirstTimeThroughError) {
-            return Center(
-              child: Text(state.failure.message),
             );
           }
 

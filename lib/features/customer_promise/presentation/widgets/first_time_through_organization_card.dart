@@ -16,24 +16,19 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
   const FirstTimeThroughOrganizationCard({
     super.key,
     required this.firstTimeThrough,
-    required this.thresholds,
+    required this.threshold,
     required this.organizationId,
   });
 
   final FirstTimeThroughEntity firstTimeThrough;
-  final List<ThresholdEntity> thresholds;
+  final ThresholdEntity threshold;
   final String organizationId;
 
   @override
   Widget build(BuildContext context) {
     final ftt = firstTimeThrough.firstTimeThrough;
     final bottom = firstTimeThrough.bottom;
-    final color = thresholds.isEmpty
-        ? context.colors.greyKMK
-        : MapColorUtil.instance.mapColor(
-            ftt.rate,
-            thresholds
-                .firstWhere((e) => e.thresholdName.toLowerCase() == 'ftt'));
+    final color = MapColorUtil.instance.mapColor(ftt.rate, threshold);
 
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 10.h),
@@ -87,7 +82,7 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
                     });
                   },
                   qualityReport: ftt,
-                  thresholds: thresholds,
+                  threshold: threshold,
                   title: 'First Time Through (FTT)',
                 ),
                 SizedBox(height: 26.h),
@@ -106,7 +101,7 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
                       });
                     },
                     qualityReportDetail: ftt.details[innerIndex],
-                    thresholds: thresholds,
+                    threshold: threshold,
                   ),
                   separatorBuilder: (context, index) => SizedBox(height: 10.h),
                   itemCount: ftt.details.length,
@@ -133,7 +128,7 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
                     });
                   },
                   qualityReport: bottom,
-                  thresholds: thresholds,
+                  threshold: threshold,
                   title: 'Bottom',
                 ),
                 SizedBox(height: 26.h),
@@ -152,7 +147,7 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
                       });
                     },
                     qualityReportDetail: bottom.details[innerIndex],
-                    thresholds: thresholds,
+                    threshold: threshold,
                   ),
                   separatorBuilder: (context, index) => SizedBox(height: 10.h),
                   itemCount: bottom.details.length,
