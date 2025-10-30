@@ -181,19 +181,50 @@ class CustomerPromiseBloc
       _fetchFirstTimeThroughCategoriesUseCase(params)
     ).wait;
 
-    final thresholds = thresholdResult.getOrElse(() => []);
+    thresholdResult.fold(
+      (thresholdFailure) =>
+          emit(FetchFirstTimeThroughCategoryError(thresholdFailure)),
+      (thresholdList) {
+        ThresholdEntity? typeContribution;
+        ThresholdEntity? lineContribution;
+        ThresholdEntity? defectRate;
 
-    if (thresholds.isEmpty) {
-      final message =
-          'data ${event.organizationId} ${event.dataType} ${event.category} not found';
-      return emit(FetchFirstTimeThroughCategoryError(
-          NotFoundFailure(message: message.toUpperCase())));
-    }
+        for (final e in thresholdList) {
+          final name = e.thresholdName.toLowerCase();
+          if (name == 'type contribution') {
+            typeContribution = e;
+          } else if (name == 'line contribution') {
+            lineContribution = e;
+          } else if (name == 'defect rate') {
+            defectRate = e;
+          }
 
-    result.fold(
-      (failure) => emit(FetchFirstTimeThroughCategoryError(failure)),
-      (categories) =>
-          emit(FetchFirstTimeThroughCategoryLoaded(categories, thresholds)),
+          if (typeContribution != null &&
+              lineContribution != null &&
+              defectRate != null) {
+            break;
+          }
+        }
+
+        final thresholds = [
+          typeContribution ?? ThresholdEntity.empty(),
+          lineContribution ?? ThresholdEntity.empty(),
+          defectRate ?? ThresholdEntity.empty(),
+        ];
+
+        if (thresholds.contains(ThresholdEntity.empty())) {
+          final message =
+              'data ${event.organizationId} ${event.dataType} ${event.category} not found';
+          return emit(FetchFirstTimeThroughCategoryError(
+              NotFoundFailure(message: message.toUpperCase())));
+        }
+
+        result.fold(
+            (resultFailure) =>
+                emit(FetchFirstTimeThroughCategoryError(resultFailure)),
+            (ifRight) =>
+                emit(FetchFirstTimeThroughCategoryLoaded(ifRight, thresholds)));
+      },
     );
   }
 
