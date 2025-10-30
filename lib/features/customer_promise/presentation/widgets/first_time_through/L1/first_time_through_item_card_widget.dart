@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../common/utils/map_color_util.dart';
-import '../../../../core/configs/constants/constants.dart';
-import '../../../../core/domain/entities/threshold_entity.dart';
-import '../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
-import '../../../../core/shared/shared_methods.dart';
-import '../../domain/entities/quality_report_detail_entity.dart';
+import '../../../../../../common/utils/map_color_util.dart';
+import '../../../../../../core/configs/constants/constants.dart';
+import '../../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
+import '../../../../../../core/shared/shared_methods.dart';
+import '../../../../domain/entities/quality_report_detail_entity.dart';
 
 class FirstTimeThroughItemCardWidget extends StatelessWidget {
   const FirstTimeThroughItemCardWidget({
@@ -31,11 +30,11 @@ class FirstTimeThroughItemCardWidget extends StatelessWidget {
       onTap: onTap,
       child: Container(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(10.r),
           border: Border.all(
             color: context.colors.borderColor,
-            width: 0.7.r,
+            width: .7,
           ),
+          borderRadius: BorderRadius.circular(10),
           boxShadow: cardBoxShadow,
           color: context.colors.cardSurfaceSoft,
         ),
@@ -43,45 +42,47 @@ class FirstTimeThroughItemCardWidget extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: 10.w,
-                vertical: 4.h,
-              ),
               decoration: BoxDecoration(
-                color: context.colors.cardSurfaceSoft,
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(10),
                 ),
-                border: Border(
-                  bottom: BorderSide(
-                    color: context.colors.borderColor,
-                    width: 0.5.h,
-                  ),
-                ),
+                color: context.colors.cardSurfaceSoft,
+              ),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 10,
+                vertical: 4,
               ),
               child: Text(
                 qualityReportDetail.name,
                 style: TextStyle(
                   color: context.colors.onSurface,
-                  fontSize: 14.sp,
+                  fontSize: 14,
                   fontWeight: FontWeight.w600,
                   letterSpacing: -0.02,
                 ),
               ),
             ),
+            Divider(
+              color: context.colors.borderColor,
+              height: 1,
+              thickness: .5,
+            ),
             Padding(
-              padding: EdgeInsets.fromLTRB(5.w, 15.h, 5.w, 14.h),
+              padding: const EdgeInsets.symmetric(
+                horizontal: 5,
+                vertical: 15,
+              ),
               child: Column(
                 children: [
                   Row(
                     children: [
                       Expanded(
                         child: Padding(
-                          padding: EdgeInsets.only(left: 15.w),
+                          padding: const EdgeInsets.only(left: 15),
                           child: Text(
                             qualityReportDetail.rate,
                             style: TextStyle(
-                              fontSize: 30.sp,
+                              fontSize: 30,
                               color: color == context.colors.greyKMK
                                   ? context.colors.resultTextColor
                                   : color,
@@ -92,12 +93,12 @@ class FirstTimeThroughItemCardWidget extends StatelessWidget {
                         ),
                       ),
                       Column(
-                        spacing: 5.h,
+                        spacing: 5,
                         children: [
                           Text(
                             'Total ${qualityReportDetail.name} / Total Production',
                             style: TextStyle(
-                              fontSize: 12.sp,
+                              fontSize: 12,
                               color: context.colors.onSurface,
                               fontWeight: FontWeight.w400,
                               letterSpacing: -0.03,
@@ -107,7 +108,7 @@ class FirstTimeThroughItemCardWidget extends StatelessWidget {
                             alignment: Alignment.center,
                             children: [
                               SizedBox(
-                                width: 205.w,
+                                width: 205,
                                 child: AnimatedLinearProgressIndicator(
                                   result: resultStr,
                                   target: planStr,
@@ -116,8 +117,8 @@ class FirstTimeThroughItemCardWidget extends StatelessWidget {
                               ),
                               Text(
                                 '${resultStr.toThousandSeparator} / ${planStr.toThousandSeparator}',
-                                style: TextStyle(
-                                  fontSize: 12.sp,
+                                style: const TextStyle(
+                                  fontSize: 12,
                                   color: Colors.white,
                                   fontWeight: FontWeight.w500,
                                   letterSpacing: -0.03,
