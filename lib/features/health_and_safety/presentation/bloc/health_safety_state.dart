@@ -140,15 +140,15 @@ class FetchAuditComplianceDetailsLoading extends FetchAuditComplianceDetails {}
 
 class FetchAuditComplianceDetailsLoaded extends FetchAuditComplianceDetails {
   const FetchAuditComplianceDetailsLoaded(
-    this.auditComplianceDetail,
+    this.auditComplianceDetails,
     this.threshold,
   );
 
-  final AuditComplianceDetailedEntity auditComplianceDetail;
+  final List<AuditComplianceDetailedEntity> auditComplianceDetails;
   final ThresholdEntity threshold;
 
   @override
-  List<Object> get props => [auditComplianceDetail, threshold];
+  List<Object> get props => [auditComplianceDetails, threshold];
 }
 
 class FetchAuditComplianceDetailsError extends FetchAuditComplianceDetails {

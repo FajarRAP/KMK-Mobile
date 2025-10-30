@@ -31,7 +31,7 @@ abstract class HealthSafetyRemoteDataSource {
       FetchAuditComplianceUseCaseParams params);
   Future<List<AuditFindingEntity>> fetchAuditFindings(
       FetchAuditFindingsUseCaseParams params);
-  Future<AuditComplianceDetailedEntity> fetchAuditComplianceDetails(
+  Future<List<AuditComplianceDetailedEntity>> fetchAuditComplianceDetails(
       FetchAuditComplianceDetailsUseCaseParams params);
   Future<NearMissEntity> fetchNearMiss(FetchNearMissUseCaseParams params);
   Future<List<NearMissDetailsEntity>> fetchNearMissDetails(
@@ -231,7 +231,7 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
   }
 
   @override
-  Future<AuditComplianceDetailedEntity> fetchAuditComplianceDetails(
+  Future<List<AuditComplianceDetailedEntity>> fetchAuditComplianceDetails(
       FetchAuditComplianceDetailsUseCaseParams params) async {
     try {
       final response = await client.post(
@@ -246,7 +246,9 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
 
       final content = response.data['data'];
 
-      return AuditComplianceDetailedModel.fromJson(content).toEntity();
+      return List.from(content)
+          .map((e) => AuditComplianceDetailedModel.fromJson(e).toEntity())
+          .toList();
     } on DioException catch (de) {
       throw handleDioException(de);
     } on NotFoundException catch (_) {

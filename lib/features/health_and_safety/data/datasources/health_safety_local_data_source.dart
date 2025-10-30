@@ -51,8 +51,8 @@ abstract interface class HealthSafetyLocalDataSource {
       GetAccidentsDetailsUseCaseParams params);
   Future<void> cacheAuditComplianceDetails(
       FetchAuditComplianceDetailsUseCaseParams params,
-      AuditComplianceDetailedEntity entity);
-  Future<AuditComplianceDetailedEntity> getAuditComplianceDetails(
+      List<AuditComplianceDetailedEntity> entities);
+  Future<List<AuditComplianceDetailedEntity>> getAuditComplianceDetails(
       FetchAuditComplianceDetailsUseCaseParams params);
 }
 
@@ -252,12 +252,12 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
   @override
   Future<void> cacheAuditComplianceDetails(
       FetchAuditComplianceDetailsUseCaseParams params,
-      AuditComplianceDetailedEntity entity) async {
+      List<AuditComplianceDetailedEntity> entities) async {
     try {
       final box = hive.box(HiveBox.dataBox);
       await box.put(
-        'L2.AUDIT.COMPLIANCE.${params.organizationId}.${params.category}',
-        AuditComplianceDetailedModel.fromEntity(entity),
+        'L2.AUDIT.COMPLIANCE.${params.organizationId}.${params.category}.${params.name}',
+        entities.map(AuditComplianceDetailedModel.fromEntity).toList(),
       );
     } catch (e) {
       throw CacheException(message: '$e');
@@ -265,18 +265,20 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
   }
 
   @override
-  Future<AuditComplianceDetailedEntity> getAuditComplianceDetails(
+  Future<List<AuditComplianceDetailedEntity>> getAuditComplianceDetails(
       FetchAuditComplianceDetailsUseCaseParams params) async {
     try {
       final box = hive.box(HiveBox.dataBox);
       final result = box.get(
-        'L2.AUDIT.COMPLIANCE.${params.organizationId}.${params.category}',
-        defaultValue: AuditComplianceDetailedEntity.empty(),
+        'L2.AUDIT.COMPLIANCE.${params.organizationId}.${params.category}.${params.name}',
+        defaultValue: [AuditComplianceDetailedEntity.empty()]
+            .map(AuditComplianceDetailedModel.fromEntity)
+            .toList(),
       );
 
-      return result is AuditComplianceDetailedModel
-          ? result.toEntity()
-          : result;
+      return List<AuditComplianceDetailedModel>.from(result)
+          .map((e) => e.toEntity())
+          .toList();
     } catch (e) {
       throw CacheException(message: '$e');
     }

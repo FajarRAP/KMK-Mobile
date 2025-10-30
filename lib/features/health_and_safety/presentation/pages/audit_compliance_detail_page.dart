@@ -43,9 +43,10 @@ class _AuditComplianceDetailPageState extends State<AuditComplianceDetailPage> {
 
     _event = FetchAuditComplianceDetailsEvent(
       organizationId: widget.organizationId,
-      category: widget.category,
       startDate: _dateFilterBloc.state.startDate,
       endDate: _dateFilterBloc.state.endDate,
+      category: widget.category,
+      name: widget.name,
     );
 
     _healthSafetyBloc.add(_event);
@@ -75,29 +76,57 @@ class _AuditComplianceDetailPageState extends State<AuditComplianceDetailPage> {
           }
 
           if (state is FetchAuditComplianceDetailsLoaded) {
-            return const SizedBox();
+            return RefreshIndicator(
+              onRefresh: () async => _healthSafetyBloc.add(_event.copyWith(
+                startDate: _dateFilterBloc.startDate,
+                endDate: _dateFilterBloc.endDate,
+              )),
+              child: CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: _MainCard(
+                      organizationId: widget.organizationId,
+                      datas: state.auditComplianceDetails,
+                    ),
+                  ),
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: FooterWidget(text: '-'),
+                    ),
+                  ),
+                ],
+              ),
+            );
           }
 
           if (state is FetchAuditComplianceDetailsError &&
               state.failure is NotFoundFailure) {
             final empty = AuditComplianceDetailedEntity.empty();
 
-            return CustomScrollView(
-              slivers: [
-                SliverToBoxAdapter(
-                  child: _MainCard(
-                    organizationId: widget.organizationId,
-                    data: empty,
+            return RefreshIndicator(
+              onRefresh: () async => _healthSafetyBloc.add(_event.copyWith(
+                startDate: _dateFilterBloc.startDate,
+                endDate: _dateFilterBloc.endDate,
+              )),
+              child: CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: _MainCard(
+                      organizationId: widget.organizationId,
+                      datas: [empty],
+                    ),
                   ),
-                ),
-                const SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: Align(
-                    alignment: Alignment.bottomCenter,
-                    child: FooterWidget(text: '-'),
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: FooterWidget(text: '-'),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             );
           }
 
@@ -125,11 +154,11 @@ class _AuditComplianceDetailPageState extends State<AuditComplianceDetailPage> {
 class _MainCard extends StatelessWidget {
   const _MainCard({
     required this.organizationId,
-    required this.data,
+    required this.datas,
   });
 
   final String organizationId;
-  final AuditComplianceDetailedEntity data;
+  final List<AuditComplianceDetailedEntity> datas;
 
   @override
   Widget build(BuildContext context) {
@@ -152,7 +181,7 @@ class _MainCard extends StatelessWidget {
               vertical: 4,
             ),
             child: Text(
-              '${organizationId} Information',
+              '${organizationId} - Information',
               style: TextStyle(
                 color: context.colors.onSurface,
                 fontWeight: FontWeight.w600,
@@ -163,60 +192,77 @@ class _MainCard extends StatelessWidget {
             height: 1,
             color: context.colors.borderColor,
           ),
-          Container(
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: context.colors.borderColor,
-                width: .7,
-              ),
-              borderRadius: BorderRadius.circular(10),
-              boxShadow: cardBoxShadow,
-              color: context.colors.cardSurface,
-            ),
-            margin: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 15,
-            ),
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 15,
-            ),
-            child: Column(
-              spacing: 30,
-              children: [
-                _InfoRow(label: 'Date', value: data.date),
-                _InfoRow(label: 'Issue', value: data.issue),
-                _InfoRow(label: 'Action Plane', value: data.actionPlane),
-                _InfoRow(label: 'Category', value: data.category),
-                _InfoRow(label: 'Type', value: data.type),
-                _InfoRow(label: 'PIC', value: data.pic),
-                _InfoRow(label: 'Photo', value: data.photo),
-                _InfoRow(label: 'Area', value: data.area),
-                _InfoRow(label: 'Deadline', value: data.deadline),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        'Action Status',
-                        style: TextStyle(
-                          color: context.colors.softGreyColor,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: ActionBadge(
-                        text: data.actionStatus,
-                        color: context.colors.greenKMK,
-                      ),
-                    ),
-                  ],
+          ListView.builder(
+            itemBuilder: (context, index) =>
+                _AuditComplianceDetailedCard(data: datas[index]),
+            itemCount: datas.length,
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AuditComplianceDetailedCard extends StatelessWidget {
+  const _AuditComplianceDetailedCard({required this.data});
+
+  final AuditComplianceDetailedEntity data;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: context.colors.borderColor,
+          width: .7,
+        ),
+        borderRadius: BorderRadius.circular(10),
+        boxShadow: cardBoxShadow,
+        color: context.colors.cardSurface,
+      ),
+      margin: const EdgeInsets.symmetric(
+        horizontal: 10,
+        vertical: 15,
+      ),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 10,
+        vertical: 15,
+      ),
+      child: Column(
+        spacing: 30,
+        children: [
+          _InfoRow(label: 'Date', value: data.date),
+          _InfoRow(label: 'Issue', value: data.description),
+          _InfoRow(label: 'Action Plan', value: data.actionPlan),
+          _InfoRow(label: 'Category', value: data.category),
+          _InfoRow(label: 'Type', value: data.type),
+          _InfoRow(label: 'PIC', value: data.personInCharge),
+          _InfoRow(label: 'Photo', value: data.photoUrl),
+          _InfoRow(label: 'Area', value: data.area),
+          _InfoRow(label: 'Deadline', value: data.dueDate),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Expanded(
+                child: Text(
+                  'Action Status',
+                  style: TextStyle(
+                    color: context.colors.softGreyColor,
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-              ],
-            ),
-          )
+              ),
+              Expanded(
+                child: ActionBadge(
+                  text: data.actionStatus,
+                  color: context.colors.greenKMK,
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );
