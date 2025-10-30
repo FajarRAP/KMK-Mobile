@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
@@ -11,7 +10,7 @@ import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../bloc/customer_promise_bloc.dart';
-import '../widgets/first_time_through_detail_card_item_widget.dart';
+import '../widgets/first_time_through/L2/first_time_through_detail_card_item_widget.dart';
 
 class FirstTimeThroughDetailPage extends StatefulWidget {
   const FirstTimeThroughDetailPage({
@@ -96,9 +95,10 @@ class _FirstTimeThroughDetailPageState
                       itemBuilder: (context, index) =>
                           FirstTimeThroughDetailCardItemWidget(
                         firstTimeThroughCategory: state.categories[index],
+                        thresholds: state.thresholds,
                       ),
                       separatorBuilder: (context, index) =>
-                          SizedBox(height: 15.h),
+                          const SizedBox(height: 15),
                       itemCount: state.categories.length,
                     ),
                   ),
