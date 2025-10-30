@@ -594,6 +594,7 @@ class CustomerPromiseBloc
       organizationId: event.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
+      category: 'mi score',
       boxKey: 'L1.COSTING_MI_SCORE.${event.organizationId}.THRESHOLDS',
     );
 
