@@ -11,7 +11,7 @@ import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../domain/entities/first_time_through_entity.dart';
 import '../bloc/customer_promise_bloc.dart';
-import '../widgets/first_time_through_organization_card.dart';
+import '../widgets/first_time_through/L1/first_time_through_organization_card.dart';
 
 class FirstTimeThroughPage extends StatefulWidget {
   const FirstTimeThroughPage({super.key});
@@ -102,7 +102,11 @@ class _FirstTimeThroughPageState extends State<FirstTimeThroughPage> {
           if (state is FetchFirstTimeThroughError &&
               state.failure is NotFoundFailure) {
             return RefreshIndicator(
-              onRefresh: () async => _customerPromiseBloc..add(_event),
+              onRefresh: () async => _customerPromiseBloc
+                ..add(_event.copyWith(
+                  startDate: _dateFilterBloc.startDate,
+                  endDate: _dateFilterBloc.endDate,
+                )),
               child: CustomScrollView(
                 slivers: [
                   SliverPadding(
