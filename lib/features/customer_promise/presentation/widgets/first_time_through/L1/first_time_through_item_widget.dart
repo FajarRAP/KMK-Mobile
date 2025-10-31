@@ -1,36 +1,30 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../common/utils/map_color_util.dart';
-import '../../../../core/domain/entities/threshold_entity.dart';
-import '../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
-import '../../../../core/shared/shared_methods.dart';
-import '../../domain/entities/quality_report_entity.dart';
+import '../../../../../../common/utils/map_color_util.dart';
+import '../../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
+import '../../../../../../core/shared/shared_methods.dart';
+import '../../../../domain/entities/quality_report_entity.dart';
 
 class FirstTimeThroughItemWidget extends StatelessWidget {
   const FirstTimeThroughItemWidget({
     super.key,
     this.onTap,
     required this.qualityReport,
-    required this.thresholds,
+    required this.threshold,
     required this.title,
   });
 
   final void Function()? onTap;
   final QualityReportEntity qualityReport;
-  final List<ThresholdEntity> thresholds;
+  final ThresholdEntity threshold;
   final String title;
 
   @override
   Widget build(BuildContext context) {
     final resultStr = '${qualityReport.result}';
     final planStr = '${qualityReport.plan}';
-    final color = thresholds.isEmpty
-        ? context.colors.greyKMK
-        : MapColorUtil.instance.mapColor(
-            qualityReport.rate,
-            thresholds
-                .firstWhere((e) => e.thresholdName.toLowerCase() == 'ftt'));
+    final color = MapColorUtil.instance.mapColor(qualityReport.rate, threshold);
 
     return GestureDetector(
       onTap: onTap,
@@ -42,11 +36,11 @@ class FirstTimeThroughItemWidget extends StatelessWidget {
             style: TextStyle(
               color: context.colors.onSurface,
               letterSpacing: -0.03,
-              fontSize: 14.sp,
+              fontSize: 14,
               fontWeight: FontWeight.w600,
             ),
           ),
-          SizedBox(height: 15.h),
+          const SizedBox(height: 15),
           Row(
             children: [
               Expanded(
@@ -58,7 +52,7 @@ class FirstTimeThroughItemWidget extends StatelessWidget {
                         ? context.colors.resultTextColor
                         : color,
                     letterSpacing: -0.03,
-                    fontSize: 30.sp,
+                    fontSize: 30,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -66,14 +60,14 @@ class FirstTimeThroughItemWidget extends StatelessWidget {
               Expanded(
                 flex: 3,
                 child: Column(
-                  spacing: 5.h,
+                  spacing: 5,
                   children: [
                     Text(
                       'Total A-Grade / Total Production',
                       style: TextStyle(
                         color: context.colors.onSurface,
                         letterSpacing: -0.03,
-                        fontSize: 12.sp,
+                        fontSize: 12,
                         fontWeight: FontWeight.w400,
                       ),
                     ),
@@ -81,7 +75,7 @@ class FirstTimeThroughItemWidget extends StatelessWidget {
                       alignment: Alignment.center,
                       children: [
                         SizedBox(
-                          width: 225.w,
+                          width: 225,
                           child: AnimatedLinearProgressIndicator(
                             color: color,
                             result: resultStr,
@@ -90,10 +84,10 @@ class FirstTimeThroughItemWidget extends StatelessWidget {
                         ),
                         Text(
                           '${resultStr.toThousandSeparator} / ${planStr.toThousandSeparator}',
-                          style: TextStyle(
+                          style: const TextStyle(
                             color: Colors.white,
                             letterSpacing: -0.03,
-                            fontSize: 12.sp,
+                            fontSize: 12,
                             fontWeight: FontWeight.w500,
                           ),
                         ),

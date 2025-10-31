@@ -52,13 +52,12 @@ class FetchCostingMiScoreState extends CustomerPromiseState {
 class FetchFirstTimeThroughLoading extends FetchFirstTimeThrough {}
 
 class FetchFirstTimeThroughLoaded extends FetchFirstTimeThrough {
-  const FetchFirstTimeThroughLoaded(this.k1Datas, this.k6Datas);
+  const FetchFirstTimeThroughLoaded({required this.combinedDatas});
 
-  final (FirstTimeThroughEntity, List<ThresholdEntity>) k1Datas;
-  final (FirstTimeThroughEntity, List<ThresholdEntity>) k6Datas;
+  final List<(ThresholdEntity, FirstTimeThroughEntity)> combinedDatas;
 
   @override
-  List<Object> get props => [k1Datas, k6Datas];
+  List<Object> get props => [combinedDatas];
 }
 
 class FetchFirstTimeThroughError extends FetchFirstTimeThrough {

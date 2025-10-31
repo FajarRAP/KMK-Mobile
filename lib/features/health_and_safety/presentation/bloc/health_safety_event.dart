@@ -55,6 +55,7 @@ class FetchAuditComplianceDetailsEvent extends HealthSafetyEvent {
     required this.startDate,
     required this.endDate,
     required this.category,
+    required this.name,
   });
 
   FetchAuditComplianceDetailsEvent copyWith({
@@ -62,12 +63,14 @@ class FetchAuditComplianceDetailsEvent extends HealthSafetyEvent {
     DateTime? startDate,
     DateTime? endDate,
     String? category,
+    String? name,
   }) {
     return FetchAuditComplianceDetailsEvent(
       organizationId: organizationId ?? this.organizationId,
       startDate: startDate ?? this.startDate,
       endDate: endDate ?? this.endDate,
       category: category ?? this.category,
+      name: name ?? this.name,
     );
   }
 
@@ -75,9 +78,11 @@ class FetchAuditComplianceDetailsEvent extends HealthSafetyEvent {
   final DateTime startDate;
   final DateTime endDate;
   final String category;
+  final String name;
 
   @override
-  List<Object> get props => [organizationId, startDate, endDate, category];
+  List<Object> get props =>
+      [organizationId, startDate, endDate, category, name];
 }
 
 class FetchNearMissDetailsEvent extends HealthSafetyEvent {

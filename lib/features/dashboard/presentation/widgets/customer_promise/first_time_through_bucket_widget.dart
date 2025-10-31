@@ -6,7 +6,6 @@ import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../common/utils/number_util.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
-import '../../../../../core/configs/theme/app_theme.dart';
 import '../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
 import '../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';

@@ -1,0 +1,13 @@
+{
+    "no": 1,
+    "date": "2025-08-07",
+    "description": "It was found that the UV machine cooling system required repair, and although mechanics had been informed, there was no evidence ensuring that the machine cover was properly installed before operation",
+    "area": "Plant D7",
+    "actionPlan": "Communication to mechanics regarding the repair of the UV machine cooling system could be improved by establishing documented evidence and routine verification to ensure that the machine cover is always installed before operation",
+    "personInCharge": "Mechanic Plant D7",
+    "dueDate": "2025-08-11",
+    "status": "DONE",
+    "photo": "3d80dd20db8eaeb820250908114234.sci",
+    "category": "MESH",
+    "type": "MESH August"
+}

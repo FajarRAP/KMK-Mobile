@@ -43,6 +43,7 @@ import '../../features/health_and_safety/data/models/accidents_by_organization/a
 import '../../features/health_and_safety/data/models/accidents_by_organization/accidents_summary_model.dart';
 import '../../features/health_and_safety/data/models/accidents_details/accidents_detail_model.dart';
 import '../../features/health_and_safety/data/models/audit_compliance_detail_model.dart';
+import '../../features/health_and_safety/data/models/audit_compliance_detailed_model.dart';
 import '../../features/health_and_safety/data/models/audit_compliance_model.dart';
 import '../../features/health_and_safety/data/models/audit_compliance_summary_model.dart';
 import '../../features/health_and_safety/data/models/audit_finding_model.dart';
@@ -110,6 +111,8 @@ import '../data/models/threshold_model.dart';
     AdapterSpec<AuditComplianceDetailModel>(),
     // L2 Audit Compliance (Findings)
     AdapterSpec<AuditFindingModel>(),
+    // L2 Audit Compliance
+    AdapterSpec<AuditComplianceDetailedModel>(),
     // L1 Costing Mi Score
     AdapterSpec<CostingMiScoreModel>(),
     // L1 Cost Defect

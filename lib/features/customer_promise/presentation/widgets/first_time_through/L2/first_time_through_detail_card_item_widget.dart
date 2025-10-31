@@ -1,22 +1,23 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../common/utils/map_color_util.dart';
-import '../../../../core/configs/constants/constants.dart';
-import '../../../../core/shared/shared_methods.dart';
-import '../../domain/entities/first_time_through_category_entity.dart';
-import '../../domain/entities/quality_report_detail_entity.dart';
-import '../bloc/customer_promise_bloc.dart';
-import 'ftt_detail_item.dart';
+import '../../../../../../common/utils/map_color_util.dart';
+import '../../../../../../core/configs/constants/constants.dart';
+import '../../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../../../core/shared/shared_methods.dart';
+import '../../../../../dashboard/presentation/widgets/bucket_header.dart';
+import '../../../../domain/entities/first_time_through_category_entity.dart';
+import '../../../../domain/entities/quality_report_detail_entity.dart';
+import 'first_time_through_detail_item.dart';
 
 class FirstTimeThroughDetailCardItemWidget extends StatefulWidget {
   const FirstTimeThroughDetailCardItemWidget({
     super.key,
     required this.firstTimeThroughCategory,
+    required this.thresholds,
   });
 
   final FirstTimeThroughCategoryEntity firstTimeThroughCategory;
+  final List<ThresholdEntity> thresholds;
 
   @override
   State<FirstTimeThroughDetailCardItemWidget> createState() =>
@@ -37,59 +38,43 @@ class _FirstTimeThroughDetailCardItemWidgetState
           color: context.colors.borderColor,
           width: .7,
         ),
-        borderRadius: BorderRadius.circular(10.r),
+        borderRadius: BorderRadius.circular(10),
         boxShadow: cardBoxShadow,
         color: context.colors.cardSurface,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
-            buildWhen: (previous, current) =>
-                current is FetchFirstTimeThroughCategory,
-            builder: (context, state) {
-              final color = switch (state) {
-                final FetchFirstTimeThroughCategoryLoaded s =>
-                  MapColorUtil.instance.mapColor(
-                      report.rate,
-                      s.thresholds.firstWhere((e) =>
-                          e.thresholdName.toLowerCase() ==
-                          'type contribution')),
-                _ => context.colors.greyKMK,
-              };
-
-              return Container(
-                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-                decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(10),
-                  ),
-                  color: color,
-                ),
-                child: Text(
-                  report.name,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              );
-            },
+          BucketHeader(
+            title: report.name,
+            bucketColor: MapColorUtil.instance
+                .mapColor(report.rate, widget.thresholds[0]),
           ),
           Padding(
-            padding: EdgeInsets.fromLTRB(15.w, 10.h, 15.w, 10.h),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 15,
+              vertical: 10,
+            ),
             child: Column(
-              spacing: 20.h,
+              spacing: 20,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                FTTDetailItem(
+                FirstTimeThroughDetailItem(
                   title: 'FTT',
                   rate: report.rate,
                   result: report.result,
                   plan: report.plan,
+                  rateColor: MapColorUtil.instance.mapColor(
+                    report.rate,
+                    widget.thresholds[1],
+                  ),
                 ),
-                if (_isTableAppeared) _buildTable(),
+                if (_isTableAppeared)
+                  _Table(
+                    rows: widget.firstTimeThroughCategory.details,
+                    fttDetailRateColor: (rate) => MapColorUtil.instance
+                        .mapColor(rate, widget.thresholds[2]),
+                  ),
                 SizedBox(
                   height: 32,
                   child: OutlinedButton(
@@ -102,7 +87,7 @@ class _FirstTimeThroughDetailCardItemWidgetState
                       ),
                       side: BorderSide(
                         color: context.colors.primaryIdeasBlue,
-                        width: 0.7,
+                        width: .7,
                       ),
                     ),
                     child: Text(
@@ -123,13 +108,28 @@ class _FirstTimeThroughDetailCardItemWidgetState
       ),
     );
   }
+}
 
-  Widget _buildTable() {
-    final rows = widget.firstTimeThroughCategory.details;
-    final style = TextStyle(
+class _Table extends StatelessWidget {
+  const _Table({
+    required this.rows,
+    required this.fttDetailRateColor,
+  });
+
+  final List<QualityReportDetailEntity> rows;
+  final Color Function(String rate) fttDetailRateColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final headerStyle = TextStyle(
       fontSize: 12,
       fontWeight: FontWeight.w500,
       color: context.colors.onSurface,
+    );
+    final rowStyle = TextStyle(
+      fontSize: 12,
+      color: context.colors.onSurface,
+      fontWeight: FontWeight.w400,
     );
 
     return Table(
@@ -155,34 +155,31 @@ class _FirstTimeThroughDetailCardItemWidgetState
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 5),
-              child: Text('Line', style: style),
+              child: Text('Line', style: headerStyle),
             ),
-            Text('FTT', style: style),
-            Text('A-Grade', style: style),
-            Text('Total Production', style: style),
+            Text('FTT', style: headerStyle),
+            Text('A-Grade', style: headerStyle),
+            Text('Total Production', style: headerStyle),
           ],
         ),
-        ...rows.map(_buildTableRow),
-      ],
-    );
-  }
-
-  TableRow _buildTableRow(QualityReportDetailEntity row) {
-    final style = TextStyle(
-      fontSize: 12,
-      color: context.colors.onSurface,
-      fontWeight: FontWeight.w400,
-    );
-
-    return TableRow(
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 5),
-          child: Text(row.name, style: style),
+        ...rows.map(
+          (row) => TableRow(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                child: Text(row.name, style: rowStyle),
+              ),
+              Text(
+                row.rate,
+                style: rowStyle.copyWith(
+                  color: fttDetailRateColor(row.rate),
+                ),
+              ),
+              Text('${row.result}', style: rowStyle),
+              Text('${row.plan}', style: rowStyle),
+            ],
+          ),
         ),
-        Text(row.rate, style: style),
-        Text('${row.result}', style: style),
-        Text('${row.plan}', style: style),
       ],
     );
   }
