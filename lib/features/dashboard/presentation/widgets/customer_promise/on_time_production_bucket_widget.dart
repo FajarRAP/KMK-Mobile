@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../common/utils/number_util.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
-import '../../../../../core/configs/theme/app_theme.dart';
 import '../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
 import '../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
@@ -89,9 +89,9 @@ class _BucketCard extends StatelessWidget {
     final bucketColor = !isDataNull
         ? MapColorUtil.instance.mapColor(onTimeProduction!.rate, threshold!)
         : context.colors.greyKMK;
-    final overtimeCostColor = !isDataNull
-        ? MapColorUtil.instance.mapColor(overtimeCost!.rate, threshold!)
-        : context.colors.greyKMK;
+    final overtimeCostColor = isOverBudget(overtimeCost)
+        ? context.colors.redKMK
+        : context.colors.greenKMK;
 
     return Container(
       decoration: BoxDecoration(
@@ -252,6 +252,7 @@ class _BucketCard extends StatelessWidget {
                 // Left Section
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 5,
                   children: [
                     Row(
                       spacing: 3,
@@ -271,16 +272,37 @@ class _BucketCard extends StatelessWidget {
                         ),
                       ],
                     ),
-                    Text(
-                      overtimeCost?.rate ?? 'N/A',
-                      style: TextStyle(
-                        color: overtimeCostColor == context.colors.greyKMK
-                            ? context.colors.resultTextColor
-                            : overtimeCostColor,
-                        fontSize: 36,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.02,
+                    RichText(
+                      text: TextSpan(
+                        children: [
+                          TextSpan(
+                            text:
+                                '\$${overtimeCost?.result.toThousandSeparator ?? '0'}',
+                            style: TextStyle(
+                              fontFamily: 'Inter',
+                              fontWeight: FontWeight.w700,
+                              color: overtimeCost?.result == null ||
+                                      overtimeCost?.result == '0'
+                                  ? context.colors.resultTextColor
+                                  : overtimeCostColor,
+                              fontSize: 34.sp,
+                              letterSpacing: -0.02,
+                            ),
+                          ),
+                          TextSpan(
+                            text:
+                                ' / \$${overtimeCost?.target.toThousandSeparator ?? '0'}',
+                            style: TextStyle(
+                              fontFamily: 'Inter',
+                              fontWeight: FontWeight.w500,
+                              color: context.colors.softGreyColor,
+                              fontSize: 16.sp,
+                              letterSpacing: -0.02,
+                            ),
+                          ),
+                        ],
                       ),
+                      textAlign: TextAlign.center,
                     ),
                   ],
                 ),

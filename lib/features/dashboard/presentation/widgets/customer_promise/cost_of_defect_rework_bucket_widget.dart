@@ -146,7 +146,6 @@ class _BucketCard extends StatelessWidget {
                             style: TextStyle(
                               fontFamily: 'Inter',
                               fontWeight: FontWeight.w700,
-                              // color: context.colors.resultTextColor,
                               color: bucketColor == context.colors.greyKMK
                                   ? context.colors.resultTextColor
                                   : bucketColor,
