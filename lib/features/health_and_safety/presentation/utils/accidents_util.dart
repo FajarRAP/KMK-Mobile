@@ -14,12 +14,14 @@ class AccidentsUtil {
     final serious = accidentsSummary.serious;
     final fatality = accidentsSummary.fatality;
 
-    final severities = [medium, serious, fatality];
-
-    if (severities.any((severity) => severity != threshold.max)) {
+    if (serious > 0 || fatality > 0) {
       return context.colors.redKMK;
-    } else {
-      return context.colors.greenKMK;
     }
+
+    if (medium > 0 && serious == 0 && fatality == 0) {
+      return context.colors.yellowKMK;
+    }
+
+    return context.colors.greenKMK;
   }
 }

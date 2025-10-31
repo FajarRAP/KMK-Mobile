@@ -219,7 +219,18 @@ class _BucketItem extends StatelessWidget {
                 Text(
                   accident!.result,
                   style: TextStyle(
-                    color: context.colors.resultTextColor,
+                    color: switch (title) {
+                      'Medium' => accident!.result.toDouble > 0
+                          ? context.colors.yellowKMK
+                          : context.colors.resultTextColor,
+                      'Serious' => accident!.result.toDouble > 0
+                          ? context.colors.redKMK
+                          : context.colors.resultTextColor,
+                      'Fatality' => accident!.result.toDouble > 0
+                          ? context.colors.redKMK
+                          : context.colors.resultTextColor,
+                      _ => null,
+                    },
                     fontSize: 30,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.02,
@@ -231,12 +242,27 @@ class _BucketItem extends StatelessWidget {
                       : AppVectors.done1Icon,
                   width: 18,
                   height: 18,
-                  colorFilter: ColorFilter.mode(
-                    accident!.result.toDouble > 0.0
-                        ? context.colors.redKMK
-                        : context.colors.greenKMK,
-                    BlendMode.srcIn,
-                  ),
+                  colorFilter: switch (title) {
+                    'Medium' => ColorFilter.mode(
+                        accident!.result.toDouble > 0.0
+                            ? context.colors.yellowKMK
+                            : context.colors.greenKMK,
+                        BlendMode.srcIn,
+                      ),
+                    'Serious' => ColorFilter.mode(
+                        accident!.result.toDouble > 0.0
+                            ? context.colors.redKMK
+                            : context.colors.greenKMK,
+                        BlendMode.srcIn,
+                      ),
+                    'Fatality' => ColorFilter.mode(
+                        accident!.result.toDouble > 0.0
+                            ? context.colors.redKMK
+                            : context.colors.greenKMK,
+                        BlendMode.srcIn,
+                      ),
+                    _ => null
+                  },
                 ),
               ],
             ),

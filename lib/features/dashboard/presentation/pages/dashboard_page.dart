@@ -223,9 +223,9 @@ class _DashboardPageState extends State<DashboardPage> {
           margin: const EdgeInsets.only(bottom: 20),
           child: const Column(
             children: [
-              FirstTimeThroughBucketWidget(),
-              SizedBox(height: 10),
               OnTimeProductionBucketWidget(),
+              SizedBox(height: 10),
+              FirstTimeThroughBucketWidget(),
               SizedBox(height: 10),
               CostOfDefectReworkBucketWidget(),
               SizedBox(height: 10),
