@@ -366,7 +366,7 @@ Widget _buildDataRow(
             _ => context.colors.blackKMK,
           };
           return Text(
-            index.result,
+            '${index.result.toThousandSeparator}',
             textAlign: TextAlign.center,
             style: textStyle.copyWith(color: bucketColor),
           );
@@ -462,7 +462,7 @@ class _TotalRow extends StatelessWidget {
                 };
 
                 return Text(
-                  '$totalRate',
+                  '$totalRate'.toThousandSeparator,
                   style: TextStyle(
                     color: bucketColor,
                     fontSize: 10,
