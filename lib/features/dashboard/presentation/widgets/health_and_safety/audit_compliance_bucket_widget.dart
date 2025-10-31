@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
-import '../../../../../core/configs/theme/app_theme.dart';
 import '../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
@@ -128,23 +127,14 @@ class _BucketCard extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      spacing: 3,
-                      children: [
-                        Text(
-                          'Audit Comply',
-                          style: TextStyle(
-                            color: context.colors.softGreyColor,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400,
-                            letterSpacing: -0.02,
-                          ),
-                        ),
-                        PercentageRateWidget(
-                          targetName: TargetName.auditComply,
-                          percentage: auditCompliance?.lastResult ?? '0%',
-                        ),
-                      ],
+                    Text(
+                      'Audit Comply',
+                      style: TextStyle(
+                        color: context.colors.softGreyColor,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                        letterSpacing: -0.02,
+                      ),
                     ),
                     Text(
                       auditCompliance?.rate ?? 'N/A',
@@ -191,23 +181,14 @@ class _BucketCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  spacing: 3,
-                  children: [
-                    Text(
-                      'Self Assesment',
-                      style: TextStyle(
-                        color: context.colors.softGreyColor,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w400,
-                        letterSpacing: -0.02,
-                      ),
-                    ),
-                    PercentageRateWidget(
-                      targetName: TargetName.selfAssesment,
-                      percentage: selfAssessment?.lastResult ?? '0%',
-                    ),
-                  ],
+                Text(
+                  'Self Assesment',
+                  style: TextStyle(
+                    color: context.colors.softGreyColor,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w400,
+                    letterSpacing: -0.02,
+                  ),
                 ),
                 Text(
                   selfAssessment?.rate ?? 'N/A',

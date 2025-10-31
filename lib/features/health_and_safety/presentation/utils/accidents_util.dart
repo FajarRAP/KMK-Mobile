@@ -24,4 +24,20 @@ class AccidentsUtil {
 
     return context.colors.greenKMK;
   }
+
+  static Color mapL1AccidentHeaderColor(
+    BuildContext context,
+    List<Color> colorSummaries,
+  ) {
+    // Priority: red > yellow > green
+    if (colorSummaries.contains(context.colors.redKMK)) {
+      return context.colors.redKMK;
+    }
+
+    if (colorSummaries.contains(context.colors.yellowKMK)) {
+      return context.colors.yellowKMK;
+    }
+
+    return context.colors.greenKMK;
+  }
 }
