@@ -233,32 +233,34 @@ void injectCustomerPromise() {
             customerPromiseLocalDataSource: injection(),
             customerPromiseRemoteDataSource: injection(),
             networkInfoService: injection()))
-    ..registerLazySingleton<CustomerPromiseBloc>(
-      () => CustomerPromiseBloc(
-        fetchFirstTimeThroughUseCase:
-            FetchFirstTimeThroughUseCase(repository: injection()),
-        fetchFirstTimeThroughCategoriesUseCase:
-            FetchFirstTimeThroughCategoriesUseCase(repository: injection()),
-        fetchSustainabilityUseCase:
-            FetchSustainabilityUseCase(repository: injection()),
-        fetchSustainabilityDetailUseCase:
-            FetchSustainabilityDetailUseCase(repository: injection()),
-        getThresholdByCategoryUseCase:
-            GetThresholdByCategoryUseCase(thresholdRepository: injection()),
-        fetchOnTimeProductionUseCase:
-            FetchOnTimeProductionUseCase(repository: injection()),
-        fetchCostDefectByOrganizationUseCase:
-            FetchCostDefectByOrganizationUseCase(repository: injection()),
-        fetchCostDefectDetailsUseCase:
-            FetchCostDefectDetailsUseCase(repository: injection()),
-        fetchCostDefectQcDetectionUseCase:
-            FetchCostDefectQcDetectionUseCase(repository: injection()),
-        fetchCostDefectQcAccuracyUseCase:
-            FetchCostDefectQcAccuracyUseCase(repository: injection()),
-        fetchCostingMiScoreUseCase:
-            FetchCostingMiScoreUseCase(repository: injection()),
-      ),
-    );
+    ..registerSingleton(FetchFirstTimeThroughUseCase(repository: injection()))
+    ..registerSingleton(
+        FetchFirstTimeThroughCategoriesUseCase(repository: injection()))
+    ..registerSingleton(FetchSustainabilityUseCase(repository: injection()))
+    ..registerSingleton(
+        FetchSustainabilityDetailUseCase(repository: injection()))
+    ..registerSingleton(FetchOnTimeProductionUseCase(repository: injection()))
+    ..registerSingleton(
+        FetchCostDefectByOrganizationUseCase(repository: injection()))
+    ..registerSingleton(FetchCostDefectDetailsUseCase(repository: injection()))
+    ..registerSingleton(
+        FetchCostDefectQcDetectionUseCase(repository: injection()))
+    ..registerSingleton(
+        FetchCostDefectQcAccuracyUseCase(repository: injection()))
+    ..registerSingleton(FetchCostingMiScoreUseCase(repository: injection()))
+    ..registerLazySingleton<CustomerPromiseBloc>(() => CustomerPromiseBloc(
+        fetchFirstTimeThroughUseCase: injection(),
+        fetchFirstTimeThroughCategoriesUseCase: injection(),
+        fetchSustainabilityUseCase: injection(),
+        fetchSustainabilityDetailUseCase: injection(),
+        getThresholdByCategoryUseCase: injection(),
+        fetchOnTimeProductionUseCase: injection(),
+        fetchCostDefectByOrganizationUseCase: injection(),
+        fetchCostDefectDetailsUseCase: injection(),
+        fetchCostDefectQcDetectionUseCase: injection(),
+        fetchCostDefectQcAccuracyUseCase: injection(),
+        fetchCostingMiScoreUseCase: injection(),
+        organizationIds: Constants.organizationIds));
 }
 
 void injectHealthAndSafety() {
