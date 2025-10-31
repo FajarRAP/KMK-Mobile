@@ -10,7 +10,7 @@ import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../bloc/customer_promise_bloc.dart';
-import '../widgets/first_time_through/L2/first_time_through_detail_card_item_widget.dart';
+import '../widgets/first_time_through/L2/first_time_through_detail_card_item.dart';
 
 class FirstTimeThroughDetailPage extends StatefulWidget {
   const FirstTimeThroughDetailPage({
