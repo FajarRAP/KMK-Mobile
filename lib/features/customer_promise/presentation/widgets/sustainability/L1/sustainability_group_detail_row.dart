@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/shared/shared_methods.dart';
+import '../../../../../../core/shared/shared_methods.dart';
 
 class SustainabilityGroupDetailRow extends StatelessWidget {
   const SustainabilityGroupDetailRow({
