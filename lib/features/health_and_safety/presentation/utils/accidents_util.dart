@@ -14,12 +14,30 @@ class AccidentsUtil {
     final serious = accidentsSummary.serious;
     final fatality = accidentsSummary.fatality;
 
-    final severities = [medium, serious, fatality];
-
-    if (severities.any((severity) => severity != threshold.max)) {
+    if (serious > 0 || fatality > 0) {
       return context.colors.redKMK;
-    } else {
-      return context.colors.greenKMK;
     }
+
+    if (medium > 0 && serious == 0 && fatality == 0) {
+      return context.colors.yellowKMK;
+    }
+
+    return context.colors.greenKMK;
+  }
+
+  static Color mapL1AccidentHeaderColor(
+    BuildContext context,
+    List<Color> colorSummaries,
+  ) {
+    // Priority: red > yellow > green
+    if (colorSummaries.contains(context.colors.redKMK)) {
+      return context.colors.redKMK;
+    }
+
+    if (colorSummaries.contains(context.colors.yellowKMK)) {
+      return context.colors.yellowKMK;
+    }
+
+    return context.colors.greenKMK;
   }
 }

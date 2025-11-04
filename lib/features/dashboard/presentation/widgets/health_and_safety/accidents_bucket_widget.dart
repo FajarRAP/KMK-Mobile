@@ -3,13 +3,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../core/configs/assets/app_vectors.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
+import '../../../../health_and_safety/presentation/utils/accidents_util.dart';
 import '../../../domain/entities/summary_entity.dart';
 import '../../../domain/entities/target_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
@@ -40,24 +40,32 @@ class AccidentsBucketWidget extends StatelessWidget {
           final canAccessAccidents = isUserAccessNull
               ? authBloc.user.access.accidents
               : authBloc.userAccess!.accidents;
+
           final mediumAccidents = state.summaries['mediumaccidents']!;
           final seriousAccidents = state.summaries['seriousaccidents']!;
           final fatalityAccidents = state.summaries['fatalityaccidents']!;
-          final threshold = state.thresholds.firstWhere((e) =>
-              e.category.toLowerCase() == 'hse' &&
-              e.thresholdName.toLowerCase() == 'accidents');
-          final colors = [
-            MapColorUtil.instance.mapColor(mediumAccidents.result, threshold),
-            MapColorUtil.instance.mapColor(seriousAccidents.result, threshold),
-            MapColorUtil.instance.mapColor(fatalityAccidents.result, threshold)
-          ];
-          final bucketColor = colors.contains(context.colors.redKMK)
+          // final threshold = state.thresholds.firstWhere((e) =>
+          //     e.category.toLowerCase() == 'hse' &&
+          //     e.thresholdName.toLowerCase() == 'accidents');
+
+          final mediumAccidentsColor = mediumAccidents.result.toDouble > 0
+              ? context.colors.yellowKMK
+              : context.colors.greyKMK;
+          final seriousAccidentsColor = seriousAccidents.result.toDouble > 0
               ? context.colors.redKMK
-              : colors.contains(context.colors.yellowKMK)
-                  ? context.colors.yellowKMK
-                  : colors.every((e) => e == context.colors.greenKMK)
-                      ? context.colors.greenKMK
-                      : context.colors.greyKMK;
+              : context.colors.greyKMK;
+          final fatalityAccidentsColor = fatalityAccidents.result.toDouble > 0
+              ? context.colors.redKMK
+              : context.colors.greyKMK;
+
+          final colorSummaries = [
+            mediumAccidentsColor,
+            seriousAccidentsColor,
+            fatalityAccidentsColor
+          ];
+
+          final headerColor =
+              AccidentsUtil.mapL1AccidentHeaderColor(context, colorSummaries);
 
           return GestureDetector(
             onTap: !canAccessAccidents
@@ -66,7 +74,7 @@ class AccidentsBucketWidget extends StatelessWidget {
             child: Stack(
               children: [
                 _BucketCard(
-                  bucketColor: bucketColor,
+                  headerColor: headerColor,
                   mediumAccidents: mediumAccidents,
                   seriousAccidents: seriousAccidents,
                   fatalityAccidents: fatalityAccidents,
@@ -85,13 +93,13 @@ class AccidentsBucketWidget extends StatelessWidget {
 
 class _BucketCard extends StatelessWidget {
   const _BucketCard({
-    this.bucketColor,
+    this.headerColor,
     this.mediumAccidents,
     this.seriousAccidents,
     this.fatalityAccidents,
   });
 
-  final Color? bucketColor;
+  final Color? headerColor;
   final SummaryEntity? mediumAccidents;
   final SummaryEntity? seriousAccidents;
   final SummaryEntity? fatalityAccidents;
@@ -119,7 +127,7 @@ class _BucketCard extends StatelessWidget {
         children: [
           BucketHeader(
             title: 'Accidents',
-            bucketColor: bucketColor,
+            bucketColor: headerColor,
           ),
           Padding(
             padding: const EdgeInsets.symmetric(
@@ -219,7 +227,18 @@ class _BucketItem extends StatelessWidget {
                 Text(
                   accident!.result,
                   style: TextStyle(
-                    color: context.colors.resultTextColor,
+                    color: switch (title) {
+                      'Medium' => accident!.result.toDouble > 0
+                          ? context.colors.yellowKMK
+                          : context.colors.resultTextColor,
+                      'Serious' => accident!.result.toDouble > 0
+                          ? context.colors.redKMK
+                          : context.colors.resultTextColor,
+                      'Fatality' => accident!.result.toDouble > 0
+                          ? context.colors.redKMK
+                          : context.colors.resultTextColor,
+                      _ => null,
+                    },
                     fontSize: 30,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.02,
@@ -231,12 +250,27 @@ class _BucketItem extends StatelessWidget {
                       : AppVectors.done1Icon,
                   width: 18,
                   height: 18,
-                  colorFilter: ColorFilter.mode(
-                    accident!.result.toDouble > 0.0
-                        ? context.colors.redKMK
-                        : context.colors.greenKMK,
-                    BlendMode.srcIn,
-                  ),
+                  colorFilter: switch (title) {
+                    'Medium' => ColorFilter.mode(
+                        accident!.result.toDouble > 0.0
+                            ? context.colors.yellowKMK
+                            : context.colors.greenKMK,
+                        BlendMode.srcIn,
+                      ),
+                    'Serious' => ColorFilter.mode(
+                        accident!.result.toDouble > 0.0
+                            ? context.colors.redKMK
+                            : context.colors.greenKMK,
+                        BlendMode.srcIn,
+                      ),
+                    'Fatality' => ColorFilter.mode(
+                        accident!.result.toDouble > 0.0
+                            ? context.colors.redKMK
+                            : context.colors.greenKMK,
+                        BlendMode.srcIn,
+                      ),
+                    _ => null
+                  },
                 ),
               ],
             ),

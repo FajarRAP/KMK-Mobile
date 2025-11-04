@@ -11,6 +11,7 @@ import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../core/shared/shared_methods.dart';
+import '../../domain/entities/production_building_entity.dart';
 import '../../domain/entities/production_by_organization_entity.dart';
 import '../bloc/manufacturing_bloc.dart';
 import '../widgets/production_building_widget.dart';
@@ -172,6 +173,17 @@ class ProductionOrganizationCardWidget extends StatelessWidget {
   final ProductionByOrganizationEntity productionByOrganization;
   final ThresholdEntity productionThreshold;
 
+  List<ProductionBuildingEntity> _reorderList(
+      List<ProductionBuildingEntity> buildings) {
+    final cvsList = buildings.where((b) => b.building == 'CVS').toList();
+    final otherList = buildings.where((b) => b.building != 'CVS').toList();
+
+    return buildings
+      ..clear()
+      ..addAll(otherList)
+      ..addAll(cvsList);
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -223,7 +235,10 @@ class ProductionOrganizationCardWidget extends StatelessWidget {
           ),
           SizedBox(height: 10.h),
           ...List.generate(productionByOrganization.buildings.length, (index) {
-            final building = productionByOrganization.buildings[index];
+            final orderedList =
+                _reorderList(productionByOrganization.buildings);
+            final building = orderedList[index];
+            
             return Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: 10.w,

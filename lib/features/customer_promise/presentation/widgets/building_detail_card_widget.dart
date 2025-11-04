@@ -376,7 +376,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                           bottom: 5.h,
                         ),
                         child: Text(
-                          '\$${line.copq}',
+                          '\$${line.copq.toThousandSeparator}',
                           style: TextStyle(
                             fontSize: 12.sp,
                             color: context.colors.blackKMK,
@@ -576,17 +576,14 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                 ),
                 Expanded(
                   flex: 3,
-                  child: Padding(
-                    padding: EdgeInsets.only(top: 5.h, right: 3.w, bottom: 5.h),
-                    child: Text(
-                      'Rework',
-                      style: TextStyle(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w500,
-                        color: context.colors.blackKMK,
-                      ),
-                      textAlign: TextAlign.start,
+                  child: Text(
+                    'Rework',
+                    style: TextStyle(
+                      fontSize: 12.sp,
+                      fontWeight: FontWeight.w500,
+                      color: context.colors.blackKMK,
                     ),
+                    textAlign: TextAlign.start,
                   ),
                 ),
               ],
@@ -626,7 +623,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: 5.r),
                       child: Text(
-                        line.aGrade,
+                        line.aGrade.toThousandSeparator,
                         style: TextStyle(
                           fontSize: 12.sp,
                           color: aGradeColor,
@@ -645,7 +642,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                         bottom: 5.h,
                       ),
                       child: Text(
-                        line.rework,
+                        line.rework.toThousandSeparator,
                         style: TextStyle(
                           fontSize: 12.sp,
                           color: context.colors.blackKMK,

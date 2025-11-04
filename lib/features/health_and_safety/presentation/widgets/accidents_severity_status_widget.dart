@@ -79,9 +79,9 @@ class AccidentsSeverityStatusWidget extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: Row(
               children: [
-                _AccidentCount(count: medium),
-                _AccidentCount(count: serious),
-                _AccidentCount(count: fatality),
+                _AccidentCount(type: 'Medium', count: medium),
+                _AccidentCount(type: 'Serious', count: serious),
+                _AccidentCount(type: 'Fatality', count: fatality),
               ],
             ),
           ),
@@ -93,9 +93,11 @@ class AccidentsSeverityStatusWidget extends StatelessWidget {
 
 class _AccidentCount extends StatelessWidget {
   const _AccidentCount({
+    required this.type,
     required this.count,
   });
 
+  final String type;
   final int count;
 
   @override
@@ -110,17 +112,41 @@ class _AccidentCount extends StatelessWidget {
             style: TextStyle(
               fontSize: 30,
               fontWeight: FontWeight.w600,
-              color: context.colors.blackKMK,
+              color: switch (type) {
+                'Medium' => count > 0
+                    ? context.colors.yellowKMK
+                    : context.colors.resultTextColor,
+                'Serious' => count > 0
+                    ? context.colors.redKMK
+                    : context.colors.resultTextColor,
+                'Fatality' => count > 0
+                    ? context.colors.redKMK
+                    : context.colors.resultTextColor,
+                _ => null,
+              },
             ),
           ),
           SvgPicture.asset(
             count > 0 ? AppVectors.warningIcon : AppVectors.done1Icon,
             width: 19.5,
             height: 19.5,
-            colorFilter: ColorFilter.mode(
-              count > 0 ? context.colors.redKMK : context.colors.greenKMK,
-              BlendMode.srcIn,
-            ),
+            colorFilter: switch (type) {
+              'Medium' => ColorFilter.mode(
+                  count > 0.0
+                      ? context.colors.yellowKMK
+                      : context.colors.greenKMK,
+                  BlendMode.srcIn,
+                ),
+              'Serious' => ColorFilter.mode(
+                  count > 0.0 ? context.colors.redKMK : context.colors.greenKMK,
+                  BlendMode.srcIn,
+                ),
+              'Fatality' => ColorFilter.mode(
+                  count > 0.0 ? context.colors.redKMK : context.colors.greenKMK,
+                  BlendMode.srcIn,
+                ),
+              _ => null
+            },
           ),
         ],
       ),
