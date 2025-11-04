@@ -44,7 +44,7 @@ class _DashboardPageState extends State<DashboardPage> {
       organizationId: _authBloc.user.organizationId,
       startDate: _dateFilterBloc.startDate,
       endDate: _dateFilterBloc.endDate,
-      periodCategory: 'weekly',
+      periodCategory: 'monthly',
     );
     _dashboardBloc.add(_fetchDashboardSummariesMapEvent);
   }
