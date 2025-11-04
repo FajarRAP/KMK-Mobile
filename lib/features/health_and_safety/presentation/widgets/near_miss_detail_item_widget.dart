@@ -136,6 +136,8 @@ class NearMissDetailItemWidget extends StatelessWidget {
                         color: context.colors.blackKMK,
                         fontWeight: FontWeight.w400,
                       ),
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
                     )
                   ],
                 ),
