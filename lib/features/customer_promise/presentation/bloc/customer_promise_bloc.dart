@@ -4,7 +4,9 @@ import 'dart:developer';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
+import '../../../../core/domain/entities/target_entity.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/domain/usecases/fetch_targets_use_case.dart';
 import '../../../../core/domain/usecases/get_threshold_by_category_use_case.dart';
 import '../../../../core/error/failure.dart';
 import '../../domain/entities/cost_defect_organization_entity.dart';
@@ -45,6 +47,7 @@ class CustomerPromiseBloc
         fetchCostDefectQcDetectionUseCase,
     required FetchCostDefectQcAccuracyUseCase fetchCostDefectQcAccuracyUseCase,
     required FetchCostingMiScoreUseCase fetchCostingMiScoreUseCase,
+    required FetchTargetsUseCase fetchTargetsUseCase,
     required this.organizationIds,
   })  : _fetchFirstTimeThroughUseCase = fetchFirstTimeThroughUseCase,
         _fetchFirstTimeThroughCategoriesUseCase =
@@ -59,6 +62,7 @@ class CustomerPromiseBloc
         _fetchCostDefectQcDetectionUseCase = fetchCostDefectQcDetectionUseCase,
         _fetchCostDefectQcAccuracyUseCase = fetchCostDefectQcAccuracyUseCase,
         _fetchCostingMiScoreUseCase = fetchCostingMiScoreUseCase,
+        _fetchTargetsUseCase = fetchTargetsUseCase,
         super(CustomerPromiseInitial()) {
     on<FetchFirstTimeThroughEvent>(_fetchFirstTimeThrough);
     on<FetchFirstTimeThroughCategoryEvent>(_fetchFirstTimeThroughCategory);
@@ -85,6 +89,7 @@ class CustomerPromiseBloc
   final FetchCostDefectQcDetectionUseCase _fetchCostDefectQcDetectionUseCase;
   final FetchCostDefectQcAccuracyUseCase _fetchCostDefectQcAccuracyUseCase;
   final FetchCostingMiScoreUseCase _fetchCostingMiScoreUseCase;
+  final FetchTargetsUseCase _fetchTargetsUseCase;
   final List<String> organizationIds;
 
   FutureOr<void> _fetchFirstTimeThrough(
@@ -308,6 +313,11 @@ class CustomerPromiseBloc
       boxKey:
           'L2.SUSTAINABILITY.${event.organizationId}.${event.bucketName}.${event.groupName}.THRESHOLDS',
     );
+    final targetsParams = FetchTargetsUseCaseParams(
+      organizationId: event.organizationId,
+      startDate: event.startDate,
+      endDate: event.endDate,
+    );
     final params = FetchSustainabilityDetailUseCaseParams(
       organizationId: event.organizationId,
       startDate: event.startDate,
@@ -316,24 +326,41 @@ class CustomerPromiseBloc
       groupName: event.groupName,
     );
 
-    final (thresholdResult, result) = await (
+    final (thresholdResult, targetResult, result) = await (
       _getThresholdByCategoryUseCase(thresholdParams),
+      _fetchTargetsUseCase(targetsParams),
       _fetchSustainabilityDetailUseCase(params)
     ).wait;
 
-    final thresholds = thresholdResult.getOrElse(() => []);
+    thresholdResult.fold(
+      (thresholdFailure) =>
+          emit(FetchSustainabilityDetailError(thresholdFailure)),
+      (thresholdList) {
+        if (thresholdList.contains(ThresholdEntity.empty())) {
+          final message =
+              'data ${event.organizationId} ${event.groupName} not found';
+          return emit(FetchSustainabilityDetailError(
+              NotFoundFailure(message: message.toUpperCase())));
+        }
 
-    if (thresholds.isEmpty) {
-      final message =
-          'data ${event.organizationId} ${event.groupName} not found';
-      return emit(FetchSustainabilityDetailError(
-          NotFoundFailure(message: message.toUpperCase())));
-    }
+        targetResult.fold(
+            (targetFailure) =>
+                emit(FetchSustainabilityDetailError(targetFailure)),
+            (targetList) {
+          if (targetList.isEmpty) {
+            final message =
+                'data ${event.organizationId} ${event.groupName} not found';
+            return emit(FetchSustainabilityDetailError(
+                NotFoundFailure(message: message.toUpperCase())));
+          }
 
-    result.fold(
-      (failure) => emit(FetchSustainabilityDetailError(failure)),
-      (sustainabilityDetail) => emit(
-          FetchSustainabilityDetailLoaded(sustainabilityDetail, thresholds)),
+          result.fold(
+              (resultFailure) =>
+                  emit(FetchSustainabilityDetailError(resultFailure)),
+              (sustainability) => emit(FetchSustainabilityDetailLoaded(
+                  sustainability, thresholdList, targetList)));
+        });
+      },
     );
   }
 
