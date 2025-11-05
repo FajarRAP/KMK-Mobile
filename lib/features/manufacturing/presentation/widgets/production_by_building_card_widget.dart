@@ -10,14 +10,14 @@ import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/production_by_building_entity.dart';
 
 class ProductionByBuildingCardWidget extends StatelessWidget {
-  final ProductionByBuildingEntity productionByBuilding;
-  final ThresholdEntity productionThreshold;
-
   const ProductionByBuildingCardWidget({
     super.key,
     required this.productionByBuilding,
     required this.productionThreshold,
   });
+
+  final ProductionByBuildingEntity productionByBuilding;
+  final ThresholdEntity productionThreshold;
 
   Container _buildTotal() {
     return Container(
