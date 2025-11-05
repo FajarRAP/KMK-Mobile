@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
+import '../../../../core/configs/theme/app_colors.dart';
 
+import '../../../../core/enums/enums.dart';
 import '../../../../core/shared/shared_methods.dart';
-import '../../domain/entities/target_entity.dart';
 
 class PercentageRateWidget extends StatelessWidget {
-  final TargetName targetName;
-  final String percentage;
-  final IndexRate indexRate;
-
   const PercentageRateWidget({
     super.key,
     this.targetName = TargetName.undefined,
     required this.percentage,
     this.indexRate = IndexRate.over,
   });
+
+  final TargetName targetName;
+  final String percentage;
+  final IndexRate indexRate;
 
   @override
   Widget build(BuildContext context) {
