@@ -51,6 +51,7 @@ extension HiveRegistrar on HiveInterface {
     registerAdapter(SustainabilityDetailIndexModelAdapter());
     registerAdapter(SustainabilityDetailModelAdapter());
     registerAdapter(SustainabilityModelAdapter());
+    registerAdapter(TargetModelAdapter());
     registerAdapter(ThresholdModelAdapter());
   }
 }
@@ -101,6 +102,7 @@ extension IsolatedHiveRegistrar on IsolatedHiveInterface {
     registerAdapter(SustainabilityDetailIndexModelAdapter());
     registerAdapter(SustainabilityDetailModelAdapter());
     registerAdapter(SustainabilityModelAdapter());
+    registerAdapter(TargetModelAdapter());
     registerAdapter(ThresholdModelAdapter());
   }
 }
