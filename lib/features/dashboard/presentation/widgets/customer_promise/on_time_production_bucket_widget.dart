@@ -128,6 +128,7 @@ class _BucketCard extends StatelessWidget {
               children: [
                 // Left Section
                 Expanded(
+                  flex: 9,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -165,6 +166,7 @@ class _BucketCard extends StatelessWidget {
                 ),
                 // Right Section
                 Expanded(
+                  flex: 8,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -250,72 +252,79 @@ class _BucketCard extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 // Left Section
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 5,
-                  children: [
-                    Row(
-                      spacing: 3,
-                      children: [
-                        Text(
-                          'Overtime Cost',
-                          style: TextStyle(
-                            color: context.colors.softGreyColor,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400,
-                            letterSpacing: -0.02,
-                          ),
-                        ),
-                        PercentageRateWidget(
-                          targetName: TargetName.costOvertime,
-                          percentage: overtimeCost?.lastResult ?? '0%',
-                        ),
-                      ],
-                    ),
-                    RichText(
-                      text: TextSpan(
+                Expanded(
+                  flex: 9,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 5,
+                    children: [
+                      Row(
+                        spacing: 3,
                         children: [
-                          TextSpan(
-                            text:
-                                '\$${overtimeCost?.result.toThousandSeparator ?? '0'}',
+                          Text(
+                            'Overtime Cost',
                             style: TextStyle(
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w700,
-                              color: overtimeCost?.result == null ||
-                                      overtimeCost?.result == '0'
-                                  ? context.colors.resultTextColor
-                                  : overtimeCostColor,
-                              fontSize: 34.sp,
+                              color: context.colors.softGreyColor,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
                               letterSpacing: -0.02,
                             ),
                           ),
-                          TextSpan(
-                            text:
-                                ' / \$${overtimeCost?.target.toThousandSeparator ?? '0'}',
-                            style: TextStyle(
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w500,
-                              color: context.colors.softGreyColor,
-                              fontSize: 16.sp,
-                              letterSpacing: -0.02,
-                            ),
+                          PercentageRateWidget(
+                            targetName: TargetName.costOvertime,
+                            percentage: overtimeCost?.lastResult ?? '0%',
                           ),
                         ],
                       ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
+                      RichText(
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text:
+                                  '\$${overtimeCost?.result.toThousandSeparator ?? '0'}',
+                              style: TextStyle(
+                                fontFamily: 'Inter',
+                                fontWeight: FontWeight.w700,
+                                color: overtimeCost?.result == null ||
+                                        overtimeCost?.result == '0'
+                                    ? context.colors.resultTextColor
+                                    : overtimeCostColor,
+                                fontSize: 34.sp,
+                                letterSpacing: -0.02,
+                              ),
+                            ),
+                            TextSpan(
+                              text:
+                                  ' / \$${overtimeCost?.target.toThousandSeparator ?? '0'}',
+                              style: TextStyle(
+                                fontFamily: 'Inter',
+                                fontWeight: FontWeight.w500,
+                                color: context.colors.softGreyColor,
+                                fontSize: 14.sp,
+                                letterSpacing: -0.02,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
                 // Right Section
-                Text(
-                  isOverBudget(overtimeCost) ? 'Over Budget' : 'On Budget',
-                  style: TextStyle(
-                    color: isOverBudget(overtimeCost)
-                        ? context.colors.redKMK
-                        : context.colors.greenKMK,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: -0.02,
+                Expanded(
+                  flex: 4,
+                  child: Text(
+                    isOverBudget(overtimeCost) ? 'Over Budget' : 'On Budget',
+                    textAlign: TextAlign.end,
+                    style: TextStyle(
+                      color: isOverBudget(overtimeCost)
+                          ? context.colors.redKMK
+                          : context.colors.greenKMK,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: -0.02,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                 ),
               ],

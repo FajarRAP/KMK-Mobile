@@ -6,7 +6,7 @@ import 'package:kmk/core/exceptions/exceptions.dart';
 import 'package:kmk/features/dashboard/data/datasources/dashboard_remote_data_source.dart';
 import 'package:kmk/features/dashboard/data/models/summary_model.dart';
 import 'package:kmk/features/dashboard/domain/entities/summary_entity.dart';
-import 'package:kmk/features/dashboard/domain/usecases/fetch_dashboard_summaries_use_case.dart';
+import 'package:kmk/features/dashboard/domain/usecases/fetch_dashboard_summaries_map_use_case.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../../../fixtures/fixture_reader.dart';
@@ -23,7 +23,7 @@ void main() {
   });
 
   group('fetch dashboard summaries remote data sources test', () {
-    final params = FetchDashboardSummariesUseCaseParams(
+    final params = FetchDashboardSummariesMapUseCaseParams(
       startDate: DateTime.now(),
       endDate: DateTime.now(),
       periodCategory: 'Weekly',
@@ -44,7 +44,7 @@ void main() {
       );
 
       // act
-      final result = await dataSource.fetchDashboardSummaries(params);
+      final result = await dataSource.fetchDashboardSummariesMap(params);
 
       // assert
       expect(result, isA<List<SummaryEntity>>());
@@ -66,7 +66,7 @@ void main() {
       );
 
       // act
-      final result = dataSource.fetchDashboardSummaries(params);
+      final result = dataSource.fetchDashboardSummariesMap(params);
 
       // assert
       await expectLater(result, throwsA(isA<ServerException>()));
@@ -79,7 +79,7 @@ void main() {
           .thenThrow(Exception('Unexpected error happen'));
 
       // act
-      final result = dataSource.fetchDashboardSummaries(params);
+      final result = dataSource.fetchDashboardSummariesMap(params);
 
       // assert
       await expectLater(result, throwsA(isA<InternalException>()));

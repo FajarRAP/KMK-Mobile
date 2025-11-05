@@ -123,6 +123,7 @@ class _BucketCard extends StatelessWidget {
               children: [
                 // Left Section
                 Expanded(
+                  flex: 9,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -160,6 +161,7 @@ class _BucketCard extends StatelessWidget {
                 ),
                 // Right Section
                 Expanded(
+                  flex: 8,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -175,7 +177,7 @@ class _BucketCard extends StatelessWidget {
                             settingRatio == null ||
                                     settingRatio?.result == '0.0'
                                 ? '0'
-                                : '${settingRatio!.result} Days',
+                                : '${settingRatio!.result.toDouble} Days',
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w500,

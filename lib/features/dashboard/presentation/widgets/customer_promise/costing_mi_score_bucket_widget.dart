@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../common/utils/map_color_util.dart';
@@ -126,7 +127,7 @@ class _BucketCard extends StatelessWidget {
                     color: bucketColor == context.colors.greyKMK
                         ? context.colors.resultTextColor
                         : bucketColor,
-                    fontSize: 42,
+                    fontSize: 40.sp,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -2,
                   ),

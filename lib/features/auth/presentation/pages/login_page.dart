@@ -101,7 +101,7 @@ class _LoginPageState extends State<LoginPage> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14),
       child: CustomFormFieldWidget(
-        onChanged: (value) => setState(() {}),
+        // onChanged: (value) => setState(() {}),
         controller: _userIdController,
         title: 'User ID',
         hintText: 'Enter your user ID',
@@ -119,7 +119,7 @@ class _LoginPageState extends State<LoginPage> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14),
       child: CustomFormFieldWidget(
-        onChanged: (value) => setState(() {}),
+        // onChanged: (value) => setState(() {}),
         controller: _passwordController,
         title: 'Password',
         hintText: 'Enter your password',
@@ -153,7 +153,7 @@ class _LoginPageState extends State<LoginPage> {
           'Remember me',
           style: TextStyle(
             color: context.colors.resultTextColor,
-            fontSize: 13,
+            fontSize: 12,
             fontWeight: FontWeight.w400,
           ),
         ),

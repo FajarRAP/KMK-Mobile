@@ -34,7 +34,6 @@ import '../../features/dashboard/data/datasources/dashboard_remote_data_source.d
 import '../../features/dashboard/data/repositories/dashboard_repository_impl.dart';
 import '../../features/dashboard/domain/repositories/dashboard_repository.dart';
 import '../../features/dashboard/domain/usecases/fetch_dashboard_summaries_map_use_case.dart';
-import '../../features/dashboard/domain/usecases/fetch_dashboard_summaries_use_case.dart';
 import '../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import '../../features/health_and_safety/data/datasources/health_safety_local_data_source.dart';
 import '../../features/health_and_safety/data/datasources/health_safety_remote_data_source.dart';
@@ -211,12 +210,9 @@ void injectDashboard() {
         dashboardRemoteDataSource: injection(),
         networkInfoService: injection()))
     ..registerSingleton(
-        FetchDashboardSummariesUseCase(dashboardRepository: injection()))
-    ..registerSingleton(
         FetchDashboardSummariesMapUseCase(dashboardRepository: injection()))
     ..registerLazySingleton(
       () => DashboardBloc(
-          fetchDashboardSummariesUseCase: injection(),
           fetchDashboardSummariesMapUseCase: injection(),
           getThresholdByCategoryUseCase: injection()),
     );

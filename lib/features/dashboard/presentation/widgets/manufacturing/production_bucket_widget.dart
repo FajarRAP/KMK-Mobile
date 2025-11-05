@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../common/utils/map_color_util.dart';
@@ -115,6 +116,7 @@ class _BucketCard extends StatelessWidget {
               children: [
                 // Left Section
                 Expanded(
+                  flex: 9,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -144,7 +146,7 @@ class _BucketCard extends StatelessWidget {
                           color: bucketColor == context.colors.greyKMK
                               ? context.colors.resultTextColor
                               : bucketColor,
-                          fontSize: 42,
+                          fontSize: 40.sp,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.02,
                         ),
@@ -154,6 +156,7 @@ class _BucketCard extends StatelessWidget {
                 ),
                 // Right Section
                 Expanded(
+                  flex: 8,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -167,33 +170,32 @@ class _BucketCard extends StatelessWidget {
                                 fontFamily: 'Inter',
                                 fontWeight: FontWeight.w600,
                                 color: context.colors.resultTextColor,
-                                fontSize: 14,
+                                fontSize: 14.sp,
                                 letterSpacing: -0.02,
                               ),
                             ),
-                            const TextSpan(
+                            TextSpan(
                               text: ' / ',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.softGreyColor,
-                                fontSize: 14,
+                                fontSize: 14.sp,
                                 letterSpacing: -0.02,
                               ),
                             ),
                             TextSpan(
                               text:
                                   summary?.target.toThousandSeparator ?? '\$0',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontFamily: 'Inter',
                                 fontWeight: FontWeight.w600,
                                 color: AppColors.softGreyColor,
-                                fontSize: 14,
+                                fontSize: 14.sp,
                                 letterSpacing: -0.02,
                               ),
                             ),
                           ],
                         ),
-                        textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 10),
                       // Linear Percentage With Text
