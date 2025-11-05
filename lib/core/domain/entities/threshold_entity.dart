@@ -28,6 +28,9 @@ class ThresholdEntity extends Equatable {
   final String orgId, periodMonth, category, thresholdName, thresholdType;
   final int min, mid, max;
 
+  String get loweredName => thresholdName.toLowerCase();
+  String get loweredCategory => category.toLowerCase();
+
   @override
   List<Object?> get props => [
         orgId,

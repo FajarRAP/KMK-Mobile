@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -38,11 +36,13 @@ class _CriticalNearMissDetailPageState
   late final DateFilterBloc _dateFilterBloc;
   late final HealthSafetyBloc _healthSafetyBloc;
   late final FetchNearMissDetailsEvent _fetchNearMissDetailsEvent;
-  final _carouselController = CarouselSliderController();
+  late final CarouselSliderController _carouselController;
+  var _currentIndex = 0;
 
   @override
   void initState() {
     super.initState();
+    _carouselController = CarouselSliderController();
     _dateFilterBloc = context.read<DateFilterBloc>();
     _healthSafetyBloc = context.read<HealthSafetyBloc>();
     _fetchNearMissDetailsEvent = FetchNearMissDetailsEvent(
@@ -90,7 +90,9 @@ class _CriticalNearMissDetailPageState
             return const Center(
               child: CircularProgressIndicator.adaptive(),
             );
-          } else if (state is FetchNearMissDetailsLoaded) {
+          }
+
+          if (state is FetchNearMissDetailsLoaded) {
             final nearMissDetails = state.nearMissDetails;
 
             return RefreshIndicator(
@@ -107,9 +109,8 @@ class _CriticalNearMissDetailPageState
                             title:
                                 '${widget.organizationId} - ${widget.location}',
                             message: 'No Data Near Miss',
-                          ) 
+                          )
                         : Container(
-                            margin: EdgeInsets.all(15.dg),
                             decoration: BoxDecoration(
                               color: context.colors.cardSurface,
                               border: Border.all(
@@ -119,10 +120,16 @@ class _CriticalNearMissDetailPageState
                               borderRadius: BorderRadius.circular(10.r),
                               boxShadow: cardBoxShadow,
                             ),
+                            margin: EdgeInsets.all(15.dg),
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                _buildCardHeader(),
+                                _Header(
+                                  title:
+                                      '${widget.organizationId} - ${widget.location}',
+                                  updates: state
+                                      .nearMissDetails[_currentIndex].updates,
+                                ),
                                 _buildNearMissDetail(nearMissDetails),
                                 _buildSliderIndicator(nearMissDetails),
                               ],
@@ -141,46 +148,45 @@ class _CriticalNearMissDetailPageState
                 ],
               ),
             );
-          } else if (state is FetchNearMissDetailsError) {
-            if (state.failure is NotFoundFailure) {
-              return RefreshIndicator(
-                onRefresh: () async => _healthSafetyBloc
-                  ..add(_fetchNearMissDetailsEvent.copyWith(
-                    startDate: _dateFilterBloc.startDate,
-                    endDate: _dateFilterBloc.endDate,
-                  )),
-                child: CustomScrollView(
-                  slivers: [
-                    SliverToBoxAdapter(
-                      child: DataNotFound(
-                        title: '${widget.organizationId} - ${widget.location}',
-                        message: 'No Data Near Miss',
-                      ),
-                    ),
-                    const SliverFillRemaining(
-                      hasScrollBody: false,
-                      child: Align(
-                        alignment: Alignment.bottomCenter,
-                        child: FooterWidget(
-                          text: 'KPI Master Plan Footer Information',
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            } else {
-              return const SizedBox.shrink();
-            }
-          } else {
-            return const SizedBox.shrink();
           }
+
+          if (state is FetchNearMissDetailsError &&
+              state.failure is NotFoundFailure) {
+            return RefreshIndicator(
+              onRefresh: () async => _healthSafetyBloc
+                ..add(_fetchNearMissDetailsEvent.copyWith(
+                  startDate: _dateFilterBloc.startDate,
+                  endDate: _dateFilterBloc.endDate,
+                )),
+              child: CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: DataNotFound(
+                      title: '${widget.organizationId} - ${widget.location}',
+                      message: 'No Data Near Miss',
+                    ),
+                  ),
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: FooterWidget(
+                        text: 'KPI Master Plan Footer Information',
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          return const SizedBox.shrink();
         },
       ),
     );
   }
 
-  Padding _buildSliderIndicator(List<NearMissDetailsEntity> nearMissDetails) {
+  Widget _buildSliderIndicator(List<NearMissDetailsEntity> nearMissDetails) {
     return Padding(
       padding: EdgeInsets.only(bottom: 15.h),
       child: Row(
@@ -188,21 +194,15 @@ class _CriticalNearMissDetailPageState
         spacing: 3.w,
         children: List.generate(
           nearMissDetails.length > 5 ? 5 : nearMissDetails.length,
-          (indicatorIndex) => BlocBuilder<HealthSafetyBloc, HealthSafetyState>(
-            buildWhen: (previous, current) => current is DetailSliderIndexState,
-            builder: (context, state) {
-              final index = state is DetailSliderIndexState ? state.index : 0;
-              return Container(
-                width: 8.w,
-                height: 8.h,
-                decoration: BoxDecoration(
-                  color: indicatorIndex == index
-                      ? context.colors.primaryIdeasBlue
-                      : context.colors.greyD0D0DB,
-                  shape: BoxShape.circle,
-                ),
-              );
-            },
+          (indicatorIndex) => Container(
+            width: 8.w,
+            height: 8.h,
+            decoration: BoxDecoration(
+              color: indicatorIndex == _currentIndex
+                  ? context.colors.primaryIdeasBlue
+                  : context.colors.greyD0D0DB,
+              shape: BoxShape.circle,
+            ),
           ),
         ),
       ),
@@ -214,25 +214,28 @@ class _CriticalNearMissDetailPageState
       carouselController: _carouselController,
       items: List.generate(
         nearMissDetails.length,
-        (index) {
-          return NearMissDetailItemWidget(
-            neaMiss: nearMissDetails[index],
-          );
-        },
+        (index) => NearMissDetailItemWidget(neaMiss: nearMissDetails[index]),
       ),
       options: CarouselOptions(
         viewportFraction: 1,
-        height: 400,
-        onPageChanged: (index, reason) {
-          log('index: $index');
-          _healthSafetyBloc
-              .add(UpdateNearMissDetailSliderIndex(newIndex: index));
-        },
+        height: 300,
+        onPageChanged: (index, reason) => setState(() => _currentIndex = index),
       ),
     );
   }
+}
 
-  Widget _buildCardHeader() {
+class _Header extends StatelessWidget {
+  const _Header({
+    required this.title,
+    required this.updates,
+  });
+
+  final String title;
+  final String updates;
+
+  @override
+  Widget build(BuildContext context) {
     return Container(
       alignment: Alignment.centerLeft,
       padding: const EdgeInsets.symmetric(
@@ -240,22 +243,114 @@ class _CriticalNearMissDetailPageState
         vertical: 6,
       ),
       decoration: BoxDecoration(
-        border: Border.all(
-          color: context.colors.borderColor,
-          width: 0.7,
+        border: Border(
+          bottom: BorderSide(
+            color: context.colors.borderColor,
+            width: 0.7,
+          ),
         ),
         borderRadius: const BorderRadius.vertical(
           top: Radius.circular(8),
         ),
         color: context.colors.cardColor,
       ),
-      child: Text(
-        '${widget.organizationId} - ${widget.location}',
-        style: TextStyle(
-          fontSize: 14,
-          color: context.colors.onSurface,
-          fontWeight: FontWeight.w600,
-        ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(
+            title,
+            style: TextStyle(
+              fontSize: 14,
+              color: context.colors.onSurface,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          GestureDetector(
+            onTap: () => showDialog(
+              context: context,
+              builder: (dialogContext) => _UpdatesDialog(updates: updates),
+            ),
+            child: const Icon(Icons.more_horiz),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _UpdatesDialog extends StatelessWidget {
+  const _UpdatesDialog({required this.updates});
+
+  final String updates;
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Stack(
+        children: [
+          Container(
+            constraints: const BoxConstraints(
+              minWidth: double.infinity,
+              minHeight: 600,
+            ),
+            margin: const EdgeInsets.only(top: 34),
+            padding: const EdgeInsets.all(24),
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: context.colors.borderColor,
+                width: 0.7,
+              ),
+              borderRadius: BorderRadius.circular(10),
+              boxShadow: cardBoxShadow,
+              color: context.colors.cardColor,
+            ),
+            child: Scrollbar(
+              thickness: 8,
+              radius: const Radius.circular(8),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Updates',
+                    style: TextStyle(
+                      color: context.colors.softGreyColor,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    updates,
+                    style: TextStyle(
+                      color: context.colors.blackKMK,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Positioned(
+            top: 0,
+            right: 0,
+            child: GestureDetector(
+              onTap: context.pop,
+              child: Container(
+                width: 24,
+                height: 24,
+                decoration: BoxDecoration(
+                  color: context.colors.cardSurface,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.close_rounded, size: 20),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
