@@ -10,12 +10,25 @@ class TargetEntity extends Equatable {
     required this.monthTarget,
   });
 
+  factory TargetEntity.empty() {
+    return const TargetEntity(
+      organizationId: '-',
+      periodMonth: '-',
+      category: '-',
+      targetName: '-',
+      yearTarget: 0,
+      monthTarget: 0,
+    );
+  }
+
   final String organizationId;
   final String periodMonth;
   final String category;
   final String targetName;
   final num yearTarget;
   final num monthTarget;
+
+  String get loweredName => targetName.toLowerCase();
 
   @override
   List<Object?> get props => [
