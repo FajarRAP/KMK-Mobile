@@ -16,21 +16,21 @@ class AuditFindingsCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const labelStyle = TextStyle(
-      color: AppColors.softGreyColor,
+    final labelStyle = TextStyle(
+      color: context.colors.softGreyColor,
       fontWeight: FontWeight.w600,
     );
-    const valueStyle = TextStyle(
-      color: AppColors.blackKMK,
+    final valueStyle = TextStyle(
+      color: context.colors.blackKMK,
       fontWeight: FontWeight.w400,
     );
 
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderColor, width: .7),
+        border: Border.all(color: context.colors.borderColor, width: .7),
         borderRadius: BorderRadius.circular(10),
         boxShadow: cardBoxShadow,
-        color: Colors.white,
+        color: context.colors.cardSurface,
       ),
       margin: const EdgeInsets.symmetric(horizontal: 10),
       padding: const EdgeInsets.symmetric(
@@ -44,7 +44,7 @@ class AuditFindingsCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Expanded(child: Text('Date', style: labelStyle)),
+              Expanded(child: Text('Date', style: labelStyle)),
               Expanded(
                 child: Text(auditFinding.date.toYmdFormat, style: valueStyle),
               ),
@@ -54,7 +54,7 @@ class AuditFindingsCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Expanded(child: Text('Issue', style: labelStyle)),
+              Expanded(child: Text('Issue', style: labelStyle)),
               Expanded(
                 child: Text(auditFinding.description, style: valueStyle),
               ),
@@ -64,7 +64,7 @@ class AuditFindingsCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Expanded(child: Text('Action Plan', style: labelStyle)),
+              Expanded(child: Text('Action Plan', style: labelStyle)),
               Expanded(
                 child: Text(auditFinding.actionPlan, style: valueStyle),
               ),
@@ -74,7 +74,7 @@ class AuditFindingsCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Expanded(child: Text('Area/Index', style: labelStyle)),
+              Expanded(child: Text('Area/Index', style: labelStyle)),
               Expanded(
                 child: Text(auditFinding.area, style: valueStyle),
               ),
@@ -84,7 +84,7 @@ class AuditFindingsCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Expanded(child: Text('Deadline', style: labelStyle)),
+              Expanded(child: Text('Deadline', style: labelStyle)),
               Expanded(
                 child:
                     Text(auditFinding.dueDate.toYmdFormat, style: valueStyle),
@@ -95,7 +95,7 @@ class AuditFindingsCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const Expanded(child: Text('Action Status', style: labelStyle)),
+              Expanded(child: Text('Action Status', style: labelStyle)),
               Expanded(
                 child: ActionBadge(
                   text: auditFinding.status,
