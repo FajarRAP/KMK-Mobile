@@ -6,6 +6,7 @@ import 'package:kmk/core/data/datasources/remote/target_remote_data_source.dart'
 import 'package:kmk/core/domain/entities/target_entity.dart';
 import 'package:kmk/core/domain/usecases/fetch_targets_use_case.dart';
 import 'package:kmk/core/exceptions/exceptions.dart';
+import 'package:kmk/core/shared/shared_methods.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../../../fixtures/fixture_reader.dart';
@@ -138,10 +139,10 @@ void main() {
       // arrange
       final jsonString = fixtureReader('core/datasources/get_targets.json');
       final json = jsonDecode(jsonString);
-      when(() => mockDio.post('basic/target', queryParameters: {
+      when(() => mockDio.post('basic/target', data: {
                 'orgId': params.organizationId,
-                'startDate': params.startDate,
-                'endDate': params.endDate,
+                'startDate': params.startDate.toYmdFormat,
+                'endDate': params.endDate.toYmdFormat,
               }))
           .thenAnswer((_) async => Response(
               requestOptions: RequestOptions(), data: json, statusCode: 200));
@@ -156,10 +157,10 @@ void main() {
     test('should throw ServerException when request status code is not 2xx',
         () async {
       // arrange
-      when(() => mockDio.post('basic/target', queryParameters: {
+      when(() => mockDio.post('basic/target', data: {
             'orgId': params.organizationId,
-            'startDate': params.startDate,
-            'endDate': params.endDate,
+            'startDate': params.startDate.toYmdFormat,
+            'endDate': params.endDate.toYmdFormat,
           })).thenThrow(DioException(
         requestOptions: RequestOptions(),
         response: Response(
