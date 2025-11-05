@@ -448,14 +448,13 @@ class _TotalRow extends StatelessWidget {
               buildWhen: (previous, current) =>
                   current is FetchSustainabilityDetailLoaded,
               builder: (context, state) {
+                final loweredGroup = groupName.toLowerCase();
                 final bucketColor = switch (state) {
                   final FetchSustainabilityDetailLoaded s => switch (
-                        groupName.toLowerCase()) {
+                        loweredGroup) {
                       'gender equity index' => MapColorUtil.instance.mapColor(
                           '$totalRate',
-                          s.thresholds.firstWhere((e) =>
-                              e.thresholdName.toLowerCase() ==
-                              'gender equity index')),
+                          s.thresholds.getByName('gender equity index')),
                       _ => context.colors.blackKMK,
                     },
                   _ => context.colors.blackKMK,
