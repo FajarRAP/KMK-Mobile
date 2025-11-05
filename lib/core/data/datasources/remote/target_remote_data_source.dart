@@ -3,6 +3,7 @@ import 'package:dio/dio.dart';
 import '../../../domain/entities/target_entity.dart';
 import '../../../domain/usecases/fetch_targets_use_case.dart';
 import '../../../mixins/dio_handler_mixin.dart';
+import '../../../shared/shared_methods.dart';
 import '../../models/target_model.dart';
 
 abstract interface class TargetRemoteDataSource {
@@ -22,10 +23,10 @@ class TargetRemoteDataSourceImpl
     return handleDioCall<List<TargetEntity>>(() async {
       final response = await dio.post(
         'basic/target',
-        queryParameters: {
+        data: {
           'orgId': params.organizationId,
-          'startDate': params.startDate,
-          'endDate': params.endDate,
+          'startDate': params.startDate.toYmdFormat,
+          'endDate': params.endDate.toYmdFormat,
         },
       );
 
