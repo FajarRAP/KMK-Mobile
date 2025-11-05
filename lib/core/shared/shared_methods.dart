@@ -11,6 +11,7 @@ import '../../features/dashboard/domain/entities/summary_entity.dart';
 import '../configs/assets/app_vectors.dart';
 import '../configs/theme/app_colors.dart';
 import '../configs/theme/app_theme.dart';
+import '../domain/entities/target_entity.dart';
 import '../domain/entities/threshold_entity.dart';
 import '../exceptions/exceptions.dart';
 
@@ -147,6 +148,12 @@ extension ListThresholdEntityExtension on List<ThresholdEntity> {
               threshold.loweredCategory == category.toLowerCase() &&
               threshold.loweredName == name.toLowerCase(),
           orElse: ThresholdEntity.empty);
+}
+
+extension ListTargetEntityExtension on List<TargetEntity> {
+  TargetEntity getByName(String name) =>
+      firstWhere((threshold) => threshold.loweredName == name.toLowerCase(),
+          orElse: TargetEntity.empty);
 }
 
 bool isOverBudget(SummaryEntity? summary) =>
