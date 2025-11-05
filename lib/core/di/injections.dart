@@ -60,14 +60,19 @@ import '../../features/manufacturing/domain/usecases/get_setting_ratio_by_organi
 import '../../features/manufacturing/presentation/bloc/manufacturing_bloc.dart';
 import '../configs/constants/api_endpoints.dart';
 import '../configs/constants/constants.dart';
+import '../data/datasources/local/target_local_data_source.dart';
 import '../data/datasources/local/theme_local_data_source.dart';
 import '../data/datasources/local/threshold_local_data_source.dart';
+import '../data/datasources/remote/target_remote_data_source.dart';
 import '../data/datasources/remote/threshold_remote_data_source.dart';
+import '../data/repositories/target_repository_impl.dart';
 import '../data/repositories/theme_repository_impl.dart';
 import '../data/repositories/threshold_repository_impl.dart';
+import '../domain/repositories/target_repository.dart';
 import '../domain/repositories/theme_repository.dart';
 import '../domain/repositories/threshold_repository.dart';
 import '../domain/usecases/cache_theme_mode_use_case.dart';
+import '../domain/usecases/fetch_targets_use_case.dart';
 import '../domain/usecases/get_theme_mode_use_case.dart';
 import '../domain/usecases/get_threshold_by_category_use_case.dart';
 import '../network/interceptors.dart';
@@ -133,6 +138,17 @@ Future<void> initDependencies() async {
         networkInfoService: injection()))
     ..registerLazySingleton<GetThresholdByCategoryUseCase>(
         () => GetThresholdByCategoryUseCase(thresholdRepository: injection()));
+
+  injection
+    ..registerLazySingleton<TargetLocalDataSource>(
+        () => TargetLocalDataSourceImpl(hive: injection()))
+    ..registerLazySingleton<TargetRemoteDataSource>(
+        () => TargetRemoteDataSourceImpl(dio: injection()))
+    ..registerLazySingleton<TargetRepository>(() => TargetRepositoryImpl(
+        localDataSource: injection(),
+        remoteDataSource: injection(),
+        networkInfoService: injection()))
+    ..registerSingleton(FetchTargetsUseCase(targetRepository: injection()));
 
   /// Feature - Authentication
   injectAuthentication();
@@ -256,6 +272,7 @@ void injectCustomerPromise() {
         fetchCostDefectQcDetectionUseCase: injection(),
         fetchCostDefectQcAccuracyUseCase: injection(),
         fetchCostingMiScoreUseCase: injection(),
+        fetchTargetsUseCase: injection(),
         organizationIds: Constants.organizationIds));
 }
 
