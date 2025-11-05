@@ -47,8 +47,8 @@ void main() {
       final result = await dataSource.fetchDashboardSummariesMap(params);
 
       // assert
-      expect(result, isA<List<SummaryEntity>>());
-      expect(result, isNot(isA<List<SummaryModel>>()));
+      expect(result, isA<Map<String, SummaryEntity>>());
+      expect(result, isNot(isA<Map<String, SummaryModel>>()));
     });
 
     test('should throw ServerException when request status code is not 200',
