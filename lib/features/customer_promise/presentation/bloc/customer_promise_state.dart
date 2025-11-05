@@ -192,13 +192,12 @@ class FetchCostingMiScoreFailure extends FetchCostingMiScoreState {
 class FetchSustainabilityLoading extends FetchSustainability {}
 
 class FetchSustainabilityLoaded extends FetchSustainability {
-  const FetchSustainabilityLoaded(this.k1Datas, this.k6Datas);
+  const FetchSustainabilityLoaded({required this.combinedDatas});
 
-  final (SustainabilityEntity, List<ThresholdEntity>) k1Datas;
-  final (SustainabilityEntity, List<ThresholdEntity>) k6Datas;
+  final List<(List<ThresholdEntity>, SustainabilityEntity)> combinedDatas;
 
   @override
-  List<Object> get props => [k1Datas, k6Datas];
+  List<Object> get props => [combinedDatas];
 }
 
 class FetchSustainabilityError extends FetchSustainability {

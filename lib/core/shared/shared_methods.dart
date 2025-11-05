@@ -11,6 +11,7 @@ import '../../features/dashboard/domain/entities/summary_entity.dart';
 import '../configs/assets/app_vectors.dart';
 import '../configs/theme/app_colors.dart';
 import '../configs/theme/app_theme.dart';
+import '../domain/entities/threshold_entity.dart';
 import '../exceptions/exceptions.dart';
 
 Future<void> showCustomSnackbar(BuildContext context, String message) async {
@@ -131,6 +132,21 @@ extension ThemeContext on BuildContext {
       Theme.of(this).extension<AppColorExtension>()!;
 
   bool get isDarkMode => Theme.of(this).brightness == Brightness.dark;
+}
+
+extension ListThresholdEntityExtension on List<ThresholdEntity> {
+  ThresholdEntity getByName(String name) =>
+      firstWhere((threshold) => threshold.loweredName == name.toLowerCase(),
+          orElse: ThresholdEntity.empty);
+  ThresholdEntity getByCategory(String category) => firstWhere(
+      (threshold) => threshold.loweredCategory == category.toLowerCase(),
+      orElse: ThresholdEntity.empty);
+  ThresholdEntity getByCategoryAndName(String category, String name) =>
+      firstWhere(
+          (threshold) =>
+              threshold.loweredCategory == category.toLowerCase() &&
+              threshold.loweredName == name.toLowerCase(),
+          orElse: ThresholdEntity.empty);
 }
 
 bool isOverBudget(SummaryEntity? summary) =>

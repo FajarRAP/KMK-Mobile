@@ -9,8 +9,8 @@ import '../../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../../core/shared/shared_methods.dart';
 import '../../../../../dashboard/presentation/widgets/bucket_header.dart';
 import '../../../../domain/entities/first_time_through_entity.dart';
-import 'first_time_through_item_card_widget.dart';
-import 'first_time_through_item_widget.dart';
+import 'first_time_through_item_card.dart';
+import 'first_time_through_item.dart';
 
 class FirstTimeThroughOrganizationCard extends StatelessWidget {
   const FirstTimeThroughOrganizationCard({
