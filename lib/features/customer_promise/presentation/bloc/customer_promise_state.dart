@@ -213,13 +213,17 @@ class FetchSustainabilityDetailLoading extends FetchSustainabilityDetail {}
 
 class FetchSustainabilityDetailLoaded extends FetchSustainabilityDetail {
   const FetchSustainabilityDetailLoaded(
-      this.sustainabilityDetails, this.thresholds);
+    this.sustainabilityDetails,
+    this.thresholds,
+    this.targets,
+  );
 
   final List<SustainabilityDetailEntity> sustainabilityDetails;
   final List<ThresholdEntity> thresholds;
+  final List<TargetEntity> targets;
 
   @override
-  List<Object> get props => [sustainabilityDetails, thresholds];
+  List<Object> get props => [sustainabilityDetails, thresholds, targets];
 }
 
 class FetchSustainabilityDetailError extends FetchSustainabilityDetail {
