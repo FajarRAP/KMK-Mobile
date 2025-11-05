@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../common/utils/map_color_util.dart';
 import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/sustainability_detail_entity.dart';
@@ -30,6 +29,7 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
         .fold<double>(0, (prev, e) => prev + e.result.toDouble);
     final totalTarget = widget.sustainabilityDetail.indices
         .fold<double>(0, (prev, e) => prev + e.target.toDouble);
+    final achievement = totalResult / totalTarget * 100;
 
     return Container(
       decoration: BoxDecoration(
@@ -98,15 +98,15 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
                       builder: (context, state) {
                         final bucketColor = switch (state) {
                           final FetchSustainabilityDetailLoaded s =>
-                            MapColorUtil.instance.mapColor(
-                                '${totalResult / totalTarget * 100}',
-                                s.thresholds.firstWhere((e) =>
-                                    e.thresholdName.toLowerCase() == 'cosma')),
-                          _ => context.colors.greyKMK,
+                            achievement >
+                                    s.targets.getByName('cosma').monthTarget
+                                ? context.colors.greenKMK
+                                : context.colors.redKMK,
+                          _ => context.colors.greyKMK
                         };
 
                         return Text(
-                          '${(totalResult / totalTarget * 100).toStringAsFixed(1)}%',
+                          '${achievement.toStringAsFixed(1)}%',
                           style: TextStyle(
                             color: bucketColor,
                             fontSize: 12,
@@ -215,11 +215,11 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
               current is FetchSustainabilityDetail,
           builder: (context, state) {
             final bucketColor = switch (state) {
-              final FetchSustainabilityDetailLoaded s => MapColorUtil.instance
-                  .mapColor(
-                      '${index.achievement}',
-                      s.thresholds.firstWhere(
-                          (e) => e.thresholdName.toLowerCase() == 'cosma')),
+              final FetchSustainabilityDetailLoaded s =>
+                index.achievement.removePercentToDouble >
+                        s.targets.getByName('cosma').monthTarget
+                    ? context.colors.greenKMK
+                    : context.colors.redKMK,
               _ => context.colors.greyKMK,
             };
             return Text(
