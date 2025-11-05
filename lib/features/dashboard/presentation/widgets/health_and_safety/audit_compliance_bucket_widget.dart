@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../common/utils/map_color_util.dart';
@@ -124,45 +125,52 @@ class _BucketCard extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Audit Comply',
-                      style: TextStyle(
-                        color: context.colors.softGreyColor,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w400,
-                        letterSpacing: -0.02,
+                Expanded(
+                  flex: 9,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Audit Comply',
+                        style: TextStyle(
+                          color: context.colors.softGreyColor,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
+                          letterSpacing: -0.02,
+                        ),
                       ),
-                    ),
-                    Text(
-                      auditCompliance?.rate ?? 'N/A',
-                      style: TextStyle(
-                        color: context.colors.resultTextColor,
-                        fontSize: 36,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: -0.02,
+                      Text(
+                        auditCompliance?.rate ?? 'N/A',
+                        style: TextStyle(
+                          color: context.colors.resultTextColor,
+                          fontSize: 34.sp,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -0.02,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-                Flexible(
-                  child: RatingBar.builder(
-                    onRatingUpdate: (value) {},
-                    itemBuilder: (context, index) => Icon(
-                      Icons.star_rounded,
-                      color: context.colors.yellowKMK,
+                Expanded(
+                  flex: 10,
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: RatingBar.builder(
+                      onRatingUpdate: (value) {},
+                      itemBuilder: (context, index) => Icon(
+                        Icons.star_rounded,
+                        color: context.colors.yellowKMK,
+                      ),
+                      allowHalfRating: false,
+                      ignoreGestures: true,
+                      initialRating:
+                          _calculateRating(auditCompliance?.rate ?? '0%'),
+                      itemCount: 5,
+                      itemSize: 30,
+                      minRating: 0,
+                      maxRating: 5,
+                      unratedColor: context.colors.linearProgressBgColor,
                     ),
-                    allowHalfRating: false,
-                    ignoreGestures: true,
-                    initialRating:
-                        _calculateRating(auditCompliance?.rate ?? '0%'),
-                    itemCount: 5,
-                    itemSize: 30,
-                    minRating: 0,
-                    maxRating: 5,
-                    unratedColor: context.colors.linearProgressBgColor,
                   ),
                 ),
               ],
@@ -194,7 +202,7 @@ class _BucketCard extends StatelessWidget {
                   selfAssessment?.rate ?? 'N/A',
                   style: TextStyle(
                     color: context.colors.resultTextColor,
-                    fontSize: 36,
+                    fontSize: 34.sp,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.02,
                   ),
@@ -238,9 +246,7 @@ class _BucketCard extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: 'Inter',
                     fontWeight: FontWeight.w700,
-                    color: (majorFindings?.result.toDouble ?? -1) == 0
-                        ? context.colors.greenKMK
-                        : context.colors.resultTextColor,
+                    color: context.colors.resultTextColor,
                     fontSize: 36,
                     letterSpacing: -0.03,
                   ),

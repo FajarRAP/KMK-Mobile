@@ -34,69 +34,84 @@ class ProfilePage extends StatelessWidget {
           }
 
           if (state is GetUserLoaded) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(
-                  height: 600.h,
-                  child: Stack(
-                    children: [
-                      BlocBuilder<ThemeBloc, ThemeMode>(
-                        builder: (context, themeMode) {
-                          return Container(
-                            alignment: Alignment.center,
-                            height: 147.h,
-                            width: double.infinity,
-                            decoration: themeMode == ThemeMode.light
-                                ? BoxDecoration(
-                                    gradient: LinearGradient(
-                                      colors: [
-                                        context.colors.primaryPurple,
-                                        context.colors.primaryBlue
-                                      ],
-                                    ),
-                                  )
-                                : BoxDecoration(
-                                    color: context.colors.headerColor,
-                                  ),
-                            child: Text(
-                              'Profile',
-                              style: TextStyle(
-                                fontFamily: 'Plus Jakarta Sans',
-                                fontSize: 22.sp,
-                                fontWeight: FontWeight.w800,
-                                color: Colors.white,
-                                letterSpacing: -0.02,
-                              ),
+            return LayoutBuilder(
+              builder: (context, constraints) {
+                return ConstrainedBox(
+                  constraints: BoxConstraints(
+                    minHeight: constraints.maxHeight,
+                  ),
+                  child: SingleChildScrollView(
+                    child: IntrinsicHeight(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          SizedBox(
+                            height: 580.h,
+                            child: Stack(
+                              children: [
+                                BlocBuilder<ThemeBloc, ThemeMode>(
+                                  builder: (context, themeMode) {
+                                    return Container(
+                                      alignment: Alignment.center,
+                                      height: 147.h,
+                                      width: double.infinity,
+                                      decoration: themeMode == ThemeMode.light
+                                          ? BoxDecoration(
+                                              gradient: LinearGradient(
+                                                colors: [
+                                                  context.colors.primaryPurple,
+                                                  context.colors.primaryBlue
+                                                ],
+                                              ),
+                                            )
+                                          : BoxDecoration(
+                                              color: context.colors.headerColor,
+                                            ),
+                                      child: Text(
+                                        'Profile',
+                                        style: TextStyle(
+                                          fontFamily: 'Plus Jakarta Sans',
+                                          fontSize: 22.sp,
+                                          fontWeight: FontWeight.w800,
+                                          color: Colors.white,
+                                          letterSpacing: -0.02,
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                                Positioned(
+                                  left: 0,
+                                  top: 98.h,
+                                  right: 0,
+                                  child: _EmployeeProfile(state.user),
+                                ),
+                              ],
                             ),
-                          );
-                        },
+                          ),
+                          const Spacer(),
+                          Text(
+                            'Version ${packageInfo.version}',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: AppColors.softGreyColor,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 20),
+                          Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 20.w),
+                              child: const _LogoutButton(),
+                            ),
+                          ),
+                          const SizedBox(height: 30)
+                        ],
                       ),
-                      Positioned(
-                        left: 0,
-                        top: 98.h,
-                        right: 0,
-                        child: _EmployeeProfile(state.user),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-                const Spacer(),
-                Text(
-                  'Version ${packageInfo.version}',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: AppColors.softGreyColor,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 20),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.w),
-                  child: const _LogoutButton(),
-                ),
-                const SizedBox(height: 30),
-              ],
+                );
+              },
             );
           }
 

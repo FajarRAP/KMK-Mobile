@@ -20,7 +20,7 @@ import '../percentage_rate_widget.dart';
 class CostOfDefectReworkBucketWidget extends StatelessWidget {
   const CostOfDefectReworkBucketWidget({super.key});
 
-  @override 
+  @override
   Widget build(BuildContext context) {
     final authBloc = context.read<AuthBloc>();
 
@@ -113,72 +113,78 @@ class _BucketCard extends StatelessWidget {
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              spacing: 2.w,
               children: [
                 // Left Section
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 8,
-                  children: [
-                    Row(
-                      spacing: 3,
-                      children: [
-                        Text(
-                          'CoNCP',
-                          style: TextStyle(
-                            color: context.colors.softGreyColor,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400,
-                            letterSpacing: -0.02,
-                          ),
-                        ),
-                        PercentageRateWidget(
-                          targetName: TargetName.concp,
-                          percentage: costOfDefect?.lastResult ?? '0%',
-                        ),
-                      ],
-                    ),
-                    RichText(
-                      text: TextSpan(
+                Expanded(
+                  flex: 9,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 8,
+                    children: [
+                      Row(
+                        spacing: 3,
                         children: [
-                          TextSpan(
-                            text: '\$${costOfDefect?.result ?? '0.0000'}',
+                          Text(
+                            'CoNCP',
                             style: TextStyle(
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w700,
-                              color: bucketColor == context.colors.greyKMK
-                                  ? context.colors.resultTextColor
-                                  : bucketColor,
-                              fontSize: 34.sp,
+                              color: context.colors.softGreyColor,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
                               letterSpacing: -0.02,
                             ),
                           ),
-                          TextSpan(
-                            text: ' / \$${costOfDefect?.target ?? '0.0000'}',
-                            style: TextStyle(
-                              fontFamily: 'Inter',
-                              fontWeight: FontWeight.w500,
-                              color: context.colors.softGreyColor,
-                              fontSize: 16.sp,
-                              letterSpacing: -0.02,
-                            ),
+                          PercentageRateWidget(
+                            targetName: TargetName.concp,
+                            percentage: costOfDefect?.lastResult ?? '0%',
                           ),
                         ],
                       ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
+                      RichText(
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text: '\$${costOfDefect?.result ?? '0.0000'}',
+                              style: TextStyle(
+                                fontFamily: 'Inter',
+                                fontWeight: FontWeight.w700,
+                                color: bucketColor == context.colors.greyKMK
+                                    ? context.colors.resultTextColor
+                                    : bucketColor,
+                                fontSize: 34.sp,
+                                letterSpacing: -0.02,
+                              ),
+                            ),
+                            TextSpan(
+                              text: ' / \$${costOfDefect?.target ?? '0.0000'}',
+                              style: TextStyle(
+                                fontFamily: 'Inter',
+                                fontWeight: FontWeight.w500,
+                                color: context.colors.softGreyColor,
+                                fontSize: 16.sp,
+                                letterSpacing: -0.02,
+                              ),
+                            ),
+                          ],
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
                 ),
                 // Right Section
-                Text(
-                  isOverBudget(costOfDefect) ? 'Over Budget' : 'On Budget',
-                  style: TextStyle(
-                    color: isOverBudget(costOfDefect)
-                        ? context.colors.redKMK
-                        : context.colors.greenKMK,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: -0.02,
+                Expanded(
+                  flex: 4,
+                  child: Text(
+                    isOverBudget(costOfDefect) ? 'Over Budget' : 'On Budget',
+                    style: TextStyle(
+                      color: isOverBudget(costOfDefect)
+                          ? context.colors.redKMK
+                          : context.colors.greenKMK,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: -0.02,
+                    ),
+                    textAlign: TextAlign.end,
                   ),
                 ),
               ],

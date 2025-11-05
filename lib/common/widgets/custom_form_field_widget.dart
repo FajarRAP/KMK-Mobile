@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
 
+import '../../core/configs/theme/app_colors.dart';
 import '../../core/shared/shared_methods.dart';
 
 class CustomFormFieldWidget extends StatelessWidget {
@@ -69,16 +69,20 @@ class CustomFormFieldWidget extends StatelessWidget {
                 borderSide: const BorderSide(color: AppColors.redKMK, width: 2),
                 borderRadius: BorderRadius.circular(4),
               ),
-              contentPadding: const EdgeInsets.only(left: 16),
               suffixIcon: suffixIcon,
               hintText: hintText,
               hintStyle: const TextStyle(
                 color: AppColors.hintTextColor,
-                fontSize: 14,
+                fontSize: 12,
                 fontWeight: FontWeight.w400,
+                textBaseline: TextBaseline.alphabetic,
               ),
             ),
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w400,
+              textBaseline: TextBaseline.ideographic,
+            ),
             cursorColor: AppColors.primaryPurple,
             onChanged: onChanged,
             validator: validator,
