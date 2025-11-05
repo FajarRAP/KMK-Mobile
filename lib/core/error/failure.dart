@@ -1,11 +1,16 @@
+import 'package:equatable/equatable.dart';
+
 import '../enums/enums.dart';
 
-class Failure {
+class Failure extends Equatable {
   const Failure({this.type, required this.message, this.code});
 
   final ErrorType? type;
   final String message;
   final int? code;
+
+  @override
+  List<Object?> get props => [type, message, code];
 }
 
 class NotFoundFailure extends Failure {
