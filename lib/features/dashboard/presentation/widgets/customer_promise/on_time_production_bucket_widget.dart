@@ -196,7 +196,7 @@ class _BucketCard extends StatelessWidget {
                             ),
                             TextSpan(
                               text: onTimeProduction
-                                      ?.result.toThousandSeparator ??
+                                      ?.target.toThousandSeparator ??
                                   '0',
                               style: TextStyle(
                                 fontFamily: 'Inter',
