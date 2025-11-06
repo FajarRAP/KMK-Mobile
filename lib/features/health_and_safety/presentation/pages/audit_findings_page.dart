@@ -158,7 +158,7 @@ class _MainCard extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(10),
         boxShadow: cardBoxShadow50,
-        color: Colors.white,
+        color: context.colors.cardSurfaceSoft,
       ),
       margin: const EdgeInsets.symmetric(
         horizontal: 10,

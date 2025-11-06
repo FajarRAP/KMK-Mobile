@@ -64,11 +64,13 @@ import '../../features/manufacturing/data/models/setting_ratio_by_building_model
 import '../../features/manufacturing/data/models/setting_ratio_by_organization_model.dart';
 import '../../features/manufacturing/domain/entities/production_building_entity.dart';
 import '../../features/manufacturing/domain/entities/setting_ratio_by_organization_entity.dart';
+import '../data/models/target_model.dart';
 import '../data/models/threshold_model.dart';
 
 @GenerateAdapters(
   [
     AdapterSpec<ThresholdModel>(),
+    AdapterSpec<TargetModel>(),
     AdapterSpec<SummaryModel>(),
     // L1 Production
     AdapterSpec<ProductionByOrganizationModel>(),

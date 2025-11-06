@@ -26,14 +26,14 @@ class SustainabilityGroupCardList extends StatelessWidget {
           'LTIR' => null,
           'Safe Machine Rate' => null,
           'Safety Facilitator Rate' => null,
-          _ => () => context.pushNamed(
-                sustainabilityDetailRoute,
-                extra: {
-                  'organizationId': organizationId,
-                  'bucketName': bucket.name,
-                  'groupName': group.name,
-                },
-              )
+          _ => context.pushNamed(
+              sustainabilityDetailRoute,
+              extra: {
+                'organizationId': organizationId,
+                'bucketName': bucket.name,
+                'groupName': group.name,
+              },
+            )
         };
 
     return Column(

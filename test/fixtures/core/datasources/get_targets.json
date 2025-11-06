@@ -1,0 +1,128 @@
+{
+    "kind": "basic#target",
+    "error": false,
+    "message": "K1",
+    "code": 200,
+    "data": [
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "CoNCP",
+            "targetName": "CoNCP",
+            "yearTarget": 0,
+            "monthTarget": 0.0567
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "QUALITY",
+            "targetName": "QC",
+            "yearTarget": 0,
+            "monthTarget": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "SUSTAINABILITY",
+            "targetName": "Absenteeism Rate",
+            "yearTarget": 0,
+            "monthTarget": 5.52
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "SUSTAINABILITY",
+            "targetName": "Carbon Emission / Pr",
+            "yearTarget": 0,
+            "monthTarget": 0.52
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "SUSTAINABILITY",
+            "targetName": "Compliance",
+            "yearTarget": 0,
+            "monthTarget": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "SUSTAINABILITY",
+            "targetName": "COSMA",
+            "yearTarget": 0,
+            "monthTarget": 71
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "SUSTAINABILITY",
+            "targetName": "Energy Recovery",
+            "yearTarget": 0,
+            "monthTarget": 54.66
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "SUSTAINABILITY",
+            "targetName": "Energy Usage / Pr",
+            "yearTarget": 0,
+            "monthTarget": 2.38
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "SUSTAINABILITY",
+            "targetName": "Gender Equity index",
+            "yearTarget": 0,
+            "monthTarget": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "SUSTAINABILITY",
+            "targetName": "Injury Illness Rate",
+            "yearTarget": 0,
+            "monthTarget": 0.11
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "SUSTAINABILITY",
+            "targetName": "LTIR",
+            "yearTarget": 0,
+            "monthTarget": 0.31
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "SUSTAINABILITY",
+            "targetName": "Safe Machine Rate",
+            "yearTarget": 0,
+            "monthTarget": 100
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "SUSTAINABILITY",
+            "targetName": "Safety Facilitator Rate",
+            "yearTarget": 0,
+            "monthTarget": 2.1
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "SUSTAINABILITY",
+            "targetName": "Turnover Rate",
+            "yearTarget": 0,
+            "monthTarget": 1.5
+        },
+        {
+            "orgId": "K1",
+            "periodMonth": "2025-08",
+            "category": "SUSTAINABILITY",
+            "targetName": "Waste / Pr",
+            "yearTarget": 0,
+            "monthTarget": 0.13
+        }
+    ]
+}
