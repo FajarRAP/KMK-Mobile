@@ -80,11 +80,12 @@ class _LoginPageState extends State<LoginPage> {
             child: Form(
               key: _formKey,
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   buildUserIdField(),
                   const SizedBox(height: 15),
                   buildPasswordField(),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 15),
                   buildRememberMeCheckbox(),
                   const SizedBox(height: 20),
                   buildLoginButton(),
@@ -101,7 +102,7 @@ class _LoginPageState extends State<LoginPage> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14),
       child: CustomFormFieldWidget(
-        // onChanged: (value) => setState(() {}),
+        onChanged: (value) => setState(() {}),
         controller: _userIdController,
         title: 'User ID',
         hintText: 'Enter your user ID',
@@ -119,7 +120,7 @@ class _LoginPageState extends State<LoginPage> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14),
       child: CustomFormFieldWidget(
-        // onChanged: (value) => setState(() {}),
+        onChanged: (value) => setState(() {}),
         controller: _passwordController,
         title: 'Password',
         hintText: 'Enter your password',
@@ -146,27 +147,22 @@ class _LoginPageState extends State<LoginPage> {
   Widget buildRememberMeCheckbox() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 5),
-      child: CheckboxListTile(
-        onChanged: (value) => setState(() => _isChecked = value ?? false),
-        value: _isChecked,
-        title: Text(
-          'Remember me',
-          style: TextStyle(
-            color: context.colors.resultTextColor,
-            fontSize: 12,
-            fontWeight: FontWeight.w400,
+      child: Row(
+        children: [
+          Checkbox(
+            value: _isChecked,
+            onChanged: (value) => setState(() => _isChecked = value ?? false),
+            visualDensity: VisualDensity.compact,
           ),
-        ),
-        controlAffinity: ListTileControlAffinity.leading,
-        side: BorderSide(
-          color: context.colors.enabledCheckboxColor,
-          width: 2.2,
-        ),
-        activeColor: context.colors.focusedColor,
-        splashRadius: 0,
-        dense: true,
-        visualDensity: VisualDensity.compact,
-        contentPadding: EdgeInsets.zero,
+          Text(
+            'Remember me',
+            style: TextStyle(
+              color: context.colors.resultTextColor,
+              fontSize: 12,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+        ],
       ),
     );
   }
