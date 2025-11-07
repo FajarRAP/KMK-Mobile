@@ -147,7 +147,8 @@ class NearMissDetailItemWidget extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        if (isOverflowed)
+                        if (isOverflowed) ...[
+                          const SizedBox(height: 5),
                           GestureDetector(
                             onTap: () => showDialog(
                               context: context,
@@ -155,13 +156,14 @@ class NearMissDetailItemWidget extends StatelessWidget {
                                   _UpdatesDialog(updates: nearMiss.updates),
                             ),
                             child: Text(
-                              'Show More',
+                              'Show details',
                               style: updatesTextStyle.copyWith(
                                 color: context.colors.primaryPurple,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w500,
                               ),
                             ),
                           ),
+                        ]
                       ],
                     )
                   ],

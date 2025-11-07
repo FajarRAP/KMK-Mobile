@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'core/configs/router/app_router.dart';
-
 import 'core/configs/theme/app_theme.dart';
 import 'core/di/injections.dart';
 import 'core/presentation/blocs/date_filter/date_filter_bloc.dart';
@@ -42,7 +41,7 @@ class App extends StatelessWidget {
               builder: DevicePreview.appBuilder,
               debugShowCheckedModeBanner: false,
               locale: DevicePreview.locale(context),
-              routerConfig: AppRouter.router,
+              routerConfig: router,
               theme: AppTheme.lightTheme,
               darkTheme: AppTheme.darkTheme,
               themeMode: themeMode,
