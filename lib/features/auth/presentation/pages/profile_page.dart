@@ -5,7 +5,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/configs/assets/app_images.dart';
-import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
@@ -36,79 +35,71 @@ class ProfilePage extends StatelessWidget {
           if (state is GetUserLoaded) {
             return LayoutBuilder(
               builder: (context, constraints) {
-                return ConstrainedBox(
-                  constraints: BoxConstraints(
-                    minHeight: constraints.maxHeight,
-                  ),
-                  child: SingleChildScrollView(
-                    child: IntrinsicHeight(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          SizedBox(
-                            height: 580.h,
-                            child: Stack(
-                              children: [
-                                BlocBuilder<ThemeBloc, ThemeMode>(
-                                  builder: (context, themeMode) {
-                                    return Container(
-                                      alignment: Alignment.center,
-                                      height: 147.h,
-                                      width: double.infinity,
-                                      decoration: themeMode == ThemeMode.light
-                                          ? BoxDecoration(
-                                              gradient: LinearGradient(
-                                                colors: [
-                                                  context.colors.primaryPurple,
-                                                  context.colors.primaryBlue
-                                                ],
-                                              ),
-                                            )
-                                          : BoxDecoration(
-                                              color: context.colors.headerColor,
-                                            ),
-                                      child: Text(
-                                        'Profile',
-                                        style: TextStyle(
-                                          fontFamily: 'Plus Jakarta Sans',
-                                          fontSize: 22.sp,
-                                          fontWeight: FontWeight.w800,
-                                          color: Colors.white,
-                                          letterSpacing: -0.02,
+                final screenHeight = constraints.maxHeight;
+
+                return Padding(
+                  padding:
+                      EdgeInsets.only(bottom: screenHeight <= 640 ? 20 : 30),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SizedBox(
+                        height: screenHeight * 0.9,
+                        child: Stack(
+                          children: [
+                            BlocBuilder<ThemeBloc, ThemeMode>(
+                              builder: (context, themeMode) {
+                                return Container(
+                                  alignment: Alignment.center,
+                                  height: 147.h,
+                                  width: double.infinity,
+                                  decoration: themeMode == ThemeMode.light
+                                      ? BoxDecoration(
+                                          gradient: LinearGradient(
+                                            colors: [
+                                              context.colors.primaryPurple,
+                                              context.colors.primaryBlue
+                                            ],
+                                          ),
+                                        )
+                                      : BoxDecoration(
+                                          color: context.colors.headerColor,
                                         ),
-                                      ),
-                                    );
-                                  },
-                                ),
-                                Positioned(
-                                  left: 0,
-                                  top: 98.h,
-                                  right: 0,
-                                  child: _EmployeeProfile(state.user),
-                                ),
-                              ],
+                                  child: Text(
+                                    'Profile',
+                                    style: TextStyle(
+                                      fontFamily: 'Plus Jakarta Sans',
+                                      fontSize: 22.sp,
+                                      fontWeight: FontWeight.w800,
+                                      color: Colors.white,
+                                      letterSpacing: -0.02,
+                                    ),
+                                  ),
+                                );
+                              },
                             ),
-                          ),
-                          const Spacer(),
-                          Text(
-                            'Version ${packageInfo.version}',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: AppColors.softGreyColor,
+                            Positioned(
+                              left: 0,
+                              top: 98.h,
+                              right: 0,
+                              child: _EmployeeProfile(state.user),
                             ),
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: 20),
-                          Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 20.w),
-                              child: const _LogoutButton(),
-                            ),
-                          ),
-                          const SizedBox(height: 30)
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
+                      const Expanded(
+                        child: Align(
+                          alignment: Alignment.bottomCenter,
+                          child: Padding(
+                            padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
+                            child: SizedBox(
+                              width: double.infinity,
+                              child: _LogoutButton(),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 );
               },

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../common/widgets/custom_form_field_widget.dart';
 import '../../../../core/configs/assets/app_vectors.dart';
+import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/shared/shared_methods.dart';
@@ -51,6 +52,7 @@ class _LoginPageState extends State<LoginPage> {
       backgroundColor: context.colors.loginBackground,
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 24),
+        shrinkWrap: true,
         children: [
           const SizedBox(height: 100),
           SvgPicture.asset(AppVectors.loginLogo),
@@ -89,11 +91,26 @@ class _LoginPageState extends State<LoginPage> {
                   buildRememberMeCheckbox(),
                   const SizedBox(height: 20),
                   buildLoginButton(),
+                  const SizedBox(height: 40),
+                  buildVersionApp(),
                 ],
               ),
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget buildVersionApp() {
+    return Align(
+      alignment: Alignment.center,
+      child: Text(
+        'Version ${packageInfo.version}',
+        style: const TextStyle(
+          fontSize: 12,
+          color: AppColors.softGreyColor,
+        ),
       ),
     );
   }
