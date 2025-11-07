@@ -214,11 +214,11 @@ class _CriticalNearMissDetailPageState
       carouselController: _carouselController,
       items: List.generate(
         nearMissDetails.length,
-        (index) => NearMissDetailItemWidget(neaMiss: nearMissDetails[index]),
+        (index) => NearMissDetailItemWidget(nearMiss: nearMissDetails[index]),
       ),
       options: CarouselOptions(
         viewportFraction: 1,
-        height: 300,
+        height: 250,
         onPageChanged: (index, reason) => setState(() => _currentIndex = index),
       ),
     );
@@ -254,103 +254,13 @@ class _Header extends StatelessWidget {
         ),
         color: context.colors.cardColor,
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 14,
-              color: context.colors.onSurface,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-          GestureDetector(
-            onTap: () => showDialog(
-              context: context,
-              builder: (dialogContext) => _UpdatesDialog(updates: updates),
-            ),
-            child: const Icon(Icons.more_horiz),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _UpdatesDialog extends StatelessWidget {
-  const _UpdatesDialog({required this.updates});
-
-  final String updates;
-
-  @override
-  Widget build(BuildContext context) {
-    return Dialog(
-      backgroundColor: Colors.transparent,
-      insetPadding: const EdgeInsets.symmetric(horizontal: 20),
-      child: Stack(
-        children: [
-          Container(
-            constraints: const BoxConstraints(
-              minWidth: double.infinity,
-              minHeight: 600,
-            ),
-            margin: const EdgeInsets.only(top: 34),
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              border: Border.all(
-                color: context.colors.borderColor,
-                width: 0.7,
-              ),
-              borderRadius: BorderRadius.circular(10),
-              boxShadow: cardBoxShadow,
-              color: context.colors.cardColor,
-            ),
-            child: Scrollbar(
-              thickness: 8,
-              radius: const Radius.circular(8),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Updates',
-                    style: TextStyle(
-                      color: context.colors.softGreyColor,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    updates,
-                    style: TextStyle(
-                      color: context.colors.blackKMK,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w400,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          Positioned(
-            top: 0,
-            right: 0,
-            child: GestureDetector(
-              onTap: context.pop,
-              child: Container(
-                width: 24,
-                height: 24,
-                decoration: BoxDecoration(
-                  color: context.colors.cardSurface,
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(Icons.close_rounded, size: 20),
-              ),
-            ),
-          ),
-        ],
+      child: Text(
+        title,
+        style: TextStyle(
+          fontSize: 14,
+          color: context.colors.onSurface,
+          fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }
