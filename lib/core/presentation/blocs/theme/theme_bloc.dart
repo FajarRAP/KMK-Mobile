@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../../../configs/theme/app_colors.dart';
 import '../../../domain/usecases/cache_theme_mode_use_case.dart';
+import '../../../domain/usecases/clear_theme_mode_use_case.dart';
 import '../../../domain/usecases/get_theme_mode_use_case.dart';
 import '../../../params/params.dart';
 
@@ -14,19 +15,23 @@ part 'theme_state.dart';
 class ThemeBloc extends Bloc<ThemeEvent, ThemeMode> {
   ThemeBloc({
     required CacheThemeModeUseCase cacheThemeModeUseCase,
+    required ClearThemeModeUseCase clearThemeModeUseCase,
     required GetThemeModeUseCase getThemeModeUseCase,
   })  : _cacheThemeModeUseCase = cacheThemeModeUseCase,
+        _clearThemeModeUseCase = clearThemeModeUseCase,
         _getThemeModeUseCase = getThemeModeUseCase,
         super(ThemeMode.light) {
     on<ChangeThemeEvent>(_changeTheme);
+
     on<GetThemeModeEvent>(_getThemeMode);
-    on<ResetThemeEvent>((event, emit) => emit(ThemeMode.light));
+    on<ResetThemeEvent>(_resetTheme);
   }
 
   ThemeMode get theme => state;
   bool get isDarkMode => state == ThemeMode.dark;
 
   final CacheThemeModeUseCase _cacheThemeModeUseCase;
+  final ClearThemeModeUseCase _clearThemeModeUseCase;
   final GetThemeModeUseCase _getThemeModeUseCase;
 
   FutureOr<void> _changeTheme(ChangeThemeEvent event, Emitter emit) async {
@@ -47,5 +52,11 @@ class ThemeBloc extends Bloc<ThemeEvent, ThemeMode> {
       (l) => emit(ThemeMode.light),
       (r) => emit(r ? ThemeMode.dark : ThemeMode.light),
     );
+  }
+
+  FutureOr<void> _resetTheme(
+      ResetThemeEvent event, Emitter<ThemeMode> emit) async {
+    emit(ThemeMode.light);
+    await _clearThemeModeUseCase(NoParams());
   }
 }
