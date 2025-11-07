@@ -105,6 +105,7 @@ Exception handleDioException(DioException de) {
 
 extension DateTimeFormatting on DateTime {
   String get toYmdFormat => DateFormat('yyyy-MM-dd').format(this);
+  String get toMMMddyyyyFormat => DateFormat('MMM dd, yyyy').format(this);
 }
 
 extension StringExtensions on String {
