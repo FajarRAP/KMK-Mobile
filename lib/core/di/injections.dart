@@ -72,6 +72,7 @@ import '../domain/repositories/target_repository.dart';
 import '../domain/repositories/theme_repository.dart';
 import '../domain/repositories/threshold_repository.dart';
 import '../domain/usecases/cache_theme_mode_use_case.dart';
+import '../domain/usecases/clear_theme_mode_use_case.dart';
 import '../domain/usecases/fetch_targets_use_case.dart';
 import '../domain/usecases/get_theme_mode_use_case.dart';
 import '../domain/usecases/get_threshold_by_category_use_case.dart';
@@ -123,9 +124,12 @@ Future<void> initDependencies() async {
     ..registerLazySingleton<ThemeRepository>(
         () => ThemeRepositoryImpl(themeLocalDataSource: injection()))
     ..registerSingleton(CacheThemeModeUseCase(themeRepository: injection()))
+    ..registerSingleton(ClearThemeModeUseCase(themeRepository: injection()))
     ..registerSingleton(GetThemeModeUseCase(themeRepository: injection()))
     ..registerLazySingleton(() => ThemeBloc(
-        cacheThemeModeUseCase: injection(), getThemeModeUseCase: injection()));
+        cacheThemeModeUseCase: injection(),
+        clearThemeModeUseCase: injection(),
+        getThemeModeUseCase: injection()));
 
   injection
     ..registerLazySingleton<ThresholdLocalDataSource>(
