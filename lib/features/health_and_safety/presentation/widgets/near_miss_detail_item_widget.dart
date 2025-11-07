@@ -1,17 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:intl/intl.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/near_miss_details/near_miss_detail_entity.dart';
 
 class NearMissDetailItemWidget extends StatelessWidget {
-  const NearMissDetailItemWidget({super.key, required this.neaMiss});
+  const NearMissDetailItemWidget({super.key, required this.nearMiss});
 
-  final NearMissDetailsEntity neaMiss;
+  final NearMissDetailsEntity nearMiss;
 
   @override
   Widget build(BuildContext context) {
+    final updatesTextStyle = TextStyle(
+      fontSize: 12.sp,
+      color: context.colors.blackKMK,
+      fontWeight: FontWeight.w400,
+      wordSpacing: 1.2,
+      height: 1.5,
+    );
+    final isOverflowed = _hasTextOverflow(nearMiss.updates, updatesTextStyle);
+
     return Padding(
       padding: EdgeInsets.all(15.dg),
       child: Column(
@@ -31,7 +41,7 @@ class NearMissDetailItemWidget extends StatelessWidget {
                 ),
               ),
               Text(
-                neaMiss.caseDescription,
+                nearMiss.caseDescription,
                 style: TextStyle(
                   fontSize: 12.sp,
                   color: context.colors.blackKMK,
@@ -56,8 +66,7 @@ class NearMissDetailItemWidget extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    DateFormat('MMM dd, yyyy')
-                        .format(DateTime.parse(neaMiss.occuredDate)),
+                    DateTime.parse(nearMiss.occuredDate).toMMMddyyyyFormat,
                     style: TextStyle(
                       fontSize: 12.sp,
                       color: context.colors.blackKMK,
@@ -79,7 +88,7 @@ class NearMissDetailItemWidget extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    neaMiss.type,
+                    nearMiss.type,
                     style: TextStyle(
                       fontSize: 12.sp,
                       color: context.colors.blackKMK,
@@ -101,7 +110,7 @@ class NearMissDetailItemWidget extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    neaMiss.personInvolve,
+                    nearMiss.personInvolve,
                     style: TextStyle(
                       fontSize: 12.sp,
                       color: context.colors.blackKMK,
@@ -129,15 +138,31 @@ class NearMissDetailItemWidget extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    Text(
-                      neaMiss.updates,
-                      style: TextStyle(
-                        fontSize: 12.sp,
-                        color: context.colors.blackKMK,
-                        fontWeight: FontWeight.w400,
-                      ),
-                      maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          nearMiss.updates,
+                          style: updatesTextStyle,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        if (isOverflowed)
+                          GestureDetector(
+                            onTap: () => showDialog(
+                              context: context,
+                              builder: (dialogContext) =>
+                                  _UpdatesDialog(updates: nearMiss.updates),
+                            ),
+                            child: Text(
+                              'Show More',
+                              style: updatesTextStyle.copyWith(
+                                color: context.colors.primaryPurple,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ),
+                      ],
                     )
                   ],
                 ),
@@ -160,13 +185,13 @@ class NearMissDetailItemWidget extends StatelessWidget {
                       vertical: 5.h,
                     ),
                     decoration: BoxDecoration(
-                      color: neaMiss.status.toLowerCase() == 'opened'
+                      color: nearMiss.status.toLowerCase() == 'opened'
                           ? context.colors.redKMK
                           : context.colors.greenKMK,
                       borderRadius: BorderRadius.circular(5.r),
                     ),
                     child: Text(
-                      neaMiss.status.toTitleCase,
+                      nearMiss.status.toTitleCase,
                       style: TextStyle(
                         fontSize: 12.sp,
                         color: Colors.white,
@@ -178,6 +203,98 @@ class NearMissDetailItemWidget extends StatelessWidget {
               ),
             ],
           )
+        ],
+      ),
+    );
+  }
+}
+
+bool _hasTextOverflow(String text, TextStyle style,
+    {double minWidth = 0,
+    double maxWidth = double.infinity,
+    int maxLines = 2}) {
+  final TextPainter textPainter = TextPainter(
+    text: TextSpan(text: text, style: style),
+    maxLines: maxLines,
+    textDirection: TextDirection.ltr,
+    textScaler: TextScaler.noScaling,
+  )..layout(minWidth: minWidth, maxWidth: maxWidth);
+
+  return textPainter.didExceedMaxLines;
+}
+
+class _UpdatesDialog extends StatelessWidget {
+  const _UpdatesDialog({required this.updates});
+
+  final String updates;
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Stack(
+        children: [
+          Container(
+            constraints: const BoxConstraints(
+              minWidth: double.infinity,
+              minHeight: 600,
+            ),
+            margin: const EdgeInsets.only(top: 34),
+            padding: const EdgeInsets.all(24),
+            decoration: BoxDecoration(
+              border: Border.all(
+                color: context.colors.borderColor,
+                width: 0.7,
+              ),
+              borderRadius: BorderRadius.circular(10),
+              boxShadow: cardBoxShadow,
+              color: context.colors.cardColor,
+            ),
+            child: Scrollbar(
+              thickness: 8,
+              radius: const Radius.circular(8),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Updates',
+                    style: TextStyle(
+                      color: context.colors.softGreyColor,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    updates,
+                    style: TextStyle(
+                      color: context.colors.blackKMK,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w400,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          Positioned(
+            top: 0,
+            right: 0,
+            child: GestureDetector(
+              onTap: context.pop,
+              child: Container(
+                width: 24,
+                height: 24,
+                decoration: BoxDecoration(
+                  color: context.colors.cardSurface,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(Icons.close_rounded, size: 20),
+              ),
+            ),
+          ),
         ],
       ),
     );
