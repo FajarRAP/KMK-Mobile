@@ -441,7 +441,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                 bottom: 5.h,
                               ),
                               child: Text(
-                                detail.pairs,
+                                detail.pairs.toThousandSeparator,
                                 style: TextStyle(
                                   fontSize: 12.sp,
                                   color: context.colors.blackKMK,

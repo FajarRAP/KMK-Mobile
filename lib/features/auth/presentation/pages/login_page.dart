@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../common/widgets/custom_form_field_widget.dart';
 import '../../../../core/configs/assets/app_vectors.dart';
+import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/shared/shared_methods.dart';
@@ -51,6 +52,7 @@ class _LoginPageState extends State<LoginPage> {
       backgroundColor: context.colors.loginBackground,
       body: ListView(
         padding: const EdgeInsets.symmetric(horizontal: 24),
+        shrinkWrap: true,
         children: [
           const SizedBox(height: 100),
           SvgPicture.asset(AppVectors.loginLogo),
@@ -80,14 +82,17 @@ class _LoginPageState extends State<LoginPage> {
             child: Form(
               key: _formKey,
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   buildUserIdField(),
                   const SizedBox(height: 15),
                   buildPasswordField(),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 15),
                   buildRememberMeCheckbox(),
                   const SizedBox(height: 20),
                   buildLoginButton(),
+                  const SizedBox(height: 40),
+                  buildVersionApp(),
                 ],
               ),
             ),
@@ -97,11 +102,24 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
+  Widget buildVersionApp() {
+    return Align(
+      alignment: Alignment.center,
+      child: Text(
+        'Version ${packageInfo.version}',
+        style: const TextStyle(
+          fontSize: 12,
+          color: AppColors.softGreyColor,
+        ),
+      ),
+    );
+  }
+
   Widget buildUserIdField() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14),
       child: CustomFormFieldWidget(
-        // onChanged: (value) => setState(() {}),
+        onChanged: (value) => setState(() {}),
         controller: _userIdController,
         title: 'User ID',
         hintText: 'Enter your user ID',
@@ -119,7 +137,7 @@ class _LoginPageState extends State<LoginPage> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 14),
       child: CustomFormFieldWidget(
-        // onChanged: (value) => setState(() {}),
+        onChanged: (value) => setState(() {}),
         controller: _passwordController,
         title: 'Password',
         hintText: 'Enter your password',
@@ -146,27 +164,22 @@ class _LoginPageState extends State<LoginPage> {
   Widget buildRememberMeCheckbox() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 5),
-      child: CheckboxListTile(
-        onChanged: (value) => setState(() => _isChecked = value ?? false),
-        value: _isChecked,
-        title: Text(
-          'Remember me',
-          style: TextStyle(
-            color: context.colors.resultTextColor,
-            fontSize: 12,
-            fontWeight: FontWeight.w400,
+      child: Row(
+        children: [
+          Checkbox(
+            value: _isChecked,
+            onChanged: (value) => setState(() => _isChecked = value ?? false),
+            visualDensity: VisualDensity.compact,
           ),
-        ),
-        controlAffinity: ListTileControlAffinity.leading,
-        side: BorderSide(
-          color: context.colors.enabledCheckboxColor,
-          width: 2.2,
-        ),
-        activeColor: context.colors.focusedColor,
-        splashRadius: 0,
-        dense: true,
-        visualDensity: VisualDensity.compact,
-        contentPadding: EdgeInsets.zero,
+          Text(
+            'Remember me',
+            style: TextStyle(
+              color: context.colors.resultTextColor,
+              fontSize: 12,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+        ],
       ),
     );
   }

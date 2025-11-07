@@ -238,7 +238,7 @@ class _UpdatesDialog extends StatelessWidget {
           Container(
             constraints: const BoxConstraints(
               minWidth: double.infinity,
-              minHeight: 600,
+              minHeight: 0,
             ),
             margin: const EdgeInsets.only(top: 34),
             padding: const EdgeInsets.all(24),

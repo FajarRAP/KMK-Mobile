@@ -380,7 +380,7 @@ Widget _buildDataRow(
       VerticalDivider(color: context.colors.borderColor),
       Expanded(
         child: Text(
-          index.target,
+          index.target.toThousandSeparator,
           style: textStyle,
           textAlign: TextAlign.center,
         ),

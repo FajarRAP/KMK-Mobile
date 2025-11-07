@@ -36,7 +36,11 @@ class AppBarWidget extends StatelessWidget {
         style: TextStyle(fontSize: fontSize ?? 20),
       ),
       flexibleSpace: context.isDarkMode
-          ? null
+          ? Container(
+              decoration: BoxDecoration(
+                color: context.colors.cardColor,
+              ),
+            )
           : Container(
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
