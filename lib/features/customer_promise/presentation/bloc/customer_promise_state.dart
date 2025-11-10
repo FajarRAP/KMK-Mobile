@@ -176,6 +176,11 @@ class FetchCostingMiScoreSuccess extends FetchCostingMiScoreState {
   final List<ThresholdEntity> thresholds;
   final ThresholdEntity threshold;
 
+  String get totalScore => costingMiScores
+      .map((costingMiScore) => costingMiScore.finalScore.toDouble)
+      .fold(0.0, (sum, item) => sum + item)
+      .toStringAsFixed(0);
+
   @override
   List<Object> get props => [costingMiScores, thresholds, threshold];
 }
