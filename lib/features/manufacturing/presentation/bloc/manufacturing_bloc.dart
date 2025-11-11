@@ -157,22 +157,26 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
       boxKey: 'L2.PRODUCTION.${event.organizationId}.THRESHOLD',
     );
 
-    final (productionByBuildingEither, productionThresholdEither) = await (
-      _getProductionByBuildingUseCase(getProductionByOrganizationUseCaseParams),
+    final (thresholdResult, result) = await (
       _getThresholdByCategoryUseCase(getThresholdByCategoryUseCaseParams),
+      _getProductionByBuildingUseCase(getProductionByOrganizationUseCaseParams),
     ).wait;
 
-    productionByBuildingEither.fold(
-      (failure) => emit(ProductionByBuildingFailure(failure: failure)),
-      (productionByBuilding) {
-        productionThresholdEither.fold(
+    thresholdResult.fold(
+      (thresholdFailure) =>
+          emit(ProductionByBuildingFailure(failure: thresholdFailure)),
+      (thresholdList) {
+        final threshold = thresholdList.getByName('production');
+
+        if (threshold == ThresholdEntity.empty()) {
+          return emit(const ProductionByBuildingFailure(
+              failure: NotFoundFailure(message: 'DATA NOT FOUND')));
+        }
+
+        result.fold(
           (failure) => emit(ProductionByBuildingFailure(failure: failure)),
-          (productionThreshold) {
-            emit(ProductionByBuildingSuccess(
-              productionByBuilding: productionByBuilding,
-              productionThreshold: productionThreshold.first,
-            ));
-          },
+          (productionByBuilding) => emit(ProductionByBuildingSuccess(
+              data: (threshold, productionByBuilding))),
         );
       },
     );

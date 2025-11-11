@@ -13,13 +13,13 @@ final class ProductionState extends ManufacturingState {
   const ProductionState();
 }
 
-final class ProductionByBuildingState extends ManufacturingState {}
+final class ProductionByBuildingState extends ManufacturingState {
+  const ProductionByBuildingState();
+}
 
 final class AssemblySettingRatioState extends ManufacturingState {}
 
 final class CostBudgetState extends ManufacturingState {}
-
-// final class GetProductionByOrganizationState extends ProductionState {}
 
 final class ProductionByOrganizationLoading extends ProductionState {}
 
@@ -44,20 +44,16 @@ final class ProductionByOrganizationFailure extends ProductionState {
 final class ProductionByBuildingLoading extends ProductionByBuildingState {}
 
 final class ProductionByBuildingSuccess extends ProductionByBuildingState {
-  ProductionByBuildingSuccess({
-    required this.productionByBuilding,
-    required this.productionThreshold,
-  });
+  const ProductionByBuildingSuccess({required this.data});
 
-  final List<ProductionByBuildingEntity> productionByBuilding;
-  final ThresholdEntity productionThreshold;
+  final (ThresholdEntity, List<ProductionByBuildingEntity>) data;
 
   @override
-  List<Object> get props => [productionByBuilding, productionThreshold];
+  List<Object> get props => [data];
 }
 
 final class ProductionByBuildingFailure extends ProductionByBuildingState {
-  ProductionByBuildingFailure({required this.failure});
+  const ProductionByBuildingFailure({required this.failure});
 
   final Failure failure;
 
