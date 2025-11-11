@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/domain/usecases/get_threshold_by_category_use_case.dart';
 import '../../../../core/error/failure.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/cost_budget_entity.dart';
 import '../../domain/entities/production_by_building_entity.dart';
 import '../../domain/entities/production_by_organization_entity.dart';
@@ -34,6 +35,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
     required GetCostBudgetByOrganizationUseCase
         getCostBudgetByOrganizationUseCase,
     required GetCostBudgetByCategoryUseCase getCostBudgetByCategoryUseCase,
+    required this.organizationIds,
   })  : _getProductionByOrganizationUseCase =
             getProductionByOrganizationUseCase,
         _getProductionByBuildingUseCase = getProductionByBuildingUseCase,
@@ -62,8 +64,8 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
   final GetSettingRatioByBuildingUseCase _getSettingRatioByBuildingUseCase;
   final GetCostBudgetByOrganizationUseCase _getCostBudgetByOrganizationUseCase;
   final GetCostBudgetByCategoryUseCase _getCostBudgetByCategoryUseCase;
+  final List<String> organizationIds;
 
-  final _productionByOrganizationSummaries = <ProductionByOrganizationEntity>[];
   final _thresholdSummaries = <ThresholdEntity>[];
   final _settingRatioByOrganizationSummaries =
       <SettingRatioByOrganizationEntity>[];
@@ -74,59 +76,62 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
   ) async {
     emit(ProductionByOrganizationLoading());
 
-    final getProductionByOrganizationUseCaseParams =
-        GetProductionByOrganizationUseCaseParams(
-      organizationId: event.organizationId,
-      startDate: event.startDate,
-      endDate: event.endDate,
-    );
+    final datas = <(
+      GetThresholdByCategoryUseCaseParams,
+      GetProductionByOrganizationUseCaseParams
+    )>[];
 
-    final getThresholdByCategoryUseCaseParams =
-        GetThresholdByCategoryUseCaseParams(
-      organizationId: event.organizationId,
-      startDate: event.startDate,
-      endDate: event.endDate,
-      category: 'production',
-      boxKey: 'L1.PRODUCTION.${event.organizationId}.THRESHOLD',
-    );
+    for (final organizationId in organizationIds) {
+      final thresholdsParams = GetThresholdByCategoryUseCaseParams(
+        organizationId: organizationId,
+        startDate: event.startDate,
+        endDate: event.endDate,
+        category: 'production',
+        boxKey: 'L1.PRODUCTION.$organizationId.THRESHOLD',
+      );
+      final resultParams = GetProductionByOrganizationUseCaseParams(
+        organizationId: organizationId,
+        startDate: event.startDate,
+        endDate: event.endDate,
+      );
+      datas.add((thresholdsParams, resultParams));
+    }
 
-    final (productionByOrganizationEither, productionThresholdEither) = await (
-      _getProductionByOrganizationUseCase(
-          getProductionByOrganizationUseCaseParams),
-      _getThresholdByCategoryUseCase(getThresholdByCategoryUseCaseParams),
-    ).wait;
+    final result = await Future.wait([
+      for (final data in datas)
+        (
+          _getThresholdByCategoryUseCase(data.$1),
+          _getProductionByOrganizationUseCase(data.$2),
+        ).wait,
+    ]);
 
-    productionByOrganizationEither.fold(
-      (failure) => emit(ProductionByOrganizationFailure(failure: failure)),
-      (productionByOrganization) {
-        productionThresholdEither.fold(
-          (failure) => emit(ProductionByOrganizationFailure(failure: failure)),
-          (productionThreshold) {
-            if (_productionByOrganizationSummaries.length == 1) {
-              emit(
-                ProductionByOrganizationSuccess(
-                  productionByOrganization: List.from(
-                    _productionByOrganizationSummaries
-                      ..add(productionByOrganization),
-                  ),
-                  productionThreshold: List.from(
-                    _thresholdSummaries..add(productionThreshold.first),
-                  ),
-                ),
-              );
-            } else {
-              _productionByOrganizationSummaries
-                ..clear()
-                ..add(productionByOrganization);
+    final combinedDatas = <(ThresholdEntity, ProductionByOrganizationEntity)>[];
+    final failures = <Failure>[];
 
-              _thresholdSummaries
-                ..clear()
-                ..add(productionThreshold.first);
-            }
-          },
-        );
-      },
-    );
+    for (var i = 0; i < organizationIds.length; i++) {
+      final (thresholdsResult, dataResult) = result[i];
+      final thresholds = thresholdsResult.getOrElse(() => []);
+      final threshold = thresholds.getByName('production');
+
+      if (threshold == ThresholdEntity.empty()) {
+        failures.add(const NotFoundFailure(message: 'DATA NOT FOUND'));
+        continue;
+      }
+
+      dataResult.fold(
+        failures.add,
+        (productions) => combinedDatas.add((threshold, productions)),
+      );
+    }
+
+    if (failures.isNotEmpty) {
+      final failureToEmit = failures.firstWhere((f) => f is! NotFoundFailure,
+          orElse: () => failures.first);
+
+      return emit(ProductionByOrganizationFailure(failure: failureToEmit));
+    }
+
+    emit(ProductionByOrganizationSuccess(datas: combinedDatas));
   }
 
   FutureOr<void> _onGetProductionByBuildingEvent(

@@ -9,7 +9,9 @@ sealed class ManufacturingState extends Equatable {
 
 final class ManufacturingInitial extends ManufacturingState {}
 
-final class ProductionState extends ManufacturingState {}
+final class ProductionState extends ManufacturingState {
+  const ProductionState();
+}
 
 final class ProductionByBuildingState extends ManufacturingState {}
 
@@ -22,16 +24,12 @@ final class CostBudgetState extends ManufacturingState {}
 final class ProductionByOrganizationLoading extends ProductionState {}
 
 final class ProductionByOrganizationSuccess extends ProductionState {
-  ProductionByOrganizationSuccess({
-    required this.productionByOrganization,
-    required this.productionThreshold,
-  });
+  const ProductionByOrganizationSuccess({required this.datas});
 
-  final List<ProductionByOrganizationEntity> productionByOrganization;
-  final List<ThresholdEntity> productionThreshold;
+  final List<(ThresholdEntity, ProductionByOrganizationEntity)> datas;
 
   @override
-  List<Object> get props => [productionByOrganization, productionThreshold];
+  List<Object> get props => [datas];
 }
 
 final class ProductionByOrganizationFailure extends ProductionState {

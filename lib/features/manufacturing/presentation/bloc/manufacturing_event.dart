@@ -1,30 +1,33 @@
 part of 'manufacturing_bloc.dart';
 
-sealed class ManufacturingEvent {
+sealed class ManufacturingEvent extends Equatable {
   const ManufacturingEvent();
+
+  @override
+  List<Object?> get props => [];
 }
 
 final class GetProductionByOrganizationEvent extends ManufacturingEvent {
   const GetProductionByOrganizationEvent({
-    required this.organizationId,
     required this.startDate,
     required this.endDate,
   });
 
   GetProductionByOrganizationEvent copyWith({
-    String? organizationId,
     DateTime? startDate,
     DateTime? endDate,
   }) {
     return GetProductionByOrganizationEvent(
-      organizationId: organizationId ?? this.organizationId,
       startDate: startDate ?? this.startDate,
       endDate: endDate ?? this.endDate,
     );
   }
 
-  final String organizationId;
-  final DateTime startDate, endDate;
+  final DateTime startDate;
+  final DateTime endDate;
+
+  @override
+  List<Object?> get props => [startDate, endDate];
 }
 
 final class GetProductionByBuildingEvent extends ManufacturingEvent {
