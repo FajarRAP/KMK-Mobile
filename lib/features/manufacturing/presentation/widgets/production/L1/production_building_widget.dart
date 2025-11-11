@@ -1,27 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../../common/utils/number_util.dart';
-import '../../../../../core/configs/theme/app_colors.dart';
-import '../../../../common/utils/formatter_util.dart';
-import '../../../../common/utils/map_color_util.dart';
-import '../../../../core/domain/entities/threshold_entity.dart';
-import '../../../../core/shared/shared_methods.dart';
-import '../../domain/entities/production_building_entity.dart';
+import '../../../../../../../common/utils/number_util.dart';
+import '../../../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../../common/utils/formatter_util.dart';
+import '../../../../../../common/utils/map_color_util.dart';
+import '../../../../../../core/configs/constants/constants.dart';
+import '../../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
+import '../../../../../../core/shared/shared_methods.dart';
+import '../../../../domain/entities/production_building_entity.dart';
 
 class ProductionBuildingWidget extends StatelessWidget {
-  final ProductionBuildingEntity building;
-  final ThresholdEntity productionThreshold;
-  final void Function() onTap;
-
   const ProductionBuildingWidget({
     super.key,
+    this.onTap,
     required this.building,
     required this.productionThreshold,
-    required this.onTap,
   });
 
-  Container _buildTotal(BuildContext context) {
+  final void Function()? onTap;
+  final ProductionBuildingEntity building;
+  final ThresholdEntity productionThreshold;
+
+  Widget _buildTotal(BuildContext context) {
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: 5.w,
@@ -109,7 +111,7 @@ class ProductionBuildingWidget extends StatelessWidget {
     );
   }
 
-  GestureDetector _buildOthers(BuildContext context) {
+  Widget _buildOthers(BuildContext context) {
     final textColor = MapColorUtil.instance.mapColor(
       building.rate,
       productionThreshold,
@@ -118,72 +120,60 @@ class ProductionBuildingWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        margin: EdgeInsets.only(top: 10.h),
-        decoration: BoxDecoration(
+        decoration: context.cardDecoration.copyWith(
           color: context.colors.cardColor,
-          border: Border.all(color: context.colors.borderColor, width: 0.7),
-          borderRadius: BorderRadius.circular(10),
-          boxShadow: [
-            BoxShadow(
-              blurRadius: 25,
-              color: Colors.black.withValues(alpha: 0.2),
-            ),
-            BoxShadow(
-              blurRadius: 10,
-              color: Colors.black.withValues(alpha: 0.05),
-            ),
-          ],
+          boxShadow: cardBoxShadow25,
         ),
         child: Column(
           children: [
             Container(
-              height: 25,
-              padding: const EdgeInsets.only(left: 12),
+              alignment: Alignment.centerLeft,
+              padding: const EdgeInsets.symmetric(
+                horizontal: 10,
+                vertical: 4,
+              ),
               decoration: BoxDecoration(
                 color: context.colors.cardColor,
                 border: Border(
                   bottom: BorderSide(
                     color: context.colors.borderColor,
-                    width: 0.5,
+                    width: .5,
                   ),
                 ),
-                borderRadius: const BorderRadius.only(
-                  topLeft: Radius.circular(8),
-                  topRight: Radius.circular(8),
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(10),
                 ),
               ),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  building.building,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: context.colors.resultTextColor,
-                    fontWeight: FontWeight.w600,
-                  ),
+              child: Text(
+                building.building,
+                style: TextStyle(
+                  fontSize: 14,
+                  color: context.colors.onSurfaceSoft,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ),
             Padding(
-              padding: EdgeInsets.fromLTRB(14.w, 25.h, 20.w, 17.h),
+              padding: const EdgeInsets.all(20),
               child: Row(
-                spacing: 8.w,
+                spacing: 8,
                 children: [
-                  SizedBox(
-                    width: 130.w,
+                  Expanded(
+                    flex: 3,
                     child: Text(
                       building.rate,
                       style: TextStyle(
                         color: textColor == context.colors.greyKMK
                             ? context.colors.resultTextColor
                             : textColor,
-                        fontSize: 30.sp,
+                        fontSize: 30,
                         fontWeight: FontWeight.w600,
                         letterSpacing: -0.02,
                       ),
                     ),
                   ),
                   Expanded(
+                    flex: 4,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -191,21 +181,19 @@ class ProductionBuildingWidget extends StatelessWidget {
                           TextSpan(
                             children: [
                               TextSpan(
-                                text:
-                                    '${FormatterUtil.formatNumberToString(building.result.toDouble())} ',
+                                text: building.result.toFormattedString,
                                 style: TextStyle(
                                   fontWeight: FontWeight.w500,
-                                  color: context.colors.resultTextColor,
+                                  color: context.colors.onSurfaceSoft,
                                   fontSize: 16,
                                   letterSpacing: -0.03,
                                 ),
                               ),
                               TextSpan(
-                                text:
-                                    '/ ${FormatterUtil.formatNumberToString(building.plan.toDouble())}',
-                                style: const TextStyle(
+                                text: ' / ${building.plan.toFormattedString}',
+                                style: TextStyle(
                                   fontWeight: FontWeight.w500,
-                                  color: AppColors.softGreyColor,
+                                  color: context.colors.softGreyColor,
                                   fontSize: 12,
                                   letterSpacing: -0.03,
                                 ),
@@ -214,32 +202,14 @@ class ProductionBuildingWidget extends StatelessWidget {
                           ),
                           textAlign: TextAlign.center,
                         ),
-                        SizedBox(height: 6.h),
-                        TweenAnimationBuilder<double>(
-                          tween: Tween<double>(
-                            begin: 0.0,
-                            end: NumberUtil.calculateDecimalRatio(
-                              building.result.toString(),
-                              building.plan.toString(),
-                            ),
+                        const SizedBox(height: 6),
+                        AnimatedLinearProgressIndicator(
+                          color: MapColorUtil.instance.mapColor(
+                            building.rate,
+                            productionThreshold,
                           ),
-                          duration: const Duration(milliseconds: 800),
-                          curve: Curves.easeOut,
-                          builder: (context, value, child) {
-                            return LinearProgressIndicator(
-                              backgroundColor:
-                                  context.colors.linearProgressBgColor,
-                              minHeight: 14,
-                              borderRadius: BorderRadius.circular(20),
-                              value: value,
-                              valueColor: AlwaysStoppedAnimation(
-                                MapColorUtil.instance.mapColor(
-                                  building.rate,
-                                  productionThreshold,
-                                ),
-                              ),
-                            );
-                          },
+                          result: '${building.result}',
+                          target: '${building.plan}',
                         ),
                       ],
                     ),
