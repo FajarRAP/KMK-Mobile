@@ -135,9 +135,9 @@ extension ThemeContext on BuildContext {
       Theme.of(this).extension<AppColorExtension>()!;
 
   BoxDecoration get cardDecoration => BoxDecoration(
-      color: this.colors.cardSurface,
+      color: colors.primaryBackgroundColor,
       border: Border.all(
-        color: this.colors.borderColor,
+        color: colors.borderColor,
         width: .7,
       ),
       borderRadius: BorderRadius.circular(10),
@@ -165,6 +165,10 @@ extension ListTargetEntityExtension on List<TargetEntity> {
   TargetEntity getByName(String name) =>
       firstWhere((threshold) => threshold.loweredName == name.toLowerCase(),
           orElse: TargetEntity.empty);
+}
+
+extension NumExtension on num {
+  String get toFormattedString => NumberFormat('#,###').format(this);
 }
 
 bool isOverBudget(SummaryEntity? summary) =>
