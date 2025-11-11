@@ -350,8 +350,7 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
           thresholds.firstWhere(_condition, orElse: ThresholdEntity.empty);
 
       if (threshold == ThresholdEntity.empty()) {
-        failures
-            .add(NotFoundFailure(message: 'Threshold for $orgId not found'));
+        failures.add(const NotFoundFailure(message: 'Data Not Found'));
         continue;
       }
 
