@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import '../../../../../core/exceptions/exceptions.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../domain/entities/cost_budget_entity.dart';
+import '../../../domain/entities/production_building_entity.dart';
 import '../../../domain/entities/production_by_building_entity.dart';
 import '../../../domain/entities/production_by_organization_entity.dart';
 import '../../../domain/entities/setting_ratio_by_building_entity.dart';
@@ -64,7 +65,7 @@ class ManufacturingRemoteDataSourceImpl
 
       return ProductionByOrganizationModel(
         organizationId: params.organizationId,
-        buildings: buildings,
+        buildings: _reorderList(buildings),
       );
     } on DioException catch (de) {
       throw handleDioException(de);
@@ -230,4 +231,15 @@ class ManufacturingRemoteDataSourceImpl
       throw InternalException(message: '$e');
     }
   }
+}
+
+List<ProductionBuildingEntity> _reorderList(
+    List<ProductionBuildingEntity> buildings) {
+  final cvsList = buildings.where((b) => b.building == 'CVS').toList();
+  final otherList = buildings.where((b) => b.building != 'CVS').toList();
+
+  return buildings
+    ..clear()
+    ..addAll(otherList)
+    ..addAll(cvsList);
 }
