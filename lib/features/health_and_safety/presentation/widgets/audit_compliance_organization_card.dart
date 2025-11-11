@@ -87,7 +87,7 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
               _MonthlyCard(
                 itemBuilder: (context, index) =>
                     _itemBuilder(context, index, monthlyAudit),
-                errorMessage: errorMessage?.toUpperCase(),
+                errorMessage: errorMessage,
                 monthlyAudit: monthlyAudit,
               ),
               const SizedBox(height: 10),
@@ -95,7 +95,7 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
               _QuarterlyCard(
                 itemBuilder: (context, index) =>
                     _itemBuilder(context, index, quarterlyAudit),
-                errorMessage: errorMessage?.toUpperCase(),
+                errorMessage: errorMessage,
                 quarterlyAudit: quarterlyAudit,
               ),
               const SizedBox(height: 10),
@@ -411,7 +411,7 @@ class _QuarterlyCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(10),
               child: Text(
-                errorMessage!.toUpperCase(),
+                errorMessage!,
                 style: const TextStyle(
                   fontWeight: FontWeight.w600,
                 ),
@@ -507,7 +507,7 @@ class _YearlyCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(10),
               child: Text(
-                errorMessage!.toUpperCase(),
+                errorMessage!,
                 style: const TextStyle(
                   fontWeight: FontWeight.w600,
                 ),
