@@ -13,7 +13,7 @@ class NotFoundException implements Exception {
   const NotFoundException({
     String? message,
     int? statusCode,
-  })  : message = message ?? 'Data not found.',
+  })  : message = message ?? 'Data Not Found',
         statusCode = statusCode ?? 404;
 
   final String message;
