@@ -111,23 +111,22 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
     k1Result.fold(failures.add, nearMisses.add);
     k6Result.fold(failures.add, nearMisses.add);
 
-    final isNotFound =
-        (failures.every((e) => e is NotFoundFailure) && failures.isNotEmpty) ||
-            (k1Thresholds.isEmpty && k6Thresholds.isEmpty);
-
-    if (isNotFound) {
-      // Special case with L1 Near Miss, even when threshold are empty data is available
-      return emit(FetchNearMissLoaded(
-        k1NearMiss: nearMisses.first,
-        k1Thresholds: [],
-        k6NearMiss: nearMisses.last,
-        k6Thresholds: [],
-      ));
+    if (nearMisses.length < 2) {
+      emit(const FetchNearMissError(Failure(message: 'An error occurred')));
+      return;
     }
 
-    if (nearMisses.length < 2) {
-      return emit(
-          const FetchNearMissError(Failure(message: 'An error occurred')));
+    if (k1Thresholds.isEmpty || k6Thresholds.isEmpty) {
+      failures.add(const NotFoundFailure(message: 'Data Not Found'));
+    }
+
+    log('failures: $failures');
+    if (failures.isNotEmpty) {
+      final notFoundFailure = failures.firstWhere((f) => f is NotFoundFailure);
+
+      emit(FetchNearMissError(notFoundFailure));
+
+      return;
     }
 
     emit(FetchNearMissLoaded(
@@ -159,6 +158,15 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
         emit(FetchNearMissDetailsError(failure: failure));
       },
       (nearMissDetails) {
+        if (nearMissDetails.isEmpty) {
+          emit(
+            const FetchNearMissDetailsError(
+              failure: NotFoundFailure(message: 'Data Not Found'),
+            ),
+          );
+          return;
+        }
+
         emit(FetchNearMissDetailsLoaded(nearMissDetails: nearMissDetails));
       },
     );
@@ -341,7 +349,6 @@ class HealthSafetyBloc extends Bloc<HealthSafetyEvent, HealthSafetyState> {
         e.thresholdName.toLowerCase() == 'accidents';
 
     for (var i = 0; i < organizationIds.length; i++) {
-      final orgId = organizationIds[i];
       final (thresholdResult, accidentResult) = results[i];
 
       final thresholds = thresholdResult.getOrElse(() => []);

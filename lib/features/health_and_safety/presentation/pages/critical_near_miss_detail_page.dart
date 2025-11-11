@@ -83,7 +83,12 @@ class _CriticalNearMissDetailPageState
           hasBackButton: true,
         ),
       ),
-      body: BlocBuilder<HealthSafetyBloc, HealthSafetyState>(
+      body: BlocConsumer<HealthSafetyBloc, HealthSafetyState>(
+        listener: (context, state) {
+          if (state is FetchNearMissDetailsError) {
+            dangerFlushbar(state.failure.message).show(context);
+          }
+        },
         buildWhen: (previous, current) => current is FetchNearMissDetails,
         builder: (context, state) {
           if (state is FetchNearMissDetailsLoading) {

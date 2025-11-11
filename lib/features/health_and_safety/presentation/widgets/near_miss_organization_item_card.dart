@@ -24,8 +24,6 @@ class NearMissOrganizationItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // bool _condition(ThresholdEntity e) => e.thresholdName == 'Nearmiss';
-
     return Container(
       decoration: BoxDecoration(
         border: Border.all(

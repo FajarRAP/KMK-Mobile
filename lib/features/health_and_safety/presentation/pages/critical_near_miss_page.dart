@@ -7,6 +7,7 @@ import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/near_miss_by_org/near_miss_entity.dart';
 import '../bloc/health_safety_bloc.dart';
 import '../widgets/near_miss_organization_item_card.dart';
@@ -50,7 +51,12 @@ class _CriticalNearMissPageState extends State<CriticalNearMissPage> {
           hasBackButton: true,
         ),
       ),
-      body: BlocBuilder<HealthSafetyBloc, HealthSafetyState>(
+      body: BlocConsumer<HealthSafetyBloc, HealthSafetyState>(
+        listener: (context, state) {
+          if (state is FetchNearMissError) {
+            dangerFlushbar(state.failure.message).show(context);
+          }
+        },
         buildWhen: (previous, current) => current is FetchNearMiss,
         builder: (context, state) {
           if (state is FetchNearMissLoading) {
