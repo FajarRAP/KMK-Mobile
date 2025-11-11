@@ -332,8 +332,6 @@ void injectManufacturing() {
         () => GetSettingRatioByOrganizationUseCase(repository: injection()))
     ..registerLazySingleton<GetSettingRatioByBuildingUseCase>(
         () => GetSettingRatioByBuildingUseCase(repository: injection()))
-    // ..registerLazySingleton<GetSettingRatioThresholdUseCase>(
-    //     () => GetSettingRatioThresholdUseCase(repository: injection()))
     ..registerLazySingleton<GetCostBudgetByOrganizationUseCase>(
         () => GetCostBudgetByOrganizationUseCase(repository: injection()))
     ..registerLazySingleton<GetCostBudgetByCategoryUseCase>(
@@ -345,9 +343,9 @@ void injectManufacturing() {
         getThresholdByCategoryUseCase: injection(),
         getSettingRatioByOrganizationUseCase: injection(),
         getSettingRatioByBuildingUseCase: injection(),
-        // getSettingRatioThresholdUseCase: injection(),
         getCostBudgetByOrganizationUseCase: injection(),
         getCostBudgetByCategoryUseCase: injection(),
+        organizationIds: Constants.organizationIds,
       ),
     );
 }
