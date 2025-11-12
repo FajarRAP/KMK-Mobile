@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../common/utils/formatter_util.dart';
 import '../../../../common/utils/map_color_util.dart';
-import '../../../../common/utils/number_util.dart';
-import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/cost_budget_entity.dart';
 
@@ -21,65 +20,59 @@ class CostBudgetByCategoryItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final color = MapColorUtil.instance.mapColor(costBudget.rate, threshold);
+
     return Container(
-      margin: EdgeInsets.fromLTRB(10.w, 10.h, 10.w, 0),
-      decoration: BoxDecoration(
+      decoration: context.cardDecoration.copyWith(
         color: context.colors.cardColor,
-        border: Border.all(color: context.colors.borderColor, width: 0.7.w),
-        borderRadius: BorderRadius.circular(10.r),
-        boxShadow: [
-          BoxShadow(
-              blurRadius: 25.r, color: Colors.black.withValues(alpha: 0.2)),
-          BoxShadow(
-            blurRadius: 10.r,
-            color: Colors.black.withValues(alpha: 0.05),
-          ),
-        ],
+        boxShadow: BoxShadows.cardBoxShadow25,
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Container(
+            alignment: Alignment.centerLeft,
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 4,
+            ),
             decoration: BoxDecoration(
               border: Border(
-                bottom:
-                    BorderSide(color: context.colors.borderColor, width: 0.5.w),
+                bottom: BorderSide(
+                  color: context.colors.borderColor,
+                  width: .5,
+                ),
               ),
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(10.r),
-                topRight: Radius.circular(10.r),
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(10),
               ),
             ),
-            child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-              child: Text(
-                FormatterUtil.capitalizeFirstLetter(costBudget.type),
-                style: TextStyle(
-                  fontSize: 14.sp,
-                  fontWeight: FontWeight.w600,
-                  color: context.colors.resultTextColor,
-                ),
+            child: Text(
+              costBudget.type.toTitleCase,
+              style: TextStyle(
+                color: context.colors.resultTextColor,
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
               ),
             ),
           ),
           Padding(
-            padding: EdgeInsets.all(10.r),
+            padding: const EdgeInsets.all(10),
             child: Column(
-              spacing: 12.h,
+              spacing: 12,
               children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 8.h,
+                      spacing: 8,
                       children: [
                         Text(
                           'Actual (\$/Pair)',
                           style: TextStyle(
                             fontWeight: FontWeight.w500,
                             color: context.colors.resultTextColor,
-                            fontSize: 12.sp,
+                            fontSize: 12,
                           ),
                         ),
                         Text.rich(
@@ -90,7 +83,7 @@ class CostBudgetByCategoryItemWidget extends StatelessWidget {
                                 style: TextStyle(
                                   fontWeight: FontWeight.w400,
                                   color: context.colors.resultTextColor,
-                                  fontSize: 20.sp,
+                                  fontSize: 20,
                                   letterSpacing: -0.03,
                                 ),
                               ),
@@ -98,8 +91,8 @@ class CostBudgetByCategoryItemWidget extends StatelessWidget {
                                 text: '/ ${costBudget.plan}',
                                 style: TextStyle(
                                   fontWeight: FontWeight.w400,
-                                  color: AppColors.softGreyColor,
-                                  fontSize: 12.sp,
+                                  color: context.colors.softGreyColor,
+                                  fontSize: 12,
                                   letterSpacing: -0.03,
                                 ),
                               ),
@@ -109,14 +102,12 @@ class CostBudgetByCategoryItemWidget extends StatelessWidget {
                       ],
                     ),
                     Text(
-                      NumberUtil.convertStringToDouble(costBudget.result) >
-                              NumberUtil.convertStringToDouble(costBudget.plan)
+                      costBudget.result.toDouble > costBudget.plan.toDouble
                           ? 'Over Budget'
                           : 'On Budget',
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
-                        color: MapColorUtil.instance
-                            .mapColor(costBudget.rate, threshold),
+                        color: color,
                         fontSize: 14.sp,
                         letterSpacing: -0.03,
                       ),
@@ -126,35 +117,17 @@ class CostBudgetByCategoryItemWidget extends StatelessWidget {
                 Stack(
                   alignment: Alignment.center,
                   children: [
-                    TweenAnimationBuilder<double>(
-                      tween: Tween<double>(
-                        begin: 0.0,
-                        end: NumberUtil.calculateDecimalRatio(
-                          costBudget.result.toString(),
-                          costBudget.plan.toString(),
-                        ),
-                      ),
-                      duration: const Duration(seconds: 1),
-                      curve: Curves.easeOut,
-                      builder: (context, value, child) {
-                        return LinearProgressIndicator(
-                          backgroundColor: context.colors.linearProgressBgColor,
-                          minHeight: 14.sp,
-                          borderRadius: BorderRadius.circular(20.r),
-                          value: value,
-                          valueColor: AlwaysStoppedAnimation(
-                            MapColorUtil.instance
-                                .mapColor(costBudget.rate, threshold),
-                          ),
-                        );
-                      },
+                    AnimatedLinearProgressIndicator(
+                      result: costBudget.result,
+                      target: costBudget.plan,
+                      color: color,
                     ),
                     Text(
                       costBudget.rate,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w500,
-                        fontSize: 12.sp,
+                        fontSize: 12,
                       ),
                     ),
                   ],
