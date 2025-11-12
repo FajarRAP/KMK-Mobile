@@ -69,7 +69,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
     GetProductionByOrganizationEvent event,
     Emitter<ManufacturingState> emit,
   ) async {
-    emit(ProductionByOrganizationLoading());
+    emit(const ProductionByOrganizationLoading());
 
     final datas = <(
       GetThresholdByCategoryUseCaseParams,
@@ -133,7 +133,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
     GetProductionByBuildingEvent event,
     Emitter<ManufacturingState> emit,
   ) async {
-    emit(ProductionByBuildingLoading());
+    emit(const ProductionByBuildingLoading());
 
     final getProductionByOrganizationUseCaseParams =
         GetProductionByBuildingUseCaseParams(
@@ -184,7 +184,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
     GetSettingRatioByOrganizationEvent event,
     Emitter<ManufacturingState> emit,
   ) async {
-    emit(SettingRatioByOrganizationLoading());
+    emit(const SettingRatioByOrganizationLoading());
 
     final datas = <(
       GetThresholdByCategoryUseCaseParams,
@@ -249,7 +249,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
     GetSettingRatioByBuildingEvent event,
     Emitter<ManufacturingState> emit,
   ) async {
-    emit(SettingRatioByBuildingLoading());
+    emit(const SettingRatioByBuildingLoading());
 
     final thresholdParams = GetThresholdByCategoryUseCaseParams(
       organizationId: event.organizationId,
@@ -298,7 +298,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
     GetCostBudgetByOrganizationEvent event,
     Emitter<ManufacturingState> emit,
   ) async {
-    emit(GetCostBudgetByOrganizationLoading());
+    emit(const GetCostBudgetByOrganizationLoading());
 
     final datas = <(
       GetThresholdByCategoryUseCaseParams,
@@ -362,7 +362,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
     GetCostBudgetByCategoryEvent event,
     Emitter<ManufacturingState> emit,
   ) async {
-    emit(GetCostBudgetByCategoryLoading());
+    emit(const GetCostBudgetByCategoryLoading());
 
     final thresholdParams = GetThresholdByCategoryUseCaseParams(
       organizationId: event.organizationId,

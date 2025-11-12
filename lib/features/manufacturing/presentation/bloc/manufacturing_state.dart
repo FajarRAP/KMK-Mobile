@@ -106,7 +106,9 @@ final class SettingRatioByOrganizationFailure
 }
 
 final class SettingRatioByBuildingLoading
-    extends GetSettingRatioByBuildingState {}
+    extends GetSettingRatioByBuildingState {
+  const SettingRatioByBuildingLoading();
+}
 
 final class SettingRatioByBuildingSuccess
     extends GetSettingRatioByBuildingState {
