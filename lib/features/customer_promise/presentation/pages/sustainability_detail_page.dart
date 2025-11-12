@@ -6,18 +6,17 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 import '../../../../common/utils/map_color_util.dart';
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/data_not_found.dart';
-import '../../../../common/widgets/footer_widget.dart';
-import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../core/presentation/widgets/loading_indicator.dart';
+import '../../../../core/presentation/widgets/sliver_footer.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/sustainability_detail_entity.dart';
 import '../../domain/entities/sustainability_detail_index_entity.dart';
 import '../bloc/customer_promise_bloc.dart';
-import '../widgets/sticky_header_delegate.dart';
-import '../widgets/sustainability_detail/compliance_content.dart';
-import '../widgets/sustainability_detail/cosma_content.dart';
-import '../widgets/sustainability_detail/other_content.dart';
+import '../widgets/sustainability/L2/compliance_content.dart';
+import '../widgets/sustainability/L2/cosma_content.dart';
+import '../widgets/sustainability/L2/sticky_header_delegate.dart';
 
 class SustainabilityDetailPage extends StatefulWidget {
   const SustainabilityDetailPage({
@@ -46,6 +45,7 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
     super.initState();
     _dateFilterBloc = context.read<DateFilterBloc>();
     _customerPromiseBloc = context.read<CustomerPromiseBloc>();
+
     _event = FetchSustainabilityDetailEvent(
       organizationId: widget.organizationId,
       startDate: _dateFilterBloc.startDate,
@@ -53,6 +53,7 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
       bucketName: widget.bucketName,
       groupName: widget.groupName,
     );
+
     _customerPromiseBloc.add(_event);
   }
 
@@ -66,9 +67,8 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
           onWeeklySubmit: _onRangePicked,
           onMonthlySelectionChanged: _onRangePicked,
           onCustomSubmit: _onRangePicked,
-          hasBackButton: true,
-          hasSwitch: false,
           title: '${widget.organizationId} - ${widget.groupName}',
+          hasSwitch: true,
         ),
       ),
       body: BlocConsumer<CustomerPromiseBloc, CustomerPromiseState>(
@@ -82,9 +82,7 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
         },
         builder: (context, state) {
           if (state is FetchSustainabilityDetailLoading) {
-            return const Center(
-              child: CircularProgressIndicator.adaptive(),
-            );
+            return const LoadingIndicator();
           }
 
           if (state is FetchSustainabilityDetailLoaded) {
@@ -99,10 +97,8 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
                       widget.groupName == 'Compliance')
                     SliverToBoxAdapter(
                       child: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: context.colors.borderColor),
-                          color: context.colors.cardSurface,
+                        decoration: context.cardDecoration.copyWith(
+                          boxShadow: [],
                         ),
                         margin: const EdgeInsets.symmetric(
                           horizontal: 10,
@@ -128,23 +124,21 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
                               height: 1,
                               color: context.colors.borderColor,
                             ),
-                            const SizedBox(height: 15),
                             switch (widget.groupName) {
                               'COSMA' => CosmaContent(
                                   sustainabilityDetails:
                                       state.sustainabilityDetails,
+                                  targets: state.targets,
                                 ),
-                              'Compliance' => ComplianceContent(
-                                  sustainabilityDetails:
-                                      state.sustainabilityDetails,
+                              'Compliance' => Padding(
+                                  padding: const EdgeInsets.all(10),
+                                  child: ComplianceContent(
+                                    sustainabilityDetails:
+                                        state.sustainabilityDetails,
+                                  ),
                                 ),
-                              _ => OtherContent(
-                                  groupName: widget.groupName,
-                                  sustainabilityDetails:
-                                      state.sustainabilityDetails,
-                                ),
+                              _ => const SizedBox(),
                             },
-                            const SizedBox(height: 15),
                           ],
                         ),
                       ),
@@ -154,13 +148,7 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
                       widget.groupName,
                       state.sustainabilityDetails,
                     ),
-                  const SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Align(
-                      alignment: Alignment.bottomCenter,
-                      child: FooterWidget(text: '-'),
-                    ),
-                  ),
+                  const SliverFooter(),
                 ],
               ),
             );
@@ -178,13 +166,7 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
                       message: state.failure.message,
                     ),
                   ),
-                  const SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Align(
-                      alignment: Alignment.bottomCenter,
-                      child: FooterWidget(text: '-'),
-                    ),
-                  ),
+                  const SliverFooter(),
                 ],
               ),
             );
@@ -220,12 +202,15 @@ List<Widget> _buildContentSlivers(
       groupName == 'Waste / Pr';
 
   return [
-    const SliverToBoxAdapter(child: SizedBox(height: 15)),
+    const SliverToBoxAdapter(child: SizedBox(height: 20)),
     SliverPersistentHeader(
       pinned: true,
       delegate: StickyHeaderDelegate(
         height: 40.0,
-        child: _buildHeaderRow(isAlternativeLayout, groupName),
+        child: _HeaderRow(
+          isAlternative: isAlternativeLayout,
+          groupName: groupName,
+        ),
       ),
     ),
     ...sustainabilityDetails.expand(
@@ -234,11 +219,11 @@ List<Widget> _buildContentSlivers(
           itemBuilder: (context, index) {
             final item = element.indices[index];
 
-            return _buildDataRow(
-              isAlternativeLayout,
-              groupName,
-              element.categoryName,
-              item,
+            return _DataRow(
+              isAlternative: isAlternativeLayout,
+              groupName: groupName,
+              categoryName: element.categoryName,
+              index: item,
             );
           },
           itemCount: element.indices.length,
@@ -255,152 +240,176 @@ List<Widget> _buildContentSlivers(
         ),
       ],
     ),
-    const SliverToBoxAdapter(child: SizedBox(height: 15)),
+    const SliverToBoxAdapter(child: SizedBox(height: 20)),
   ];
 }
 
-Widget _buildHeaderRow(bool isAlternative, String groupName) {
-  final context = navigatorKey.currentContext!;
-  const style = TextStyle(fontSize: 11, fontWeight: FontWeight.w500);
+class _HeaderRow extends StatelessWidget {
+  const _HeaderRow({
+    required this.groupName,
+    required this.isAlternative,
+  });
 
-  final List<Widget> columns = [
-    const Expanded(
-      child: Text(
-        'Category',
-        style: style,
-        textAlign: TextAlign.center,
-      ),
-    ),
-    const VerticalDivider(),
-    const Expanded(
-      child: Text(
-        'Sustainability Index Name',
-        style: style,
-        textAlign: TextAlign.center,
-      ),
-    ),
-    const VerticalDivider(),
-  ];
+  final String groupName;
+  final bool isAlternative;
 
-  if (isAlternative) {
-    columns.addAll([
+  @override
+  Widget build(BuildContext context) {
+    final style = TextStyle(
+      color: context.colors.resultTextColor,
+      fontSize: 11,
+      fontWeight: FontWeight.w500,
+    );
+
+    final List<Widget> columns = [
       Expanded(
         child: Text(
-          groupName,
+          'Category',
           style: style,
           textAlign: TextAlign.center,
         ),
       ),
       const VerticalDivider(),
-      const Expanded(
-        child: Text(
-          'Result',
-          style: style,
-          textAlign: TextAlign.center,
-        ),
-      ),
-    ]);
-  } else {
-    columns.add(
-      const Expanded(
-        child: Text(
-          'Rate (%) / Cost (\$)',
-          style: style,
-          textAlign: TextAlign.center,
-        ),
-      ),
-    );
-  }
-
-  return Container(
-    decoration: BoxDecoration(
-      border: Border.all(color: context.colors.borderColor),
-      color: context.colors.greyF2F5F6,
-    ),
-    margin: const EdgeInsets.symmetric(horizontal: 10),
-    child: Row(children: columns),
-  );
-}
-
-Widget _buildDataRow(
-  bool isAlternative,
-  String groupName,
-  String categoryName,
-  SustainabilityDetailIndexEntity index,
-) {
-  final context = navigatorKey.currentContext!;
-  final textStyle = TextStyle(color: context.colors.onSurface, fontSize: 10);
-
-  final List<Widget> columns = [
-    Expanded(
-      child: Text(
-        categoryName,
-        style: textStyle,
-        textAlign: TextAlign.center,
-      ),
-    ),
-    VerticalDivider(color: context.colors.borderColor),
-    Expanded(
-      child: Text(
-        index.indexName,
-        style: textStyle,
-        textAlign: TextAlign.center,
-      ),
-    ),
-    VerticalDivider(color: context.colors.borderColor),
-    Expanded(
-      child: BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
-        buildWhen: (previous, current) =>
-            current is FetchSustainabilityDetailLoaded,
-        builder: (context, state) {
-          final bucketColor = switch (state) {
-            final FetchSustainabilityDetailLoaded s => switch (
-                  groupName.toLowerCase()) {
-                'gender equity index' => MapColorUtil.instance.mapColor(
-                    index.result,
-                    s.thresholds.firstWhere((e) =>
-                        e.thresholdName.toLowerCase() == 'gender equity index'),
-                  ),
-                _ => context.colors.blackKMK,
-              },
-            _ => context.colors.blackKMK,
-          };
-          return Text(
-            '${index.result.toThousandSeparator}',
-            textAlign: TextAlign.center,
-            style: textStyle.copyWith(color: bucketColor),
-          );
-        },
-      ),
-    ),
-  ];
-
-  if (isAlternative) {
-    columns.addAll([
-      VerticalDivider(color: context.colors.borderColor),
       Expanded(
         child: Text(
-          index.target.toThousandSeparator,
+          'Sustainability Index Name',
+          style: style,
+          textAlign: TextAlign.center,
+        ),
+      ),
+      const VerticalDivider(),
+    ];
+
+    if (isAlternative) {
+      columns.addAll([
+        Expanded(
+          child: Text(
+            groupName,
+            style: style,
+            textAlign: TextAlign.center,
+          ),
+        ),
+        const VerticalDivider(),
+        Expanded(
+          child: Text(
+            'Result',
+            style: style,
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ]);
+    } else {
+      columns.add(
+        Expanded(
+          child: Text(
+            'Rate (%) / Cost (\$)',
+            style: style,
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
+    }
+
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(color: context.colors.borderColor),
+        color: context.colors.greyF2F5F6,
+      ),
+      margin: const EdgeInsets.symmetric(horizontal: 10),
+      child: Row(children: columns),
+    );
+  }
+}
+
+class _DataRow extends StatelessWidget {
+  const _DataRow({
+    required this.isAlternative,
+    required this.groupName,
+    required this.categoryName,
+    required this.index,
+  });
+
+  final bool isAlternative;
+  final String groupName;
+  final String categoryName;
+  final SustainabilityDetailIndexEntity index;
+
+  @override
+  Widget build(BuildContext context) {
+    final textStyle = TextStyle(color: context.colors.onSurface, fontSize: 10);
+
+    final List<Widget> columns = [
+      Expanded(
+        child: Text(
+          categoryName,
           style: textStyle,
           textAlign: TextAlign.center,
         ),
       ),
-    ]);
-  }
-
-  return Container(
-    decoration: BoxDecoration(
-      border: Border(
-        left: BorderSide(color: context.colors.borderColor),
-        right: BorderSide(color: context.colors.borderColor),
-        bottom: BorderSide(color: context.colors.borderColor),
+      VerticalDivider(color: context.colors.borderColor),
+      Expanded(
+        child: Text(
+          index.indexName,
+          style: textStyle,
+          textAlign: TextAlign.center,
+        ),
       ),
-      color: context.colors.cardSurfaceSoft,
-    ),
-    margin: const EdgeInsets.symmetric(horizontal: 10),
-    height: 50,
-    child: Row(children: columns),
-  );
+      VerticalDivider(color: context.colors.borderColor),
+      Expanded(
+        child: BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
+          buildWhen: (previous, current) =>
+              current is FetchSustainabilityDetailLoaded,
+          builder: (context, state) {
+            final bucketColor = switch (state) {
+              final FetchSustainabilityDetailLoaded s => switch (
+                    groupName.toLowerCase()) {
+                  'gender equity index' => MapColorUtil.instance.mapColor(
+                      index.result,
+                      s.thresholds.firstWhere((e) =>
+                          e.thresholdName.toLowerCase() ==
+                          'gender equity index'),
+                    ),
+                  _ => context.colors.blackKMK,
+                },
+              _ => context.colors.blackKMK,
+            };
+            return Text(
+              '${index.result.toThousandSeparator}',
+              textAlign: TextAlign.center,
+              style: textStyle.copyWith(color: bucketColor),
+            );
+          },
+        ),
+      ),
+    ];
+
+    if (isAlternative) {
+      columns.addAll([
+        VerticalDivider(color: context.colors.borderColor),
+        Expanded(
+          child: Text(
+            index.target.toThousandSeparator,
+            style: textStyle,
+            textAlign: TextAlign.center,
+          ),
+        ),
+      ]);
+    }
+
+    return Container(
+      decoration: BoxDecoration(
+        border: Border(
+          left: BorderSide(color: context.colors.borderColor),
+          right: BorderSide(color: context.colors.borderColor),
+          bottom: BorderSide(color: context.colors.borderColor),
+        ),
+        color: context.colors.cardColor,
+      ),
+      margin: const EdgeInsets.symmetric(horizontal: 10),
+      height: 50,
+      child: Row(children: columns),
+    );
+  }
 }
 
 class _TotalRow extends StatelessWidget {
@@ -414,8 +423,7 @@ class _TotalRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final totalRate = sustainabilityDetail.indices
-        .fold<double>(0, (prev, e) => prev + (e.result.toDouble));
+    final totalRate = sustainabilityDetail.totalResult;
 
     return Container(
       decoration: BoxDecoration(
@@ -426,7 +434,7 @@ class _TotalRow extends StatelessWidget {
           bottom: BorderSide(color: context.colors.borderColor),
         ),
       ),
-      margin: const EdgeInsets.symmetric(horizontal: 10.0),
+      margin: const EdgeInsets.symmetric(horizontal: 10),
       padding: const EdgeInsets.symmetric(horizontal: 8),
       height: 40,
       child: Row(
