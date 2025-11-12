@@ -66,10 +66,6 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
   final GetCostBudgetByCategoryUseCase _getCostBudgetByCategoryUseCase;
   final List<String> organizationIds;
 
-  final _thresholdSummaries = <ThresholdEntity>[];
-  final _settingRatioByOrganizationSummaries =
-      <SettingRatioByOrganizationEntity>[];
-
   Future<void> _onGetProductionByOrganizationEvent(
     GetProductionByOrganizationEvent event,
     Emitter<ManufacturingState> emit,
@@ -188,69 +184,63 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
   ) async {
     emit(SettingRatioByOrganizationLoading());
 
-    final getSettingRatioByOrganizationUseCaseParams =
-        GetSettingRatioByOrganizationUseCaseParams(
-      organizationId: event.organizationId,
-      startDate: event.startDate,
-      endDate: event.endDate,
-    );
+    final datas = <(
+      GetThresholdByCategoryUseCaseParams,
+      GetSettingRatioByOrganizationUseCaseParams
+    )>[];
 
-    final getThresholdByCategoryUseCaseParams =
-        GetThresholdByCategoryUseCaseParams(
-      organizationId: event.organizationId,
-      startDate: event.startDate,
-      endDate: event.endDate,
-      category: 'setting ratio',
-      boxKey: 'L1.SETTINGRATIO.${event.organizationId}.THRESHOLD',
-    );
+    for (final organizationId in organizationIds) {
+      final thresholdsParams = GetThresholdByCategoryUseCaseParams(
+        organizationId: organizationId,
+        startDate: event.startDate,
+        endDate: event.endDate,
+        category: 'setting ratio',
+        boxKey: 'L1.SETTINGRATIO.$organizationId.THRESHOLD',
+      );
+      final resultParams = GetSettingRatioByOrganizationUseCaseParams(
+        organizationId: organizationId,
+        startDate: event.startDate,
+        endDate: event.endDate,
+      );
+      datas.add((thresholdsParams, resultParams));
+    }
 
-    final (
-      settingRatioByOrganizationEither,
-      settingRatioByOrganizationThresholdEither
-    ) = await (
-      _getSettingRatioByOrganizationUseCase(
-          getSettingRatioByOrganizationUseCaseParams),
-      _getThresholdByCategoryUseCase(getThresholdByCategoryUseCaseParams),
-    ).wait;
+    final result = await Future.wait([
+      for (final data in datas)
+        (
+          _getThresholdByCategoryUseCase(data.$1),
+          _getSettingRatioByOrganizationUseCase(data.$2),
+        ).wait,
+    ]);
 
-    settingRatioByOrganizationEither.fold(
-      (failure) {
-        emit(SettingRatioByOrganizationFailure(errorMessage: failure.message));
-      },
-      (settingRatioByOrganizations) {
-        settingRatioByOrganizationThresholdEither.fold(
-          (failure) {
-            emit(
-              SettingRatioByOrganizationFailure(errorMessage: failure.message),
-            );
-          },
-          (settingRatioByOrganizationThreshold) {
-            if (_settingRatioByOrganizationSummaries.length == 1) {
-              emit(
-                SettingRatioByOrganizationLoaded(
-                  settingRatioByOrganizations: List.from(
-                    _settingRatioByOrganizationSummaries
-                      ..add(settingRatioByOrganizations),
-                  ),
-                  settingRatioThresholds: List.from(
-                    _thresholdSummaries
-                      ..add(settingRatioByOrganizationThreshold.first),
-                  ),
-                ),
-              );
-            } else {
-              _settingRatioByOrganizationSummaries
-                ..clear()
-                ..add(settingRatioByOrganizations);
+    final combinedDatas =
+        <(ThresholdEntity, SettingRatioByOrganizationEntity)>[];
+    final failures = <Failure>[];
 
-              _thresholdSummaries
-                ..clear()
-                ..add(settingRatioByOrganizationThreshold.first);
-            }
-          },
-        );
-      },
-    );
+    for (var i = 0; i < organizationIds.length; i++) {
+      final (thresholdsResult, dataResult) = result[i];
+      final thresholds = thresholdsResult.getOrElse(() => []);
+      final threshold = thresholds.getByName('setting ratio');
+
+      if (threshold == ThresholdEntity.empty()) {
+        failures.add(const NotFoundFailure(message: 'DATA NOT FOUND'));
+        continue;
+      }
+
+      dataResult.fold(
+        failures.add,
+        (settingRatios) => combinedDatas.add((threshold, settingRatios)),
+      );
+    }
+
+    if (failures.isNotEmpty) {
+      final failureToEmit = failures.firstWhere((f) => f is! NotFoundFailure,
+          orElse: () => failures.first);
+
+      return emit(SettingRatioByOrganizationFailure(failure: failureToEmit));
+    }
+
+    emit(SettingRatioByOrganizationLoaded(datas: combinedDatas));
   }
 
   Future<void> _onGetSettingRatioByBuildingEvent(

@@ -17,7 +17,9 @@ final class ProductionByBuildingState extends ManufacturingState {
   const ProductionByBuildingState();
 }
 
-final class AssemblySettingRatioState extends ManufacturingState {}
+final class AssemblySettingRatioState extends ManufacturingState {
+  const AssemblySettingRatioState();
+}
 
 final class CostBudgetState extends ManufacturingState {}
 
@@ -62,34 +64,31 @@ final class ProductionByBuildingFailure extends ProductionByBuildingState {
 }
 
 final class GetSettingRatioByOrganizationState
-    extends AssemblySettingRatioState {}
+    extends AssemblySettingRatioState {
+  const GetSettingRatioByOrganizationState();
+}
 
 final class SettingRatioByOrganizationLoading
     extends GetSettingRatioByOrganizationState {}
 
 final class SettingRatioByOrganizationLoaded
     extends GetSettingRatioByOrganizationState {
-  SettingRatioByOrganizationLoaded({
-    required this.settingRatioByOrganizations,
-    required this.settingRatioThresholds,
-  });
+  const SettingRatioByOrganizationLoaded({required this.datas});
 
-  final List<SettingRatioByOrganizationEntity> settingRatioByOrganizations;
-  final List<ThresholdEntity> settingRatioThresholds;
+  final List<(ThresholdEntity, SettingRatioByOrganizationEntity)> datas;
 
   @override
-  List<Object> get props =>
-      [settingRatioByOrganizations, settingRatioThresholds];
+  List<Object> get props => [datas];
 }
 
 final class SettingRatioByOrganizationFailure
     extends GetSettingRatioByOrganizationState {
-  SettingRatioByOrganizationFailure({required this.errorMessage});
+  const SettingRatioByOrganizationFailure({required this.failure});
 
-  final String errorMessage;
+  final Failure failure;
 
   @override
-  List<Object> get props => [errorMessage];
+  List<Object> get props => [failure];
 }
 
 final class GetSettingRatioByBuildingState extends AssemblySettingRatioState {}
