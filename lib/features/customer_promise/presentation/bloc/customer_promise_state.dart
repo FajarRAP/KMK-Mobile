@@ -49,7 +49,9 @@ class FetchCostingMiScoreState extends CustomerPromiseState {
   const FetchCostingMiScoreState();
 }
 
-class FetchFirstTimeThroughLoading extends FetchFirstTimeThrough {}
+class FetchFirstTimeThroughLoading extends FetchFirstTimeThrough {
+  const FetchFirstTimeThroughLoading();
+}
 
 class FetchFirstTimeThroughSuccess extends FetchFirstTimeThrough {
   const FetchFirstTimeThroughSuccess({required this.datas});
@@ -70,21 +72,22 @@ class FetchFirstTimeThroughFailure extends FetchFirstTimeThrough {
 }
 
 class FetchFirstTimeThroughCategoryLoading
-    extends FetchFirstTimeThroughCategory {}
-
-class FetchFirstTimeThroughCategoryLoaded
     extends FetchFirstTimeThroughCategory {
-  const FetchFirstTimeThroughCategoryLoaded(this.categories, this.thresholds);
-
-  final List<FirstTimeThroughCategoryEntity> categories;
-  final List<ThresholdEntity> thresholds;
-
-  @override
-  List<Object> get props => [categories, thresholds];
+  const FetchFirstTimeThroughCategoryLoading();
 }
 
-class FetchFirstTimeThroughCategoryError extends FetchFirstTimeThroughCategory {
-  const FetchFirstTimeThroughCategoryError(this.failure);
+class FetchFirstTimeThroughCategorySuccess
+    extends FetchFirstTimeThroughCategory {
+  const FetchFirstTimeThroughCategorySuccess({required this.data});
+
+  final (List<ThresholdEntity>, List<FirstTimeThroughCategoryEntity>) data;
+
+  @override
+  List<Object> get props => [data];
+}
+
+class FetchFirstTimeThroughCategoryFailure extends FetchFirstTimeThroughCategory {
+  const FetchFirstTimeThroughCategoryFailure(this.failure);
 
   final Failure failure;
 

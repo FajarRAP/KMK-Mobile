@@ -185,7 +185,7 @@ class CustomerPromiseBloc
 
     thresholdResult.fold(
       (thresholdFailure) =>
-          emit(FetchFirstTimeThroughCategoryError(thresholdFailure)),
+          emit(FetchFirstTimeThroughCategoryFailure(thresholdFailure)),
       (thresholdList) {
         ThresholdEntity? typeContribution;
         ThresholdEntity? lineContribution;
@@ -217,15 +217,18 @@ class CustomerPromiseBloc
         if (thresholds.contains(ThresholdEntity.empty())) {
           final message =
               'data ${event.organizationId} ${event.dataType} ${event.category} not found';
-          return emit(FetchFirstTimeThroughCategoryError(
+          return emit(FetchFirstTimeThroughCategoryFailure(
               NotFoundFailure(message: message.toUpperCase())));
         }
 
         result.fold(
             (resultFailure) =>
-                emit(FetchFirstTimeThroughCategoryError(resultFailure)),
-            (ifRight) =>
-                emit(FetchFirstTimeThroughCategoryLoaded(ifRight, thresholds)));
+                emit(FetchFirstTimeThroughCategoryFailure(resultFailure)),
+            (firstTimeThroughs) => firstTimeThroughs.isEmpty
+                ? emit(const FetchFirstTimeThroughCategoryFailure(
+                    NotFoundFailure()))
+                : emit(FetchFirstTimeThroughCategorySuccess(
+                    data: (thresholds, firstTimeThroughs))));
       },
     );
   }
