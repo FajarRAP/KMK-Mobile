@@ -6,6 +6,8 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 import '../../../../common/utils/map_color_util.dart';
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/data_not_found.dart';
+import '../../../../core/domain/entities/target_entity.dart';
+import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../core/presentation/widgets/loading_indicator.dart';
@@ -68,111 +70,36 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
           onMonthlySelectionChanged: _onRangePicked,
           onCustomSubmit: _onRangePicked,
           title: '${widget.organizationId} - ${widget.groupName}',
-          hasSwitch: true,
         ),
       ),
       body: BlocConsumer<CustomerPromiseBloc, CustomerPromiseState>(
         bloc: _customerPromiseBloc,
         buildWhen: (previous, current) => current is FetchSustainabilityDetail,
         listener: (context, state) {
-          if (state is FetchSustainabilityDetailError &&
+          if (state is FetchSustainabilityDetailFailure &&
               state.failure is NotFoundFailure) {
             dangerFlushbar(state.failure.message).show(context);
           }
         },
         builder: (context, state) {
-          if (state is FetchSustainabilityDetailLoading) {
-            return const LoadingIndicator();
-          }
-
-          if (state is FetchSustainabilityDetailLoaded) {
-            return RefreshIndicator(
-              onRefresh: () async => _customerPromiseBloc.add(_event.copyWith(
-                startDate: _dateFilterBloc.startDate,
-                endDate: _dateFilterBloc.endDate,
-              )),
-              child: CustomScrollView(
-                slivers: [
-                  if (widget.groupName == 'COSMA' ||
-                      widget.groupName == 'Compliance')
-                    SliverToBoxAdapter(
-                      child: Container(
-                        decoration: context.cardDecoration.copyWith(
-                          boxShadow: [],
-                        ),
-                        margin: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 20,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 10,
-                                vertical: 4,
-                              ),
-                              child: Text(
-                                '${widget.organizationId} - ${widget.groupName}',
-                                style: TextStyle(
-                                  color: context.colors.onSurface,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                            Divider(
-                              height: 1,
-                              color: context.colors.borderColor,
-                            ),
-                            switch (widget.groupName) {
-                              'COSMA' => CosmaContent(
-                                  sustainabilityDetails:
-                                      state.sustainabilityDetails,
-                                  targets: state.targets,
-                                ),
-                              'Compliance' => Padding(
-                                  padding: const EdgeInsets.all(10),
-                                  child: ComplianceContent(
-                                    sustainabilityDetails:
-                                        state.sustainabilityDetails,
-                                  ),
-                                ),
-                              _ => const SizedBox(),
-                            },
-                          ],
-                        ),
-                      ),
-                    )
-                  else
-                    ..._buildContentSlivers(
-                      widget.groupName,
-                      state.sustainabilityDetails,
-                    ),
-                  const SliverFooter(),
-                ],
+          return switch (state) {
+            FetchSustainabilityDetailLoading _ => const LoadingIndicator(),
+            FetchSustainabilityDetailSuccess(:final data) => _SuccessWidget(
+                organizationId: widget.organizationId,
+                bucketName: widget.bucketName,
+                groupName: widget.groupName,
+                data: data,
               ),
-            );
-          }
-
-          if (state is FetchSustainabilityDetailError &&
-              state.failure is NotFoundFailure) {
-            return RefreshIndicator(
-              onRefresh: () async => _customerPromiseBloc.add(_event),
-              child: CustomScrollView(
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: DataNotFound(
-                      title: '${widget.organizationId} - ${widget.groupName}',
-                      message: state.failure.message,
-                    ),
-                  ),
-                  const SliverFooter(),
-                ],
+            FetchSustainabilityDetailFailure(:final failure)
+                when failure is NotFoundFailure =>
+              _NotFoundWidget(
+                organizationId: widget.organizationId,
+                bucketName: widget.bucketName,
+                groupName: widget.groupName,
+                message: failure.message,
               ),
-            );
-          }
-
-          return const SizedBox();
+            _ => const SizedBox(),
+          };
         },
       ),
     );
@@ -193,10 +120,146 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
   }
 }
 
-List<Widget> _buildContentSlivers(
-  String groupName,
-  List<SustainabilityDetailEntity> sustainabilityDetails,
-) {
+class _SuccessWidget extends StatelessWidget {
+  const _SuccessWidget({
+    required this.organizationId,
+    required this.bucketName,
+    required this.groupName,
+    required this.data,
+  });
+
+  final String organizationId;
+  final String bucketName;
+  final String groupName;
+  final (
+    List<ThresholdEntity>,
+    List<TargetEntity>,
+    List<SustainabilityDetailEntity>
+  ) data;
+
+  @override
+  Widget build(BuildContext context) {
+    final customerPromiseBloc = context.read<CustomerPromiseBloc>();
+    final dateFilterBloc = context.read<DateFilterBloc>();
+    final event = FetchSustainabilityDetailEvent(
+      organizationId: organizationId,
+      bucketName: bucketName,
+      groupName: groupName,
+      startDate: dateFilterBloc.startDate,
+      endDate: dateFilterBloc.endDate,
+    );
+
+    return RefreshIndicator(
+      onRefresh: () async => customerPromiseBloc.add(event),
+      child: CustomScrollView(
+        slivers: [
+          if (groupName == 'COSMA' || groupName == 'Compliance')
+            SliverToBoxAdapter(
+              child: Container(
+                decoration: context.cardDecoration.copyWith(
+                  boxShadow: [],
+                ),
+                margin: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 20,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
+                      child: Text(
+                        '${organizationId} - ${groupName}',
+                        style: TextStyle(
+                          color: context.colors.onSurface,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    Divider(
+                      height: 1,
+                      color: context.colors.borderColor,
+                    ),
+                    switch (groupName) {
+                      'COSMA' => CosmaContent(
+                          sustainabilityDetails: data.$3,
+                          targets: data.$2,
+                        ),
+                      'Compliance' => Padding(
+                          padding: const EdgeInsets.all(10),
+                          child: ComplianceContent(
+                            sustainabilityDetails: data.$3,
+                          ),
+                        ),
+                      _ => const SizedBox(),
+                    },
+                  ],
+                ),
+              ),
+            )
+          else
+            ..._buildContentSlivers(
+              groupName: groupName,
+              sustainabilityDetails: data.$3,
+              thresholds: data.$1,
+            ),
+          const SliverFooter(),
+        ],
+      ),
+    );
+  }
+}
+
+class _NotFoundWidget extends StatelessWidget {
+  const _NotFoundWidget({
+    required this.organizationId,
+    required this.bucketName,
+    required this.groupName,
+    required this.message,
+  });
+
+  final String organizationId;
+  final String bucketName;
+  final String groupName;
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    final customerPromiseBloc = context.read<CustomerPromiseBloc>();
+    final dateFilterBloc = context.read<DateFilterBloc>();
+    final event = FetchSustainabilityDetailEvent(
+      organizationId: organizationId,
+      bucketName: bucketName,
+      groupName: groupName,
+      startDate: dateFilterBloc.startDate,
+      endDate: dateFilterBloc.endDate,
+    );
+
+    return RefreshIndicator(
+      onRefresh: () async => customerPromiseBloc.add(event),
+      child: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: DataNotFound(
+              title: '$organizationId - $groupName',
+              message: message,
+            ),
+          ),
+          const SliverFooter(),
+        ],
+      ),
+    );
+  }
+}
+
+List<Widget> _buildContentSlivers({
+  required String groupName,
+  required List<SustainabilityDetailEntity> sustainabilityDetails,
+  required List<ThresholdEntity> thresholds,
+}) {
   final isAlternativeLayout = groupName == 'Energy Usage / Pr' ||
       groupName == 'Carbon Emission / Pr' ||
       groupName == 'Waste / Pr';
@@ -224,6 +287,7 @@ List<Widget> _buildContentSlivers(
               groupName: groupName,
               categoryName: element.categoryName,
               index: item,
+              thresholds: thresholds,
             );
           },
           itemCount: element.indices.length,
@@ -235,6 +299,7 @@ List<Widget> _buildContentSlivers(
             child: _TotalRow(
               groupName: groupName,
               sustainabilityDetail: element,
+              thresholds: thresholds,
             ),
           ),
         ),
@@ -327,12 +392,14 @@ class _DataRow extends StatelessWidget {
     required this.groupName,
     required this.categoryName,
     required this.index,
+    required this.thresholds,
   });
 
   final bool isAlternative;
   final String groupName;
   final String categoryName;
   final SustainabilityDetailIndexEntity index;
+  final List<ThresholdEntity> thresholds;
 
   @override
   Widget build(BuildContext context) {
@@ -358,21 +425,14 @@ class _DataRow extends StatelessWidget {
       Expanded(
         child: BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
           buildWhen: (previous, current) =>
-              current is FetchSustainabilityDetailLoaded,
+              current is FetchSustainabilityDetailSuccess,
           builder: (context, state) {
-            final bucketColor = switch (state) {
-              final FetchSustainabilityDetailLoaded s => switch (
-                    groupName.toLowerCase()) {
-                  'gender equity index' => MapColorUtil.instance.mapColor(
-                      index.result,
-                      s.thresholds.firstWhere((e) =>
-                          e.thresholdName.toLowerCase() ==
-                          'gender equity index'),
-                    ),
-                  _ => context.colors.blackKMK,
-                },
-              _ => context.colors.blackKMK,
+            final bucketColor = switch (groupName.toLowerCase()) {
+              'gender equity index' => MapColorUtil.instance.mapColor(
+                  index.result, thresholds.getByName('gender equity index')),
+              _ => context.colors.resultTextColor,
             };
+
             return Text(
               '${index.result.toThousandSeparator}',
               textAlign: TextAlign.center,
@@ -416,10 +476,12 @@ class _TotalRow extends StatelessWidget {
   const _TotalRow({
     required this.groupName,
     required this.sustainabilityDetail,
+    required this.thresholds,
   });
 
   final String groupName;
   final SustainabilityDetailEntity sustainabilityDetail;
+  final List<ThresholdEntity> thresholds;
 
   @override
   Widget build(BuildContext context) {
@@ -454,18 +516,13 @@ class _TotalRow extends StatelessWidget {
             flex: 2,
             child: BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
               buildWhen: (previous, current) =>
-                  current is FetchSustainabilityDetailLoaded,
+                  current is FetchSustainabilityDetailSuccess,
               builder: (context, state) {
-                final loweredGroup = groupName.toLowerCase();
-                final bucketColor = switch (state) {
-                  final FetchSustainabilityDetailLoaded s => switch (
-                        loweredGroup) {
-                      'gender equity index' => MapColorUtil.instance.mapColor(
-                          '$totalRate',
-                          s.thresholds.getByName('gender equity index')),
-                      _ => context.colors.blackKMK,
-                    },
-                  _ => context.colors.blackKMK,
+                final bucketColor = switch (groupName.toLowerCase()) {
+                  'gender equity index' => MapColorUtil.instance.mapColor(
+                      '$totalRate',
+                      thresholds.getByName('gender equity index')),
+                  _ => context.colors.resultTextColor,
                 };
 
                 return Text(
