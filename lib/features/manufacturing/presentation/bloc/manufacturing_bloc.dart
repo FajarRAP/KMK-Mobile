@@ -165,14 +165,17 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
         final threshold = thresholdList.getByName('production');
 
         if (threshold == ThresholdEntity.empty()) {
-          return emit(const ProductionByBuildingFailure(
-              failure: NotFoundFailure(message: 'DATA NOT FOUND')));
+          return emit(
+              const ProductionByBuildingFailure(failure: NotFoundFailure()));
         }
 
         result.fold(
           (failure) => emit(ProductionByBuildingFailure(failure: failure)),
-          (productionByBuilding) => emit(ProductionByBuildingSuccess(
-              data: (threshold, productionByBuilding))),
+          (productionByBuilding) => productionByBuilding.isEmpty
+              ? emit(
+                  const ProductionByBuildingFailure(failure: NotFoundFailure()))
+              : emit(ProductionByBuildingSuccess(
+                  data: (threshold, productionByBuilding))),
         );
       },
     );
