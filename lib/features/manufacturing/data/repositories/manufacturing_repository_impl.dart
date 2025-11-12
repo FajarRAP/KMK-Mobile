@@ -35,7 +35,7 @@ class ManufacturingRepositoryImpl
   Future<Either<Failure, ProductionByOrganizationEntity>>
       getProductionByOrganization(
           GetProductionByOrganizationUseCaseParams params) async {
-    return await handleRepositoryCall(() async {
+    return await handleRepositoryCall<ProductionByOrganizationEntity>(() async {
       final hasConnection = await networkInfoService.hasConnection;
 
       if (hasConnection) {
@@ -58,7 +58,8 @@ class ManufacturingRepositoryImpl
   Future<Either<Failure, List<ProductionByBuildingEntity>>>
       getProductionByBuilding(
           GetProductionByBuildingUseCaseParams params) async {
-    return await handleRepositoryCall(() async {
+    return await handleRepositoryCall<List<ProductionByBuildingEntity>>(
+        () async {
       final hasConnection = await networkInfoService.hasConnection;
 
       if (hasConnection) {
@@ -81,7 +82,8 @@ class ManufacturingRepositoryImpl
   Future<Either<Failure, SettingRatioByOrganizationEntity>>
       getSettingRatioByOrganization(
           GetSettingRatioByOrganizationUseCaseParams params) async {
-    return await handleRepositoryCall(() async {
+    return await handleRepositoryCall<SettingRatioByOrganizationEntity>(
+        () async {
       final hasConnection = await networkInfoService.hasConnection;
 
       if (hasConnection) {
@@ -104,7 +106,8 @@ class ManufacturingRepositoryImpl
   Future<Either<Failure, List<SettingRatioByBuildingEntity>>>
       getSettingRatioByBuilding(
           GetSettingRatioByBuildingUseCaseParams params) async {
-    return await handleRepositoryCall(() async {
+    return await handleRepositoryCall<List<SettingRatioByBuildingEntity>>(
+        () async {
       final hasConnection = await networkInfoService.hasConnection;
 
       if (hasConnection) {
@@ -126,7 +129,7 @@ class ManufacturingRepositoryImpl
   @override
   Future<Either<Failure, List<CostBudgetEntity>>> getCostBudgetByOrganization(
       GetCostBudgetByOrganizationUseCaseParams params) async {
-    return await handleRepositoryCall(() async {
+    return await handleRepositoryCall<List<CostBudgetEntity>>(() async {
       final hasConnection = await networkInfoService.hasConnection;
 
       if (hasConnection) {
@@ -148,7 +151,7 @@ class ManufacturingRepositoryImpl
   @override
   Future<Either<Failure, List<CostBudgetEntity>>> getCostBudgetByCategory(
       GetCostBudgetByCategoryUseCaseParams params) async {
-    return await handleRepositoryCall(() async {
+    return await handleRepositoryCall<List<CostBudgetEntity>>(() async {
       final hasConnection = await networkInfoService.hasConnection;
 
       if (hasConnection) {
