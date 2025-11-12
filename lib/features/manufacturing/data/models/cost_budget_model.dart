@@ -19,12 +19,6 @@ class CostBudgetModel extends CostBudgetEntity with HiveObjectMixin {
     );
   }
 
-  static List<CostBudgetModel> fromList(List data) {
-    if (data.isEmpty) return [];
-
-    return data.map((e) => CostBudgetModel.fromJson(e)).toList();
-  }
-
   factory CostBudgetModel.fromEntity(CostBudgetEntity entity) {
     return CostBudgetModel(
       type: entity.type,
@@ -32,6 +26,12 @@ class CostBudgetModel extends CostBudgetEntity with HiveObjectMixin {
       result: entity.result,
       plan: entity.plan,
     );
+  }
+
+  static List<CostBudgetModel> fromList(List data) {
+    if (data.isEmpty) return [];
+
+    return data.map((e) => CostBudgetModel.fromJson(e)).toList();
   }
 
   CostBudgetEntity toEntity() {
