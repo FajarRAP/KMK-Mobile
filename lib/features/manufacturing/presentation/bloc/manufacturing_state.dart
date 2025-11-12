@@ -91,33 +91,31 @@ final class SettingRatioByOrganizationFailure
   List<Object> get props => [failure];
 }
 
-final class GetSettingRatioByBuildingState extends AssemblySettingRatioState {}
+final class GetSettingRatioByBuildingState extends AssemblySettingRatioState {
+  const GetSettingRatioByBuildingState();
+}
 
 final class SettingRatioByBuildingLoading
     extends GetSettingRatioByBuildingState {}
 
 final class SettingRatioByBuildingLoaded
     extends GetSettingRatioByBuildingState {
-  SettingRatioByBuildingLoaded({
-    required this.settingRatioByBuildings,
-    required this.settingRatioThreshold,
-  });
+  const SettingRatioByBuildingLoaded({required this.data});
 
-  final List<SettingRatioByBuildingEntity> settingRatioByBuildings;
-  final ThresholdEntity settingRatioThreshold;
+  final (ThresholdEntity, List<SettingRatioByBuildingEntity>) data;
 
   @override
-  List<Object> get props => [settingRatioByBuildings, settingRatioThreshold];
+  List<Object> get props => [data];
 }
 
 final class SettingRatioByBuildingFailure
     extends GetSettingRatioByBuildingState {
-  SettingRatioByBuildingFailure({required this.errorMessage});
+  const SettingRatioByBuildingFailure({required this.failure});
 
-  final String errorMessage;
+  final Failure failure;
 
   @override
-  List<Object> get props => [errorMessage];
+  List<Object> get props => [failure];
 }
 
 final class GetCostBudgetByOrganizationLoading extends CostBudgetState {}

@@ -249,16 +249,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
   ) async {
     emit(SettingRatioByBuildingLoading());
 
-    final getSettingRatioByBuildingUseCaseParams =
-        GetSettingRatioByBuildingUseCaseParams(
-      organizationId: event.organizationId,
-      startDate: event.startDate,
-      endDate: event.endDate,
-      building: event.building,
-    );
-
-    final getThresholdByCategoryUseCaseParams =
-        GetThresholdByCategoryUseCaseParams(
+    final thresholdParams = GetThresholdByCategoryUseCaseParams(
       organizationId: event.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
@@ -266,31 +257,62 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
       boxKey: 'L2.SETTINGRATIO.${event.organizationId}.THRESHOLD',
     );
 
-    final (
-      settingRatioByBuildingEither,
-      settingRatioByBuildingThresholdEither
-    ) = await (
-      _getSettingRatioByBuildingUseCase(getSettingRatioByBuildingUseCaseParams),
-      _getThresholdByCategoryUseCase(getThresholdByCategoryUseCaseParams),
+    final resultParams = GetSettingRatioByBuildingUseCaseParams(
+      organizationId: event.organizationId,
+      startDate: event.startDate,
+      endDate: event.endDate,
+      building: event.building,
+    );
+
+    final (thresholdResult, result) = await (
+      _getThresholdByCategoryUseCase(thresholdParams),
+      _getSettingRatioByBuildingUseCase(resultParams),
     ).wait;
 
-    settingRatioByBuildingEither.fold(
-      (failure) =>
-          emit(SettingRatioByBuildingFailure(errorMessage: failure.message)),
-      (settingRatioByBuildings) {
-        settingRatioByBuildingThresholdEither.fold(
-          (failure) => emit(
-            SettingRatioByBuildingFailure(errorMessage: failure.message),
-          ),
-          (settingRatioByBuildingThreshold) {
-            emit(SettingRatioByBuildingLoaded(
-              settingRatioByBuildings: settingRatioByBuildings,
-              settingRatioThreshold: settingRatioByBuildingThreshold.first,
-            ));
-          },
+    thresholdResult.fold(
+      (thresholdFailure) =>
+          emit(SettingRatioByBuildingFailure(failure: thresholdFailure)),
+      (thresholdList) {
+        final threshold = thresholdList.getByName('setting ratio');
+
+        if (threshold == ThresholdEntity.empty()) {
+          return emit(const SettingRatioByBuildingFailure(
+              failure: NotFoundFailure(message: 'DATA NOT FOUND')));
+        }
+
+        result.fold(
+          (failure) => emit(SettingRatioByBuildingFailure(failure: failure)),
+          (settingRatioByBuildings) => emit(SettingRatioByBuildingLoaded(
+              data: (threshold, settingRatioByBuildings))),
         );
       },
     );
+
+    // final (
+    //   settingRatioByBuildingEither,
+    //   settingRatioByBuildingThresholdEither
+    // ) = await (
+    //   _getSettingRatioByBuildingUseCase(getSettingRatioByBuildingUseCaseParams),
+    //   _getThresholdByCategoryUseCase(getThresholdByCategoryUseCaseParams),
+    // ).wait;
+
+    // settingRatioByBuildingEither.fold(
+    //   (failure) =>
+    //       emit(SettingRatioByBuildingFailure(errorMessage: failure.message)),
+    //   (settingRatioByBuildings) {
+    //     settingRatioByBuildingThresholdEither.fold(
+    //       (failure) => emit(
+    //         SettingRatioByBuildingFailure(errorMessage: failure.message),
+    //       ),
+    //       (settingRatioByBuildingThreshold) {
+    //         emit(SettingRatioByBuildingLoaded(
+    //           settingRatioByBuildings: settingRatioByBuildings,
+    //           settingRatioThreshold: settingRatioByBuildingThreshold.first,
+    //         ));
+    //       },
+    //     );
+    //   },
+    // );
   }
 
   Future<void> _onGetCostBudgetByOrganizationEvent(
