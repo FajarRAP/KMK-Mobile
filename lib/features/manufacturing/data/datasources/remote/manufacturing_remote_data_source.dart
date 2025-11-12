@@ -1,8 +1,6 @@
-import 'dart:io';
-
 import 'package:dio/dio.dart';
 
-import '../../../../../core/exceptions/exceptions.dart';
+import '../../../../../core/mixins/dio_handler_mixin.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../domain/entities/cost_budget_entity.dart';
 import '../../../domain/entities/production_building_entity.dart';
@@ -39,17 +37,17 @@ abstract class ManufacturingRemoteDataSource {
 }
 
 class ManufacturingRemoteDataSourceImpl
+    with DioHandlerMixin
     implements ManufacturingRemoteDataSource {
-  const ManufacturingRemoteDataSourceImpl({required Dio client})
-      : _client = client;
+  const ManufacturingRemoteDataSourceImpl({required this.client});
 
-  final Dio _client;
+  final Dio client;
 
   @override
   Future<ProductionByOrganizationEntity> fetchProductionByOrganization(
       GetProductionByOrganizationUseCaseParams params) async {
-    try {
-      final response = await _client.post(
+    return await handleDioCall<ProductionByOrganizationEntity>(() async {
+      final response = await client.post(
         'production/getDataByOrg',
         data: {
           'orgId': params.organizationId,
@@ -67,24 +65,14 @@ class ManufacturingRemoteDataSourceImpl
         organizationId: params.organizationId,
         buildings: _reorderList(buildings),
       );
-    } on DioException catch (de) {
-      throw handleDioException(de);
-    } on NotFoundException catch (_) {
-      rethrow;
-    } on ServerException catch (_) {
-      rethrow;
-    } on SocketException catch (_) {
-      rethrow;
-    } catch (e) {
-      throw InternalException(message: '$e');
-    }
+    });
   }
 
   @override
   Future<List<ProductionByBuildingEntity>> fetchProductionByBuilding(
       GetProductionByBuildingUseCaseParams params) async {
-    try {
-      final response = await _client.post(
+    return await handleDioCall<List<ProductionByBuildingEntity>>(() async {
+      final response = await client.post(
         'production/getDataByBuilding',
         data: {
           'orgId': params.organizationId,
@@ -99,24 +87,14 @@ class ManufacturingRemoteDataSourceImpl
       return data
           .map((map) => ProductionByBuildingModel.fromJson(map))
           .toList();
-    } on DioException catch (de) {
-      throw handleDioException(de);
-    } on NotFoundException catch (_) {
-      rethrow;
-    } on ServerException catch (_) {
-      rethrow;
-    } on SocketException catch (_) {
-      rethrow;
-    } catch (e) {
-      throw InternalException(message: '$e');
-    }
+    });
   }
 
   @override
   Future<SettingRatioByOrganizationEntity> fetchSettingRatioByOrganization(
       GetSettingRatioByOrganizationUseCaseParams params) async {
-    try {
-      final response = await _client.post(
+    return await handleDioCall<SettingRatioByOrganizationEntity>(() async {
+      final response = await client.post(
         'settingRatio/getDataByOrg',
         data: {
           'orgId': params.organizationId,
@@ -128,24 +106,14 @@ class ManufacturingRemoteDataSourceImpl
       final data = List.from(response.data['data']);
 
       return SettingRatioByOrganizationModel.from(params.organizationId, data);
-    } on DioException catch (de) {
-      throw handleDioException(de);
-    } on NotFoundException catch (_) {
-      rethrow;
-    } on ServerException catch (_) {
-      rethrow;
-    } on SocketException catch (_) {
-      rethrow;
-    } catch (e) {
-      throw InternalException(message: '$e');
-    }
+    });
   }
 
   @override
   Future<List<SettingRatioByBuildingEntity>> fetchSettingRatioByBuilding(
       GetSettingRatioByBuildingUseCaseParams params) async {
-    try {
-      final response = await _client.post(
+    return await handleDioCall<List<SettingRatioByBuildingEntity>>(() async {
+      final response = await client.post(
         'settingRatio/getDataByBuilding',
         data: {
           'orgId': params.organizationId,
@@ -160,24 +128,14 @@ class ManufacturingRemoteDataSourceImpl
       return data
           .map((map) => SettingRatioByBuildingModel.fromMap(map))
           .toList();
-    } on DioException catch (de) {
-      throw handleDioException(de);
-    } on NotFoundException catch (_) {
-      rethrow;
-    } on ServerException catch (_) {
-      rethrow;
-    } on SocketException catch (_) {
-      rethrow;
-    } catch (e) {
-      throw InternalException(message: '$e');
-    }
+    });
   }
 
   @override
   Future<List<CostBudgetEntity>> fetchCostBudgetByOrganization(
       GetCostBudgetByOrganizationUseCaseParams params) async {
-    try {
-      final response = await _client.post(
+    return await handleDioCall<List<CostBudgetEntity>>(() async {
+      final response = await client.post(
         'costing/getDataByOrg',
         data: {
           'orgId': params.organizationId,
@@ -189,24 +147,14 @@ class ManufacturingRemoteDataSourceImpl
       final data = List.from(response.data['data']);
 
       return CostBudgetModel.fromList(data);
-    } on DioException catch (de) {
-      throw handleDioException(de);
-    } on NotFoundException catch (_) {
-      rethrow;
-    } on ServerException catch (_) {
-      rethrow;
-    } on SocketException catch (_) {
-      rethrow;
-    } catch (e) {
-      throw InternalException(message: '$e');
-    }
+    });
   }
 
   @override
   Future<List<CostBudgetEntity>> fetchCostBudgetByCategory(
       GetCostBudgetByCategoryUseCaseParams params) async {
-    try {
-      final response = await _client.post(
+    return await handleDioCall<List<CostBudgetEntity>>(() async {
+      final response = await client.post(
         'costing/getDataByCategory',
         data: {
           'orgId': params.organizationId,
@@ -219,17 +167,7 @@ class ManufacturingRemoteDataSourceImpl
       final data = List.from(response.data['data']);
 
       return CostBudgetModel.fromList(data);
-    } on DioException catch (de) {
-      throw handleDioException(de);
-    } on NotFoundException catch (_) {
-      rethrow;
-    } on ServerException catch (_) {
-      rethrow;
-    } on SocketException catch (_) {
-      rethrow;
-    } catch (e) {
-      throw InternalException(message: '$e');
-    }
+    });
   }
 }
 
