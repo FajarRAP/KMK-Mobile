@@ -146,8 +146,10 @@ final class GetCostBudgetByCategoryEvent extends ManufacturingEvent {
     required this.category,
   });
 
-  final String organizationId, category;
-  final DateTime startDate, endDate;
+  final String organizationId;
+  final String category;
+  final DateTime startDate;
+  final DateTime endDate;
 
   GetCostBudgetByCategoryEvent copyWith({
     String? organizationId,
@@ -162,4 +164,7 @@ final class GetCostBudgetByCategoryEvent extends ManufacturingEvent {
       category: category ?? this.category,
     );
   }
+
+  @override
+  List<Object?> get props => [organizationId, startDate, endDate, category];
 }

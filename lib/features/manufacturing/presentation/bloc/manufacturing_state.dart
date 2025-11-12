@@ -153,20 +153,24 @@ final class GetCostBudgetByOrganizationFailure
   List<Object> get props => [failure];
 }
 
-final class GetCostBudgetByCategoryLoading extends CostBudgetByCategoryState {}
+final class GetCostBudgetByCategoryLoading extends CostBudgetByCategoryState {
+  const GetCostBudgetByCategoryLoading();
+}
 
 final class GetCostBudgetByCategorySuccess extends CostBudgetByCategoryState {
-  GetCostBudgetByCategorySuccess({
-    required this.costBudgets,
-    required this.threshold,
-  });
+  const GetCostBudgetByCategorySuccess({required this.data});
 
-  final List<CostBudgetEntity> costBudgets;
-  final ThresholdEntity threshold;
+  final (ThresholdEntity, List<CostBudgetEntity>) data;
+
+  @override
+  List<Object> get props => [data];
 }
 
 final class GetCostBudgetByCategoryFailure extends CostBudgetByCategoryState {
-  GetCostBudgetByCategoryFailure({required this.failure});
+  const GetCostBudgetByCategoryFailure({required this.failure});
 
   final Failure failure;
+
+  @override
+  List<Object> get props => [failure];
 }

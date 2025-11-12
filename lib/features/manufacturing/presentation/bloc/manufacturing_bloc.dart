@@ -364,47 +364,45 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
   ) async {
     emit(GetCostBudgetByCategoryLoading());
 
-    final (costBudgets, thresholds) = await (
-      _getCostBudgetByCategoryUseCase(
-        GetCostBudgetByCategoryUseCaseParams(
-          organizationId: event.organizationId,
-          startDate: event.startDate,
-          endDate: event.endDate,
-          category: event.category,
-        ),
-      ),
-      _getThresholdByCategoryUseCase(
-        GetThresholdByCategoryUseCaseParams(
-          organizationId: event.organizationId,
-          startDate: event.startDate,
-          endDate: event.endDate,
-          category: 'cost and budget',
-          boxKey: 'L2.COSTBUDGET.${event.organizationId}.THRESHOLD',
-        ),
-      ),
-    ).wait;
-
-    ThresholdEntity? threshold;
-    thresholds.fold(
-      (failure) {
-        emit(GetCostBudgetByCategoryFailure(failure: failure));
-      },
-      (thresholds) {
-        threshold = thresholds.first;
-      },
+    final thresholdParams = GetThresholdByCategoryUseCaseParams(
+      organizationId: event.organizationId,
+      startDate: event.startDate,
+      endDate: event.endDate,
+      category: 'cost and budget',
+      boxKey: 'L2.COSTBUDGET.${event.organizationId}.THRESHOLD',
     );
 
-    costBudgets.fold(
-      (failure) {
-        emit(GetCostBudgetByCategoryFailure(failure: failure));
-      },
-      (costBudgets) {
-        if (threshold != null) {
-          emit(GetCostBudgetByCategorySuccess(
-            costBudgets: costBudgets,
-            threshold: threshold!,
-          ));
+    final resultParams = GetCostBudgetByCategoryUseCaseParams(
+      organizationId: event.organizationId,
+      startDate: event.startDate,
+      endDate: event.endDate,
+      category: event.category,
+    );
+
+    final (thresholdResult, result) = await (
+      _getThresholdByCategoryUseCase(thresholdParams),
+      _getCostBudgetByCategoryUseCase(resultParams),
+    ).wait;
+
+    thresholdResult.fold(
+      (thresholdFailure) =>
+          emit(GetCostBudgetByCategoryFailure(failure: thresholdFailure)),
+      (thresholdList) {
+        final threshold = thresholdList.getByName('cost and budget');
+
+        if (threshold == ThresholdEntity.empty()) {
+          return emit(
+              const GetCostBudgetByCategoryFailure(failure: NotFoundFailure()));
         }
+
+        result.fold(
+          (failure) => emit(GetCostBudgetByCategoryFailure(failure: failure)),
+          (costBudgets) => costBudgets.isEmpty
+              ? emit(const GetCostBudgetByCategoryFailure(
+                  failure: NotFoundFailure()))
+              : emit(GetCostBudgetByCategorySuccess(
+                  data: (threshold, costBudgets))),
+        );
       },
     );
   }
