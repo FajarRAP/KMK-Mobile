@@ -1,22 +1,22 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/configs/constants/constants.dart';
-import '../../../../core/shared/shared_methods.dart';
-import '../../../dashboard/presentation/widgets/bucket_header.dart';
-import 'cost_budget_by_organization_item_empty_widget.dart';
+import '../../../../../../core/configs/constants/constants.dart';
+import '../../../../../../core/shared/shared_methods.dart';
+import '../../../../../dashboard/presentation/widgets/bucket_header.dart';
+import 'cost_budget_by_organization_item_empty.dart';
 
-class CostBudgetByOrganizationEmptyWidget extends StatelessWidget {
-  CostBudgetByOrganizationEmptyWidget({
+class CostBudgetByOrganizationEmpty extends StatelessWidget {
+  const CostBudgetByOrganizationEmpty({
     super.key,
     required this.organizationId,
   });
 
   final String organizationId;
 
-  final costBudgets = ['labor', 'material', 'overhead'];
-
   @override
   Widget build(BuildContext context) {
+    const costBudgets = ['labor', 'material', 'overhead'];
+
     return Container(
       decoration: context.cardDecoration.copyWith(
         borderRadius: BorderRadius.circular(8),
@@ -26,8 +26,7 @@ class CostBudgetByOrganizationEmptyWidget extends StatelessWidget {
         children: [
           BucketHeader(title: organizationId),
           ListView.separated(
-            itemBuilder: (context, index) =>
-                CostBudgetByOrganizationItemEmptyWidget(
+            itemBuilder: (context, index) => CostBudgetByOrganizationItemEmpty(
               organizationId: organizationId,
               type: costBudgets[index],
             ),

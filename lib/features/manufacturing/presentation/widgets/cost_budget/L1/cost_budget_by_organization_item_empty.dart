@@ -2,20 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/configs/assets/app_vectors.dart';
-import '../../../../core/configs/constants/constants.dart';
-import '../../../../core/configs/router/app_router.dart';
-import '../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
-import '../../../../core/shared/shared_methods.dart';
+import '../../../../../../core/configs/assets/app_vectors.dart';
+import '../../../../../../core/configs/constants/constants.dart';
+import '../../../../../../core/configs/router/app_router.dart';
+import '../../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
+import '../../../../../../core/shared/shared_methods.dart';
 
-class CostBudgetByOrganizationItemEmptyWidget extends StatelessWidget {
-  const CostBudgetByOrganizationItemEmptyWidget({
+class CostBudgetByOrganizationItemEmpty extends StatelessWidget {
+  const CostBudgetByOrganizationItemEmpty({
     super.key,
     required this.organizationId,
     required this.type,
   });
 
-  final String organizationId, type;
+  final String organizationId;
+  final String type;
 
   @override
   Widget build(BuildContext context) {
