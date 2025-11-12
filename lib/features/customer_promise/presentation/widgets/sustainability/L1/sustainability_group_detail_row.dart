@@ -22,7 +22,7 @@ class SustainabilityGroupDetailRow extends StatelessWidget {
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w500,
-            color: context.colors.onSurface,
+            color: context.colors.resultTextColor,
           ),
         ),
         Text(
@@ -30,7 +30,7 @@ class SustainabilityGroupDetailRow extends StatelessWidget {
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
-            color: context.colors.onSurface,
+            color: context.colors.resultTextColor,
           ),
         ),
       ],

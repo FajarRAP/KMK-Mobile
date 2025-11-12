@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../../common/utils/map_color_util.dart';
-import '../../../../../../core/configs/constants/constants.dart';
 import '../../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
 import '../../../../../../core/shared/shared_methods.dart';
@@ -48,16 +47,7 @@ class _SustainabilityOrganizationCardState
         .mapColor(hrmBucket.rate, widget.thresholds.getByName('hrm bucket'));
 
     return Container(
-      decoration: BoxDecoration(
-        border: Border.all(
-          color: context.colors.borderColor,
-          width: .7,
-        ),
-        borderRadius: BorderRadius.circular(10),
-        boxShadow: cardBoxShadow,
-        color: context.colors.cardSurface,
-      ),
-      margin: const EdgeInsets.symmetric(horizontal: 10),
+      decoration: context.cardDecoration,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -152,7 +142,7 @@ class _SustainabilityRate extends StatelessWidget {
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
-            color: context.colors.onSurface,
+            color: context.colors.resultTextColor,
           ),
         ),
         Row(
@@ -163,7 +153,9 @@ class _SustainabilityRate extends StatelessWidget {
               style: TextStyle(
                 fontSize: 30,
                 fontWeight: FontWeight.w600,
-                color: bucketColor,
+                color: bucketColor == context.colors.greyKMK
+                    ? context.colors.resultTextColor
+                    : bucketColor,
               ),
             ),
             Expanded(
