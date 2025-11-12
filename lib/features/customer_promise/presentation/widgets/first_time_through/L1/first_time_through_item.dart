@@ -34,7 +34,7 @@ class FirstTimeThroughItemWidget extends StatelessWidget {
           Text(
             title,
             style: TextStyle(
-              color: context.colors.onSurface,
+              color: context.colors.resultTextColor,
               letterSpacing: -0.03,
               fontSize: 14,
               fontWeight: FontWeight.w600,
@@ -65,7 +65,7 @@ class FirstTimeThroughItemWidget extends StatelessWidget {
                     Text(
                       'Total A-Grade / Total Production',
                       style: TextStyle(
-                        color: context.colors.onSurface,
+                        color: context.colors.resultTextColor,
                         letterSpacing: -0.03,
                         fontSize: 12,
                         fontWeight: FontWeight.w400,
