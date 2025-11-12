@@ -10,8 +10,8 @@ class AppBarWidget extends StatelessWidget {
   const AppBarWidget({
     super.key,
     required this.title,
-    this.hasSwitch = true,
-    this.hasBackButton = false,
+    this.hasSwitch = false,
+    this.hasBackButton = true,
     this.onBackButtonPressed,
     this.onWeeklySubmit,
     this.onMonthlySelectionChanged,
