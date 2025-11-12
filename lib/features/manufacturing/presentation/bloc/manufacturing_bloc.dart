@@ -276,43 +276,20 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
         final threshold = thresholdList.getByName('setting ratio');
 
         if (threshold == ThresholdEntity.empty()) {
-          return emit(const SettingRatioByBuildingFailure(
-              failure: NotFoundFailure(message: 'DATA NOT FOUND')));
+          return emit(
+              const SettingRatioByBuildingFailure(failure: NotFoundFailure()));
         }
 
         result.fold(
           (failure) => emit(SettingRatioByBuildingFailure(failure: failure)),
-          (settingRatioByBuildings) => emit(SettingRatioByBuildingLoaded(
-              data: (threshold, settingRatioByBuildings))),
+          (settingRatioByBuildings) => settingRatioByBuildings.isEmpty
+              ? emit(const SettingRatioByBuildingFailure(
+                  failure: NotFoundFailure()))
+              : emit(SettingRatioByBuildingLoaded(
+                  data: (threshold, settingRatioByBuildings))),
         );
       },
     );
-
-    // final (
-    //   settingRatioByBuildingEither,
-    //   settingRatioByBuildingThresholdEither
-    // ) = await (
-    //   _getSettingRatioByBuildingUseCase(getSettingRatioByBuildingUseCaseParams),
-    //   _getThresholdByCategoryUseCase(getThresholdByCategoryUseCaseParams),
-    // ).wait;
-
-    // settingRatioByBuildingEither.fold(
-    //   (failure) =>
-    //       emit(SettingRatioByBuildingFailure(errorMessage: failure.message)),
-    //   (settingRatioByBuildings) {
-    //     settingRatioByBuildingThresholdEither.fold(
-    //       (failure) => emit(
-    //         SettingRatioByBuildingFailure(errorMessage: failure.message),
-    //       ),
-    //       (settingRatioByBuildingThreshold) {
-    //         emit(SettingRatioByBuildingLoaded(
-    //           settingRatioByBuildings: settingRatioByBuildings,
-    //           settingRatioThreshold: settingRatioByBuildingThreshold.first,
-    //         ));
-    //       },
-    //     );
-    //   },
-    // );
   }
 
   Future<void> _onGetCostBudgetByOrganizationEvent(
