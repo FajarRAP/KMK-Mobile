@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../common/utils/map_color_util.dart';
-import '../../../../core/configs/constants/constants.dart';
-import '../../../../core/domain/entities/threshold_entity.dart';
-import '../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
-import '../../../../core/shared/shared_methods.dart';
-import '../../domain/entities/setting_ratio_by_organization_entity.dart';
+import '../../../../../../common/utils/map_color_util.dart';
+import '../../../../../../core/configs/constants/constants.dart';
+import '../../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
+import '../../../../../../core/shared/shared_methods.dart';
+import '../../../../domain/entities/setting_ratio_by_organization_entity.dart';
 
-class SettingRatioBuildingItemWidget extends StatelessWidget {
-  const SettingRatioBuildingItemWidget({
+class SettingRatioBuildingItem extends StatelessWidget {
+  const SettingRatioBuildingItem({
     super.key,
     required this.building,
     required this.threshold,

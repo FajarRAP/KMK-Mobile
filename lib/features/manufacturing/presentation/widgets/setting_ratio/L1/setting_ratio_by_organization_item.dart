@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../common/utils/map_color_util.dart';
-import '../../../../core/configs/constants/constants.dart';
-import '../../../../core/configs/router/app_router.dart';
-import '../../../../core/domain/entities/threshold_entity.dart';
-import '../../../../core/shared/shared_methods.dart';
-import '../../../dashboard/presentation/widgets/bucket_header.dart';
-import '../../domain/entities/setting_ratio_by_organization_entity.dart';
-import 'setting_ratio_building_item_widget.dart';
+import '../../../../../../common/utils/map_color_util.dart';
+import '../../../../../../core/configs/constants/constants.dart';
+import '../../../../../../core/configs/router/app_router.dart';
+import '../../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../../../core/shared/shared_methods.dart';
+import '../../../../../dashboard/presentation/widgets/bucket_header.dart';
+import '../../../../domain/entities/setting_ratio_by_organization_entity.dart';
+import 'setting_ratio_building_item.dart';
 
-class SettingRatioByOrganizationItemWidget extends StatelessWidget {
-  const SettingRatioByOrganizationItemWidget({
+class SettingRatioByOrganizationItem extends StatelessWidget {
+  const SettingRatioByOrganizationItem({
     super.key,
     required this.organizationId,
     required this.settingRatioByOrganization,
@@ -44,13 +44,14 @@ class SettingRatioByOrganizationItemWidget extends StatelessWidget {
           ListView.separated(
             itemBuilder: (context, index) => Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: SettingRatioBuildingItemWidget(
-                onTap: () {
-                  context.pushNamed(settingRatioDetailRoute, queryParameters: {
+              child: SettingRatioBuildingItem(
+                onTap: () => context.pushNamed(
+                  settingRatioDetailRoute,
+                  queryParameters: {
                     'orgId': organizationId,
                     'building': settingRatios[index].building,
-                  });
-                },
+                  },
+                ),
                 building: settingRatios[index],
                 threshold: threshold,
               ),
