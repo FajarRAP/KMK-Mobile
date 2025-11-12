@@ -147,11 +147,11 @@ final router = GoRouter(
           path: 'setting-ratio-detail',
           name: settingRatioDetailRoute,
           builder: (context, state) {
-            final orgId = state.uri.queryParameters['orgId'] ?? '';
+            final organizationId = state.uri.queryParameters['orgId'] ?? '';
             final building = state.uri.queryParameters['building'] ?? '';
 
             return SettingRatioDetailPage(
-              orgId: orgId,
+              organizationId: organizationId,
               building: building,
             );
           },
