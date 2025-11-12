@@ -188,108 +188,116 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
 
   Widget _buildEmptyTable() {
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 15,
-        vertical: 10,
-      ),
-      child: Table(
-        defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-        columnWidths: const {
-          0: FlexColumnWidth(1.5),
-          1: FlexColumnWidth(),
-          2: FlexColumnWidth(),
-          3: FlexColumnWidth(),
-        },
-        children: [
-          TableRow(
-            decoration: BoxDecoration(
-              border: Border(
-                bottom: BorderSide(
-                  width: 0.5,
-                  color: context.colors.borderColor,
+        padding: const EdgeInsets.symmetric(
+          horizontal: 15,
+          vertical: 10,
+        ),
+        child: Column(
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    width: 0.5,
+                    color: context.colors.borderColor,
+                  ),
                 ),
               ),
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 3,
+                    child: _buildTableCell(
+                      text: 'Name',
+                      textAlign: TextAlign.start,
+                      color: Colors.black,
+                    ),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: _buildTableCell(
+                      text: 'Weight',
+                      textAlign: TextAlign.center,
+                      color: Colors.black,
+                    ),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: _buildTableCell(
+                      text: 'Score',
+                      textAlign: TextAlign.center,
+                      color: Colors.black,
+                    ),
+                  ),
+                  Expanded(
+                    flex: 2,
+                    child: _buildTableCell(
+                      text: 'Final Score',
+                      textAlign: TextAlign.center,
+                      color: Colors.black,
+                    ),
+                  ),
+                ],
+              ),
             ),
-            children: [
-              _buildTableCell(
-                text: 'Name',
-                textAlign: TextAlign.start,
-                color: Colors.black,
-              ),
-              _buildTableCell(
-                text: 'Weight',
-                textAlign: TextAlign.center,
-                color: Colors.black,
-              ),
-              _buildTableCell(
-                text: 'Score',
-                textAlign: TextAlign.center,
-                color: Colors.black,
-              ),
-              _buildTableCell(
-                text: 'Final Score',
-                textAlign: TextAlign.center,
-                color: Colors.black,
-              ),
-            ],
-          ),
-          TableRow(
-            decoration: BoxDecoration(
-              border: Border(
-                bottom: BorderSide(
-                  width: 0.5,
-                  color: context.colors.borderColor,
+            Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                border: Border(
+                  bottom: BorderSide(
+                    width: 0.5,
+                    color: context.colors.borderColor,
+                  ),
                 ),
               ),
-            ),
-            children: [
-              Padding(
+              child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 child: Text(
                   'Data Not Found',
                   style: TextStyle(
                     color: context.colors.onSurface,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ),
-              const SizedBox.shrink(),
-              const SizedBox.shrink(),
-              const SizedBox.shrink(),
-            ],
-          ),
-          TableRow(
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                child: Text(
-                  'Total Final Score',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: context.colors.blackKMK,
-                  ),
-                ),
-              ),
-              const SizedBox.shrink(),
-              const SizedBox.shrink(),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                child: Text(
-                  'N/A',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: context.colors.greyKMK,
+                    fontSize: 14.sp,
+                    fontWeight: FontWeight.w500,
                   ),
                   textAlign: TextAlign.center,
                 ),
               ),
-            ],
-          ),
-        ],
-      ),
-    );
+            ),
+            Row(
+              children: [
+                Expanded(
+                  flex: 7,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: Text(
+                      'Total Final Score',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: context.colors.blackKMK,
+                      ),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  flex: 2,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: Text(
+                      'N/A',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: context.colors.greyKMK,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ));
   }
 
   Widget _buildTable(
