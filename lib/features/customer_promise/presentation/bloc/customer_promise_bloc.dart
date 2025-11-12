@@ -331,31 +331,31 @@ class CustomerPromiseBloc
 
     thresholdResult.fold(
       (thresholdFailure) =>
-          emit(FetchSustainabilityDetailError(thresholdFailure)),
+          emit(FetchSustainabilityDetailFailure(thresholdFailure)),
       (thresholdList) {
         if (thresholdList.contains(ThresholdEntity.empty())) {
           final message =
               'data ${event.organizationId} ${event.groupName} not found';
-          return emit(FetchSustainabilityDetailError(
+          return emit(FetchSustainabilityDetailFailure(
               NotFoundFailure(message: message.toUpperCase())));
         }
 
         targetResult.fold(
             (targetFailure) =>
-                emit(FetchSustainabilityDetailError(targetFailure)),
+                emit(FetchSustainabilityDetailFailure(targetFailure)),
             (targetList) {
           if (targetList.isEmpty) {
             final message =
                 'data ${event.organizationId} ${event.groupName} not found';
-            return emit(FetchSustainabilityDetailError(
+            return emit(FetchSustainabilityDetailFailure(
                 NotFoundFailure(message: message.toUpperCase())));
           }
 
           result.fold(
               (resultFailure) =>
-                  emit(FetchSustainabilityDetailError(resultFailure)),
-              (sustainability) => emit(FetchSustainabilityDetailLoaded(
-                  sustainability, thresholdList, targetList)));
+                  emit(FetchSustainabilityDetailFailure(resultFailure)),
+              (sustainability) => emit(FetchSustainabilityDetailSuccess(
+                  data: (thresholdList, targetList, sustainability))));
         });
       },
     );

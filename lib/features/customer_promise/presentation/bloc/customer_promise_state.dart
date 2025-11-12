@@ -220,25 +220,25 @@ class FetchSustainabilityFailure extends FetchSustainability {
   List<Object> get props => [failure];
 }
 
-class FetchSustainabilityDetailLoading extends FetchSustainabilityDetail {}
-
-class FetchSustainabilityDetailLoaded extends FetchSustainabilityDetail {
-  const FetchSustainabilityDetailLoaded(
-    this.sustainabilityDetails,
-    this.thresholds,
-    this.targets,
-  );
-
-  final List<SustainabilityDetailEntity> sustainabilityDetails;
-  final List<ThresholdEntity> thresholds;
-  final List<TargetEntity> targets;
-
-  @override
-  List<Object> get props => [sustainabilityDetails, thresholds, targets];
+class FetchSustainabilityDetailLoading extends FetchSustainabilityDetail {
+  const FetchSustainabilityDetailLoading();
 }
 
-class FetchSustainabilityDetailError extends FetchSustainabilityDetail {
-  const FetchSustainabilityDetailError(this.failure);
+class FetchSustainabilityDetailSuccess extends FetchSustainabilityDetail {
+  const FetchSustainabilityDetailSuccess({required this.data});
+
+  final (
+    List<ThresholdEntity>,
+    List<TargetEntity>,
+    List<SustainabilityDetailEntity>
+  ) data;
+
+  @override
+  List<Object> get props => [data];
+}
+
+class FetchSustainabilityDetailFailure extends FetchSustainabilityDetail {
+  const FetchSustainabilityDetailFailure(this.failure);
 
   final Failure failure;
 
