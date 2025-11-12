@@ -7,7 +7,10 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 import '../../../../../common/widgets/app_bar_widget.dart';
 import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/error/failure.dart';
 import '../../../../core/shared/shared_methods.dart';
+import '../../domain/entities/on_time_production_entity.dart';
 import '../bloc/customer_promise_bloc.dart';
 import '../widgets/on_time_production_organization_widget.dart';
 
@@ -66,7 +69,9 @@ class _OnTimeProductionPageState extends State<OnTimeProductionPage> {
                 child: CircularProgressIndicator.adaptive(),
               ),
             );
-          } else if (state is FetchOnTimeProductionSuccess) {
+          }
+
+          if (state is FetchOnTimeProductionSuccess) {
             final k1OnTimeProduction = state.allOnTimeProductions['K1'];
             final k1OnTimeProductionThreshold = state.allThresholds['K1'];
             final k6OntimeProduction = state.allOnTimeProductions['K6'];
@@ -91,15 +96,21 @@ class _OnTimeProductionPageState extends State<OnTimeProductionPage> {
                           SizedBox(height: 10.h),
                           OnTimeProductionOrganizationWidget(
                             organizationId: 'K1',
-                            fotp: k1OnTimeProduction![0],
-                            fotpThreshold: k1OnTimeProductionThreshold!,
-                            overtime: k1OnTimeProduction[1],
+                            fotp: k1OnTimeProduction?[0] ??
+                                OnTimeProductionEntity.empty(),
+                            fotpThreshold: k1OnTimeProductionThreshold ??
+                                ThresholdEntity.empty(),
+                            overtime: k1OnTimeProduction?[1] ??
+                                OnTimeProductionEntity.empty(),
                           ),
                           OnTimeProductionOrganizationWidget(
                             organizationId: 'K6',
-                            fotp: k6OntimeProduction![0],
-                            fotpThreshold: k6OnTimeProductionThreshold!,
-                            overtime: k6OntimeProduction[1],
+                            fotp: k6OntimeProduction?[0] ??
+                                OnTimeProductionEntity.empty(),
+                            fotpThreshold: k6OnTimeProductionThreshold ??
+                                ThresholdEntity.empty(),
+                            overtime: k6OntimeProduction?[1] ??
+                                OnTimeProductionEntity.empty(),
                           ),
                           SizedBox(height: 16.h),
                           const Spacer(),
@@ -111,9 +122,55 @@ class _OnTimeProductionPageState extends State<OnTimeProductionPage> {
                 );
               }),
             );
-          } else {
-            return const SizedBox.shrink();
           }
+
+          if (state is FetchOnTimeProductionFailure &&
+              state.failure is NotFoundFailure) {
+            final emptyOnTimeProduction = OnTimeProductionEntity.empty();
+            final emptyThreshold = ThresholdEntity.empty();
+
+            return RefreshIndicator(
+              onRefresh: () async {
+                _customerPromiseBloc.add(_fetchOnTimeProductionEvent.copyWith(
+                  startDate: _dateFilterBloc.startDate,
+                  endDate: _dateFilterBloc.endDate,
+                ));
+              },
+              child: LayoutBuilder(builder: (context, constraints) {
+                return SingleChildScrollView(
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight,
+                    ),
+                    child: IntrinsicHeight(
+                      child: Column(
+                        children: [
+                          SizedBox(height: 10.h),
+                          OnTimeProductionOrganizationWidget(
+                            organizationId: 'K1',
+                            fotp: emptyOnTimeProduction,
+                            fotpThreshold: emptyThreshold,
+                            overtime: emptyOnTimeProduction,
+                          ),
+                          OnTimeProductionOrganizationWidget(
+                            organizationId: 'K6',
+                            fotp: emptyOnTimeProduction,
+                            fotpThreshold: emptyThreshold,
+                            overtime: emptyOnTimeProduction,
+                          ),
+                          SizedBox(height: 16.h),
+                          const Spacer(),
+                          const FooterWidget(text: '-'),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              }),
+            );
+          }
+
+          return const SizedBox.shrink();
         },
       ),
     );

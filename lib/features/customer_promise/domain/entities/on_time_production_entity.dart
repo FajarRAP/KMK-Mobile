@@ -11,6 +11,17 @@ class OnTimeProductionEntity {
     required this.details,
   });
 
+  factory OnTimeProductionEntity.empty() {
+    return OnTimeProductionEntity(
+      name: '',
+      rate: '',
+      result: '',
+      plan: '',
+      issues: [],
+      details: [],
+    );
+  }
+
   final String name;
   final String rate;
   final String result;

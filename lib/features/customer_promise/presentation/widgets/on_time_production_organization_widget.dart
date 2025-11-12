@@ -291,9 +291,9 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                                   ),
                                 ),
                                 child: Text(
-                                  'DATA DETAIL ISSUE NOT FOUND',
+                                  'Data Detail Issue Not Found',
                                   style: TextStyle(
-                                    fontSize: 12.sp,
+                                    fontSize: 14.sp,
                                     color: context.colors.blackKMK,
                                     fontWeight: FontWeight.w500,
                                   ),
@@ -437,9 +437,9 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                       ),
                     ),
                     child: Text(
-                      'DATA DETAIL FOTP NOT FOUND',
+                      'Data Detail Issue Not Found',
                       style: TextStyle(
-                        fontSize: 12.sp,
+                        fontSize: 14.sp,
                         color: context.colors.blackKMK,
                         fontWeight: FontWeight.w500,
                       ),

@@ -400,8 +400,11 @@ class CustomerPromiseBloc
           return;
         },
         (r) {
-          allThresholds[organizationId] =
-              r.singleWhere((e) => e.thresholdName == 'FOTP');
+          if (r.isNotEmpty) {
+            allThresholds[organizationId] = r.singleWhere(
+              (threshold) => threshold.thresholdName == 'FOTP',
+            );
+          }
         },
       );
 
@@ -426,7 +429,7 @@ class CustomerPromiseBloc
     } else {
       emit(FetchOnTimeProductionFailure(
         failure: const NotFoundFailure(
-          message: 'On Time Production Data Not Found',
+          message: 'Data Not Found',
         ),
       ));
     }
