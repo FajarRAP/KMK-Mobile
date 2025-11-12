@@ -130,35 +130,31 @@ class CustomerPromiseBloc
 
     final combinedDatas = <(ThresholdEntity, FirstTimeThroughEntity)>[];
     final failures = <Failure>[];
-    bool _condition(ThresholdEntity e) =>
-        e.thresholdName.toLowerCase() == 'ftt';
 
     for (var i = 0; i < organizationIds.length; i++) {
-      final orgId = organizationIds[i];
       final (thresholdsResult, dataResult) = result[i];
-
       final thresholds = thresholdsResult.getOrElse(() => []);
-
-      final threshold =
-          thresholds.firstWhere(_condition, orElse: ThresholdEntity.empty);
+      final threshold = thresholds.getByName('ftt');
 
       if (threshold == ThresholdEntity.empty()) {
-        failures
-            .add(NotFoundFailure(message: 'Threshold for $orgId not found'));
+        failures.add(const NotFoundFailure());
         continue;
       }
 
-      dataResult.fold(failures.add, (r) => combinedDatas.add((threshold, r)));
+      dataResult.fold(
+          failures.add,
+          (firstTimeThroughs) =>
+              combinedDatas.add((threshold, firstTimeThroughs)));
     }
 
     if (failures.isNotEmpty) {
       final failureToEmit = failures.firstWhere((f) => f is! NotFoundFailure,
           orElse: () => failures.first);
 
-      return emit(FetchFirstTimeThroughError(failureToEmit));
+      return emit(FetchFirstTimeThroughFailure(failureToEmit));
     }
 
-    emit(FetchFirstTimeThroughLoaded(combinedDatas: combinedDatas));
+    emit(FetchFirstTimeThroughSuccess(datas: combinedDatas));
   }
 
   FutureOr<void> _fetchFirstTimeThroughCategory(
