@@ -5,15 +5,12 @@ import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../../common/widgets/app_bar_widget.dart';
 import '../../../../../core/shared/shared_methods.dart';
-import '../../../../common/utils/map_color_util.dart';
 import '../../../../common/widgets/data_not_found.dart';
-import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../core/presentation/widgets/loading_indicator.dart';
 import '../../../../core/presentation/widgets/sliver_footer.dart';
-import '../../../dashboard/presentation/widgets/bucket_header.dart';
 import '../../domain/entities/production_by_building_entity.dart';
 import '../bloc/manufacturing_bloc.dart';
 import '../widgets/production/L2/production_by_building_card.dart';
@@ -60,33 +57,33 @@ class _ProductionDetailPageState extends State<ProductionDetailPage> {
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(140),
         child: AppBarWidget(
-          title: 'Detail Information',
-          hasSwitch: false,
-          hasBackButton: true,
+          onBackButtonPressed: context.pop,
           onWeeklySubmit: _onRangePicked,
           onMonthlySelectionChanged: _onRangePicked,
           onCustomSubmit: _onRangePicked,
-          onBackButtonPressed: context.pop,
+          title: 'Detail Information',
+          hasSwitch: false,
+          hasBackButton: true,
         ),
       ),
       body: BlocConsumer<ManufacturingBloc, ManufacturingState>(
+        buildWhen: (previous, current) => current is ProductionByBuildingState,
         listener: (context, state) {
           if (state is ProductionByBuildingFailure &&
               state.failure is NotFoundFailure) {
             dangerFlushbar(state.failure.message).show(context);
           }
         },
-        buildWhen: (previous, current) => current is ProductionByBuildingState,
         builder: (context, state) {
           return switch (state) {
-            ProductionByBuildingLoading() => const LoadingIndicator(),
-            final ProductionByBuildingSuccess s => _SuccessWidget(
+            ProductionByBuildingLoading _ => const LoadingIndicator(),
+            ProductionByBuildingSuccess(:final data) => _SuccessWidget(
                 organizationId: widget.orgId,
                 building: widget.building,
-                data: s.data,
+                data: data,
               ),
-            ProductionByBuildingFailure()
-                when state.failure is NotFoundFailure =>
+            ProductionByBuildingFailure(:final failure)
+                when failure is NotFoundFailure =>
               _NotFoundWidget(
                 organizationId: widget.orgId,
                 building: widget.building,
@@ -141,40 +138,17 @@ class _SuccessWidget extends StatelessWidget {
       onRefresh: () async => manufacturingBloc.add(event),
       child: CustomScrollView(
         slivers: [
-          SliverToBoxAdapter(
-            child: Container(
-              decoration: context.cardDecoration.copyWith(
-                borderRadius: BorderRadius.circular(8),
-                boxShadow: BoxShadows.cardBoxShadow50,
-              ),
-              margin: const EdgeInsets.symmetric(
-                horizontal: 10,
-                vertical: 20,
-              ),
-              child: Column(
-                children: [
-                  BucketHeader(
-                    bucketColor: MapColorUtil.instance
-                        .mapColor(data.$2.first.rate, data.$1),
-                    title: '$organizationId - $building',
-                  ),
-                  ListView.separated(
-                    itemBuilder: (context, index) => Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      child: ProductionByBuildingCard(
-                        productionByBuilding: data.$2[index],
-                        threshold: data.$1,
-                      ),
-                    ),
-                    separatorBuilder: (context, index) =>
-                        const SizedBox(height: 10),
-                    itemCount: data.$2.length,
-                    padding: EdgeInsets.zero,
-                    physics: const NeverScrollableScrollPhysics(),
-                    shrinkWrap: true,
-                  ),
-                  const SizedBox(height: 10),
-                ],
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 20,
+            ),
+            sliver: SliverToBoxAdapter(
+              child: ProductionByBuildingCard(
+                organizationId: organizationId,
+                building: building,
+                productionByBuildings: data.$2,
+                threshold: data.$1,
               ),
             ),
           ),
