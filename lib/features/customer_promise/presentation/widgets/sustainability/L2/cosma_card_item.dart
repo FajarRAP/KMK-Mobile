@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../../../core/configs/constants/constants.dart';
+import '../../../../../../core/domain/entities/target_entity.dart';
 import '../../../../../../core/shared/shared_methods.dart';
 import '../../../../domain/entities/sustainability_detail_entity.dart';
 import '../../../../domain/entities/sustainability_detail_index_entity.dart';
-import '../../../bloc/customer_promise_bloc.dart';
 import '../../show_details_button.dart';
 
 class CosmaCardItem extends StatefulWidget {
   const CosmaCardItem({
     super.key,
     required this.sustainabilityDetail,
+    required this.targets,
   });
 
   final SustainabilityDetailEntity sustainabilityDetail;
+  final List<TargetEntity> targets;
 
   @override
   State<CosmaCardItem> createState() => _CosmaCardItemState();
@@ -25,20 +25,17 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
 
   @override
   Widget build(BuildContext context) {
-    final totalResult = widget.sustainabilityDetail.indices
-        .fold<double>(0, (prev, e) => prev + e.result.toDouble);
-    final totalTarget = widget.sustainabilityDetail.indices
-        .fold<double>(0, (prev, e) => prev + e.target.toDouble);
-    final achievement = totalResult / totalTarget * 100;
+    final totalResult = widget.sustainabilityDetail.totalResult;
+    final totalTarget = widget.sustainabilityDetail.totalTarget;
+    final achievement = widget.sustainabilityDetail.achievement;
+    final target = widget.targets.getByName('cosma').monthTarget;
+    final bucketColor =
+        achievement > target ? context.colors.greenKMK : context.colors.redKMK;
 
     return Container(
-      decoration: BoxDecoration(
-        border: Border.all(color: context.colors.borderColor),
-        borderRadius: BorderRadius.circular(10),
-        boxShadow: cardBoxShadow,
-        color: context.colors.cardSurfaceSoft,
+      decoration: context.cardDecoration.copyWith(
+        color: context.colors.cardColor,
       ),
-      margin: const EdgeInsets.symmetric(horizontal: 10),
       padding: const EdgeInsets.all(10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -50,7 +47,7 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
                 child: Text(
                   widget.sustainabilityDetail.categoryName,
                   style: TextStyle(
-                    color: context.colors.onSurface,
+                    color: context.colors.resultTextColor,
                     fontSize: 10,
                   ),
                 ),
@@ -71,7 +68,7 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
                     Text(
                       '$totalResult / $totalTarget',
                       style: TextStyle(
-                        color: context.colors.onSurface,
+                        color: context.colors.resultTextColor,
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                       ),
@@ -92,28 +89,13 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-                    BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
-                      buildWhen: (previous, current) =>
-                          current is FetchSustainabilityDetail,
-                      builder: (context, state) {
-                        final bucketColor = switch (state) {
-                          final FetchSustainabilityDetailLoaded s =>
-                            achievement >
-                                    s.targets.getByName('cosma').monthTarget
-                                ? context.colors.greenKMK
-                                : context.colors.redKMK,
-                          _ => context.colors.greyKMK
-                        };
-
-                        return Text(
-                          '${achievement.toStringAsFixed(1)}%',
-                          style: TextStyle(
-                            color: bucketColor,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        );
-                      },
+                    Text(
+                      '${achievement.toStringAsFixed(1)}%',
+                      style: TextStyle(
+                        color: bucketColor,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ],
                 ),
@@ -139,7 +121,7 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
                     Text(
                       'Sustainability Index Name',
                       style: TextStyle(
-                        color: context.colors.onSurface,
+                        color: context.colors.resultTextColor,
                         fontSize: 10,
                         fontWeight: FontWeight.w500,
                       ),
@@ -148,7 +130,7 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
                     Text(
                       'Actual / Maximum Score',
                       style: TextStyle(
-                        color: context.colors.onSurface,
+                        color: context.colors.resultTextColor,
                         fontSize: 10,
                         fontWeight: FontWeight.w500,
                       ),
@@ -157,7 +139,7 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
                     Text(
                       'Achievement',
                       style: TextStyle(
-                        color: context.colors.onSurface,
+                        color: context.colors.resultTextColor,
                         fontSize: 10,
                         fontWeight: FontWeight.w500,
                       ),
@@ -168,7 +150,9 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
                 ...List.generate(
                   widget.sustainabilityDetail.indices.length,
                   (index) => _buildTableRow(
-                      index: widget.sustainabilityDetail.indices[index]),
+                    index: widget.sustainabilityDetail.indices[index],
+                    bucketColor: bucketColor,
+                  ),
                 ),
               ],
             ),
@@ -183,7 +167,10 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
     );
   }
 
-  TableRow _buildTableRow({required SustainabilityDetailIndexEntity index}) {
+  TableRow _buildTableRow({
+    required SustainabilityDetailIndexEntity index,
+    required Color bucketColor,
+  }) {
     return TableRow(
       children: [
         Padding(
@@ -194,7 +181,7 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
           child: Text(
             index.indexName,
             style: TextStyle(
-              color: context.colors.onSurface,
+              color: context.colors.resultTextColor,
               fontSize: 10,
               fontWeight: FontWeight.w500,
             ),
@@ -204,34 +191,20 @@ class _CosmaCardItemState extends State<CosmaCardItem> {
         Text(
           '${index.result} / ${index.target}',
           style: TextStyle(
-            color: context.colors.onSurface,
+            color: context.colors.resultTextColor,
             fontSize: 10,
             fontWeight: FontWeight.w500,
           ),
           textAlign: TextAlign.center,
         ),
-        BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
-          buildWhen: (previous, current) =>
-              current is FetchSustainabilityDetail,
-          builder: (context, state) {
-            final bucketColor = switch (state) {
-              final FetchSustainabilityDetailLoaded s =>
-                index.achievement.removePercentToDouble >
-                        s.targets.getByName('cosma').monthTarget
-                    ? context.colors.greenKMK
-                    : context.colors.redKMK,
-              _ => context.colors.greyKMK,
-            };
-            return Text(
-              index.achievement,
-              style: TextStyle(
-                color: bucketColor,
-                fontSize: 10,
-                fontWeight: FontWeight.w500,
-              ),
-              textAlign: TextAlign.center,
-            );
-          },
+        Text(
+          index.achievement,
+          style: TextStyle(
+            color: bucketColor,
+            fontSize: 10,
+            fontWeight: FontWeight.w500,
+          ),
+          textAlign: TextAlign.center,
         ),
       ],
     );
