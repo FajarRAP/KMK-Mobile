@@ -111,7 +111,10 @@ class _SuccessWidget extends StatelessWidget {
       child: CustomScrollView(
         slivers: [
           SliverPadding(
-            padding: const EdgeInsets.symmetric(vertical: 20),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 20,
+            ),
             sliver: SliverList.separated(
               itemBuilder: (context, index) => SustainabilityOrganizationCard(
                 organizationId: Constants.organizationIds[index],
