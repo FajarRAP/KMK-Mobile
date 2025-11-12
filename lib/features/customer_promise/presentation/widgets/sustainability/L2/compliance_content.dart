@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../core/configs/constants/constants.dart';
-import '../../../../../core/configs/theme/app_colors.dart';
-import '../../../domain/entities/sustainability_detail_entity.dart';
-import '../compliance_card_item.dart';
+import '../../../../../../core/configs/constants/constants.dart';
+import '../../../../../../core/configs/theme/app_colors.dart';
+import '../../../../domain/entities/sustainability_detail_entity.dart';
+import '../../compliance_card_item.dart';
 
 class ComplianceContent extends StatelessWidget {
   const ComplianceContent({

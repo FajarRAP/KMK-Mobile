@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../core/configs/constants/constants.dart';
-import '../../../domain/entities/sustainability_detail_entity.dart';
-import '../sustainability_detail_table.dart';
-import '../sustainability_detail_table_alternative.dart';
+import '../../../../../../core/configs/constants/constants.dart';
+import '../../../../domain/entities/sustainability_detail_entity.dart';
+import 'sustainability_detail_table.dart';
+import 'sustainability_detail_table_alternative.dart';
 
 class OtherContent extends StatelessWidget {
   const OtherContent({

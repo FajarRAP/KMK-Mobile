@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/configs/theme/app_colors.dart';
-import '../../../../core/shared/shared_methods.dart';
-import '../../domain/entities/sustainability_detail_entity.dart';
-import '../../domain/entities/sustainability_detail_index_entity.dart';
+import '../../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../../core/shared/shared_methods.dart';
+import '../../../../domain/entities/sustainability_detail_entity.dart';
+import '../../../../domain/entities/sustainability_detail_index_entity.dart';
 
 class SustainabilityDetailTableAlternative extends StatelessWidget {
   const SustainabilityDetailTableAlternative({

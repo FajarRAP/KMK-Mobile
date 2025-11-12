@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/configs/constants/constants.dart';
-import '../../../../core/shared/shared_methods.dart';
-import '../../domain/entities/sustainability_detail_entity.dart';
-import '../../domain/entities/sustainability_detail_index_entity.dart';
-import '../bloc/customer_promise_bloc.dart';
-import 'show_details_button.dart';
+import '../../../../../../core/configs/constants/constants.dart';
+import '../../../../../../core/shared/shared_methods.dart';
+import '../../../../domain/entities/sustainability_detail_entity.dart';
+import '../../../../domain/entities/sustainability_detail_index_entity.dart';
+import '../../../bloc/customer_promise_bloc.dart';
+import '../../show_details_button.dart';
 
 class CosmaCardItem extends StatefulWidget {
   const CosmaCardItem({

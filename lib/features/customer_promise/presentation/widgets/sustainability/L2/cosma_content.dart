@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../domain/entities/sustainability_detail_entity.dart';
-import '../cosma_card_item.dart';
+import '../../../../domain/entities/sustainability_detail_entity.dart';
+import 'cosma_card_item.dart';
 
 class CosmaContent extends StatelessWidget {
   const CosmaContent({
