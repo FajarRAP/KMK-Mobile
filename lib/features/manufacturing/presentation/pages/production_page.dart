@@ -59,7 +59,8 @@ class _ProductionPageState extends State<ProductionPage> {
         ),
       ),
       body: BlocConsumer<ManufacturingBloc, ManufacturingState>(
-        buildWhen: (previous, current) => current is ProductionState,
+        buildWhen: (previous, current) =>
+            current is ProductionByOrganizationState,
         listener: (context, state) {
           if (state is ProductionByOrganizationFailure &&
               state.failure is NotFoundFailure) {
@@ -68,11 +69,11 @@ class _ProductionPageState extends State<ProductionPage> {
         },
         builder: (context, state) {
           return switch (state) {
-            ProductionByOrganizationLoading() => const LoadingIndicator(),
+            ProductionByOrganizationLoading _ => const LoadingIndicator(),
             ProductionByOrganizationSuccess(:final datas) =>
               _SuccessWidget(datas: datas),
-            ProductionByOrganizationFailure()
-                when state.failure is NotFoundFailure =>
+            ProductionByOrganizationFailure(:final failure)
+                when failure is NotFoundFailure =>
               const _NotFoundWidget(),
             _ => const SizedBox(),
           };
@@ -117,7 +118,10 @@ class _SuccessWidget extends StatelessWidget {
       child: CustomScrollView(
         slivers: [
           SliverPadding(
-            padding: const EdgeInsets.symmetric(vertical: 20),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 20,
+            ),
             sliver: SliverList.separated(
               itemBuilder: (context, index) => ProductionOrganizationCard(
                 threshold: datas[index].$1,
