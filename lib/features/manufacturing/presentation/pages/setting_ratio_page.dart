@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
@@ -72,10 +71,10 @@ class _SettingRatioPageState extends State<SettingRatioPage> {
         builder: (context, state) {
           return switch (state) {
             SettingRatioByOrganizationLoading _ => const LoadingIndicator(),
-            SettingRatioByOrganizationLoaded(:final datas) =>
+            SettingRatioByOrganizationSuccess(:final datas) =>
               _SuccessWidget(datas: datas),
-            SettingRatioByOrganizationFailure()
-                when state.failure is NotFoundFailure =>
+            SettingRatioByOrganizationFailure(:final failure)
+                when failure is NotFoundFailure =>
               const _NotFoundWidget(),
             _ => const SizedBox(),
           };
@@ -120,9 +119,9 @@ class _SuccessWidget extends StatelessWidget {
       child: CustomScrollView(
         slivers: [
           SliverPadding(
-            padding: EdgeInsets.symmetric(
-              horizontal: 10.w,
-              vertical: 20.h,
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 20,
             ),
             sliver: SliverList.separated(
               itemBuilder: (context, index) => SettingRatioByOrganizationItem(
