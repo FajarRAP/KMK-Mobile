@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:developer';
 
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -301,63 +300,62 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
   ) async {
     emit(GetCostBudgetByOrganizationLoading());
 
-    final organizationIds = ['K1', 'K6'];
+    final datas = <(
+      GetThresholdByCategoryUseCaseParams,
+      GetCostBudgetByOrganizationUseCaseParams,
+    )>[];
 
-    final Map<String, List<CostBudgetEntity>> allCostBudgets = {};
-    final Map<String, ThresholdEntity> allThresholds = {};
-
-    await Future.wait(organizationIds.map((organizationId) async {
-      final (costBudgetsResult, thresholdsResult) = await (
-        _getCostBudgetByOrganizationUseCase(
-          GetCostBudgetByOrganizationUseCaseParams(
-            organizationId: organizationId,
-            startDate: event.startDate,
-            endDate: event.endDate,
-          ),
-        ),
-        _getThresholdByCategoryUseCase(
-          GetThresholdByCategoryUseCaseParams(
-            organizationId: organizationId,
-            startDate: event.startDate,
-            endDate: event.endDate,
-            category: 'cost and budget',
-            boxKey: 'L1.COSTBUDGET.$organizationId.THRESHOLD',
-          ),
-        ),
-      ).wait;
-
-      thresholdsResult.fold(
-        (failure) {
-          emit(GetCostBudgetByOrganizationFailure(
-            failure: failure,
-          ));
-        },
-        (thresholds) {
-          allThresholds[organizationId] = thresholds.first;
-        },
+    for (final organizationId in organizationIds) {
+      final thresholdsParams = GetThresholdByCategoryUseCaseParams(
+        organizationId: organizationId,
+        startDate: event.startDate,
+        endDate: event.endDate,
+        category: 'cost and budget',
+        boxKey: 'L1.COSTBUDGET.$organizationId.THRESHOLD',
       );
+      final costBudgetParams = GetCostBudgetByOrganizationUseCaseParams(
+        organizationId: organizationId,
+        startDate: event.startDate,
+        endDate: event.endDate,
+      );
+      datas.add((thresholdsParams, costBudgetParams));
+    }
+
+    final result = await Future.wait([
+      for (final data in datas)
+        (
+          _getThresholdByCategoryUseCase(data.$1),
+          _getCostBudgetByOrganizationUseCase(data.$2),
+        ).wait,
+    ]);
+
+    final combinedDatas = <(ThresholdEntity, List<CostBudgetEntity>)>[];
+    final failures = <Failure>[];
+
+    for (var i = 0; i < organizationIds.length; i++) {
+      final (thresholdsResult, costBudgetsResult) = result[i];
+      final thresholds = thresholdsResult.getOrElse(() => []);
+      final threshold = thresholds.getByName('cost and budget');
+
+      if (threshold == ThresholdEntity.empty()) {
+        failures.add(const NotFoundFailure());
+        continue;
+      }
 
       costBudgetsResult.fold(
-        (failure) {
-          emit(GetCostBudgetByOrganizationFailure(
-            failure: failure,
-          ));
-        },
-        (costBudgets) {
-          allCostBudgets[organizationId] = costBudgets;
-        },
+        failures.add,
+        (costBudgets) => combinedDatas.add((threshold, costBudgets)),
       );
-    }));
-
-    log('allCostBudgets: $allCostBudgets');
-    log('allThresholds: $allThresholds');
-
-    if (allCostBudgets.isNotEmpty && allThresholds.isNotEmpty) {
-      emit(GetCostBudgetByOrganizationSuccess(
-        allCostBudgets: allCostBudgets,
-        allThresholds: allThresholds,
-      ));
     }
+
+    if (failures.isNotEmpty) {
+      final failureToEmit = failures.firstWhere((f) => f is! NotFoundFailure,
+          orElse: () => failures.first);
+
+      return emit(GetCostBudgetByOrganizationFailure(failure: failureToEmit));
+    }
+
+    emit(GetCostBudgetByOrganizationSuccess(datas: combinedDatas));
   }
 
   Future<void> _onGetCostBudgetByCategoryEvent(

@@ -25,7 +25,13 @@ final class GetSettingRatioByBuildingState extends ManufacturingState {
   const GetSettingRatioByBuildingState();
 }
 
-final class CostBudgetState extends ManufacturingState {}
+final class CostBudgetByOrganizationState extends ManufacturingState {
+  const CostBudgetByOrganizationState();
+}
+
+final class CostBudgetByCategoryState extends ManufacturingState {
+  const CostBudgetByCategoryState();
+}
 
 final class ProductionByOrganizationLoading
     extends ProductionByOrganizationState {
@@ -122,29 +128,34 @@ final class SettingRatioByBuildingFailure
   List<Object> get props => [failure];
 }
 
-final class GetCostBudgetByOrganizationLoading extends CostBudgetState {}
-
-final class GetCostBudgetByOrganizationSuccess extends CostBudgetState {
-  GetCostBudgetByOrganizationSuccess({
-    required this.allCostBudgets,
-    required this.allThresholds,
-  });
-
-  final Map<String, List<CostBudgetEntity>> allCostBudgets;
-  final Map<String, ThresholdEntity> allThresholds;
+final class GetCostBudgetByOrganizationLoading
+    extends CostBudgetByOrganizationState {
+  const GetCostBudgetByOrganizationLoading();
 }
 
-final class GetCostBudgetByOrganizationFailure extends CostBudgetState {
-  GetCostBudgetByOrganizationFailure({
-    required this.failure,
-  });
+final class GetCostBudgetByOrganizationSuccess
+    extends CostBudgetByOrganizationState {
+  const GetCostBudgetByOrganizationSuccess({required this.datas});
+
+  final List<(ThresholdEntity, List<CostBudgetEntity>)> datas;
+
+  @override
+  List<Object> get props => [datas];
+}
+
+final class GetCostBudgetByOrganizationFailure
+    extends CostBudgetByOrganizationState {
+  const GetCostBudgetByOrganizationFailure({required this.failure});
 
   final Failure failure;
+
+  @override
+  List<Object> get props => [failure];
 }
 
-final class GetCostBudgetByCategoryLoading extends CostBudgetState {}
+final class GetCostBudgetByCategoryLoading extends CostBudgetByCategoryState {}
 
-final class GetCostBudgetByCategorySuccess extends CostBudgetState {
+final class GetCostBudgetByCategorySuccess extends CostBudgetByCategoryState {
   GetCostBudgetByCategorySuccess({
     required this.costBudgets,
     required this.threshold,
@@ -154,7 +165,7 @@ final class GetCostBudgetByCategorySuccess extends CostBudgetState {
   final ThresholdEntity threshold;
 }
 
-final class GetCostBudgetByCategoryFailure extends CostBudgetState {
+final class GetCostBudgetByCategoryFailure extends CostBudgetByCategoryState {
   GetCostBudgetByCategoryFailure({required this.failure});
 
   final Failure failure;

@@ -121,7 +121,8 @@ final class GetCostBudgetByOrganizationEvent extends ManufacturingEvent {
     required this.endDate,
   });
 
-  final DateTime startDate, endDate;
+  final DateTime startDate;
+  final DateTime endDate;
 
   GetCostBudgetByOrganizationEvent copyWith({
     DateTime? startDate,
@@ -132,6 +133,9 @@ final class GetCostBudgetByOrganizationEvent extends ManufacturingEvent {
       endDate: endDate ?? this.endDate,
     );
   }
+
+  @override
+  List<Object?> get props => [startDate, endDate];
 }
 
 final class GetCostBudgetByCategoryEvent extends ManufacturingEvent {
