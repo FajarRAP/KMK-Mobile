@@ -58,7 +58,7 @@ class SettingRatioLineItemWidget extends StatelessWidget {
               settingRatioByBuilding.line,
               style: TextStyle(
                 fontSize: 14,
-                color: context.colors.onSurfaceSoft,
+                color: context.colors.resultTextColor,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -74,7 +74,7 @@ class SettingRatioLineItemWidget extends StatelessWidget {
                     _parseRate(settingRatioByBuilding.rate),
                     style: TextStyle(
                       color: textColor == context.colors.greyKMK
-                          ? context.colors.onSurfaceSoft
+                          ? context.colors.resultTextColor
                           : textColor,
                       fontSize: 30,
                       fontWeight: FontWeight.w600,
@@ -90,7 +90,7 @@ class SettingRatioLineItemWidget extends StatelessWidget {
                       Text(
                         'Average Setting Days',
                         style: TextStyle(
-                          color: context.colors.onSurfaceSoft,
+                          color: context.colors.resultTextColor,
                           fontSize: 14,
                           letterSpacing: -0.02,
                         ),
