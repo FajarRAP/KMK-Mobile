@@ -9,23 +9,31 @@ sealed class ManufacturingState extends Equatable {
 
 final class ManufacturingInitial extends ManufacturingState {}
 
-final class ProductionState extends ManufacturingState {
-  const ProductionState();
+final class ProductionByOrganizationState extends ManufacturingState {
+  const ProductionByOrganizationState();
 }
 
 final class ProductionByBuildingState extends ManufacturingState {
   const ProductionByBuildingState();
 }
 
-final class AssemblySettingRatioState extends ManufacturingState {
-  const AssemblySettingRatioState();
+final class GetSettingRatioByOrganizationState extends ManufacturingState {
+  const GetSettingRatioByOrganizationState();
+}
+
+final class GetSettingRatioByBuildingState extends ManufacturingState {
+  const GetSettingRatioByBuildingState();
 }
 
 final class CostBudgetState extends ManufacturingState {}
 
-final class ProductionByOrganizationLoading extends ProductionState {}
+final class ProductionByOrganizationLoading
+    extends ProductionByOrganizationState {
+  const ProductionByOrganizationLoading();
+}
 
-final class ProductionByOrganizationSuccess extends ProductionState {
+final class ProductionByOrganizationSuccess
+    extends ProductionByOrganizationState {
   const ProductionByOrganizationSuccess({required this.datas});
 
   final List<(ThresholdEntity, ProductionByOrganizationEntity)> datas;
@@ -34,7 +42,8 @@ final class ProductionByOrganizationSuccess extends ProductionState {
   List<Object> get props => [datas];
 }
 
-final class ProductionByOrganizationFailure extends ProductionState {
+final class ProductionByOrganizationFailure
+    extends ProductionByOrganizationState {
   ProductionByOrganizationFailure({required this.failure});
 
   final Failure failure;
@@ -43,7 +52,9 @@ final class ProductionByOrganizationFailure extends ProductionState {
   List<Object> get props => [failure];
 }
 
-final class ProductionByBuildingLoading extends ProductionByBuildingState {}
+final class ProductionByBuildingLoading extends ProductionByBuildingState {
+  const ProductionByBuildingLoading();
+}
 
 final class ProductionByBuildingSuccess extends ProductionByBuildingState {
   const ProductionByBuildingSuccess({required this.data});
@@ -63,17 +74,14 @@ final class ProductionByBuildingFailure extends ProductionByBuildingState {
   List<Object> get props => [failure];
 }
 
-final class GetSettingRatioByOrganizationState
-    extends AssemblySettingRatioState {
-  const GetSettingRatioByOrganizationState();
+final class SettingRatioByOrganizationLoading
+    extends GetSettingRatioByOrganizationState {
+  const SettingRatioByOrganizationLoading();
 }
 
-final class SettingRatioByOrganizationLoading
-    extends GetSettingRatioByOrganizationState {}
-
-final class SettingRatioByOrganizationLoaded
+final class SettingRatioByOrganizationSuccess
     extends GetSettingRatioByOrganizationState {
-  const SettingRatioByOrganizationLoaded({required this.datas});
+  const SettingRatioByOrganizationSuccess({required this.datas});
 
   final List<(ThresholdEntity, SettingRatioByOrganizationEntity)> datas;
 
@@ -91,16 +99,12 @@ final class SettingRatioByOrganizationFailure
   List<Object> get props => [failure];
 }
 
-final class GetSettingRatioByBuildingState extends AssemblySettingRatioState {
-  const GetSettingRatioByBuildingState();
-}
-
 final class SettingRatioByBuildingLoading
     extends GetSettingRatioByBuildingState {}
 
-final class SettingRatioByBuildingLoaded
+final class SettingRatioByBuildingSuccess
     extends GetSettingRatioByBuildingState {
-  const SettingRatioByBuildingLoaded({required this.data});
+  const SettingRatioByBuildingSuccess({required this.data});
 
   final (ThresholdEntity, List<SettingRatioByBuildingEntity>) data;
 

@@ -240,7 +240,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
       return emit(SettingRatioByOrganizationFailure(failure: failureToEmit));
     }
 
-    emit(SettingRatioByOrganizationLoaded(datas: combinedDatas));
+    emit(SettingRatioByOrganizationSuccess(datas: combinedDatas));
   }
 
   Future<void> _onGetSettingRatioByBuildingEvent(
@@ -285,7 +285,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
           (settingRatioByBuildings) => settingRatioByBuildings.isEmpty
               ? emit(const SettingRatioByBuildingFailure(
                   failure: NotFoundFailure()))
-              : emit(SettingRatioByBuildingLoaded(
+              : emit(SettingRatioByBuildingSuccess(
                   data: (threshold, settingRatioByBuildings))),
         );
       },
