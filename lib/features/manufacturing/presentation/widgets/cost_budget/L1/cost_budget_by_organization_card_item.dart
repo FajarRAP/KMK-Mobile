@@ -2,34 +2,42 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../../../common/utils/map_color_util.dart';
 import '../../../../../../core/configs/assets/app_vectors.dart';
 import '../../../../../../core/configs/constants/constants.dart';
 import '../../../../../../core/configs/router/app_router.dart';
+import '../../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
 import '../../../../../../core/shared/shared_methods.dart';
+import '../../../../domain/entities/cost_budget_entity.dart';
 
-class CostBudgetByOrganizationItemEmpty extends StatelessWidget {
-  const CostBudgetByOrganizationItemEmpty({
+class CostBudgetByOrganizationCardItem extends StatelessWidget {
+  const CostBudgetByOrganizationCardItem({
     super.key,
     required this.organizationId,
-    required this.type,
+    required this.costBudget,
+    required this.threshold,
   });
 
   final String organizationId;
-  final String type;
+  final CostBudgetEntity costBudget;
+  final ThresholdEntity threshold;
 
   @override
   Widget build(BuildContext context) {
+    final textColor = MapColorUtil.instance.mapColor(
+      costBudget.rate,
+      threshold,
+    );
+
     return GestureDetector(
-      onTap: () {
-        context.pushNamed(
-          costBudgetDetailRoute,
-          queryParameters: {
-            'orgId': organizationId,
-            'category': type,
-          },
-        );
-      },
+      onTap: () => context.pushNamed(
+        costBudgetDetailRoute,
+        queryParameters: {
+          'orgId': organizationId,
+          'category': costBudget.type,
+        },
+      ),
       child: Container(
         decoration: context.cardDecoration.copyWith(
           borderRadius: BorderRadius.circular(10),
@@ -37,6 +45,7 @@ class CostBudgetByOrganizationItemEmpty extends StatelessWidget {
           color: context.colors.cardColor,
         ),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Container(
               alignment: Alignment.centerLeft,
@@ -56,11 +65,11 @@ class CostBudgetByOrganizationItemEmpty extends StatelessWidget {
                 ),
               ),
               child: Text(
-                type.toTitleCase,
+                costBudget.type.toTitleCase,
                 style: TextStyle(
-                  color: context.colors.resultTextColor,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
+                  color: context.colors.resultTextColor,
                 ),
               ),
             ),
@@ -76,7 +85,7 @@ class CostBudgetByOrganizationItemEmpty extends StatelessWidget {
                     ),
                     height: 50,
                     width: 50,
-                    child: switch (type) {
+                    child: switch (costBudget.type) {
                       'labor' => SvgPicture.asset(
                           AppVectors.laborIcon,
                           colorFilter: ColorFilter.mode(
@@ -105,17 +114,18 @@ class CostBudgetByOrganizationItemEmpty extends StatelessWidget {
                   Expanded(
                     flex: 2,
                     child: Text(
-                      'N/A',
+                      costBudget.rate,
                       style: TextStyle(
-                        color: context.colors.resultTextColor,
+                        color: textColor == context.colors.greyKMK
+                            ? context.colors.resultTextColor
+                            : textColor,
                         fontWeight: FontWeight.w600,
                         fontSize: 18,
                       ),
                     ),
                   ),
-                  const SizedBox(width: 20),
                   Expanded(
-                    flex: 5,
+                    flex: 4,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       spacing: 3,
@@ -127,16 +137,17 @@ class CostBudgetByOrganizationItemEmpty extends StatelessWidget {
                             color: context.colors.resultTextColor,
                           ),
                         ),
-                        const Stack(
+                        Stack(
                           alignment: Alignment.center,
                           children: [
                             AnimatedLinearProgressIndicator(
-                              result: '-',
-                              target: '-',
+                              result: costBudget.result,
+                              target: costBudget.plan,
+                              color: textColor,
                             ),
                             Text(
-                              '- / -',
-                              style: TextStyle(
+                              _parseResult(costBudget.result, costBudget.plan),
+                              style: const TextStyle(
                                 fontWeight: FontWeight.w400,
                                 color: Colors.white,
                                 fontSize: 12,
@@ -156,4 +167,12 @@ class CostBudgetByOrganizationItemEmpty extends StatelessWidget {
       ),
     );
   }
+}
+
+String _parseResult(String result, String plan) {
+  if (result == '-' || plan == '-') {
+    return '- / -';
+  }
+
+  return '\$$result / \$$plan';
 }
