@@ -86,7 +86,8 @@ class FetchFirstTimeThroughCategorySuccess
   List<Object> get props => [data];
 }
 
-class FetchFirstTimeThroughCategoryFailure extends FetchFirstTimeThroughCategory {
+class FetchFirstTimeThroughCategoryFailure
+    extends FetchFirstTimeThroughCategory {
   const FetchFirstTimeThroughCategoryFailure(this.failure);
 
   final Failure failure;
@@ -197,19 +198,21 @@ class FetchCostingMiScoreFailure extends FetchCostingMiScoreState {
   List<Object> get props => [failure];
 }
 
-class FetchSustainabilityLoading extends FetchSustainability {}
-
-class FetchSustainabilityLoaded extends FetchSustainability {
-  const FetchSustainabilityLoaded({required this.combinedDatas});
-
-  final List<(List<ThresholdEntity>, SustainabilityEntity)> combinedDatas;
-
-  @override
-  List<Object> get props => [combinedDatas];
+class FetchSustainabilityLoading extends FetchSustainability {
+  const FetchSustainabilityLoading();
 }
 
-class FetchSustainabilityError extends FetchSustainability {
-  const FetchSustainabilityError(this.failure);
+class FetchSustainabilitySuccess extends FetchSustainability {
+  const FetchSustainabilitySuccess({required this.datas});
+
+  final List<(List<ThresholdEntity>, SustainabilityEntity)> datas;
+
+  @override
+  List<Object> get props => [datas];
+}
+
+class FetchSustainabilityFailure extends FetchSustainability {
+  const FetchSustainabilityFailure(this.failure);
 
   final Failure failure;
 

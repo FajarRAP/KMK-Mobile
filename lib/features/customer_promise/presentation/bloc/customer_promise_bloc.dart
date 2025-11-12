@@ -272,15 +272,12 @@ class CustomerPromiseBloc
         e.category.toLowerCase() == 'sustainability';
 
     for (var i = 0; i < organizationIds.length; i++) {
-      final orgId = organizationIds[i];
       final (thresholdsResult, dataResult) = result[i];
-
       final thresholds =
           thresholdsResult.getOrElse(() => []).where(_condition).toList();
 
       if (thresholds.contains(ThresholdEntity.empty()) || thresholds.isEmpty) {
-        failures
-            .add(NotFoundFailure(message: 'Threshold for $orgId not found'));
+        failures.add(const NotFoundFailure());
         continue;
       }
 
@@ -294,10 +291,10 @@ class CustomerPromiseBloc
       final failureToEmit = failures.firstWhere((f) => f is! NotFoundFailure,
           orElse: () => failures.first);
 
-      return emit(FetchSustainabilityError(failureToEmit));
+      return emit(FetchSustainabilityFailure(failureToEmit));
     }
 
-    emit(FetchSustainabilityLoaded(combinedDatas: combinedDatas));
+    emit(FetchSustainabilitySuccess(datas: combinedDatas));
   }
 
   FutureOr<void> _fetchSustainabilityDetail(
