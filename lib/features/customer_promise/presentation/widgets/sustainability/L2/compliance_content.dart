@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../../../core/shared/shared_methods.dart';
 import '../../../../domain/entities/sustainability_detail_entity.dart';
-import '../../compliance_card_item.dart';
+import 'compliance_card_item.dart';
 
 class ComplianceContent extends StatelessWidget {
   const ComplianceContent({

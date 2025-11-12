@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/configs/constants/constants.dart';
-import '../../../../core/shared/shared_methods.dart';
-import '../../domain/entities/sustainability_detail_entity.dart';
+import '../../../../../../core/configs/constants/constants.dart';
+import '../../../../../../core/shared/shared_methods.dart';
+import '../../../../domain/entities/sustainability_detail_entity.dart';
 
 class ComplianceCardItem extends StatelessWidget {
   const ComplianceCardItem({
