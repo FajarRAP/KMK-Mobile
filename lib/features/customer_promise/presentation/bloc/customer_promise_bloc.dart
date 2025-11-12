@@ -278,7 +278,7 @@ class CustomerPromiseBloc
       final thresholds =
           thresholdsResult.getOrElse(() => []).where(_condition).toList();
 
-      if (thresholds.contains(ThresholdEntity.empty())) {
+      if (thresholds.contains(ThresholdEntity.empty()) || thresholds.isEmpty) {
         failures
             .add(NotFoundFailure(message: 'Threshold for $orgId not found'));
         continue;
