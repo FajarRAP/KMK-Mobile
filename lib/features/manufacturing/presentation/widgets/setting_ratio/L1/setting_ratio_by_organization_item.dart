@@ -40,29 +40,24 @@ class SettingRatioByOrganizationItem extends StatelessWidget {
               threshold,
             ),
           ),
-          const SizedBox(height: 10),
           ListView.separated(
-            itemBuilder: (context, index) => Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: SettingRatioBuildingItem(
-                onTap: () => context.pushNamed(
-                  settingRatioDetailRoute,
-                  queryParameters: {
-                    'orgId': organizationId,
-                    'building': settingRatios[index].building,
-                  },
-                ),
-                building: settingRatios[index],
-                threshold: threshold,
+            itemBuilder: (context, index) => SettingRatioBuildingItem(
+              onTap: () => context.pushNamed(
+                settingRatioDetailRoute,
+                queryParameters: {
+                  'orgId': organizationId,
+                  'building': settingRatios[index].building,
+                },
               ),
+              building: settingRatios[index],
+              threshold: threshold,
             ),
             separatorBuilder: (context, index) => const SizedBox(height: 10),
             itemCount: settingRatios.length,
-            padding: EdgeInsets.zero,
+            padding: const EdgeInsets.all(10),
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
           ),
-          const SizedBox(height: 10),
         ],
       ),
     );
