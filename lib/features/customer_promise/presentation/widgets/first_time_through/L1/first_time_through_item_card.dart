@@ -62,63 +62,58 @@ class FirstTimeThroughItemCardWidget extends StatelessWidget {
               thickness: .5,
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 5,
-                vertical: 15,
-              ),
+              padding: const EdgeInsets.all(20),
               child: Row(
                 children: [
                   Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 15),
-                      child: Text(
-                        qualityReportDetail.rate,
-                        style: TextStyle(
-                          fontSize: 30,
-                          color: color == context.colors.greyKMK
-                              ? context.colors.resultTextColor
-                              : color,
-                          fontWeight: FontWeight.w600,
-                          letterSpacing: -0.03,
-                        ),
+                    flex: 3,
+                    child: Text(
+                      qualityReportDetail.rate,
+                      style: TextStyle(
+                        fontSize: 30,
+                        color: color == context.colors.greyKMK
+                            ? context.colors.resultTextColor
+                            : color,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: -0.03,
                       ),
                     ),
                   ),
-                  Column(
-                    spacing: 5,
-                    children: [
-                      Text(
-                        'Total ${qualityReportDetail.name} / Total Production',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: context.colors.resultTextColor,
-                          fontWeight: FontWeight.w400,
-                          letterSpacing: -0.03,
+                  Expanded(
+                    flex: 4,
+                    child: Column(
+                      children: [
+                        Text(
+                          'Total ${qualityReportDetail.name} / Total Production',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: context.colors.resultTextColor,
+                            fontWeight: FontWeight.w400,
+                            letterSpacing: -0.03,
+                          ),
                         ),
-                      ),
-                      Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          SizedBox(
-                            width: 205,
-                            child: AnimatedLinearProgressIndicator(
+                        const SizedBox(height: 6),
+                        Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            AnimatedLinearProgressIndicator(
                               result: resultStr,
                               target: planStr,
                               color: color,
                             ),
-                          ),
-                          Text(
-                            '${resultStr.toThousandSeparator} / ${planStr.toThousandSeparator}',
-                            style: const TextStyle(
-                              fontSize: 12,
-                              color: Colors.white,
-                              fontWeight: FontWeight.w500,
-                              letterSpacing: -0.03,
+                            Text(
+                              '${resultStr.toThousandSeparator} / ${planStr.toThousandSeparator}',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w500,
+                                letterSpacing: -0.03,
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
-                    ],
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),

@@ -44,7 +44,7 @@ class FirstTimeThroughItemWidget extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                flex: 2,
+                flex: 3,
                 child: Text(
                   qualityReport.rate,
                   style: TextStyle(
@@ -58,7 +58,7 @@ class FirstTimeThroughItemWidget extends StatelessWidget {
                 ),
               ),
               Expanded(
-                flex: 3,
+                flex: 4,
                 child: Column(
                   spacing: 5,
                   children: [
@@ -74,13 +74,10 @@ class FirstTimeThroughItemWidget extends StatelessWidget {
                     Stack(
                       alignment: Alignment.center,
                       children: [
-                        SizedBox(
-                          width: 225,
-                          child: AnimatedLinearProgressIndicator(
-                            color: color,
-                            result: resultStr,
-                            target: planStr,
-                          ),
+                        AnimatedLinearProgressIndicator(
+                          color: color,
+                          result: resultStr,
+                          target: planStr,
                         ),
                         Text(
                           '${resultStr.toThousandSeparator} / ${planStr.toThousandSeparator}',
