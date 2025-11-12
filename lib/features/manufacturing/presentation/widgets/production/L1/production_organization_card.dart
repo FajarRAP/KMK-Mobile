@@ -27,7 +27,6 @@ class ProductionOrganizationCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
         boxShadow: cardBoxShadow50,
       ),
-      margin: const EdgeInsets.symmetric(horizontal: 10),
       child: Column(
         children: [
           BucketHeader(
@@ -37,29 +36,24 @@ class ProductionOrganizationCard extends StatelessWidget {
               threshold,
             ),
           ),
-          const SizedBox(height: 10),
           ListView.separated(
-            itemBuilder: (context, index) => Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: ProductionBuildingWidget(
-                onTap: () => context.pushNamed(
-                  productionDetailRoute,
-                  queryParameters: {
-                    'orgId': production.organizationId,
-                    'building': production.buildings[index].building,
-                  },
-                ),
-                building: production.buildings[index],
-                productionThreshold: threshold,
+            itemBuilder: (context, index) => ProductionBuildingWidget(
+              onTap: () => context.pushNamed(
+                productionDetailRoute,
+                queryParameters: {
+                  'orgId': production.organizationId,
+                  'building': production.buildings[index].building,
+                },
               ),
+              building: production.buildings[index],
+              productionThreshold: threshold,
             ),
             separatorBuilder: (context, index) => const SizedBox(height: 10),
             itemCount: production.buildings.length,
-            padding: EdgeInsets.zero,
+            padding: const EdgeInsets.all(10),
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
           ),
-          const SizedBox(height: 10),
         ],
       ),
     );
