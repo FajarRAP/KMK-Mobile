@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/configs/constants/constants.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/sustainability_detail_entity.dart';
 
 class ComplianceCardItem extends StatelessWidget {
@@ -14,10 +15,10 @@ class ComplianceCardItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderColor),
+      decoration: context.cardDecoration.copyWith(
         borderRadius: BorderRadius.circular(5),
-        color: AppColors.greyF2F5F6,
+        boxShadow: BoxShadows.cardBoxShadow50,
+        color: context.colors.greyF2F5F6,
       ),
       padding: const EdgeInsets.symmetric(
         horizontal: 15,
@@ -31,15 +32,15 @@ class ComplianceCardItem extends StatelessWidget {
             children: [
               Text(
                 sustainabilityDetail.categoryName,
-                style: const TextStyle(
-                  color: AppColors.blackKMK,
+                style: TextStyle(
+                  color: context.colors.resultTextColor,
                   fontWeight: FontWeight.w500,
                 ),
               ),
               Text(
                 sustainabilityDetail.total,
-                style: const TextStyle(
-                  color: AppColors.blackKMK,
+                style: TextStyle(
+                  color: context.colors.resultTextColor,
                   fontSize: 10,
                 ),
               ),
@@ -49,7 +50,7 @@ class ComplianceCardItem extends StatelessWidget {
           Container(
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: AppColors.greenKMK,
+              color: context.colors.greenKMK,
               borderRadius: BorderRadius.circular(5),
             ),
             padding: const EdgeInsets.symmetric(

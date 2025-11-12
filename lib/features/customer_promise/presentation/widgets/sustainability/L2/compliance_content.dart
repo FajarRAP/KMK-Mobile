@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../../core/configs/constants/constants.dart';
-import '../../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../../core/shared/shared_methods.dart';
 import '../../../../domain/entities/sustainability_detail_entity.dart';
 import '../../compliance_card_item.dart';
 
@@ -16,13 +15,9 @@ class ComplianceContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
-        border: Border.all(color: AppColors.borderColor),
-        borderRadius: BorderRadius.circular(10),
-        boxShadow: cardBoxShadow,
-        color: Colors.white,
+      decoration: context.cardDecoration.copyWith(
+        color: context.colors.cardColor,
       ),
-      margin: const EdgeInsets.symmetric(horizontal: 10),
       padding: const EdgeInsets.all(10),
       child: ListView.separated(
         itemBuilder: (context, index) {
