@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../../common/utils/map_color_util.dart';
-import '../../../../core/configs/constants/constants.dart';
-import '../../../../core/domain/entities/threshold_entity.dart';
-import '../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
-import '../../../../core/shared/shared_methods.dart';
-import '../../domain/entities/cost_budget_entity.dart';
+import '../../../../../../common/utils/map_color_util.dart';
+import '../../../../../../core/configs/constants/constants.dart';
+import '../../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
+import '../../../../../../core/shared/shared_methods.dart';
+import '../../../../domain/entities/cost_budget_entity.dart';
 
-class CostBudgetByCategoryItemWidget extends StatelessWidget {
-  const CostBudgetByCategoryItemWidget({
+class CostBudgetByCategoryCardItem extends StatelessWidget {
+  const CostBudgetByCategoryCardItem({
     super.key,
     required this.costBudget,
     required this.threshold,
