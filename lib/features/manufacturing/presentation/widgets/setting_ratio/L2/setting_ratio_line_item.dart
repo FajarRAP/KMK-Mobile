@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../../../../common/utils/map_color_util.dart';
-import '../../../../core/configs/constants/constants.dart';
-import '../../../../core/domain/entities/threshold_entity.dart';
-import '../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
-import '../../../../core/shared/shared_methods.dart';
-import '../../domain/entities/setting_ratio_by_building_entity.dart';
+import '../../../../../../common/utils/map_color_util.dart';
+import '../../../../../../core/configs/constants/constants.dart';
+import '../../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
+import '../../../../../../core/shared/shared_methods.dart';
+import '../../../../domain/entities/setting_ratio_by_building_entity.dart';
 
-class SettingRatioLineItemWidget extends StatelessWidget {
-  const SettingRatioLineItemWidget({
+class SettingRatioLineItem extends StatelessWidget {
+  const SettingRatioLineItem({
     super.key,
     required this.settingRatioByBuilding,
     required this.threshold,

@@ -13,7 +13,7 @@ import '../../../../core/presentation/widgets/sliver_footer.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/setting_ratio_by_building_entity.dart';
 import '../bloc/manufacturing_bloc.dart';
-import '../widgets/setting_ratio_by_building_item_widget.dart';
+import '../widgets/setting_ratio/L2/setting_ratio_by_building_item.dart';
 
 class SettingRatioDetailPage extends StatefulWidget {
   const SettingRatioDetailPage({
@@ -147,7 +147,7 @@ class _SuccessWidget extends StatelessWidget {
               vertical: 20,
             ),
             sliver: SliverToBoxAdapter(
-              child: SettingRatioByBuildingItemWidget(
+              child: SettingRatioByBuildingItem(
                 organizationId: organizationId,
                 building: building,
                 settingRatioByBuildings: data.$2,

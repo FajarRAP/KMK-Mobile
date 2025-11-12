@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 
-import '../../../../common/utils/map_color_util.dart';
-import '../../../../core/configs/constants/constants.dart';
-import '../../../../core/domain/entities/threshold_entity.dart';
-import '../../../../core/shared/shared_methods.dart';
-import '../../../dashboard/presentation/widgets/bucket_header.dart';
-import '../../domain/entities/setting_ratio_by_building_entity.dart';
-import 'setting_ratio_line_item_widget.dart';
+import '../../../../../../common/utils/map_color_util.dart';
+import '../../../../../../core/configs/constants/constants.dart';
+import '../../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../../../core/shared/shared_methods.dart';
+import '../../../../../dashboard/presentation/widgets/bucket_header.dart';
+import '../../../../domain/entities/setting_ratio_by_building_entity.dart';
+import 'setting_ratio_line_item.dart';
 
-class SettingRatioByBuildingItemWidget extends StatelessWidget {
-  const SettingRatioByBuildingItemWidget({
+class SettingRatioByBuildingItem extends StatelessWidget {
+  const SettingRatioByBuildingItem({
     super.key,
     required this.organizationId,
     required this.building,
@@ -39,7 +39,7 @@ class SettingRatioByBuildingItemWidget extends StatelessWidget {
             ),
           ),
           ListView.separated(
-            itemBuilder: (context, index) => SettingRatioLineItemWidget(
+            itemBuilder: (context, index) => SettingRatioLineItem(
               settingRatioByBuilding: settingRatioByBuildings[index],
               threshold: threshold,
             ),
