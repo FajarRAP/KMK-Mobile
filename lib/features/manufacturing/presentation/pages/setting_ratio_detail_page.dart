@@ -62,7 +62,7 @@ class _SettingRatioDetailPageState extends State<SettingRatioDetailPage> {
           onMonthlySelectionChanged: _onRangePicked,
           onCustomSubmit: _onRangePicked,
           title: 'Detail Information',
-          hasSwitch: true,
+          hasSwitch: false,
           hasBackButton: true,
         ),
       ),
@@ -80,7 +80,7 @@ class _SettingRatioDetailPageState extends State<SettingRatioDetailPage> {
         builder: (context, state) {
           return switch (state) {
             SettingRatioByBuildingLoading _ => const LoadingIndicator(),
-            SettingRatioByBuildingLoaded(:final data) => _SuccessWidget(
+            SettingRatioByBuildingSuccess(:final data) => _SuccessWidget(
                 organizationId: widget.organizationId,
                 building: widget.building,
                 data: data,
