@@ -52,8 +52,13 @@ final class GetProductionByBuildingEvent extends ManufacturingEvent {
     );
   }
 
-  final String organizationId, building;
-  final DateTime startDate, endDate;
+  final String organizationId;
+  final String building;
+  final DateTime startDate;
+  final DateTime endDate;
+
+  @override
+  List<Object?> get props => [organizationId, building, startDate, endDate];
 }
 
 final class GetSettingRatioByOrganizationEvent extends ManufacturingEvent {
