@@ -7,16 +7,13 @@ import '../../../../../common/widgets/app_bar_widget.dart';
 import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../common/widgets/data_not_found.dart';
-import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/widgets/loading_indicator.dart';
 import '../../../../core/presentation/widgets/sliver_footer.dart';
-import '../../../dashboard/presentation/widgets/bucket_header.dart';
 import '../../domain/entities/cost_budget_entity.dart';
 import '../bloc/manufacturing_bloc.dart';
-import '../utils/cost_budget_util.dart';
-import '../widgets/cost_budget_by_category_item_widget.dart';
+import '../widgets/cost_budget/L2/cost_budget_by_category_card.dart';
 
 class CostBudgetDetailPage extends StatefulWidget {
   const CostBudgetDetailPage({
@@ -154,36 +151,11 @@ class _SuccessWidget extends StatelessWidget {
               vertical: 20,
             ),
             sliver: SliverToBoxAdapter(
-              child: Container(
-                decoration: context.cardDecoration.copyWith(
-                  borderRadius: BorderRadius.circular(8),
-                  boxShadow: BoxShadows.cardBoxShadow50,
-                ),
-                child: Column(
-                  children: [
-                    BucketHeader(
-                      title: '$organizationId - ${category.toTitleCase}',
-                      bucketColor: CostBudgetUtil.determineBucketColor(
-                        context,
-                        costBudgets,
-                        threshold,
-                      ),
-                    ),
-                    ListView.separated(
-                      itemBuilder: (context, index) =>
-                          CostBudgetByCategoryItemWidget(
-                        costBudget: costBudgets[index],
-                        threshold: threshold,
-                      ),
-                      separatorBuilder: (context, index) =>
-                          const SizedBox(height: 10),
-                      itemCount: costBudgets.length,
-                      padding: const EdgeInsets.all(10),
-                      physics: const NeverScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                    ),
-                  ],
-                ),
+              child: CostBudgetByCategoryCard(
+                organizationId: organizationId,
+                category: category,
+                costBudgets: costBudgets,
+                threshold: threshold,
               ),
             ),
           ),
