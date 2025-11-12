@@ -53,8 +53,6 @@ class _CostBudgetPageState extends State<CostBudgetPage> {
           onMonthlySelectionChanged: _onRangePicked,
           onCustomSubmit: _onRangePicked,
           title: 'Cost vs Budget',
-          hasSwitch: true,
-          hasBackButton: true,
         ),
       ),
       body: BlocConsumer<ManufacturingBloc, ManufacturingState>(

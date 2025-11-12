@@ -54,8 +54,6 @@ class _ProductionPageState extends State<ProductionPage> {
           onMonthlySelectionChanged: _onRangePicked,
           onCustomSubmit: _onRangePicked,
           title: 'Production',
-          hasSwitch: false,
-          hasBackButton: true,
         ),
       ),
       body: BlocConsumer<ManufacturingBloc, ManufacturingState>(
@@ -169,7 +167,10 @@ class _NotFoundWidget extends StatelessWidget {
       child: CustomScrollView(
         slivers: [
           SliverPadding(
-            padding: const EdgeInsets.symmetric(vertical: 20),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 20,
+            ),
             sliver: SliverList.separated(
               itemBuilder: (context, index) => ProductionOrganizationCard(
                 production: datas[index],

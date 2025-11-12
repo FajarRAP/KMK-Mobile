@@ -55,8 +55,6 @@ class _SettingRatioPageState extends State<SettingRatioPage> {
           onMonthlySelectionChanged: _onRangePicked,
           onCustomSubmit: _onRangePicked,
           title: 'Assembly Setting Ratio',
-          hasSwitch: false,
-          hasBackButton: true,
         ),
       ),
       body: BlocConsumer<ManufacturingBloc, ManufacturingState>(

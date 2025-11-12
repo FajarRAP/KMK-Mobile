@@ -62,8 +62,6 @@ class _SettingRatioDetailPageState extends State<SettingRatioDetailPage> {
           onMonthlySelectionChanged: _onRangePicked,
           onCustomSubmit: _onRangePicked,
           title: 'Detail Information',
-          hasSwitch: false,
-          hasBackButton: true,
         ),
       ),
       body: BlocConsumer<ManufacturingBloc, ManufacturingState>(

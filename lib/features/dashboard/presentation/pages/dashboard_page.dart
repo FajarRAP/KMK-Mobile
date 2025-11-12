@@ -82,6 +82,8 @@ class _DashboardPageState extends State<DashboardPage> {
             preferredSize: const Size.fromHeight(140),
             child: AppBarWidget(
               title: 'Dashboard',
+              hasSwitch: true,
+              hasBackButton: false,
               fontSize: 22.sp,
               onWeeklySubmit: (dateRange) =>
                   _onRangePicked(dateRange, 'weekly'),
