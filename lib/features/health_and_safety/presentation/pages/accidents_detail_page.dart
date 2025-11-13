@@ -78,7 +78,12 @@ class _AccidentsDetailPageState extends State<AccidentsDetailPage> {
           onBackButtonPressed: context.pop,
         ),
       ),
-      body: BlocBuilder<HealthSafetyBloc, HealthSafetyState>(
+      body: BlocConsumer<HealthSafetyBloc, HealthSafetyState>(
+        listener: (context, state) {
+          if (state is GetAccidentsDetailsFailure) {
+            dangerFlushbar(state.failure.message).show(context);
+          }
+        },
         builder: (context, state) {
           if (state is GetAccidentsDetailsLoading) {
             return const Center(
@@ -105,7 +110,7 @@ class _AccidentsDetailPageState extends State<AccidentsDetailPage> {
                           ? DataNotFound(
                               title:
                                   '${widget.organizationId} - ${widget.location}',
-                              message: 'No Data Near Miss',
+                              message: 'No Data Accidents',
                             )
                           : CustomCardWidget(
                               isDetailCard: true,
@@ -155,17 +160,6 @@ class _AccidentsDetailPageState extends State<AccidentsDetailPage> {
                       message: 'No Data Accidents',
                     ),
                   ),
-                  // SliverPadding(
-                  //   padding: const EdgeInsets.symmetric(horizontal: 10),
-                  //   sliver: SliverToBoxAdapter(
-                  //     child: CustomCardWidget(
-                  //       title:
-                  //           '${widget.organizationId} - ${widget.location.toTitleCase} - Accidents',
-                  //       color: context.colors.greyKMK,
-                  //       children: const [AccidentsDetailEmptyWidget()],
-                  //     ),
-                  //   ),
-                  // ),
                   const SliverToBoxAdapter(child: SizedBox(height: 20)),
                   const SliverFillRemaining(
                     hasScrollBody: false,

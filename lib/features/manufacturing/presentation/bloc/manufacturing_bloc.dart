@@ -109,7 +109,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
       final threshold = thresholds.getByName('production');
 
       if (threshold == ThresholdEntity.empty()) {
-        failures.add(const NotFoundFailure(message: 'DATA NOT FOUND'));
+        failures.add(const NotFoundFailure(message: 'Data Not Found'));
         continue;
       }
 
@@ -225,7 +225,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
       final threshold = thresholds.getByName('setting ratio');
 
       if (threshold == ThresholdEntity.empty()) {
-        failures.add(const NotFoundFailure(message: 'DATA NOT FOUND'));
+        failures.add(const NotFoundFailure(message: 'Data Not Found'));
         continue;
       }
 

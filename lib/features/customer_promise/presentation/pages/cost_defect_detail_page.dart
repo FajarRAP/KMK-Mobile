@@ -182,7 +182,7 @@ class _CostDefectDetailPageState extends State<CostDefectDetailPage> {
                   SliverToBoxAdapter(
                     child: DataNotFound(
                       title: '${widget.organizationId}',
-                      message: state.failure.message,
+                      message: 'Data ${widget.organizationId} Not Found',
                     ),
                   ),
                   const SliverFillRemaining(

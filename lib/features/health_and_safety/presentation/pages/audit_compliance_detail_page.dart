@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
+import '../../../../common/widgets/data_not_found.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/error/failure.dart';
@@ -67,7 +68,12 @@ class _AuditComplianceDetailPageState extends State<AuditComplianceDetailPage> {
           hasBackButton: true,
         ),
       ),
-      body: BlocBuilder<HealthSafetyBloc, HealthSafetyState>(
+      body: BlocConsumer<HealthSafetyBloc, HealthSafetyState>(
+        listener: (context, state) {
+          if (state is FetchAuditComplianceDetailsError) {
+            dangerFlushbar(state.failure.message).show(context);
+          }
+        },
         builder: (context, state) {
           if (state is FetchAuditComplianceDetailsLoading) {
             return const Center(
@@ -103,8 +109,6 @@ class _AuditComplianceDetailPageState extends State<AuditComplianceDetailPage> {
 
           if (state is FetchAuditComplianceDetailsError &&
               state.failure is NotFoundFailure) {
-            final empty = AuditComplianceDetailedEntity.empty();
-
             return RefreshIndicator(
               onRefresh: () async => _healthSafetyBloc.add(_event.copyWith(
                 startDate: _dateFilterBloc.startDate,
@@ -113,9 +117,9 @@ class _AuditComplianceDetailPageState extends State<AuditComplianceDetailPage> {
               child: CustomScrollView(
                 slivers: [
                   SliverToBoxAdapter(
-                    child: _MainCard(
-                      organizationId: widget.organizationId,
-                      datas: [empty],
+                    child: DataNotFound(
+                      title: '${widget.organizationId} - Information',
+                      message: 'Data Compliance Not Found',
                     ),
                   ),
                   const SliverFillRemaining(

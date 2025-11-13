@@ -87,10 +87,7 @@ Exception handleDioException(DioException de) {
   final isMap = data is Map<String, dynamic>;
 
   if (de.error is NotFoundException) {
-    return NotFoundException(
-      message: isMap ? data['message'] : null,
-      statusCode: de.response?.statusCode,
-    );
+    return const NotFoundException();
   }
 
   if (de.error is SocketException) {

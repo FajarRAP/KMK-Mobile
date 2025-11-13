@@ -193,7 +193,7 @@ class _NotFoundWidget extends StatelessWidget {
           SliverToBoxAdapter(
             child: DataNotFound(
               title: '${organizationId} - ${category.toTitleCase}',
-              message: 'DATA NOT FOUND',
+              message: 'Data Not Found',
             ),
           ),
           const SliverFooter(),

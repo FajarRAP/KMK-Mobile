@@ -219,7 +219,7 @@ class _EmptyTable extends StatelessWidget {
             message,
             style: TextStyle(
               color: context.colors.onSurface,
-              fontWeight: FontWeight.w600,
+              fontWeight: FontWeight.w500,
             ),
           ),
           Divider(
