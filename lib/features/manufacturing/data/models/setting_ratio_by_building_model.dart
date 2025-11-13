@@ -11,15 +11,6 @@ class SettingRatioByBuildingModel extends SettingRatioByBuildingEntity
     required super.plan,
   });
 
-  Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'line': line,
-      'rate': rate,
-      'result': result,
-      'plan': plan,
-    };
-  }
-
   factory SettingRatioByBuildingModel.fromMap(Map<String, dynamic> map) {
     return SettingRatioByBuildingModel(
       line: map['line'] as String? ?? '',
@@ -37,6 +28,15 @@ class SettingRatioByBuildingModel extends SettingRatioByBuildingEntity
       result: entity.result,
       plan: entity.plan,
     );
+  }
+
+  Map<String, dynamic> toMap() {
+    return <String, dynamic>{
+      'line': line,
+      'rate': rate,
+      'result': result,
+      'plan': plan,
+    };
   }
 
   SettingRatioByBuildingEntity toEntity() {

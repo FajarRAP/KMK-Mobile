@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../../common/utils/map_color_util.dart';
-import '../../../../../../core/configs/constants/constants.dart';
 import '../../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../../core/shared/shared_methods.dart';
 import '../../../../domain/entities/group_entity.dart';
-import '../../../bloc/customer_promise_bloc.dart';
 import '../../show_details_button.dart';
 import 'sustainability_group_detail_row.dart';
 
@@ -38,14 +35,8 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
     return GestureDetector(
       onTap: widget.onTap,
       child: Container(
-        decoration: BoxDecoration(
-          border: Border.all(
-            color: context.colors.borderColor,
-            width: .7,
-          ),
-          borderRadius: BorderRadius.circular(10),
-          boxShadow: cardBoxShadow,
-          color: context.colors.cardSurface,
+        decoration: context.cardDecoration.copyWith(
+          color: context.colors.cardColor,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -69,7 +60,7 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
               height: .5,
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 5),
+              padding: const EdgeInsets.symmetric(horizontal: 10),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -78,23 +69,20 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
                   Row(
                     children: [
                       // Achievement
-                      Container(
-                        margin: const EdgeInsets.symmetric(
-                          horizontal: 5,
-                          vertical: 10,
-                        ),
-                        width: 135,
+                      Expanded(
+                        flex: 3,
                         child: Text(
                           widget.group.achievement,
                           style: TextStyle(
                             fontSize: 30,
                             fontWeight: FontWeight.w600,
-                            color: context.colors.onSurface,
+                            color: context.colors.resultTextColor,
                           ),
                         ),
                       ),
                       // Actual
                       Expanded(
+                        flex: 2,
                         child: Column(
                           spacing: 8,
                           children: [
@@ -103,31 +91,25 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
-                                color: context.colors.onSurface,
+                                color: context.colors.resultTextColor,
                               ),
                             ),
-                            BlocBuilder<CustomerPromiseBloc,
-                                CustomerPromiseState>(
-                              buildWhen: (previous, current) =>
-                                  current is FetchSustainability,
-                              builder: (context, state) {
-                                return Text(
-                                  widget.group.actual,
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w600,
-                                    color: bucketColor == context.colors.greyKMK
-                                        ? context.colors.onSurface
-                                        : bucketColor,
-                                  ),
-                                );
-                              },
-                            ),
+                            Text(
+                              widget.group.actual,
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                                color: bucketColor == context.colors.greyKMK
+                                    ? context.colors.resultTextColor
+                                    : bucketColor,
+                              ),
+                            )
                           ],
                         ),
                       ),
                       // Target
                       Expanded(
+                        flex: 2,
                         child: Column(
                           spacing: 8,
                           children: [
@@ -136,7 +118,7 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w500,
-                                color: context.colors.onSurface,
+                                color: context.colors.resultTextColor,
                               ),
                             ),
                             Text(
@@ -144,7 +126,7 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
                               style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w600,
-                                color: context.colors.onSurface,
+                                color: context.colors.resultTextColor,
                               ),
                             ),
                           ],
@@ -157,20 +139,17 @@ class _GroupCardState extends State<SustainabilityGroupCard> {
                   if (_showDetails) ...[
                     const SizedBox(height: 5),
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      padding: const EdgeInsets.symmetric(horizontal: 5),
                       child: _buildDetails(widget.group),
                     ),
                     const SizedBox(height: 20),
                   ],
 
                   if (widget.group.details.isNotEmpty) ...[
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 5),
-                      child: ShowDetailsButton(
-                        isButtonPressed: _showDetails,
-                        onPressed: () =>
-                            setState(() => _showDetails = !_showDetails),
-                      ),
+                    ShowDetailsButton(
+                      isButtonPressed: _showDetails,
+                      onPressed: () =>
+                          setState(() => _showDetails = !_showDetails),
                     ),
                     const SizedBox(height: 10),
                   ],

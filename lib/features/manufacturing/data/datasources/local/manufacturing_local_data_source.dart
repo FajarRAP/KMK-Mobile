@@ -1,7 +1,7 @@
 import 'package:hive_ce/hive.dart';
 
 import '../../../../../core/configs/constants/hive_box.dart';
-import '../../../../../core/exceptions/exceptions.dart';
+import '../../../../../core/mixins/local_data_source_mixin.dart';
 import '../../../domain/entities/cost_budget_entity.dart';
 import '../../../domain/entities/production_by_building_entity.dart';
 import '../../../domain/entities/production_by_organization_entity.dart';
@@ -53,124 +53,115 @@ abstract class ManufacturingLocalDataSource {
       GetCostBudgetByCategoryUseCaseParams params);
 }
 
-class ManufacturingLocalDataSourceImpl extends ManufacturingLocalDataSource {
-  ManufacturingLocalDataSourceImpl({required HiveInterface hive})
-      : _hive = hive;
+class ManufacturingLocalDataSourceImpl
+    with LocalDataSourceMixin
+    implements ManufacturingLocalDataSource {
+  const ManufacturingLocalDataSourceImpl({required this.hive});
 
-  final HiveInterface _hive;
+  final HiveInterface hive;
 
   @override
   Future<void> cacheProductionByOrganization(
       GetProductionByOrganizationUseCaseParams params,
       ProductionByOrganizationEntity entity) async {
-    try {
-      final box = _hive.box(HiveBox.dataBox);
+    return await handleLocalDataSourceCall<void>(() async {
+      final box = hive.box(HiveBox.dataBox);
       await box.put(
         'L1.PRODUCTION.${params.organizationId}',
         ProductionByOrganizationModel.fromEntity(entity),
       );
-    } catch (e) {
-      throw CacheException(message: '$e');
-    }
+    });
   }
 
   @override
   Future<void> cacheProductionByBuilding(
       GetProductionByBuildingUseCaseParams params,
       List<ProductionByBuildingEntity> entities) async {
-    try {
-      final box = _hive.box(HiveBox.dataBox);
+    return await handleLocalDataSourceCall<void>(() async {
+      final box = hive.box(HiveBox.dataBox);
       await box.put(
         'L2.PRODUCTION.${params.organizationId}.${params.building}',
         entities.map((e) => ProductionByBuildingModel.fromEntity(e)).toList(),
       );
-    } catch (e) {
-      throw CacheException(message: '$e');
-    }
+    });
   }
 
   @override
   Future<void> cacheSettingRatioByOrganization(
       GetSettingRatioByOrganizationUseCaseParams params,
       SettingRatioByOrganizationEntity entity) async {
-    try {
-      final box = _hive.box(HiveBox.dataBox);
+    return await handleLocalDataSourceCall<void>(() async {
+      final box = hive.box(HiveBox.dataBox);
       await box.put(
         'L1.SETTINGRATIO.${params.organizationId}',
         SettingRatioByOrganizationModel.fromEntity(entity),
       );
-    } catch (e) {
-      throw CacheException(message: '$e');
-    }
+    });
   }
 
   @override
   Future<void> cacheSettingRatioByBuilding(
       GetSettingRatioByBuildingUseCaseParams params,
       List<SettingRatioByBuildingEntity> entities) async {
-    try {
-      final box = _hive.box(HiveBox.dataBox);
+    return await handleLocalDataSourceCall<void>(() async {
+      final box = hive.box(HiveBox.dataBox);
       await box.put(
         'L2.SETTINGRATIO.${params.organizationId}.${params.building}',
         entities.map((e) => SettingRatioByBuildingModel.fromEntity(e)).toList(),
       );
-    } catch (e) {
-      throw CacheException(message: '$e');
-    }
+    });
   }
 
   @override
   Future<void> cacheCostBudgetByOrganization(
       GetCostBudgetByOrganizationUseCaseParams params,
       List<CostBudgetEntity> entities) async {
-    try {
-      final box = _hive.box(HiveBox.dataBox);
+    return await handleLocalDataSourceCall<void>(() async {
+      final box = hive.box(HiveBox.dataBox);
       await box.put(
         'L1.COSTBUDGET.${params.organizationId}',
         entities.map((e) => CostBudgetModel.fromEntity(e)).toList(),
       );
-    } catch (e) {
-      throw CacheException(message: '$e');
-    }
+    });
   }
 
   @override
   Future<void> cacheCostBudgetByCategory(
       GetCostBudgetByCategoryUseCaseParams params,
       List<CostBudgetEntity> entities) async {
-    try {
-      final box = _hive.box(HiveBox.dataBox);
+    return await handleLocalDataSourceCall<void>(() async {
+      final box = hive.box(HiveBox.dataBox);
       await box.put(
         'L2.COSTBUDGET.${params.organizationId}.${params.category}',
         entities.map((e) => CostBudgetModel.fromEntity(e)).toList(),
       );
-    } catch (e) {
-      throw CacheException(message: '$e');
-    }
+    });
   }
 
   @override
   Future<ProductionByOrganizationEntity> getProductionByOrganization(
       GetProductionByOrganizationUseCaseParams params) async {
-    try {
-      final box = _hive.box(HiveBox.dataBox);
+    return await handleLocalDataSourceCall<ProductionByOrganizationEntity>(
+        () async {
+      final box = hive.box(HiveBox.dataBox);
       final result = box.get(
         'L1.PRODUCTION.${params.organizationId}',
-        defaultValue: ProductionByOrganizationModel.fromEntity(
-            ProductionByOrganizationEntity.empty(params.organizationId)),
+        defaultValue:
+            ProductionByOrganizationEntity.empty(params.organizationId),
       );
 
-      return (result as ProductionByOrganizationModel).toEntity();
-    } catch (e) {
-      throw CacheException(message: '$e');
-    }
+      return result is ProductionByOrganizationModel
+          ? result.toEntity()
+          : result;
+    });
   }
 
   @override
   Future<List<ProductionByBuildingEntity>> getProductionByBuilding(
       GetProductionByBuildingUseCaseParams params) async {
-    try {
-      final box = _hive.box(HiveBox.dataBox);
+    return await handleLocalDataSourceCall<List<ProductionByBuildingEntity>>(
+        () async {
+      final box = hive.box(HiveBox.dataBox);
       final result = box.get(
         'L2.PRODUCTION.${params.organizationId}.${params.building}',
         defaultValue: <ProductionByBuildingEntity>[],
@@ -179,33 +170,33 @@ class ManufacturingLocalDataSourceImpl extends ManufacturingLocalDataSource {
       return List<ProductionByBuildingModel>.from(result)
           .map((e) => e.toEntity())
           .toList();
-    } catch (e) {
-      throw CacheException(message: '$e');
-    }
+    });
   }
 
   @override
   Future<SettingRatioByOrganizationEntity> getSettingRatioByOrganization(
       GetSettingRatioByOrganizationUseCaseParams params) async {
-    try {
-      final box = _hive.box(HiveBox.dataBox);
+    return await handleLocalDataSourceCall<SettingRatioByOrganizationEntity>(
+        () async {
+      final box = hive.box(HiveBox.dataBox);
       final result = box.get(
         'L1.SETTINGRATIO.${params.organizationId}',
-        defaultValue: SettingRatioByOrganizationModel.fromEntity(
-            SettingRatioByOrganizationEntity.empty(params.organizationId)),
+        defaultValue:
+            SettingRatioByOrganizationEntity.empty(params.organizationId),
       );
 
-      return (result as SettingRatioByOrganizationModel).toEntity();
-    } catch (e) {
-      throw CacheException(message: '$e');
-    }
+      return result is SettingRatioByOrganizationModel
+          ? result.toEntity()
+          : result;
+    });
   }
 
   @override
   Future<List<SettingRatioByBuildingEntity>> getSettingRatioByBuilding(
       GetSettingRatioByBuildingUseCaseParams params) async {
-    try {
-      final box = _hive.box(HiveBox.dataBox);
+    return await handleLocalDataSourceCall<List<SettingRatioByBuildingEntity>>(
+        () async {
+      final box = hive.box(HiveBox.dataBox);
       final result = box.get(
         'L2.SETTINGRATIO.${params.organizationId}.${params.building}',
         defaultValue: <SettingRatioByBuildingEntity>[],
@@ -214,16 +205,14 @@ class ManufacturingLocalDataSourceImpl extends ManufacturingLocalDataSource {
       return List<SettingRatioByBuildingModel>.from(result)
           .map((e) => e.toEntity())
           .toList();
-    } catch (e) {
-      throw CacheException(message: '$e');
-    }
+    });
   }
 
   @override
   Future<List<CostBudgetEntity>> getCostBudgetByOrganization(
       GetCostBudgetByOrganizationUseCaseParams params) async {
-    try {
-      final box = _hive.box(HiveBox.dataBox);
+    return await handleLocalDataSourceCall<List<CostBudgetEntity>>(() async {
+      final box = hive.box(HiveBox.dataBox);
       final result = box.get(
         'L1.COSTBUDGET.${params.organizationId}',
         defaultValue: <CostBudgetEntity>[],
@@ -232,16 +221,14 @@ class ManufacturingLocalDataSourceImpl extends ManufacturingLocalDataSource {
       return List<CostBudgetModel>.from(result)
           .map((e) => e.toEntity())
           .toList();
-    } catch (e) {
-      throw CacheException(message: '$e');
-    }
+    });
   }
 
   @override
   Future<List<CostBudgetEntity>> getCostBudgetByCategory(
       GetCostBudgetByCategoryUseCaseParams params) async {
-    try {
-      final box = _hive.box(HiveBox.dataBox);
+    return await handleLocalDataSourceCall<List<CostBudgetEntity>>(() async {
+      final box = hive.box(HiveBox.dataBox);
       final result = box.get(
         'L2.COSTBUDGET.${params.organizationId}.${params.category}',
         defaultValue: <CostBudgetEntity>[],
@@ -250,8 +237,6 @@ class ManufacturingLocalDataSourceImpl extends ManufacturingLocalDataSource {
       return List<CostBudgetModel>.from(result)
           .map((e) => e.toEntity())
           .toList();
-    } catch (e) {
-      throw CacheException(message: '$e');
-    }
+    });
   }
 }

@@ -19,7 +19,6 @@ mixin RepositoryHandlerMixin {
       ));
     } on NotFoundException catch (nfe) {
       return Left(NotFoundFailure(
-        message: nfe.message,
         code: nfe.statusCode,
       ));
     } on ServerException catch (se) {
@@ -36,6 +35,11 @@ mixin RepositoryHandlerMixin {
       return Left(Failure(
         message: ie.message,
         code: ie.code,
+      ));
+    } catch (e) {
+      return Left(Failure(
+        message: e.toString(),
+        code: 500,
       ));
     }
   }

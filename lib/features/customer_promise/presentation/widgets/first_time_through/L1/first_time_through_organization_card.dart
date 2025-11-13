@@ -43,16 +43,10 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
     }
 
     return Container(
-      decoration: BoxDecoration(
-        border: Border.all(
-          color: context.colors.borderColor,
-          width: .7,
-        ),
-        borderRadius: BorderRadius.circular(10),
+      decoration: context.cardDecoration.copyWith(
+        borderRadius: BorderRadius.circular(8),
         boxShadow: cardBoxShadow50,
-        color: context.colors.cardSurface,
       ),
-      margin: const EdgeInsets.symmetric(horizontal: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

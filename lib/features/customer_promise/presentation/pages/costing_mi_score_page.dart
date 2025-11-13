@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
@@ -9,7 +8,6 @@ import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../common/utils/map_color_util.dart';
-import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/error/failure.dart';
 import '../../../dashboard/presentation/widgets/bucket_header.dart';
@@ -76,13 +74,8 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
           if (state is FetchCostingMiScoreSuccess) {
             final costingMiScores = state.costingMiScores;
             final threshold = state.threshold;
-            final finalScores = costingMiScores
-                .map((costingMiScore) => costingMiScore.finalScore.toDouble);
-            final totalScore = finalScores
-                .fold(0.0, (sum, item) => sum + item)
-                .toStringAsFixed(0);
             final color = state.thresholds.isNotEmpty
-                ? MapColorUtil.instance.mapColor(totalScore, threshold)
+                ? MapColorUtil.instance.mapColor(state.totalScore, threshold)
                 : context.colors.greyKMK;
 
             return RefreshIndicator(
@@ -95,18 +88,10 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
                 slivers: [
                   SliverToBoxAdapter(
                     child: Container(
-                      decoration: BoxDecoration(
-                        color: context.colors.cardSurface,
-                        border: Border.all(
-                          color: context.colors.borderColor,
-                          width: 0.7,
-                        ),
-                        borderRadius: BorderRadius.circular(10),
-                        boxShadow: cardBoxShadow,
-                      ),
-                      margin: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 20.h,
+                      decoration: context.cardDecoration,
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 20,
                       ),
                       child: Column(
                         children: [
@@ -114,10 +99,10 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
                             bucketColor: color,
                             title: 'Costing (${costingMiScores.first.month})',
                           ),
-                          _buildTable(
-                            costingMiScores,
-                            threshold,
-                            color,
+                          _Table(
+                            miScores: state.costingMiScores,
+                            totalScore: state.totalScore,
+                            threshold: threshold,
                           ),
                         ],
                       ),
@@ -147,23 +132,15 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
                 slivers: [
                   SliverToBoxAdapter(
                     child: Container(
-                      decoration: BoxDecoration(
-                        color: context.colors.cardSurface,
-                        border: Border.all(
-                          color: context.colors.borderColor,
-                          width: 0.7,
-                        ),
-                        borderRadius: BorderRadius.circular(10),
-                        boxShadow: cardBoxShadow,
-                      ),
-                      margin: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 20.h,
+                      decoration: context.cardDecoration,
+                      margin: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 20,
                       ),
                       child: Column(
                         children: [
                           const BucketHeader(title: 'Costing'),
-                          _buildEmptyTable(),
+                          _EmptyTable(message: state.failure.message),
                         ],
                       ),
                     ),
@@ -186,274 +163,6 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
     );
   }
 
-  Widget _buildEmptyTable() {
-    return Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: 15,
-          vertical: 10,
-        ),
-        child: Column(
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                border: Border(
-                  bottom: BorderSide(
-                    width: 0.5,
-                    color: context.colors.borderColor,
-                  ),
-                ),
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    flex: 3,
-                    child: _buildTableCell(
-                      text: 'Name',
-                      textAlign: TextAlign.start,
-                      color: Colors.black,
-                    ),
-                  ),
-                  Expanded(
-                    flex: 2,
-                    child: _buildTableCell(
-                      text: 'Weight',
-                      textAlign: TextAlign.center,
-                      color: Colors.black,
-                    ),
-                  ),
-                  Expanded(
-                    flex: 2,
-                    child: _buildTableCell(
-                      text: 'Score',
-                      textAlign: TextAlign.center,
-                      color: Colors.black,
-                    ),
-                  ),
-                  Expanded(
-                    flex: 2,
-                    child: _buildTableCell(
-                      text: 'Final Score',
-                      textAlign: TextAlign.center,
-                      color: Colors.black,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                border: Border(
-                  bottom: BorderSide(
-                    width: 0.5,
-                    color: context.colors.borderColor,
-                  ),
-                ),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                child: Text(
-                  'Data Not Found',
-                  style: TextStyle(
-                    color: context.colors.onSurface,
-                    fontSize: 14.sp,
-                    fontWeight: FontWeight.w500,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ),
-            Row(
-              children: [
-                Expanded(
-                  flex: 7,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: Text(
-                      'Total Final Score',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: context.colors.blackKMK,
-                      ),
-                    ),
-                  ),
-                ),
-                Expanded(
-                  flex: 2,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: Text(
-                      'N/A',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: context.colors.greyKMK,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ));
-  }
-
-  Widget _buildTable(
-    List<CostingMiScoreEntity> costingMiScores,
-    ThresholdEntity threshold,
-    Color color,
-  ) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 10.h),
-      child: Column(
-        children: [
-          Table(
-            defaultVerticalAlignment: TableCellVerticalAlignment.middle,
-            columnWidths: const {
-              0: FlexColumnWidth(1.5),
-              1: FlexColumnWidth(),
-              2: FlexColumnWidth(),
-              3: FlexColumnWidth(),
-            },
-            children: [
-              TableRow(
-                decoration: BoxDecoration(
-                  border: Border(
-                    bottom: BorderSide(
-                      width: 0.5.h,
-                      color: context.colors.borderColor,
-                    ),
-                  ),
-                ),
-                children: [
-                  _buildTableCell(
-                    text: 'Name',
-                    textAlign: TextAlign.start,
-                    color: Colors.black,
-                  ),
-                  _buildTableCell(
-                    text: 'Weight',
-                    textAlign: TextAlign.center,
-                    color: Colors.black,
-                  ),
-                  _buildTableCell(
-                    text: 'Score',
-                    textAlign: TextAlign.center,
-                    color: Colors.black,
-                  ),
-                  _buildTableCell(
-                    text: 'Final Score',
-                    textAlign: TextAlign.center,
-                    color: Colors.black,
-                  ),
-                ],
-              ),
-              ...List.generate(costingMiScores.length, (index) {
-                final color = MapColorUtil.instance
-                    .mapColor(costingMiScores[index].score, threshold);
-
-                return TableRow(
-                  decoration: BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(
-                        width: 0.5.h,
-                        color: context.colors.borderColor,
-                      ),
-                    ),
-                  ),
-                  children: [
-                    _buildTableCell(
-                      isHeading: false,
-                      text: costingMiScores[index].indexName,
-                      textAlign: TextAlign.start,
-                      color: color,
-                    ),
-                    _buildTableCell(
-                      isHeading: false,
-                      text: costingMiScores[index].weight.replaceAll('%', ''),
-                      textAlign: TextAlign.center,
-                      color: color,
-                    ),
-                    _buildTableCell(
-                      isHeading: false,
-                      isScore: true,
-                      text: costingMiScores[index].score,
-                      color: color,
-                      textAlign: TextAlign.center,
-                    ),
-                    _buildTableCell(
-                      isHeading: false,
-                      text: costingMiScores[index].finalScore,
-                      color: color,
-                      textAlign: TextAlign.center,
-                    ),
-                  ],
-                );
-              }),
-              TableRow(
-                children: [
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: 10.h),
-                    child: Text(
-                      'Total Final Score',
-                      style: TextStyle(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w700,
-                        color: context.colors.blackKMK,
-                      ),
-                    ),
-                  ),
-                  const SizedBox.shrink(),
-                  const SizedBox.shrink(),
-                  Padding(
-                    padding: EdgeInsets.symmetric(vertical: 10.h),
-                    child: Text(
-                      costingMiScores
-                          .map((e) => double.tryParse(e.finalScore) ?? 0)
-                          .fold(0.0, (sum, item) => sum + item)
-                          .toStringAsFixed(0),
-                      style: TextStyle(
-                        fontSize: 12.sp,
-                        fontWeight: FontWeight.w700,
-                        color: color,
-                      ),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTableCell({
-    bool isHeading = true,
-    bool isScore = false,
-    required Color color,
-    required TextAlign textAlign,
-    required String text,
-  }) {
-    return TableCell(
-      child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 5.h),
-        child: Text(
-          text,
-          style: TextStyle(
-            fontSize: 12.sp,
-            fontWeight: isHeading ? FontWeight.w500 : FontWeight.w400,
-            color: isScore ? color : context.colors.blackKMK,
-          ),
-          textAlign: textAlign,
-        ),
-      ),
-    );
-  }
-
   void _onRangePicked(PickerDateRange range) {
     if (range.startDate == null || range.endDate == null) {
       return;
@@ -469,4 +178,253 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
       endDate: range.endDate,
     ));
   }
+}
+
+class _EmptyTable extends StatelessWidget {
+  const _EmptyTable({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: 15,
+        vertical: 10,
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                flex: 2,
+                child: Text('Name', style: context.headerStyle),
+              ),
+              Expanded(
+                child: Text('Weight', style: context.headerStyle),
+              ),
+              Expanded(
+                child: Text('Score', style: context.headerStyle),
+              ),
+              Expanded(
+                child: Text('Final Score', style: context.headerStyle),
+              ),
+            ],
+          ),
+          Divider(
+            thickness: .5,
+            color: context.colors.borderColor,
+          ),
+          Text(
+            message,
+            style: TextStyle(
+              color: context.colors.onSurface,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+          Divider(
+            thickness: .5,
+            color: context.colors.borderColor,
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                flex: 2,
+                child: Text(
+                  'Total Final Score',
+                  style: context.summaryStyle,
+                ),
+              ),
+              const Expanded(child: SizedBox()),
+              const Expanded(child: SizedBox()),
+              Expanded(
+                child: Text(
+                  'N/A',
+                  style: context.summaryStyle,
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Table extends StatelessWidget {
+  const _Table({
+    required this.miScores,
+    required this.totalScore,
+    required this.threshold,
+  });
+
+  final List<CostingMiScoreEntity> miScores;
+  final String totalScore;
+  final ThresholdEntity threshold;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = MapColorUtil.instance.mapColor(totalScore, threshold);
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
+      child: Column(
+        children: [
+          const Row(
+            children: [
+              Expanded(
+                flex: 2,
+                child: _HeaderCell(text: 'Name', textAlign: TextAlign.start),
+              ),
+              Expanded(child: _HeaderCell(text: 'Weight')),
+              Expanded(child: _HeaderCell(text: 'Score')),
+              Expanded(child: _HeaderCell(text: 'Final Score')),
+            ],
+          ),
+          Divider(
+            thickness: .5,
+            color: context.colors.borderColor,
+          ),
+          ListView.separated(
+            itemBuilder: (context, index) => _ContentRow(
+              miScore: miScores[index],
+              threshold: threshold,
+            ),
+            separatorBuilder: (context, index) => Divider(
+              height: 1,
+              thickness: .5,
+              color: context.colors.borderColor,
+            ),
+            itemCount: miScores.length,
+            padding: EdgeInsets.zero,
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+          ),
+          Divider(
+            thickness: .5,
+            color: context.colors.borderColor,
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Expanded(
+                flex: 2,
+                child: Text(
+                  'Total Final Score',
+                  style: context.summaryStyle,
+                ),
+              ),
+              const Expanded(child: SizedBox()),
+              const Expanded(child: SizedBox()),
+              Expanded(
+                child: Text(
+                  totalScore,
+                  style: context.summaryStyle.copyWith(color: color),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HeaderCell extends StatelessWidget {
+  const _HeaderCell({
+    required this.text,
+    this.textAlign = TextAlign.center,
+  });
+
+  final String text;
+  final TextAlign textAlign;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      child: Text(
+        text,
+        style: context.headerStyle,
+        textAlign: textAlign,
+      ),
+    );
+  }
+}
+
+class _ContentCell extends StatelessWidget {
+  const _ContentCell({
+    required this.text,
+    this.textAlign = TextAlign.center,
+    this.color,
+  });
+
+  final String text;
+  final TextAlign textAlign;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 5),
+      child: Text(
+        text,
+        style: context.contentStyle.copyWith(color: color),
+        textAlign: textAlign,
+      ),
+    );
+  }
+}
+
+class _ContentRow extends StatelessWidget {
+  const _ContentRow({
+    required this.miScore,
+    required this.threshold,
+  });
+
+  final CostingMiScoreEntity miScore;
+  final ThresholdEntity threshold;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = MapColorUtil.instance.mapColor(miScore.score, threshold);
+
+    return Row(
+      children: [
+        Expanded(
+          flex: 2,
+          child: _ContentCell(
+            text: miScore.indexName,
+            textAlign: TextAlign.start,
+          ),
+        ),
+        Expanded(
+          child: _ContentCell(text: '${miScore.weight.removePercentToDouble}'),
+        ),
+        Expanded(child: _ContentCell(text: miScore.score, color: color)),
+        Expanded(child: _ContentCell(text: miScore.finalScore)),
+      ],
+    );
+  }
+}
+
+extension on BuildContext {
+  TextStyle get headerStyle => TextStyle(
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+        color: colors.blackKMK,
+      );
+  TextStyle get contentStyle => TextStyle(
+        fontSize: 12,
+        fontWeight: FontWeight.w400,
+        color: colors.blackKMK,
+      );
+  TextStyle get summaryStyle => TextStyle(
+        fontSize: 12,
+        fontWeight: FontWeight.w700,
+        color: colors.blackKMK,
+      );
 }

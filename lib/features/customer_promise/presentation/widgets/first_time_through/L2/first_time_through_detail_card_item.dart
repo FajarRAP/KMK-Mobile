@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../../common/utils/map_color_util.dart';
-import '../../../../../../core/configs/constants/constants.dart';
 import '../../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../../core/shared/shared_methods.dart';
 import '../../../../../dashboard/presentation/widgets/bucket_header.dart';
@@ -33,14 +32,8 @@ class _FirstTimeThroughDetailCardItemWidgetState
     final report = widget.firstTimeThroughCategory.report;
 
     return Container(
-      decoration: BoxDecoration(
-        border: Border.all(
-          color: context.colors.borderColor,
-          width: .7,
-        ),
-        borderRadius: BorderRadius.circular(10),
-        boxShadow: cardBoxShadow,
-        color: context.colors.cardSurface,
+      decoration: context.cardDecoration.copyWith(
+        borderRadius: BorderRadius.circular(8),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -124,11 +117,11 @@ class _Table extends StatelessWidget {
     final headerStyle = TextStyle(
       fontSize: 12,
       fontWeight: FontWeight.w500,
-      color: context.colors.onSurface,
+      color: context.colors.resultTextColor,
     );
     final rowStyle = TextStyle(
       fontSize: 12,
-      color: context.colors.onSurface,
+      color: context.colors.resultTextColor,
       fontWeight: FontWeight.w400,
     );
 

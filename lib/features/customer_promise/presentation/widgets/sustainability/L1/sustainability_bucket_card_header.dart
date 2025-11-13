@@ -26,7 +26,7 @@ class SustainabilityBucketCardHeader extends StatelessWidget {
             style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
-              color: context.colors.onSurface,
+              color: context.colors.resultTextColor,
             ),
           ),
         ),
@@ -41,7 +41,9 @@ class SustainabilityBucketCardHeader extends StatelessWidget {
                   style: TextStyle(
                     fontSize: 30,
                     fontWeight: FontWeight.w600,
-                    color: color,
+                    color: color == context.colors.greyKMK
+                        ? context.colors.resultTextColor
+                        : color,
                   ),
                 ),
               ),

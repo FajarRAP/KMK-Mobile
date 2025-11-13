@@ -14,7 +14,7 @@ class Failure extends Equatable {
 }
 
 class NotFoundFailure extends Failure {
-  const NotFoundFailure({required super.message, super.code});
+  const NotFoundFailure({super.message = 'Data Not Found', super.code});
 }
 
 class ServerFailure extends Failure {

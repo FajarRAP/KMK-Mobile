@@ -1,9 +1,7 @@
-import 'dart:io';
-
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/error/failure.dart';
-import '../../../../core/exceptions/exceptions.dart';
+import '../../../../core/mixins/repository_handler_mixin.dart';
 import '../../../../core/services/network_info_service.dart';
 import '../../domain/entities/cost_budget_entity.dart';
 import '../../domain/entities/production_by_building_entity.dart';
@@ -20,7 +18,9 @@ import '../../domain/usecases/get_setting_ratio_by_organization_use_case.dart';
 import '../datasources/local/manufacturing_local_data_source.dart';
 import '../datasources/remote/manufacturing_remote_data_source.dart';
 
-class ManufacturingRepositoryImpl implements ManufacturingRepository {
+class ManufacturingRepositoryImpl
+    with RepositoryHandlerMixin
+    implements ManufacturingRepository {
   const ManufacturingRepositoryImpl({
     required this.manufacturingLocalDataSource,
     required this.manufacturingRemoteDataSource,
@@ -35,7 +35,7 @@ class ManufacturingRepositoryImpl implements ManufacturingRepository {
   Future<Either<Failure, ProductionByOrganizationEntity>>
       getProductionByOrganization(
           GetProductionByOrganizationUseCaseParams params) async {
-    try {
+    return await handleRepositoryCall<ProductionByOrganizationEntity>(() async {
       final hasConnection = await networkInfoService.hasConnection;
 
       if (hasConnection) {
@@ -44,46 +44,22 @@ class ManufacturingRepositoryImpl implements ManufacturingRepository {
         await manufacturingLocalDataSource.cacheProductionByOrganization(
             params, result);
 
-        return Right(result);
+        return result;
       } else {
         final result = await manufacturingLocalDataSource
             .getProductionByOrganization(params);
 
-        return Right(result);
+        return result;
       }
-    } on CacheException catch (ce) {
-      return Left(CacheFailure(
-        message: ce.message,
-        code: ce.code,
-      ));
-    } on NotFoundException catch (ne) {
-      return Left(NotFoundFailure(
-        message: ne.message,
-        code: ne.statusCode,
-      ));
-    } on ServerException catch (se) {
-      return Left(ServerFailure(
-        message: se.message,
-        code: se.statusCode,
-      ));
-    } on SocketException catch (se) {
-      return Left(NetworkFailure(
-        message: se.message,
-        code: 500,
-      ));
-    } on InternalException catch (ie) {
-      return Left(Failure(
-        message: ie.message,
-        code: ie.code,
-      ));
-    }
+    });
   }
 
   @override
   Future<Either<Failure, List<ProductionByBuildingEntity>>>
       getProductionByBuilding(
           GetProductionByBuildingUseCaseParams params) async {
-    try {
+    return await handleRepositoryCall<List<ProductionByBuildingEntity>>(
+        () async {
       final hasConnection = await networkInfoService.hasConnection;
 
       if (hasConnection) {
@@ -92,46 +68,22 @@ class ManufacturingRepositoryImpl implements ManufacturingRepository {
         await manufacturingLocalDataSource.cacheProductionByBuilding(
             params, result);
 
-        return Right(result);
+        return result;
       } else {
         final result =
             await manufacturingLocalDataSource.getProductionByBuilding(params);
 
-        return Right(result);
+        return result;
       }
-    } on CacheException catch (ce) {
-      return Left(CacheFailure(
-        message: ce.message,
-        code: ce.code,
-      ));
-    } on NotFoundException catch (ne) {
-      return Left(NotFoundFailure(
-        message: ne.message,
-        code: ne.statusCode,
-      ));
-    } on ServerException catch (se) {
-      return Left(ServerFailure(
-        message: se.message,
-        code: se.statusCode,
-      ));
-    } on SocketException catch (se) {
-      return Left(NetworkFailure(
-        message: se.message,
-        code: 500,
-      ));
-    } on InternalException catch (ie) {
-      return Left(Failure(
-        message: ie.message,
-        code: ie.code,
-      ));
-    }
+    });
   }
 
   @override
   Future<Either<Failure, SettingRatioByOrganizationEntity>>
       getSettingRatioByOrganization(
           GetSettingRatioByOrganizationUseCaseParams params) async {
-    try {
+    return await handleRepositoryCall<SettingRatioByOrganizationEntity>(
+        () async {
       final hasConnection = await networkInfoService.hasConnection;
 
       if (hasConnection) {
@@ -140,46 +92,22 @@ class ManufacturingRepositoryImpl implements ManufacturingRepository {
         await manufacturingLocalDataSource.cacheSettingRatioByOrganization(
             params, result);
 
-        return Right(result);
+        return result;
       } else {
         final result = await manufacturingLocalDataSource
             .getSettingRatioByOrganization(params);
 
-        return Right(result);
+        return result;
       }
-    } on CacheException catch (ce) {
-      return Left(CacheFailure(
-        message: ce.message,
-        code: ce.code,
-      ));
-    } on NotFoundException catch (ne) {
-      return Left(NotFoundFailure(
-        message: ne.message,
-        code: ne.statusCode,
-      ));
-    } on ServerException catch (se) {
-      return Left(ServerFailure(
-        message: se.message,
-        code: se.statusCode,
-      ));
-    } on SocketException catch (se) {
-      return Left(NetworkFailure(
-        message: se.message,
-        code: 500,
-      ));
-    } on InternalException catch (ie) {
-      return Left(Failure(
-        message: ie.message,
-        code: ie.code,
-      ));
-    }
+    });
   }
 
   @override
   Future<Either<Failure, List<SettingRatioByBuildingEntity>>>
       getSettingRatioByBuilding(
           GetSettingRatioByBuildingUseCaseParams params) async {
-    try {
+    return await handleRepositoryCall<List<SettingRatioByBuildingEntity>>(
+        () async {
       final hasConnection = await networkInfoService.hasConnection;
 
       if (hasConnection) {
@@ -188,45 +116,20 @@ class ManufacturingRepositoryImpl implements ManufacturingRepository {
         await manufacturingLocalDataSource.cacheSettingRatioByBuilding(
             params, result);
 
-        return Right(result);
+        return result;
       } else {
         final result = await manufacturingLocalDataSource
             .getSettingRatioByBuilding(params);
 
-        return Right(result);
+        return result;
       }
-    } on CacheException catch (ce) {
-      return Left(CacheFailure(
-        message: ce.message,
-        code: ce.code,
-      ));
-    } on NotFoundException catch (ne) {
-      return Left(NotFoundFailure(
-        message: ne.message,
-        code: ne.statusCode,
-      ));
-    } on ServerException catch (se) {
-      return Left(ServerFailure(
-        message: se.message,
-        code: se.statusCode,
-      ));
-    } on SocketException catch (se) {
-      return Left(NetworkFailure(
-        message: se.message,
-        code: 500,
-      ));
-    } on InternalException catch (ie) {
-      return Left(Failure(
-        message: ie.message,
-        code: ie.code,
-      ));
-    }
+    });
   }
 
   @override
   Future<Either<Failure, List<CostBudgetEntity>>> getCostBudgetByOrganization(
       GetCostBudgetByOrganizationUseCaseParams params) async {
-    try {
+    return await handleRepositoryCall<List<CostBudgetEntity>>(() async {
       final hasConnection = await networkInfoService.hasConnection;
 
       if (hasConnection) {
@@ -235,46 +138,20 @@ class ManufacturingRepositoryImpl implements ManufacturingRepository {
         await manufacturingLocalDataSource.cacheCostBudgetByOrganization(
             params, result);
 
-        return Right(result);
+        return result;
       } else {
         final result = await manufacturingLocalDataSource
             .getCostBudgetByOrganization(params);
 
-        return Right(result);
+        return result;
       }
-    } on CacheException catch (ce) {
-      return Left(CacheFailure(
-        message: ce.message,
-        code: ce.code,
-      ));
-    } on NotFoundException catch (ne) {
-      return Left(
-        NotFoundFailure(
-          message: ne.message,
-          code: ne.statusCode,
-        ),
-      );
-    } on ServerException catch (se) {
-      return Left(
-        ServerFailure(
-          message: se.message,
-          code: se.statusCode,
-        ),
-      );
-    } on InternalException catch (ie) {
-      return Left(
-        Failure(
-          message: ie.message,
-          code: ie.code,
-        ),
-      );
-    }
+    });
   }
 
   @override
   Future<Either<Failure, List<CostBudgetEntity>>> getCostBudgetByCategory(
       GetCostBudgetByCategoryUseCaseParams params) async {
-    try {
+    return await handleRepositoryCall<List<CostBudgetEntity>>(() async {
       final hasConnection = await networkInfoService.hasConnection;
 
       if (hasConnection) {
@@ -283,39 +160,13 @@ class ManufacturingRepositoryImpl implements ManufacturingRepository {
         await manufacturingLocalDataSource.cacheCostBudgetByCategory(
             params, result);
 
-        return Right(result);
+        return result;
       } else {
         final result =
             await manufacturingLocalDataSource.getCostBudgetByCategory(params);
 
-        return Right(result);
+        return result;
       }
-    } on CacheException catch (ce) {
-      return Left(CacheFailure(
-        message: ce.message,
-        code: ce.code,
-      ));
-    } on NotFoundException catch (ne) {
-      return Left(
-        NotFoundFailure(
-          message: ne.message,
-          code: ne.statusCode,
-        ),
-      );
-    } on ServerException catch (se) {
-      return Left(
-        ServerFailure(
-          message: se.message,
-          code: se.statusCode,
-        ),
-      );
-    } on InternalException catch (ie) {
-      return Left(
-        Failure(
-          message: ie.message,
-          code: ie.code,
-        ),
-      );
-    }
+    });
   }
 }
