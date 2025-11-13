@@ -36,7 +36,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
         children: [
           Container(
             decoration: BoxDecoration(
-              color: context.colors.cardSurface,
+              color: context.colors.cardColor,
               border: Border.all(
                 color: context.colors.borderColor,
                 width: 0.7.dg,

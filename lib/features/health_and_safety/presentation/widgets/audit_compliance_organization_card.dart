@@ -48,7 +48,7 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
             ),
             borderRadius: BorderRadius.circular(10),
             boxShadow: cardBoxShadow,
-            color: context.colors.cardSurface,
+            color: context.colors.primaryBackgroundColor,
           ),
           margin: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
@@ -177,20 +177,20 @@ class _DailyCard extends StatelessWidget {
             thresholds
                 .firstWhere((e) => e.thresholdName.toLowerCase() == 'audit'),
           )
-        : context.colors.greyKMK;
+        : context.colors.resultTextColor;
     final majorFindingsColor = thresholds.isNotEmpty
         ? MapColorUtil.instance.mapColor(
             majorFindings.achievement,
             thresholds.firstWhere(
                 (e) => e.thresholdName.toLowerCase() == 'internal audit'),
           )
-        : context.colors.greyKMK;
+        : context.colors.resultTextColor;
 
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: context.colors.borderColor),
         borderRadius: BorderRadius.circular(5),
-        color: context.colors.cardSurfaceSoft,
+        color: context.colors.cardColor,
       ),
       margin: const EdgeInsets.symmetric(horizontal: 10),
       child: Column(
@@ -319,7 +319,7 @@ class _MonthlyCard extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border.all(color: context.colors.borderColor),
         borderRadius: BorderRadius.circular(5),
-        color: context.colors.cardSurfaceSoft,
+        color: context.colors.cardColor,
       ),
       margin: const EdgeInsets.symmetric(horizontal: 10),
       child: Column(
@@ -384,7 +384,7 @@ class _QuarterlyCard extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border.all(color: context.colors.borderColor),
         borderRadius: BorderRadius.circular(5),
-        color: context.colors.cardSurfaceSoft,
+        color: context.colors.cardColor,
       ),
       margin: const EdgeInsets.symmetric(horizontal: 10),
       child: Column(
@@ -480,7 +480,7 @@ class _YearlyCard extends StatelessWidget {
         ),
         borderRadius: BorderRadius.circular(10),
         boxShadow: cardBoxShadow,
-        color: context.colors.cardSurfaceSoft,
+        color: context.colors.cardColor,
       ),
       margin: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
