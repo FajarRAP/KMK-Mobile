@@ -53,21 +53,12 @@ class RouterObserver extends NavigatorObserver {
                 );
                 break;
               case 'L2':
-                manufacturingBloc
-                  ..add(
-                    GetProductionByOrganizationEvent(
-                      organizationId: 'K1',
-                      startDate: dateFilterBloc.startDate,
-                      endDate: dateFilterBloc.endDate,
-                    ),
-                  )
-                  ..add(
-                    GetProductionByOrganizationEvent(
-                      organizationId: 'K6',
-                      startDate: dateFilterBloc.startDate,
-                      endDate: dateFilterBloc.endDate,
-                    ),
-                  );
+                manufacturingBloc.add(
+                  GetProductionByOrganizationEvent(
+                    startDate: dateFilterBloc.startDate,
+                    endDate: dateFilterBloc.endDate,
+                  ),
+                );
                 break;
             }
             break;
@@ -84,21 +75,12 @@ class RouterObserver extends NavigatorObserver {
                 );
                 break;
               case 'L2':
-                manufacturingBloc
-                  ..add(
-                    GetSettingRatioByOrganizationEvent(
-                      organizationId: 'K1',
-                      startDate: dateFilterBloc.startDate,
-                      endDate: dateFilterBloc.endDate,
-                    ),
-                  )
-                  ..add(
-                    GetSettingRatioByOrganizationEvent(
-                      organizationId: 'K6',
-                      startDate: dateFilterBloc.startDate,
-                      endDate: dateFilterBloc.endDate,
-                    ),
-                  );
+                manufacturingBloc.add(
+                  GetSettingRatioByOrganizationEvent(
+                    startDate: dateFilterBloc.startDate,
+                    endDate: dateFilterBloc.endDate,
+                  ),
+                );
                 break;
             }
             break;

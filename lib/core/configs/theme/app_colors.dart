@@ -201,7 +201,7 @@ class AppColorsLight implements AppColorsInterface {
   Color get badgeColor => const Color(0xffF21821);
 
   @override
-  Color get softGreyColor => const Color(0xff9292A3);
+  Color get softGreyColor => const Color(0xFF9292A3);
 
   @override
   Color get hintTextColor => const Color(0xffAAAAAA);
@@ -216,7 +216,7 @@ class AppColorsLight implements AppColorsInterface {
   Color get darkGreenColor => const Color(0xff47A447);
 
   @override
-  Color get linearProgressBgColor => const Color(0xffD9D9D9);
+  Color get linearProgressBgColor => const Color(0xFFD9D9D9);
 
   @override
   Color get borderColor => const Color(0xffDDDDDD);
@@ -231,7 +231,7 @@ class AppColorsLight implements AppColorsInterface {
   Color get redKMK => const Color(0xffD2322D);
 
   @override
-  Color get greyKMK => const Color(0xff495057);
+  Color get greyKMK => const Color(0xFF495057);
 
   @override
   Color get yellowKMK => const Color(0xFFED9C28);
@@ -308,7 +308,7 @@ class AppColorsLight implements AppColorsInterface {
   Color get darkRedColor => const Color(0xffD32F2F);
 
   @override
-  Color get cardColor => const Color(0xffFFFFFF);
+  Color get cardColor => const Color(0xFFFFFFFF);
 
   @override
   Color get backgroundColor => const Color(0xffFFFFFF);
@@ -371,7 +371,7 @@ class AppColorsLight implements AppColorsInterface {
   Color get unobscuredColor => const Color(0xff888888);
 
   @override
-  Color get primaryBackgroundColor => const Color(0xffFFFFFF);
+  Color get primaryBackgroundColor => const Color(0xFFFFFFFF);
 
   @override
   Color get accessLockedColor => const Color(0xFF202020);
@@ -383,7 +383,7 @@ class AppColorsLight implements AppColorsInterface {
   Color get cardSurfaceSoft => const Color(0xFFFFFFFF);
 
   @override
-  Color get onSurfaceSoft => const Color(0xFF9292A3);
+  Color get onSurfaceSoft => const Color(0xFF202020);
 
   @override
   Color get onSurface => const Color(0xFF202020);
@@ -465,7 +465,7 @@ class AppColorsDark implements AppColorsInterface {
   Color get badgeColor => const Color(0xffF21821);
 
   @override
-  Color get softGreyColor => const Color(0xffBDBDBD);
+  Color get softGreyColor => const Color(0xFF9292A3);
 
   @override
   Color get hintTextColor => const Color(0xffCED4DA);
@@ -480,7 +480,7 @@ class AppColorsDark implements AppColorsInterface {
   Color get darkGreenColor => const Color(0xff66BB6A);
 
   @override
-  Color get linearProgressBgColor => const Color(0xff313437);
+  Color get linearProgressBgColor => const Color(0xFFD9D9D9);
 
   @override
   Color get borderColor => const Color(0xff45455C);
@@ -489,15 +489,13 @@ class AppColorsDark implements AppColorsInterface {
   Color get greenBgCardColor => const Color(0xff2C4A2D);
 
   @override
-  // Color get greenKMK => const Color(0xFF60A154);
   Color get greenKMK => const Color(0xFF47A447);
 
   @override
-  // Color get redKMK => const Color(0xFFC13F32);
   Color get redKMK => const Color(0xFFD2322D);
 
   @override
-  Color get greyKMK => const Color(0xFF313437);
+  Color get greyKMK => const Color(0xFF495057);
 
   @override
   Color get yellowKMK => const Color(0xFFE29F43);
@@ -575,7 +573,7 @@ class AppColorsDark implements AppColorsInterface {
   Color get darkRedColor => const Color(0xffE57373);
 
   @override
-  Color get cardColor => const Color(0xff212529);
+  Color get cardColor => const Color(0xFF212529);
 
   @override
   Color get backgroundColor => const Color(0xff1A1D21);
@@ -638,22 +636,22 @@ class AppColorsDark implements AppColorsInterface {
   Color get unobscuredColor => const Color(0xff888888);
 
   @override
-  Color get primaryBackgroundColor => const Color(0xff1A1D21);
+  Color get primaryBackgroundColor => const Color(0xFF1A1D21);
 
   @override
   Color get accessLockedColor => const Color(0xFFFFFFFF);
 
   @override
-  Color get cardSurface => const Color(0xFF212529);
+  Color get cardSurface => const Color(0xFF202020);
 
   @override
-  Color get cardSurfaceSoft => const Color(0xFF212529);
+  Color get cardSurfaceSoft => const Color(0xFF2C2C45);
 
   @override
-  Color get onSurfaceSoft => const Color(0xFFBDBDBD);
+  Color get onSurfaceSoft => const Color(0xFFFFFFFF);
 
   @override
-  Color get onSurface => const Color(0xFFCED4DA);
+  Color get onSurface => const Color(0xFFFFFFFF);
 
   @override
   Color get bodyColor => const Color(0xFF1A1D21);

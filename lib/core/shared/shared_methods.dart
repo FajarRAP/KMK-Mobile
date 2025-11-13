@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 
 import '../../features/dashboard/domain/entities/summary_entity.dart';
 import '../configs/assets/app_vectors.dart';
+import '../configs/constants/constants.dart';
 import '../configs/theme/app_colors.dart';
 import '../configs/theme/app_theme.dart';
 import '../domain/entities/target_entity.dart';
@@ -133,6 +134,15 @@ extension ThemeContext on BuildContext {
   AppColorExtension get colors =>
       Theme.of(this).extension<AppColorExtension>()!;
 
+  BoxDecoration get cardDecoration => BoxDecoration(
+      color: colors.primaryBackgroundColor,
+      border: Border.all(
+        color: colors.borderColor,
+        width: .7,
+      ),
+      borderRadius: BorderRadius.circular(10),
+      boxShadow: cardBoxShadow);
+
   bool get isDarkMode => Theme.of(this).brightness == Brightness.dark;
 }
 
@@ -155,6 +165,10 @@ extension ListTargetEntityExtension on List<TargetEntity> {
   TargetEntity getByName(String name) =>
       firstWhere((threshold) => threshold.loweredName == name.toLowerCase(),
           orElse: TargetEntity.empty);
+}
+
+extension NumExtension on num {
+  String get toFormattedString => NumberFormat('#,###').format(this);
 }
 
 bool isOverBudget(SummaryEntity? summary) =>

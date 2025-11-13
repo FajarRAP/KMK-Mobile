@@ -1,20 +1,19 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
-import '../../../../../common/utils/formatter_util.dart';
 import '../../../../../common/widgets/app_bar_widget.dart';
-import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
+import '../../../../common/widgets/data_not_found.dart';
+import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/error/failure.dart';
+import '../../../../core/presentation/widgets/loading_indicator.dart';
+import '../../../../core/presentation/widgets/sliver_footer.dart';
+import '../../domain/entities/cost_budget_entity.dart';
 import '../bloc/manufacturing_bloc.dart';
-import '../utils/cost_budget_util.dart';
-import '../widgets/cost_budget_by_category_item_widget.dart';
-import '../widgets/item_not_found_widget.dart';
+import '../widgets/cost_budget/L2/cost_budget_by_category_card.dart';
 
 class CostBudgetDetailPage extends StatefulWidget {
   const CostBudgetDetailPage({
@@ -75,137 +74,130 @@ class _CostBudgetDetailPageState extends State<CostBudgetDetailPage> {
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(140),
         child: AppBarWidget(
-          title: 'Detail Information',
-          hasSwitch: false,
-          hasBackButton: true,
+          onBackButtonPressed: context.pop,
           onWeeklySubmit: _onRangePicked,
           onMonthlySelectionChanged: _onRangePicked,
           onCustomSubmit: _onRangePicked,
-          onBackButtonPressed: context.pop,
+          title: 'Detail Information',
         ),
       ),
       body: BlocConsumer<ManufacturingBloc, ManufacturingState>(
+        buildWhen: (previous, current) => current is CostBudgetByCategoryState,
         listener: (context, state) {
-          if (state is GetCostBudgetByCategoryFailure) {
-            log('failure; ${state.failure}');
-            if (state.failure is NotFoundFailure) {
-              showCustomSnackbar(context, 'Data Not Found');
-            } else {
-              showCustomSnackbar(context, state.failure.message);
-            }
+          if (state is GetCostBudgetByCategoryFailure &&
+              state.failure is NotFoundFailure) {
+            dangerFlushbar(state.failure.message).show(context);
           }
         },
         builder: (context, state) {
           if (state is GetCostBudgetByCategoryLoading) {
-            return const Center(
-              child: CircularProgressIndicator.adaptive(),
-            );
-          } else if (state is GetCostBudgetByCategoryFailure) {
-            return ItemNotFoundWidget(
+            return const LoadingIndicator();
+          }
+
+          if (state is GetCostBudgetByCategorySuccess) {
+            return _SuccessWidget(
               organizationId: widget.organizationId,
               category: widget.category,
+              costBudgets: state.data.$2,
+              threshold: state.data.$1,
             );
-          } else if (state is GetCostBudgetByCategorySuccess) {
-            final costBudgets = state.costBudgets;
-            final threshold = state.threshold;
+          }
 
-            return LayoutBuilder(
-              builder: (context, constraints) {
-                return RefreshIndicator(
-                  onRefresh: () async => _manufacturingBloc
-                      .add(_getCostBudgetByCategoryEvent.copyWith(
-                    startDate: _dateFilterBloc.startDate,
-                    endDate: _dateFilterBloc.endDate,
-                  )),
-                  child: SingleChildScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minHeight: constraints.maxHeight,
-                      ),
-                      child: IntrinsicHeight(
-                        child: Column(
-                          children: [
-                            Container(
-                              margin: const EdgeInsets.fromLTRB(10, 20, 10, 20),
-                              padding: const EdgeInsets.only(bottom: 10),
-                              decoration: BoxDecoration(
-                                color: context.colors.primaryBackgroundColor,
-                                border: Border.all(
-                                  color: context.colors.borderColor,
-                                  width: 0.7,
-                                ),
-                                borderRadius: BorderRadius.circular(8),
-                                boxShadow: [
-                                  BoxShadow(
-                                    offset: const Offset(0, 4),
-                                    color: Colors.black.withValues(alpha: 0.07),
-                                    blurRadius: 50,
-                                  ),
-                                ],
-                              ),
-                              child: Column(
-                                children: [
-                                  Container(
-                                    height: 35,
-                                    padding: const EdgeInsets.only(left: 12),
-                                    decoration: BoxDecoration(
-                                      color:
-                                          CostBudgetUtil.determineBucketColor(
-                                        context,
-                                        costBudgets,
-                                        threshold,
-                                      ),
-                                      borderRadius: const BorderRadius.only(
-                                        topLeft: Radius.circular(8),
-                                        topRight: Radius.circular(8),
-                                      ),
-                                    ),
-                                    child: Align(
-                                      alignment: Alignment.centerLeft,
-                                      child: Text(
-                                        '${widget.organizationId} - ${FormatterUtil.capitalizeFirstLetter(widget.category)}',
-                                        style: const TextStyle(
-                                          fontSize: 16,
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w500,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  ...costBudgets.isNotEmpty
-                                      ? List.generate(costBudgets.length,
-                                          (index) {
-                                          final costBudget = costBudgets[index];
-                                          return CostBudgetByCategoryItemWidget(
-                                            costBudget: costBudget,
-                                            threshold: threshold,
-                                          );
-                                        })
-                                      : [
-                                          ItemNotFoundWidget(
-                                            organizationId:
-                                                widget.organizationId,
-                                            category: widget.category,
-                                          ),
-                                        ],
-                                ],
-                              ),
-                            ),
-                            const Spacer(),
-                            const FooterWidget(text: '-'),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              },
+          if (state is GetCostBudgetByCategoryFailure) {
+            return _NotFoundWidget(
+              organizationId: widget.organizationId,
+              category: widget.category,
             );
           }
 
           return const SizedBox();
         },
+      ),
+    );
+  }
+}
+
+class _SuccessWidget extends StatelessWidget {
+  const _SuccessWidget({
+    required this.organizationId,
+    required this.category,
+    required this.costBudgets,
+    required this.threshold,
+  });
+
+  final String organizationId;
+  final String category;
+  final List<CostBudgetEntity> costBudgets;
+  final ThresholdEntity threshold;
+
+  @override
+  Widget build(BuildContext context) {
+    final manufacturingBloc = context.read<ManufacturingBloc>();
+    final dateFilterBloc = context.read<DateFilterBloc>();
+    final event = GetCostBudgetByCategoryEvent(
+      organizationId: organizationId,
+      category: category,
+      startDate: dateFilterBloc.startDate,
+      endDate: dateFilterBloc.endDate,
+    );
+
+    return RefreshIndicator(
+      onRefresh: () async => manufacturingBloc.add(event),
+      child: CustomScrollView(
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 20,
+            ),
+            sliver: SliverToBoxAdapter(
+              child: CostBudgetByCategoryCard(
+                organizationId: organizationId,
+                category: category,
+                costBudgets: costBudgets,
+                threshold: threshold,
+              ),
+            ),
+          ),
+          const SliverFooter(),
+        ],
+      ),
+    );
+  }
+}
+
+class _NotFoundWidget extends StatelessWidget {
+  const _NotFoundWidget({
+    required this.organizationId,
+    required this.category,
+  });
+
+  final String organizationId;
+  final String category;
+
+  @override
+  Widget build(BuildContext context) {
+    final manufacturingBloc = context.read<ManufacturingBloc>();
+    final dateFilterBloc = context.read<DateFilterBloc>();
+    final event = GetCostBudgetByCategoryEvent(
+      organizationId: organizationId,
+      category: category,
+      startDate: dateFilterBloc.startDate,
+      endDate: dateFilterBloc.endDate,
+    );
+
+    return RefreshIndicator(
+      onRefresh: () async => manufacturingBloc.add(event),
+      child: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: DataNotFound(
+              title: '${organizationId} - ${category.toTitleCase}',
+              message: 'DATA NOT FOUND',
+            ),
+          ),
+          const SliverFooter(),
+        ],
       ),
     );
   }

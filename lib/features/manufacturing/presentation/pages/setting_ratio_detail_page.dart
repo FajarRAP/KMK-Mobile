@@ -1,24 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
-import '../../../../common/widgets/footer_widget.dart';
+import '../../../../common/widgets/data_not_found.dart';
+import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../core/presentation/widgets/loading_indicator.dart';
+import '../../../../core/presentation/widgets/sliver_footer.dart';
 import '../../../../core/shared/shared_methods.dart';
+import '../../domain/entities/setting_ratio_by_building_entity.dart';
 import '../bloc/manufacturing_bloc.dart';
-import '../widgets/setting_ratio_by_building_item_widget.dart';
+import '../widgets/setting_ratio/L2/setting_ratio_by_building_item.dart';
 
 class SettingRatioDetailPage extends StatefulWidget {
   const SettingRatioDetailPage({
     super.key,
-    required this.orgId,
+    required this.organizationId,
     required this.building,
   });
 
-  final String orgId, building;
+  final String organizationId;
+  final String building;
 
   @override
   State<SettingRatioDetailPage> createState() => _SettingRatioDetailPageState();
@@ -27,7 +32,7 @@ class SettingRatioDetailPage extends StatefulWidget {
 class _SettingRatioDetailPageState extends State<SettingRatioDetailPage> {
   late final ManufacturingBloc _manufacturingBloc;
   late final DateFilterBloc _dateFilterBloc;
-  late final GetSettingRatioByBuildingEvent _getSettingRatioByBuildingEvent;
+  late final GetSettingRatioByBuildingEvent _event;
 
   @override
   void initState() {
@@ -36,14 +41,14 @@ class _SettingRatioDetailPageState extends State<SettingRatioDetailPage> {
     _dateFilterBloc = context.read<DateFilterBloc>();
     _manufacturingBloc = context.read<ManufacturingBloc>();
 
-    _getSettingRatioByBuildingEvent = GetSettingRatioByBuildingEvent(
-      organizationId: widget.orgId,
+    _event = GetSettingRatioByBuildingEvent(
+      organizationId: widget.organizationId,
       startDate: _dateFilterBloc.state.startDate,
       endDate: _dateFilterBloc.state.endDate,
       building: widget.building,
     );
 
-    _manufacturingBloc..add(_getSettingRatioByBuildingEvent);
+    _manufacturingBloc..add(_event);
   }
 
   @override
@@ -52,72 +57,40 @@ class _SettingRatioDetailPageState extends State<SettingRatioDetailPage> {
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(140),
         child: AppBarWidget(
-          title: 'Detail Information',
-          hasSwitch: false,
-          hasBackButton: true,
+          onBackButtonPressed: context.pop,
           onWeeklySubmit: _onRangePicked,
           onMonthlySelectionChanged: _onRangePicked,
           onCustomSubmit: _onRangePicked,
-          onBackButtonPressed: context.pop,
+          title: 'Detail Information',
         ),
       ),
       body: BlocConsumer<ManufacturingBloc, ManufacturingState>(
+        buildWhen: (previous, current) =>
+            current is GetSettingRatioByBuildingState,
         listenWhen: (previous, current) =>
             current is GetSettingRatioByBuildingState,
         listener: (context, state) {
-          if (state is SettingRatioByBuildingFailure) {
-            showCustomSnackbar(context, state.errorMessage);
+          if (state is SettingRatioByBuildingFailure &&
+              state.failure is NotFoundFailure) {
+            dangerFlushbar(state.failure.message).show(context);
           }
         },
-        buildWhen: (previous, current) =>
-            current is GetSettingRatioByBuildingState,
         builder: (context, state) {
-          if (state is SettingRatioByBuildingLoading) {
-            return const Center(
-              child: CircularProgressIndicator.adaptive(),
-            );
-          } else if (state is SettingRatioByBuildingLoaded) {
-            final settingRatioByBuildings = state.settingRatioByBuildings;
-            final settingRatioThreshold = state.settingRatioThreshold;
-
-            return RefreshIndicator(
-              onRefresh: () async {
-                _manufacturingBloc
-                  ..add(_getSettingRatioByBuildingEvent.copyWith(
-                    startDate: _dateFilterBloc.startDate,
-                    endDate: _dateFilterBloc.endDate,
-                  ));
-              },
-              child: CustomScrollView(
-                slivers: [
-                  SliverPadding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 10.w,
-                        vertical: 20.h,
-                      ),
-                      sliver: SliverToBoxAdapter(
-                        child: SettingRatioByBuildingItemWidget(
-                          organizationId: widget.orgId,
-                          building: widget.building,
-                          settingRatioByBuildings: settingRatioByBuildings,
-                          threshold: settingRatioThreshold,
-                        ),
-                      )),
-                  const SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Align(
-                      alignment: Alignment.bottomCenter,
-                      child: FooterWidget(
-                        text: '-',
-                      ),
-                    ),
-                  ),
-                ],
+          return switch (state) {
+            SettingRatioByBuildingLoading _ => const LoadingIndicator(),
+            SettingRatioByBuildingSuccess(:final data) => _SuccessWidget(
+                organizationId: widget.organizationId,
+                building: widget.building,
+                data: data,
               ),
-            );
-          } else {
-            return const SizedBox();
-          }
+            SettingRatioByBuildingFailure(:final failure)
+                when failure is NotFoundFailure =>
+              _NotFoundWidget(
+                organizationId: widget.organizationId,
+                building: widget.building,
+              ),
+            _ => const SizedBox(),
+          };
         },
       ),
     );
@@ -133,10 +106,93 @@ class _SettingRatioDetailPageState extends State<SettingRatioDetailPage> {
       endDate: range.endDate!,
     ));
 
-    _manufacturingBloc
-      ..add(_getSettingRatioByBuildingEvent.copyWith(
-        startDate: range.startDate,
-        endDate: range.endDate,
-      ));
+    _manufacturingBloc.add(_event.copyWith(
+      startDate: range.startDate,
+      endDate: range.endDate,
+    ));
+  }
+}
+
+class _SuccessWidget extends StatelessWidget {
+  const _SuccessWidget({
+    required this.organizationId,
+    required this.building,
+    required this.data,
+  });
+
+  final String organizationId;
+  final String building;
+  final (ThresholdEntity, List<SettingRatioByBuildingEntity>) data;
+
+  @override
+  Widget build(BuildContext context) {
+    final manufacturingBloc = context.read<ManufacturingBloc>();
+    final dateFilterBloc = context.read<DateFilterBloc>();
+    final event = GetSettingRatioByBuildingEvent(
+      organizationId: organizationId,
+      building: building,
+      startDate: dateFilterBloc.startDate,
+      endDate: dateFilterBloc.endDate,
+    );
+
+    return RefreshIndicator(
+      onRefresh: () async => manufacturingBloc.add(event),
+      child: CustomScrollView(
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 20,
+            ),
+            sliver: SliverToBoxAdapter(
+              child: SettingRatioByBuildingItem(
+                organizationId: organizationId,
+                building: building,
+                settingRatioByBuildings: data.$2,
+                threshold: data.$1,
+              ),
+            ),
+          ),
+          const SliverFooter(),
+        ],
+      ),
+    );
+  }
+}
+
+class _NotFoundWidget extends StatelessWidget {
+  const _NotFoundWidget({
+    required this.organizationId,
+    required this.building,
+  });
+
+  final String organizationId;
+  final String building;
+
+  @override
+  Widget build(BuildContext context) {
+    final manufacturingBloc = context.read<ManufacturingBloc>();
+    final dateFilterBloc = context.read<DateFilterBloc>();
+    final event = GetSettingRatioByBuildingEvent(
+      organizationId: organizationId,
+      startDate: dateFilterBloc.startDate,
+      endDate: dateFilterBloc.endDate,
+      building: building,
+    );
+
+    return RefreshIndicator(
+      onRefresh: () async => manufacturingBloc.add(event),
+      child: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: DataNotFound(
+              title: '${organizationId} - ${building}',
+              message: 'DATA NOT FOUND',
+            ),
+          ),
+          const SliverFooter(),
+        ],
+      ),
+    );
   }
 }

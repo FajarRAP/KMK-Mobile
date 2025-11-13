@@ -36,6 +36,15 @@ class AuthLocalDataSourceImpl extends AuthLocalDataSource {
       // Clear user box
       final userBox = hive.box(HiveBox.userBox);
       await userBox.clear();
+
+      final dataBox = Hive.box(HiveBox.dataBox);
+      await dataBox.clear();
+      final thresholdBox = Hive.box(HiveBox.thresholdBox);
+      await thresholdBox.clear();
+      final themeBox = Hive.box(HiveBox.themeBox);
+      await themeBox.clear();
+      final targetBox = Hive.box(HiveBox.targetBox);
+      await targetBox.clear();
     } catch (e) {
       throw CacheException(message: '$e');
     }

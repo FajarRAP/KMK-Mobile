@@ -13,10 +13,9 @@ class SustainabilityBucketWrapper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
-        color: context.colors.cardSurfaceSoft,
-        border: Border.all(color: context.colors.borderColor),
-        borderRadius: BorderRadius.circular(10),
+      decoration: context.cardDecoration.copyWith(
+        boxShadow: [],
+        color: context.colors.cardColor,
       ),
       padding: const EdgeInsets.symmetric(
         horizontal: 5,

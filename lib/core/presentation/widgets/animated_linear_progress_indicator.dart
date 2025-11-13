@@ -9,11 +9,13 @@ class AnimatedLinearProgressIndicator extends StatelessWidget {
     required this.result,
     required this.target,
     this.color,
+    this.end,
   });
 
   final String result;
   final String target;
   final Color? color;
+  final double? end;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +35,7 @@ class AnimatedLinearProgressIndicator extends StatelessWidget {
         begin: 0.0,
         end: target == '0'
             ? result.toDouble
-            : NumberUtil.calculateDecimalRatio(result, target),
+            : end ?? NumberUtil.calculateDecimalRatio(result, target),
       ),
     );
   }

@@ -31,7 +31,7 @@ class FirstTimeThroughDetailItem extends StatelessWidget {
           title,
           style: TextStyle(
             fontSize: 14,
-            color: context.colors.onSurface,
+            color: context.colors.resultTextColor,
             fontWeight: FontWeight.w600,
             letterSpacing: -0.03,
           ),
@@ -41,7 +41,7 @@ class FirstTimeThroughDetailItem extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              flex: 2,
+              flex: 3,
               child: Text(
                 rate,
                 style: TextStyle(
@@ -55,7 +55,7 @@ class FirstTimeThroughDetailItem extends StatelessWidget {
               ),
             ),
             Expanded(
-              flex: 3,
+              flex: 4,
               child: Column(
                 spacing: 5,
                 children: [
@@ -63,7 +63,7 @@ class FirstTimeThroughDetailItem extends StatelessWidget {
                     'A-Grade / Total Production',
                     style: TextStyle(
                       fontSize: 14,
-                      color: context.colors.onSurface,
+                      color: context.colors.resultTextColor,
                       fontWeight: FontWeight.w400,
                       letterSpacing: -0.03,
                     ),
@@ -71,13 +71,10 @@ class FirstTimeThroughDetailItem extends StatelessWidget {
                   Stack(
                     alignment: Alignment.center,
                     children: [
-                      SizedBox(
-                        width: 225,
-                        child: AnimatedLinearProgressIndicator(
-                          color: rateColor,
-                          result: resultStr,
-                          target: planStr,
-                        ),
+                      AnimatedLinearProgressIndicator(
+                        color: rateColor,
+                        result: resultStr,
+                        target: planStr,
                       ),
                       Text(
                         '${resultStr.toThousandSeparator} / ${planStr.toThousandSeparator}',

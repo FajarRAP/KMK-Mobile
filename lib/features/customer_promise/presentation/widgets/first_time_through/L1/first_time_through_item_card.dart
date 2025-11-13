@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../../common/utils/map_color_util.dart';
-import '../../../../../../core/configs/constants/constants.dart';
 import '../../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
 import '../../../../../../core/shared/shared_methods.dart';
@@ -29,24 +28,19 @@ class FirstTimeThroughItemCardWidget extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        decoration: BoxDecoration(
-          border: Border.all(
-            color: context.colors.borderColor,
-            width: .7,
-          ),
+        decoration: context.cardDecoration.copyWith(
           borderRadius: BorderRadius.circular(10),
-          boxShadow: cardBoxShadow,
-          color: context.colors.cardSurfaceSoft,
+          color: context.colors.cardColor,
         ),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Container(
+              alignment: Alignment.centerLeft,
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.vertical(
                   top: Radius.circular(10),
                 ),
-                color: context.colors.cardSurfaceSoft,
+                color: context.colors.cardColor,
               ),
               padding: const EdgeInsets.symmetric(
                 horizontal: 10,
@@ -55,7 +49,7 @@ class FirstTimeThroughItemCardWidget extends StatelessWidget {
               child: Text(
                 qualityReportDetail.name,
                 style: TextStyle(
-                  color: context.colors.onSurface,
+                  color: context.colors.resultTextColor,
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   letterSpacing: -0.02,
@@ -68,67 +62,58 @@ class FirstTimeThroughItemCardWidget extends StatelessWidget {
               thickness: .5,
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 5,
-                vertical: 15,
-              ),
-              child: Column(
+              padding: const EdgeInsets.all(20),
+              child: Row(
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 15),
-                          child: Text(
-                            qualityReportDetail.rate,
-                            style: TextStyle(
-                              fontSize: 30,
-                              color: color == context.colors.greyKMK
-                                  ? context.colors.resultTextColor
-                                  : color,
-                              fontWeight: FontWeight.w600,
-                              letterSpacing: -0.03,
-                            ),
+                  Expanded(
+                    flex: 3,
+                    child: Text(
+                      qualityReportDetail.rate,
+                      style: TextStyle(
+                        fontSize: 30,
+                        color: color == context.colors.greyKMK
+                            ? context.colors.resultTextColor
+                            : color,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: -0.03,
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    flex: 4,
+                    child: Column(
+                      children: [
+                        Text(
+                          'Total ${qualityReportDetail.name} / Total Production',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: context.colors.resultTextColor,
+                            fontWeight: FontWeight.w400,
+                            letterSpacing: -0.03,
                           ),
                         ),
-                      ),
-                      Column(
-                        spacing: 5,
-                        children: [
-                          Text(
-                            'Total ${qualityReportDetail.name} / Total Production',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: context.colors.onSurface,
-                              fontWeight: FontWeight.w400,
-                              letterSpacing: -0.03,
+                        const SizedBox(height: 6),
+                        Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            AnimatedLinearProgressIndicator(
+                              result: resultStr,
+                              target: planStr,
+                              color: color,
                             ),
-                          ),
-                          Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              SizedBox(
-                                width: 205,
-                                child: AnimatedLinearProgressIndicator(
-                                  result: resultStr,
-                                  target: planStr,
-                                  color: color,
-                                ),
+                            Text(
+                              '${resultStr.toThousandSeparator} / ${planStr.toThousandSeparator}',
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: Colors.white,
+                                fontWeight: FontWeight.w500,
+                                letterSpacing: -0.03,
                               ),
-                              Text(
-                                '${resultStr.toThousandSeparator} / ${planStr.toThousandSeparator}',
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w500,
-                                  letterSpacing: -0.03,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ],
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
