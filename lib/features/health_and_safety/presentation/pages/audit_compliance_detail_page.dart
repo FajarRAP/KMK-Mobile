@@ -223,7 +223,7 @@ class _AuditComplianceDetailedCard extends StatelessWidget {
           width: .7,
         ),
         borderRadius: BorderRadius.circular(10),
-        boxShadow: cardBoxShadow,
+        boxShadow: BoxShadows.cardBoxShadow,
         color: context.colors.cardSurface,
       ),
       margin: const EdgeInsets.symmetric(

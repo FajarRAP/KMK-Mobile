@@ -42,7 +42,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                 width: 0.7.dg,
               ),
               borderRadius: BorderRadius.circular(10.r),
-              boxShadow: cardBoxShadow,
+              boxShadow: BoxShadows.cardBoxShadow,
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -423,7 +423,7 @@ class OnTimeProductionOrganizationWidget extends StatelessWidget {
                 width: 0.7.dg,
               ),
               borderRadius: BorderRadius.circular(10.r),
-              boxShadow: cardBoxShadow,
+              boxShadow: BoxShadows.cardBoxShadow,
             ),
             child: fotp.details.isEmpty
                 ? Container(

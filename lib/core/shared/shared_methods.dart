@@ -138,7 +138,7 @@ extension ThemeContext on BuildContext {
         width: .7,
       ),
       borderRadius: BorderRadius.circular(10),
-      boxShadow: cardBoxShadow);
+      boxShadow: BoxShadows.cardBoxShadow);
 
   bool get isDarkMode => Theme.of(this).brightness == Brightness.dark;
 }

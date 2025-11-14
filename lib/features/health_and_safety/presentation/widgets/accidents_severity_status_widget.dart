@@ -24,7 +24,7 @@ class AccidentsSeverityStatusWidget extends StatelessWidget {
         color: context.colors.cardColor,
         border: Border.all(width: 0.7, color: context.colors.borderColor),
         borderRadius: BorderRadius.circular(10),
-        boxShadow: cardBoxShadow,
+        boxShadow: BoxShadows.cardBoxShadow,
       ),
       child: Column(
         children: [

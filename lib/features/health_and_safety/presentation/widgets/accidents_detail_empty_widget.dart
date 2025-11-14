@@ -15,7 +15,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
         color: context.colors.cardSurfaceSoft,
         border: Border.all(color: context.colors.borderColor, width: 0.7),
         borderRadius: BorderRadius.circular(10),
-        boxShadow: cardBoxShadow,
+        boxShadow: BoxShadows.cardBoxShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -122,7 +122,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                 maxLines: 6,
                 overflow: TextOverflow.ellipsis,
               ),
-              Divider(),
+              const Divider(),
             ],
           ),
 
@@ -209,7 +209,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
               color: context.colors.cardSurface,
               border: Border.all(color: context.colors.borderColor, width: 0.7),
               borderRadius: BorderRadius.circular(10),
-              boxShadow: cardBoxShadow,
+              boxShadow: BoxShadows.cardBoxShadow,
             ),
             child: Scrollbar(
               thickness: 8,
@@ -326,7 +326,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                             maxLines: 6,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          Divider(),
+                          const Divider(),
                         ],
                       ),
 
@@ -375,7 +375,7 @@ class AccidentsDetailEmptyWidget extends StatelessWidget {
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          SizedBox(height: 4),
+                          const SizedBox(height: 4),
                           Text(
                             '-',
                             style: TextStyle(
