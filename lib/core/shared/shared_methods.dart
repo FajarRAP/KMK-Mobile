@@ -124,6 +124,14 @@ extension StringExtensions on String {
         return word[0].toUpperCase() + word.substring(1);
       }).join(' ');
 
+  String get toTrainCase {
+    final words = replaceAll('-', ' ').toLowerCase().split(' ');
+    return words.map((word) {
+      if (word.isEmpty) return word;
+      return word[0].toUpperCase() + word.substring(1);
+    }).join('-');
+  }
+
   double get toDouble => double.tryParse(this) ?? 0.0;
 }
 
