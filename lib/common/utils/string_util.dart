@@ -11,16 +11,22 @@ class StringUtil {
     required String category,
     required String dataType,
   }) {
+    final upperDataType = dataType.toUpperCase();
+
     if (category.contains('FTT')) {
-      if (dataType.contains('FG')) {
-        return 'FINISHING;${dataType.split('FG ').last}';
+      if (upperDataType.contains('FG')) {
+        return 'FINISHING;${upperDataType.split('FG ').last};$dataType';
       }
 
-      return 'FINISHING;$dataType';
+      return 'FINISHING;$upperDataType;$dataType';
     }
 
     if (category.contains('Bottom')) {
-      return 'BOTTOM;$dataType';
+      if (upperDataType.contains('BOTTOM')) {
+        return 'BOTTOM;${upperDataType.split('BOTTOM ').last};$dataType';
+      }
+
+      return 'BOTTOM;$upperDataType;$dataType';
     }
 
     return 'Unordinary Case';
