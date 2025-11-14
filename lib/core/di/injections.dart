@@ -58,7 +58,6 @@ import '../../features/manufacturing/domain/usecases/get_production_by_organizat
 import '../../features/manufacturing/domain/usecases/get_setting_ratio_by_building_use_case.dart';
 import '../../features/manufacturing/domain/usecases/get_setting_ratio_by_organization_use_case.dart';
 import '../../features/manufacturing/presentation/bloc/manufacturing_bloc.dart';
-import '../configs/constants/api_endpoints.dart';
 import '../configs/constants/constants.dart';
 import '../data/datasources/local/target_local_data_source.dart';
 import '../data/datasources/local/theme_local_data_source.dart';
@@ -76,6 +75,7 @@ import '../domain/usecases/clear_theme_mode_use_case.dart';
 import '../domain/usecases/fetch_targets_use_case.dart';
 import '../domain/usecases/get_theme_mode_use_case.dart';
 import '../domain/usecases/get_threshold_by_category_use_case.dart';
+import '../network/dio_client.dart';
 import '../network/interceptors.dart';
 import '../presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../presentation/blocs/network_info/network_info_cubit.dart';
@@ -96,15 +96,7 @@ Future<void> initDependencies() async {
         internetConnectionChecker: InternetConnectionChecker.instance))
     ..registerLazySingleton(() => NetworkInfoCubit(injection()));
 
-  injection.registerLazySingleton<Dio>(
-    () => Dio(
-      BaseOptions(
-        baseUrl: apiUrl,
-        connectTimeout: const Duration(seconds: 10),
-        receiveTimeout: const Duration(seconds: 6),
-      ),
-    ),
-  );
+  injection.registerLazySingleton<Dio>(() => dioClient);
 
   injection.registerLazySingleton<FirebaseMessagingService>(
     () => FirebaseMessagingService(),
