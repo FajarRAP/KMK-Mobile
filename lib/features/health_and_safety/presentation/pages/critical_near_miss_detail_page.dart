@@ -123,7 +123,7 @@ class _CriticalNearMissDetailPageState
                                 width: 0.7,
                               ),
                               borderRadius: BorderRadius.circular(10.r),
-                              boxShadow: cardBoxShadow,
+                              boxShadow: BoxShadows.cardBoxShadow,
                             ),
                             margin: EdgeInsets.all(15.dg),
                             child: Column(

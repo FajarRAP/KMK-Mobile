@@ -43,7 +43,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
         color: context.colors.cardSurface,
         borderRadius: BorderRadius.circular(10.r),
         border: Border.all(width: 0.7.r, color: context.colors.borderColor),
-        boxShadow: cardBoxShadow,
+        boxShadow: BoxShadows.cardBoxShadow,
       ),
       child: GestureDetector(
         onTap: () => context.pushNamed(

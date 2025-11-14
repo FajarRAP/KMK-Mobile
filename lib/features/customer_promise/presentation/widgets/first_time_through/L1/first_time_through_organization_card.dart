@@ -9,8 +9,8 @@ import '../../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../../core/shared/shared_methods.dart';
 import '../../../../../dashboard/presentation/widgets/bucket_header.dart';
 import '../../../../domain/entities/first_time_through_entity.dart';
-import 'first_time_through_item_card.dart';
 import 'first_time_through_item.dart';
+import 'first_time_through_item_card.dart';
 
 class FirstTimeThroughOrganizationCard extends StatelessWidget {
   const FirstTimeThroughOrganizationCard({
@@ -45,7 +45,7 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
     return Container(
       decoration: context.cardDecoration.copyWith(
         borderRadius: BorderRadius.circular(8),
-        boxShadow: cardBoxShadow50,
+        boxShadow: BoxShadows.cardBoxShadow50,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -88,7 +88,7 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
             child: Column(
               children: [
                 FirstTimeThroughItemWidget(
-                  onTap: () => onTap('Bottom', 'FTT'),
+                  onTap: () => onTap('Bottom', 'Bottom FTT'),
                   qualityReport: bottom,
                   threshold: threshold,
                   title: 'Bottom',

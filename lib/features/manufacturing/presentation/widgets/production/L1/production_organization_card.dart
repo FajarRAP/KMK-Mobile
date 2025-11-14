@@ -25,7 +25,7 @@ class ProductionOrganizationCard extends StatelessWidget {
     return Container(
       decoration: context.cardDecoration.copyWith(
         borderRadius: BorderRadius.circular(8),
-        boxShadow: cardBoxShadow50,
+        boxShadow: BoxShadows.cardBoxShadow50,
       ),
       child: Column(
         children: [

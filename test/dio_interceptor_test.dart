@@ -26,7 +26,7 @@ void main() {
   });
 
   setUp(() {
-    interceptor = CustomErrorInterceptor();
+    interceptor = const CustomErrorInterceptor();
     mockResponse = MockResponse();
     mockHandler = MockInterceptorHandler();
   });

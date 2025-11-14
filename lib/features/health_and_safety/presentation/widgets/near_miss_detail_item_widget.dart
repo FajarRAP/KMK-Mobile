@@ -250,7 +250,7 @@ class _UpdatesDialog extends StatelessWidget {
                 width: 0.7,
               ),
               borderRadius: BorderRadius.circular(10),
-              boxShadow: cardBoxShadow,
+              boxShadow: BoxShadows.cardBoxShadow,
               color: context.colors.cardColor,
             ),
             child: Scrollbar(

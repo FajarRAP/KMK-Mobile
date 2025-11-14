@@ -29,10 +29,13 @@ void main() {
     test('should call hive box clear method when clear all boxes is called',
         () async {
       // arrange
-
       when(() => mockHive.box(HiveBox.accessTokenBox)).thenReturn(mockBox);
       when(() => mockHive.box(HiveBox.employeeBox)).thenReturn(mockBox);
       when(() => mockHive.box(HiveBox.userBox)).thenReturn(mockBox);
+      when(() => mockHive.box(HiveBox.dataBox)).thenReturn(mockBox);
+      when(() => mockHive.box(HiveBox.thresholdBox)).thenReturn(mockBox);
+      when(() => mockHive.box(HiveBox.targetBox)).thenReturn(mockBox);
+      when(() => mockHive.box(HiveBox.themeBox)).thenReturn(mockBox);
       when(() => mockBox.clear()).thenAnswer((_) async => 0);
 
       // act
@@ -42,7 +45,11 @@ void main() {
       verify(() => mockHive.box(HiveBox.accessTokenBox)).called(1);
       verify(() => mockHive.box(HiveBox.employeeBox)).called(1);
       verify(() => mockHive.box(HiveBox.userBox)).called(1);
-      verify(() => mockBox.clear()).called(3);
+      verify(() => mockHive.box(HiveBox.dataBox)).called(1);
+      verify(() => mockHive.box(HiveBox.thresholdBox)).called(1);
+      verify(() => mockHive.box(HiveBox.targetBox)).called(1);
+      verify(() => mockHive.box(HiveBox.themeBox)).called(1);
+      verify(() => mockBox.clear()).called(7);
       verifyNoMoreInteractions(mockHive);
       verifyNoMoreInteractions(mockBox);
     });

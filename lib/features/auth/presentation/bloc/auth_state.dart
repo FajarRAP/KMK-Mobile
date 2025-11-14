@@ -9,18 +9,28 @@ sealed class AuthState extends Equatable {
 
 final class AuthInitial extends AuthState {}
 
-class Login extends AuthState {}
+class Login extends AuthState {
+  const Login();
+}
 
-class Logout extends AuthState {}
+class Logout extends AuthState {
+  const Logout();
+}
 
-class GetUser extends AuthState {}
+class GetUser extends AuthState {
+  const GetUser();
+}
 
-class TokenExpired extends AuthState {}
+class TokenExpired extends AuthState {
+  const TokenExpired();
+}
 
-class LoginLoading extends Login {}
+class LoginLoading extends Login {
+  const LoginLoading();
+}
 
 class LoginLoaded extends Login {
-  LoginLoaded(this.user);
+  const LoginLoaded(this.user);
 
   final UserEntity user;
 
@@ -29,7 +39,7 @@ class LoginLoaded extends Login {
 }
 
 class LoginError extends Login {
-  LoginError(this.failure);
+  const LoginError(this.failure);
 
   final Failure failure;
 
@@ -37,10 +47,12 @@ class LoginError extends Login {
   List<Object> get props => [failure];
 }
 
-class LogoutLoading extends Logout {}
+class LogoutLoading extends Logout {
+  const LogoutLoading();
+}
 
 class LogoutLoaded extends Logout {
-  LogoutLoaded(this.message);
+  const LogoutLoaded(this.message);
 
   final String message;
 
@@ -49,7 +61,7 @@ class LogoutLoaded extends Logout {
 }
 
 class LogoutError extends Logout {
-  LogoutError(this.failure);
+  const LogoutError(this.failure);
 
   final Failure failure;
 
@@ -57,10 +69,12 @@ class LogoutError extends Logout {
   List<Object> get props => [failure];
 }
 
-class GetUserLoading extends GetUser {}
+class GetUserLoading extends GetUser {
+  const GetUserLoading();
+}
 
 class GetUserLoaded extends GetUser {
-  GetUserLoaded(this.user);
+  const GetUserLoaded(this.user);
 
   final UserEntity user;
 
@@ -68,10 +82,12 @@ class GetUserLoaded extends GetUser {
   List<Object> get props => [user];
 }
 
-class GetUserEmpty extends GetUser {}
+class GetUserEmpty extends GetUser {
+  const GetUserEmpty();
+}
 
 class GetUserError extends GetUser {
-  GetUserError(this.failure);
+  const GetUserError(this.failure);
 
   final Failure failure;
 
@@ -79,10 +95,12 @@ class GetUserError extends GetUser {
   List<Object> get props => [failure];
 }
 
-class CheckingAuthentication extends AuthState {}
+class CheckingAuthentication extends AuthState {
+  const CheckingAuthentication();
+}
 
 class Authenticated extends AuthState {
-  Authenticated(this.user);
+  const Authenticated(this.user);
 
   final UserEntity user;
 
@@ -90,17 +108,23 @@ class Authenticated extends AuthState {
   List<Object> get props => [user];
 }
 
-class Unauthenticated extends AuthState {}
+class Unauthenticated extends AuthState {
+  const Unauthenticated();
+}
 
-class FetchUserAccessLoading extends AuthState {}
+class FetchUserAccessLoading extends AuthState {
+  const FetchUserAccessLoading();
+}
 
 class FetchUserAccessSuccess extends AuthState {
-  final UserAccessEntity userAccessEntity;
+  const FetchUserAccessSuccess(this.userAccessEntity);
 
-  FetchUserAccessSuccess(this.userAccessEntity);
+  final UserAccessEntity userAccessEntity;
 
   @override
   List<Object> get props => [userAccessEntity];
 }
 
-class FetchUserAccessFailure extends AuthState {}
+class FetchUserAccessFailure extends AuthState {
+  const FetchUserAccessFailure();
+}

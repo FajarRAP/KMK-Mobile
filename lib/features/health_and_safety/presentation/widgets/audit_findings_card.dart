@@ -29,7 +29,7 @@ class AuditFindingsCard extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border.all(color: context.colors.borderColor, width: .7),
         borderRadius: BorderRadius.circular(10),
-        boxShadow: cardBoxShadow,
+        boxShadow: BoxShadows.cardBoxShadow,
         color: context.colors.cardSurface,
       ),
       margin: const EdgeInsets.symmetric(horizontal: 10),
