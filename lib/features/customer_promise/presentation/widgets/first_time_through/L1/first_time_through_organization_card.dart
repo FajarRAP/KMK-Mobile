@@ -88,7 +88,7 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
             child: Column(
               children: [
                 FirstTimeThroughItemWidget(
-                  onTap: () => onTap('Bottom', 'FTT'),
+                  onTap: () => onTap('Bottom', 'Bottom FTT'),
                   qualityReport: bottom,
                   threshold: threshold,
                   title: 'Bottom',
