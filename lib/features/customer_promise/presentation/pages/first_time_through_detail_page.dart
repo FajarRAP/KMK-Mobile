@@ -21,11 +21,13 @@ class FirstTimeThroughDetailPage extends StatefulWidget {
     required this.organizationId,
     required this.category,
     required this.dataType,
+    required this.title,
   });
 
   final String organizationId;
   final String category;
   final String dataType;
+  final String title;
 
   @override
   State<FirstTimeThroughDetailPage> createState() =>
@@ -83,6 +85,7 @@ class _FirstTimeThroughDetailPageState
                 organizationId: widget.organizationId,
                 category: widget.category,
                 dataType: widget.dataType,
+                title: widget.title,
                 data: data,
               ),
             FetchFirstTimeThroughCategoryFailure(:final failure)
@@ -122,12 +125,14 @@ class _SuccessWidget extends StatelessWidget {
     required this.organizationId,
     required this.category,
     required this.dataType,
+    required this.title,
     required this.data,
   });
 
   final String organizationId;
   final String category;
   final String dataType;
+  final String title;
   final (List<ThresholdEntity>, List<FirstTimeThroughCategoryEntity>) data;
 
   @override
@@ -154,6 +159,8 @@ class _SuccessWidget extends StatelessWidget {
             sliver: SliverList.separated(
               itemBuilder: (context, index) =>
                   FirstTimeThroughDetailCardItemWidget(
+                title: title,
+                dataType: dataType,
                 firstTimeThroughCategory: data.$2[index],
                 thresholds: data.$1,
               ),

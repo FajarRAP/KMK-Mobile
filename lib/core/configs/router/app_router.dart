@@ -195,12 +195,14 @@ final router = GoRouter(
           builder: (context, state) {
             final map = state.extra as Map<String, String>;
             final organizationId = '${map['organizationId']}';
-            final [category, dataType] = '${map['navigation']}'.split(';');
+            final [category, dataType, title] =
+                '${map['navigation']}'.split(';');
 
             return FirstTimeThroughDetailPage(
               organizationId: organizationId,
               category: category,
               dataType: dataType,
+              title: title,
             );
           },
         ),
