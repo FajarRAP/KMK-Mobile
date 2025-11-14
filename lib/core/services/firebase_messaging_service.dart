@@ -2,9 +2,10 @@ import 'dart:developer';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:kmk/core/di/injections.dart';
-import 'package:kmk/core/services/local_notification_service.dart';
-import 'package:kmk/firebase_options.dart';
+
+import '../../firebase_options.dart';
+import '../di/injections.dart';
+import 'local_notification_service.dart';
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
