@@ -4,17 +4,6 @@ import '../../core/configs/theme/app_colors.dart';
 import '../../core/shared/shared_methods.dart';
 
 class CustomFormFieldWidget extends StatelessWidget {
-  final double? width;
-  final double? height;
-  final String title;
-  final String hintText;
-  final TextEditingController? controller;
-  final bool obscureText;
-  final Widget? suffixIcon;
-  final void Function(String)? onChanged;
-  final String? Function(String?)? validator;
-  final TextInputType? keyboardType;
-
   const CustomFormFieldWidget({
     super.key,
     this.width,
@@ -28,6 +17,17 @@ class CustomFormFieldWidget extends StatelessWidget {
     this.validator,
     this.keyboardType,
   });
+
+  final double? width;
+  final double? height;
+  final String title;
+  final String hintText;
+  final TextEditingController? controller;
+  final bool obscureText;
+  final Widget? suffixIcon;
+  final void Function(String)? onChanged;
+  final String? Function(String?)? validator;
+  final TextInputType? keyboardType;
 
   @override
   Widget build(BuildContext context) {
