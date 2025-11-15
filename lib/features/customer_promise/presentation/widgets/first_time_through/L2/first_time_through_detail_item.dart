@@ -8,6 +8,7 @@ class FirstTimeThroughDetailItem extends StatelessWidget {
     super.key,
     required this.title,
     required this.rate,
+    required this.dataType,
     required this.result,
     required this.plan,
     required this.rateColor,
@@ -15,6 +16,7 @@ class FirstTimeThroughDetailItem extends StatelessWidget {
 
   final String title;
   final String rate;
+  final String dataType;
   final num result;
   final num plan;
   final Color rateColor;
@@ -60,7 +62,7 @@ class FirstTimeThroughDetailItem extends StatelessWidget {
                 spacing: 5,
                 children: [
                   Text(
-                    'A-Grade / Total Production',
+                    '${dataType} / Total Production',
                     style: TextStyle(
                       fontSize: 14,
                       color: context.colors.resultTextColor,

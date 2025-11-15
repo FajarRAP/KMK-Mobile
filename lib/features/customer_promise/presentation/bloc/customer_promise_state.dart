@@ -99,19 +99,19 @@ class FetchFirstTimeThroughCategoryFailure
 class FetchOnTimeProductionLoading extends FetchOnTimeProductionState {}
 
 class FetchOnTimeProductionSuccess extends FetchOnTimeProductionState {
-  final Map<String, List<OnTimeProductionEntity>> allOnTimeProductions;
-  final Map<String, ThresholdEntity> allThresholds;
-
   FetchOnTimeProductionSuccess({
     required this.allOnTimeProductions,
     required this.allThresholds,
   });
+
+  final Map<String, List<OnTimeProductionEntity>> allOnTimeProductions;
+  final Map<String, ThresholdEntity> allThresholds;
 }
 
 class FetchOnTimeProductionFailure extends FetchOnTimeProductionState {
-  final Failure failure;
-
   FetchOnTimeProductionFailure({required this.failure});
+
+  final Failure failure;
 }
 
 class FetchCostDefectByOrganizationLoading

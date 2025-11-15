@@ -11,12 +11,21 @@ import 'first_time_through_detail_item.dart';
 class FirstTimeThroughDetailCardItemWidget extends StatefulWidget {
   const FirstTimeThroughDetailCardItemWidget({
     super.key,
+    required this.title,
+    required this.dataType,
     required this.firstTimeThroughCategory,
     required this.thresholds,
   });
 
+  final String title;
+  final String dataType;
   final FirstTimeThroughCategoryEntity firstTimeThroughCategory;
   final List<ThresholdEntity> thresholds;
+
+  String get titleRate => '${this.title} Rate';
+  String get formattedDataType => this.dataType.contains('ftt'.toUpperCase())
+      ? 'A-Grade'
+      : this.dataType.toTrainCase;
 
   @override
   State<FirstTimeThroughDetailCardItemWidget> createState() =>
@@ -53,7 +62,8 @@ class _FirstTimeThroughDetailCardItemWidgetState
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 FirstTimeThroughDetailItem(
-                  title: 'FTT',
+                  title: widget.titleRate,
+                  dataType: widget.formattedDataType,
                   rate: report.rate,
                   result: report.result,
                   plan: report.plan,
@@ -64,6 +74,8 @@ class _FirstTimeThroughDetailCardItemWidgetState
                 ),
                 if (_isTableAppeared)
                   _Table(
+                    titleRate: widget.titleRate,
+                    dataType: widget.formattedDataType,
                     rows: widget.firstTimeThroughCategory.details,
                     fttDetailRateColor: (rate) => MapColorUtil.instance
                         .mapColor(rate, widget.thresholds[2]),
@@ -105,10 +117,14 @@ class _FirstTimeThroughDetailCardItemWidgetState
 
 class _Table extends StatelessWidget {
   const _Table({
+    required this.titleRate,
+    required this.dataType,
     required this.rows,
     required this.fttDetailRateColor,
   });
 
+  final String titleRate;
+  final String dataType;
   final List<QualityReportDetailEntity> rows;
   final Color Function(String rate) fttDetailRateColor;
 
@@ -150,8 +166,8 @@ class _Table extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 5),
               child: Text('Line', style: headerStyle),
             ),
-            Text('FTT', style: headerStyle),
-            Text('A-Grade', style: headerStyle),
+            Text(titleRate, style: headerStyle),
+            Text(dataType, style: headerStyle),
             Text('Total Production', style: headerStyle),
           ],
         ),
@@ -168,8 +184,8 @@ class _Table extends StatelessWidget {
                   color: fttDetailRateColor(row.rate),
                 ),
               ),
-              Text('${row.result}', style: rowStyle),
-              Text('${row.plan}', style: rowStyle),
+              Text(row.result.toFormattedString, style: rowStyle),
+              Text(row.plan.toFormattedString, style: rowStyle),
             ],
           ),
         ),

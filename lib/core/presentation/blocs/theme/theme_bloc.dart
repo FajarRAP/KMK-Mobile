@@ -41,7 +41,7 @@ class ThemeBloc extends Bloc<ThemeEvent, ThemeMode> {
 
     result.fold(
       (l) => emit(ThemeMode.light),
-      (_) => _,
+      (_) => null,
     );
   }
 

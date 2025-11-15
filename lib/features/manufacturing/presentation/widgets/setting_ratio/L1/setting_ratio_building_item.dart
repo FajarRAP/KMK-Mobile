@@ -71,7 +71,7 @@ class _OtherWidget extends StatelessWidget {
     return Container(
       decoration: context.cardDecoration.copyWith(
         color: context.colors.cardColor,
-        boxShadow: cardBoxShadow25,
+        boxShadow: BoxShadows.cardBoxShadow25,
       ),
       child: Column(
         children: [

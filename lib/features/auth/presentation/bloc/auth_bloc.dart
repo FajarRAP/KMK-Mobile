@@ -48,15 +48,15 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   FutureOr<void> _checkAuth(
       CheckAuthEvent event, Emitter<AuthState> emit) async {
-    emit(CheckingAuthentication());
+    emit(const CheckingAuthentication());
     var isRemembered = false;
 
     final checkRememberMe = await _getRememberMeUseCase(NoParams());
-    checkRememberMe.fold((_) => _, (r) => isRemembered = r ?? false);
+    checkRememberMe.fold((_) => null, (r) => isRemembered = r ?? false);
 
     if (!isRemembered) {
       await _logoutUseCase();
-      return emit(Unauthenticated());
+      return emit(const Unauthenticated());
     }
 
     final (getUser, getUserAccess) = await (
@@ -65,32 +65,32 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     ).wait;
 
     getUser.fold(
-        (_) => emit(Unauthenticated()),
+        (_) => emit(const Unauthenticated()),
         (user) => user == null
-            ? emit(Unauthenticated())
+            ? emit(const Unauthenticated())
             : emit(Authenticated(this.user = user)));
     getUserAccess.fold(
-      (_) => FetchUserAccessFailure(),
+      (_) => emit(const FetchUserAccessFailure()),
       (r) => emit(FetchUserAccessSuccess(this.userAccess = r)),
     );
   }
 
   FutureOr<void> _getUserFromLocal(
       GetUserEvent event, Emitter<AuthState> emit) async {
-    emit(GetUserLoading());
+    emit(const GetUserLoading());
 
     final result = await _getUserFromLocalUseCase(NoParams());
 
     result.fold(
       (failure) => emit(GetUserError(failure)),
       (user) => user == null
-          ? emit(GetUserEmpty())
+          ? emit(const GetUserEmpty())
           : emit(GetUserLoaded(this.user = user)),
     );
   }
 
   FutureOr<void> _login(LoginEvent event, Emitter<AuthState> emit) async {
-    emit(LoginLoading());
+    emit(const LoginLoading());
 
     final params = LoginUseCaseParams(
       userId: event.userId,
@@ -106,7 +106,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   FutureOr<void> _logout(LogoutEvent event, Emitter<AuthState> emit) async {
-    emit(LogoutLoading());
+    emit(const LogoutLoading());
 
     final result = await _logoutUseCase();
 
@@ -118,18 +118,17 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   FutureOr<void> _tokenExpired(
           TokenExpiredEvent event, Emitter<AuthState> emit) async =>
-      emit(TokenExpired());
+      emit(const TokenExpired());
 
   Future<void> _fetchUserAccessEvent(
     FetchUserAccessEvent event,
     Emitter<AuthState> emit,
   ) async {
-    emit(FetchUserAccessLoading());
-
+    emit(const FetchUserAccessLoading());
     final result = await _fetchUserAccessUseCase(NoParams());
 
     result.fold(
-      (failure) => emit(FetchUserAccessFailure()),
+      (failure) => emit(const FetchUserAccessFailure()),
       (userAccess) => emit(FetchUserAccessSuccess(
         this.userAccess = userAccess,
       )),

@@ -25,7 +25,7 @@ class CustomCardWidget extends StatelessWidget {
         color: context.colors.cardSurface,
         border: Border.all(color: context.colors.borderColor, width: 0.7),
         borderRadius: BorderRadius.circular(10),
-        boxShadow: cardBoxShadow,
+        boxShadow: BoxShadows.cardBoxShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

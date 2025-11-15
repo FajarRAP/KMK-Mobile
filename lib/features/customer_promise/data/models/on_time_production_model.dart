@@ -31,11 +31,6 @@ class OnTimeProductionModel extends OnTimeProductionEntity {
     );
   }
 
-  static List<OnTimeProductionModel> fromList(List data) {
-    if (data.isEmpty) return [];
-    return data.map((e) => OnTimeProductionModel.fromJson(e)).toList();
-  }
-
   factory OnTimeProductionModel.fromEntity(OnTimeProductionEntity entity) {
     return OnTimeProductionModel(
       name: entity.name,
@@ -45,6 +40,11 @@ class OnTimeProductionModel extends OnTimeProductionEntity {
       issues: entity.issues,
       details: entity.details,
     );
+  }
+
+  static List<OnTimeProductionModel> fromList(List data) {
+    if (data.isEmpty) return [];
+    return data.map((e) => OnTimeProductionModel.fromJson(e)).toList();
   }
 
   OnTimeProductionEntity toEntity() {

@@ -97,7 +97,7 @@ class CustomerPromiseBloc
     FetchFirstTimeThroughEvent event,
     Emitter<CustomerPromiseState> emit,
   ) async {
-    emit(FetchFirstTimeThroughLoading());
+    emit(const FetchFirstTimeThroughLoading());
 
     final datas = <(
       GetThresholdByCategoryUseCaseParams,
@@ -160,7 +160,7 @@ class CustomerPromiseBloc
   FutureOr<void> _fetchFirstTimeThroughCategory(
       FetchFirstTimeThroughCategoryEvent event,
       Emitter<CustomerPromiseState> emit) async {
-    emit(FetchFirstTimeThroughCategoryLoading());
+    emit(const FetchFirstTimeThroughCategoryLoading());
 
     final thresholdParams = GetThresholdByCategoryUseCaseParams(
       organizationId: event.organizationId,
@@ -235,7 +235,7 @@ class CustomerPromiseBloc
 
   FutureOr<void> _fetchSustainability(FetchSustainabilityEvent event,
       Emitter<CustomerPromiseState> emit) async {
-    emit(FetchSustainabilityLoading());
+    emit(const FetchSustainabilityLoading());
 
     final datas = <(
       GetThresholdByCategoryUseCaseParams,
@@ -300,7 +300,7 @@ class CustomerPromiseBloc
   FutureOr<void> _fetchSustainabilityDetail(
       FetchSustainabilityDetailEvent event,
       Emitter<CustomerPromiseState> emit) async {
-    emit(FetchSustainabilityDetailLoading());
+    emit(const FetchSustainabilityDetailLoading());
 
     final thresholdParams = GetThresholdByCategoryUseCaseParams(
       organizationId: event.organizationId,

@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 
 import '../../../../core/error/failure.dart';
+import '../../../../core/params/params.dart';
 import '../../../../core/usecase/usecase.dart';
 import '../entities/first_time_through_category_entity.dart';
 import '../repositories/customer_promise_repository.dart';
@@ -20,18 +21,15 @@ class FetchFirstTimeThroughCategoriesUseCase
   }
 }
 
-class FetchFirstTimeThroughCategoriesUseCaseParams {
-  final String organizationId;
+class FetchFirstTimeThroughCategoriesUseCaseParams extends BaseParams {
+  const FetchFirstTimeThroughCategoriesUseCaseParams({
+    required super.organizationId,
+    required super.startDate,
+    required super.endDate,
+    required this.dataType,
+    required this.category,
+  });
+
   final String category;
   final String dataType;
-  final DateTime startDate;
-  final DateTime endDate;
-
-  const FetchFirstTimeThroughCategoriesUseCaseParams({
-    required this.organizationId,
-    required this.category,
-    required this.dataType,
-    required this.startDate,
-    required this.endDate,
-  });
 }

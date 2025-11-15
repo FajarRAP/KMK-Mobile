@@ -6,11 +6,6 @@ import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/shared/shared_methods.dart';
 
 class NotifCardWidget extends StatelessWidget {
-  final String title;
-  final String description;
-  final String receivedDate;
-  final bool isNew;
-
   const NotifCardWidget({
     super.key,
     required this.title,
@@ -18,6 +13,11 @@ class NotifCardWidget extends StatelessWidget {
     required this.receivedDate,
     this.isNew = false,
   });
+
+  final String title;
+  final String description;
+  final String receivedDate;
+  final bool isNew;
 
   @override
   Widget build(BuildContext context) {
