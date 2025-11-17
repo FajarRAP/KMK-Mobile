@@ -480,7 +480,7 @@ class AppColorsDark implements AppColorsInterface {
   Color get darkGreenColor => const Color(0xff66BB6A);
 
   @override
-  Color get linearProgressBgColor => const Color(0xFFD9D9D9);
+  Color get linearProgressBgColor => const Color(0xFF323437);
 
   @override
   Color get borderColor => const Color(0xff45455C);
@@ -495,7 +495,7 @@ class AppColorsDark implements AppColorsInterface {
   Color get redKMK => const Color(0xFFD2322D);
 
   @override
-  Color get greyKMK => const Color(0xFF495057);
+  Color get greyKMK => const Color(0xFF313437);
 
   @override
   Color get yellowKMK => const Color(0xFFE29F43);
@@ -642,7 +642,7 @@ class AppColorsDark implements AppColorsInterface {
   Color get accessLockedColor => const Color(0xFFFFFFFF);
 
   @override
-  Color get cardSurface => const Color(0xFF202020);
+  Color get cardSurface => const Color(0xFF212529);
 
   @override
   Color get cardSurfaceSoft => const Color(0xFF2C2C45);

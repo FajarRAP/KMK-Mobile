@@ -23,12 +23,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     required GetUserFromLocalUseCase getUserFromLocalUseCase,
     required LoginUseCase loginUseCase,
     required LogoutUseCase logoutUseCase,
-  })  : _fetchUserAccessUseCase = fetchUserAccessUseCase,
-        _getRememberMeUseCase = getRememberMeUseCase,
-        _getUserFromLocalUseCase = getUserFromLocalUseCase,
-        _loginUseCase = loginUseCase,
-        _logoutUseCase = logoutUseCase,
-        super(AuthInitial()) {
+  }) : _fetchUserAccessUseCase = fetchUserAccessUseCase,
+       _getRememberMeUseCase = getRememberMeUseCase,
+       _getUserFromLocalUseCase = getUserFromLocalUseCase,
+       _loginUseCase = loginUseCase,
+       _logoutUseCase = logoutUseCase,
+       super(AuthInitial()) {
     on<FetchUserAccessEvent>(_fetchUserAccessEvent);
     on<CheckAuthEvent>(_checkAuth);
     on<GetUserEvent>(_getUserFromLocal);
@@ -47,12 +47,16 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   UserAccessEntity? userAccess;
 
   FutureOr<void> _checkAuth(
-      CheckAuthEvent event, Emitter<AuthState> emit) async {
+    CheckAuthEvent event,
+    Emitter<AuthState> emit,
+  ) async {
     emit(const CheckingAuthentication());
     var isRemembered = false;
 
     final checkRememberMe = await _getRememberMeUseCase(NoParams());
-    checkRememberMe.fold((_) => _, (r) => isRemembered = r ?? false);
+    checkRememberMe.fold((_) => null, (r) => isRemembered = r ?? false);
+
+    print('isRemembered: $isRemembered');
 
     if (!isRemembered) {
       await _logoutUseCase();
@@ -61,14 +65,15 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
     final (getUser, getUserAccess) = await (
       _getUserFromLocalUseCase(NoParams()),
-      _fetchUserAccessUseCase(NoParams())
+      _fetchUserAccessUseCase(NoParams()),
     ).wait;
 
     getUser.fold(
-        (_) => emit(const Unauthenticated()),
-        (user) => user == null
-            ? emit(const Unauthenticated())
-            : emit(Authenticated(this.user = user)));
+      (_) => emit(const Unauthenticated()),
+      (user) => user == null
+          ? emit(const Unauthenticated())
+          : emit(Authenticated(this.user = user)),
+    );
     getUserAccess.fold(
       (_) => emit(const FetchUserAccessFailure()),
       (r) => emit(FetchUserAccessSuccess(this.userAccess = r)),
@@ -76,7 +81,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   FutureOr<void> _getUserFromLocal(
-      GetUserEvent event, Emitter<AuthState> emit) async {
+    GetUserEvent event,
+    Emitter<AuthState> emit,
+  ) async {
     emit(const GetUserLoading());
 
     final result = await _getUserFromLocalUseCase(NoParams());
@@ -117,8 +124,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   FutureOr<void> _tokenExpired(
-          TokenExpiredEvent event, Emitter<AuthState> emit) async =>
-      emit(const TokenExpired());
+    TokenExpiredEvent event,
+    Emitter<AuthState> emit,
+  ) async => emit(const TokenExpired());
 
   Future<void> _fetchUserAccessEvent(
     FetchUserAccessEvent event,
@@ -129,9 +137,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
     result.fold(
       (failure) => emit(const FetchUserAccessFailure()),
-      (userAccess) => emit(FetchUserAccessSuccess(
-        this.userAccess = userAccess,
-      )),
+      (userAccess) =>
+          emit(FetchUserAccessSuccess(this.userAccess = userAccess)),
     );
   }
 }
