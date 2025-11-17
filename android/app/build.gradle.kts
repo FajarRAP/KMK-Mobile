@@ -20,8 +20,8 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace = "com.mobile.kmk"
-    compileSdk = 36
-    ndkVersion = "29.0.13113456 rc1"    
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = flutter.ndkVersion    
 
     compileOptions {
         isCoreLibraryDesugaringEnabled = true
