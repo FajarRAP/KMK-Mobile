@@ -95,7 +95,7 @@ class _FirstTimeThroughPageState extends State<FirstTimeThroughPage> {
 class _SuccessWidget extends StatelessWidget {
   const _SuccessWidget({required this.datas});
 
-  final List<(ThresholdEntity, FirstTimeThroughEntity)> datas;
+  final List<(List<ThresholdEntity>, FirstTimeThroughEntity)> datas;
 
   @override
   Widget build(BuildContext context) {
@@ -122,7 +122,7 @@ class _SuccessWidget extends StatelessWidget {
               itemBuilder: (context, index) => FirstTimeThroughOrganizationCard(
                 organizationId: Constants.organizationIds[index],
                 firstTimeThrough: datas[index].$2,
-                threshold: datas[index].$1,
+                thresholds: datas[index].$1,
               ),
               separatorBuilder: (context, index) => const SizedBox(height: 27),
               itemCount: Constants.organizationIds.length,
@@ -165,7 +165,7 @@ class _NotFoundWidget extends StatelessWidget {
                 firstTimeThrough: FirstTimeThroughEntity.empty(
                   Constants.organizationIds[index],
                 ),
-                threshold: ThresholdEntity.empty(),
+                thresholds: [ThresholdEntity.empty(), ThresholdEntity.empty()],
               ),
               separatorBuilder: (context, index) => const SizedBox(height: 27),
               itemCount: Constants.organizationIds.length,

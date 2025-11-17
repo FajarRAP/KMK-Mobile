@@ -14,13 +14,13 @@ class FirstTimeThroughDetailCardItemWidget extends StatefulWidget {
     required this.title,
     required this.dataType,
     required this.firstTimeThroughCategory,
-    required this.thresholds,
+    required this.threshold,
   });
 
   final String title;
   final String dataType;
   final FirstTimeThroughCategoryEntity firstTimeThroughCategory;
-  final List<ThresholdEntity> thresholds;
+  final ThresholdEntity threshold;
 
   String get titleRate => '${this.title} Rate';
   String get formattedDataType => this.dataType.contains('ftt'.toUpperCase())
@@ -49,8 +49,8 @@ class _FirstTimeThroughDetailCardItemWidgetState
         children: [
           BucketHeader(
             title: report.name,
-            bucketColor: MapColorUtil.instance
-                .mapColor(report.rate, widget.thresholds[0]),
+            bucketColor:
+                MapColorUtil.instance.mapColor(report.rate, widget.threshold),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(
@@ -69,7 +69,7 @@ class _FirstTimeThroughDetailCardItemWidgetState
                   plan: report.plan,
                   rateColor: MapColorUtil.instance.mapColor(
                     report.rate,
-                    widget.thresholds[1],
+                    widget.threshold,
                   ),
                 ),
                 if (_isTableAppeared)
@@ -77,8 +77,8 @@ class _FirstTimeThroughDetailCardItemWidgetState
                     titleRate: widget.titleRate,
                     dataType: widget.formattedDataType,
                     rows: widget.firstTimeThroughCategory.details,
-                    fttDetailRateColor: (rate) => MapColorUtil.instance
-                        .mapColor(rate, widget.thresholds[2]),
+                    fttDetailRateColor: (rate) =>
+                        MapColorUtil.instance.mapColor(rate, widget.threshold),
                   ),
                 SizedBox(
                   height: 32,

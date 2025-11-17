@@ -128,23 +128,47 @@ class CustomerPromiseBloc
         ).wait,
     ]);
 
-    final combinedDatas = <(ThresholdEntity, FirstTimeThroughEntity)>[];
+    final combinedDatas = <(List<ThresholdEntity>, FirstTimeThroughEntity)>[];
     final failures = <Failure>[];
 
     for (var i = 0; i < organizationIds.length; i++) {
       final (thresholdsResult, dataResult) = result[i];
-      final thresholds = thresholdsResult.getOrElse(() => []);
-      final threshold = thresholds.getByName('ftt');
 
-      if (threshold == ThresholdEntity.empty()) {
-        failures.add(const NotFoundFailure());
-        continue;
-      }
+      thresholdsResult.fold(
+        (thresholdFailure) =>
+            emit(FetchFirstTimeThroughCategoryFailure(thresholdFailure)),
+        (thresholdList) {
+          ThresholdEntity? ftt;
+          ThresholdEntity? defectRate;
+          for (final e in thresholdList) {
+            final name = e.thresholdName.toLowerCase();
+            if (name == 'ftt') {
+              ftt = e;
+            } else if (name == 'defect rate') {
+              defectRate = e;
+            }
 
-      dataResult.fold(
-          failures.add,
-          (firstTimeThroughs) =>
-              combinedDatas.add((threshold, firstTimeThroughs)));
+            if (ftt != null && defectRate != null) {
+              break;
+            }
+          }
+
+          final thresholds = [
+            ftt ?? ThresholdEntity.empty(),
+            defectRate ?? ThresholdEntity.empty(),
+          ];
+
+          if (thresholds.contains(ThresholdEntity.empty())) {
+            return emit(
+                const FetchFirstTimeThroughCategoryFailure(NotFoundFailure()));
+          }
+
+          dataResult.fold(
+              failures.add,
+              (firstTimeThroughs) =>
+                  combinedDatas.add((thresholds, firstTimeThroughs)));
+        },
+      );
     }
 
     if (failures.isNotEmpty) {
@@ -187,30 +211,23 @@ class CustomerPromiseBloc
       (thresholdFailure) =>
           emit(FetchFirstTimeThroughCategoryFailure(thresholdFailure)),
       (thresholdList) {
-        ThresholdEntity? typeContribution;
-        ThresholdEntity? lineContribution;
+        ThresholdEntity? ftt;
         ThresholdEntity? defectRate;
-
         for (final e in thresholdList) {
           final name = e.thresholdName.toLowerCase();
-          if (name == 'type contribution') {
-            typeContribution = e;
-          } else if (name == 'line contribution') {
-            lineContribution = e;
+          if (name == 'ftt') {
+            ftt = e;
           } else if (name == 'defect rate') {
             defectRate = e;
           }
 
-          if (typeContribution != null &&
-              lineContribution != null &&
-              defectRate != null) {
+          if (ftt != null && defectRate != null) {
             break;
           }
         }
 
         final thresholds = [
-          typeContribution ?? ThresholdEntity.empty(),
-          lineContribution ?? ThresholdEntity.empty(),
+          ftt ?? ThresholdEntity.empty(),
           defectRate ?? ThresholdEntity.empty(),
         ];
 
@@ -227,8 +244,12 @@ class CustomerPromiseBloc
             (firstTimeThroughs) => firstTimeThroughs.isEmpty
                 ? emit(const FetchFirstTimeThroughCategoryFailure(
                     NotFoundFailure()))
-                : emit(FetchFirstTimeThroughCategorySuccess(
-                    data: (thresholds, firstTimeThroughs))));
+                : emit(FetchFirstTimeThroughCategorySuccess(data: (
+                    event.dataType.toLowerCase().contains('ftt')
+                        ? thresholds.first
+                        : thresholds.last,
+                    firstTimeThroughs
+                  ))));
       },
     );
   }
