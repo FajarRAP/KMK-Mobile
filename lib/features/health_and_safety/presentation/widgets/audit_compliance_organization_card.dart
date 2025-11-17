@@ -34,7 +34,8 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
         ? MapColorUtil.instance.mapColor(
             majorFindings.achievement,
             thresholds.firstWhere(
-                (e) => e.thresholdName.toLowerCase() == 'internal audit'),
+              (e) => e.thresholdName.toLowerCase() == 'internal audit',
+            ),
           )
         : context.colors.greyKMK;
 
@@ -42,13 +43,10 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
       children: [
         Container(
           decoration: BoxDecoration(
-            border: Border.all(
-              color: context.colors.borderColor,
-              width: .7,
-            ),
+            border: Border.all(color: context.colors.borderColor, width: .7),
             borderRadius: BorderRadius.circular(10),
             boxShadow: BoxShadows.cardBoxShadow,
-            color: context.colors.cardSurface,
+            color: context.colors.primaryBackgroundColor,
           ),
           margin: const EdgeInsets.symmetric(horizontal: 20),
           child: Column(
@@ -115,7 +113,10 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
   }
 
   Widget _itemBuilder(
-      BuildContext context, int index, AuditComplianceEntity otherAudit) {
+    BuildContext context,
+    int index,
+    AuditComplianceEntity otherAudit,
+  ) {
     final firstIndex = index * 2;
     final secondIndex = firstIndex + 1;
     final isOdd = secondIndex >= otherAudit.details.length;
@@ -149,7 +150,8 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
                     },
                   ),
                   child: OtherAuditCard(
-                      otherAudit: otherAudit.details[secondIndex]),
+                    otherAudit: otherAudit.details[secondIndex],
+                  ),
                 ),
         ),
       ],
@@ -174,33 +176,32 @@ class _DailyCard extends StatelessWidget {
     final auditEventColor = thresholds.isNotEmpty
         ? MapColorUtil.instance.mapColor(
             auditEvent.achievement,
-            thresholds
-                .firstWhere((e) => e.thresholdName.toLowerCase() == 'audit'),
+            thresholds.firstWhere(
+              (e) => e.thresholdName.toLowerCase() == 'audit',
+            ),
           )
-        : context.colors.greyKMK;
+        : context.colors.resultTextColor;
     final majorFindingsColor = thresholds.isNotEmpty
         ? MapColorUtil.instance.mapColor(
             majorFindings.achievement,
             thresholds.firstWhere(
-                (e) => e.thresholdName.toLowerCase() == 'internal audit'),
+              (e) => e.thresholdName.toLowerCase() == 'internal audit',
+            ),
           )
-        : context.colors.greyKMK;
+        : context.colors.resultTextColor;
 
     return Container(
       decoration: BoxDecoration(
         border: Border.all(color: context.colors.borderColor),
         borderRadius: BorderRadius.circular(5),
-        color: context.colors.cardSurfaceSoft,
+        color: context.colors.cardColor,
       ),
       margin: const EdgeInsets.symmetric(horizontal: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 5,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             child: Text(
               'Daily',
               style: TextStyle(
@@ -209,15 +210,9 @@ class _DailyCard extends StatelessWidget {
               ),
             ),
           ),
-          Divider(
-            color: context.colors.borderColor,
-            height: 1,
-          ),
+          Divider(color: context.colors.borderColor, height: 1),
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 8,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -259,7 +254,7 @@ class _DailyCard extends StatelessWidget {
                           color: context.colors.softGreyColor,
                           fontSize: 12,
                         ),
-                      )
+                      ),
                     ],
                   ),
                 ),
@@ -295,7 +290,7 @@ class _DailyCard extends StatelessWidget {
                 ),
               ],
             ),
-          )
+          ),
         ],
       ),
     );
@@ -319,17 +314,14 @@ class _MonthlyCard extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border.all(color: context.colors.borderColor),
         borderRadius: BorderRadius.circular(5),
-        color: context.colors.cardSurfaceSoft,
+        color: context.colors.cardColor,
       ),
       margin: const EdgeInsets.symmetric(horizontal: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 5,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             child: Text(
               'Monthly',
               style: TextStyle(
@@ -338,18 +330,13 @@ class _MonthlyCard extends StatelessWidget {
               ),
             ),
           ),
-          Divider(
-            color: context.colors.borderColor,
-            height: 1,
-          ),
+          Divider(color: context.colors.borderColor, height: 1),
           Padding(
             padding: const EdgeInsets.all(10),
             child: errorMessage != null
                 ? Text(
                     errorMessage!,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600,
-                    ),
+                    style: const TextStyle(fontWeight: FontWeight.w600),
                     textAlign: TextAlign.center,
                   )
                 : ListView.separated(
@@ -384,17 +371,14 @@ class _QuarterlyCard extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border.all(color: context.colors.borderColor),
         borderRadius: BorderRadius.circular(5),
-        color: context.colors.cardSurfaceSoft,
+        color: context.colors.cardColor,
       ),
       margin: const EdgeInsets.symmetric(horizontal: 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 5,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             child: Text(
               'Quarterly',
               style: TextStyle(
@@ -403,34 +387,24 @@ class _QuarterlyCard extends StatelessWidget {
               ),
             ),
           ),
-          Divider(
-            color: context.colors.borderColor,
-            height: 1,
-          ),
+          Divider(color: context.colors.borderColor, height: 1),
           if (errorMessage != null)
             Padding(
               padding: const EdgeInsets.all(10),
               child: Text(
                 errorMessage!,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w600,
-                ),
+                style: const TextStyle(fontWeight: FontWeight.w600),
                 textAlign: TextAlign.center,
               ),
             )
           else
             Container(
               decoration: BoxDecoration(
-                border: Border.all(
-                  color: context.colors.borderColor,
-                ),
+                border: Border.all(color: context.colors.borderColor),
                 borderRadius: BorderRadius.circular(5),
               ),
               margin: const EdgeInsets.all(10),
-              padding: const EdgeInsets.symmetric(
-                horizontal: 10,
-                vertical: 5,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -452,7 +426,7 @@ class _QuarterlyCard extends StatelessWidget {
                   ),
                 ],
               ),
-            )
+            ),
         ],
       ),
     );
@@ -474,23 +448,17 @@ class _YearlyCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(
-          color: context.colors.borderColor,
-          width: .7,
-        ),
+        border: Border.all(color: context.colors.borderColor, width: .7),
         borderRadius: BorderRadius.circular(10),
         boxShadow: BoxShadows.cardBoxShadow,
-        color: context.colors.cardSurfaceSoft,
+        color: context.colors.cardColor,
       ),
       margin: const EdgeInsets.symmetric(horizontal: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 5,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             child: Text(
               'Yearly',
               style: TextStyle(
@@ -499,18 +467,13 @@ class _YearlyCard extends StatelessWidget {
               ),
             ),
           ),
-          Divider(
-            color: context.colors.borderColor,
-            height: 1,
-          ),
+          Divider(color: context.colors.borderColor, height: 1),
           if (errorMessage != null)
             Padding(
               padding: const EdgeInsets.all(10),
               child: Text(
                 errorMessage!,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w600,
-                ),
+                style: const TextStyle(fontWeight: FontWeight.w600),
                 textAlign: TextAlign.center,
               ),
             )
@@ -519,10 +482,7 @@ class _YearlyCard extends StatelessWidget {
               itemBuilder: itemBuilder,
               separatorBuilder: (context, index) => const SizedBox(height: 15),
               itemCount: (yearlyAudit.details.length / 2).ceil(),
-              padding: const EdgeInsets.symmetric(
-                horizontal: 20,
-                vertical: 14,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
               physics: const NeverScrollableScrollPhysics(),
               shrinkWrap: true,
             ),

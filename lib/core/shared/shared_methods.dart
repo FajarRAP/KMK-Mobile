@@ -140,7 +140,7 @@ extension ThemeContext on BuildContext {
       Theme.of(this).extension<AppColorExtension>()!;
 
   BoxDecoration get cardDecoration => BoxDecoration(
-      color: colors.primaryBackgroundColor,
+      color: colors.cardColor,
       border: Border.all(
         color: colors.borderColor,
         width: .7,

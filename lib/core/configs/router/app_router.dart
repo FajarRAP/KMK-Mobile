@@ -63,11 +63,11 @@ const auditComplianceDetailRoute = 'health-safety.audit-compliance.L2';
 const auditFindingsRoute = 'health-safety.audit-findings.L2';
 
 final navigatorKey = GlobalKey<NavigatorState>();
-final _shellNavigatorKey = GlobalKey<NavigatorState>();
 
 final router = GoRouter(
   navigatorKey: navigatorKey,
   initialLocation: '/splash',
+  debugLogDiagnostics: true,
   observers: [RouterObserver()],
   routes: [
     GoRoute(
@@ -82,17 +82,14 @@ final router = GoRouter(
     ),
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) {
-        return MainWrapperWidget(
-          child: navigationShell,
-        );
+        return MainWrapperWidget(navigationShell: navigationShell);
       },
       branches: [
         StatefulShellBranch(
-          navigatorKey: _shellNavigatorKey,
           routes: [
             GoRoute(
               path: '/dashboard',
-              name: 'dashboard',
+              name: dashboardRoute,
               builder: (context, state) => const DashboardPage(),
             ),
           ],
@@ -101,7 +98,7 @@ final router = GoRouter(
           routes: [
             GoRoute(
               path: '/notification',
-              name: 'notification',
+              name: notificationRoute,
               builder: (context, state) => const NotificationPage(),
             ),
           ],
@@ -110,7 +107,7 @@ final router = GoRouter(
           routes: [
             GoRoute(
               path: '/profile',
-              name: 'profile',
+              name: profileRoute,
               builder: (context, state) => const ProfilePage(),
             ),
           ],
@@ -130,10 +127,7 @@ final router = GoRouter(
             final orgId = state.uri.queryParameters['orgId'] ?? '';
             final building = state.uri.queryParameters['building'] ?? '';
 
-            return ProductionDetailPage(
-              orgId: orgId,
-              building: building,
-            );
+            return ProductionDetailPage(orgId: orgId, building: building);
           },
         ),
       ],
@@ -195,8 +189,9 @@ final router = GoRouter(
           builder: (context, state) {
             final map = state.extra as Map<String, String>;
             final organizationId = '${map['organizationId']}';
-            final [category, dataType, title] =
-                '${map['navigation']}'.split(';');
+            final [category, dataType, title] = '${map['navigation']}'.split(
+              ';',
+            );
 
             return FirstTimeThroughDetailPage(
               organizationId: organizationId,
@@ -225,12 +220,9 @@ final router = GoRouter(
             final orgId = state.uri.queryParameters['orgId'] ?? '';
             final type = state.uri.queryParameters['type'] ?? '';
 
-            return CostDefectDetailPage(
-              organizationId: orgId,
-              type: type,
-            );
+            return CostDefectDetailPage(organizationId: orgId, type: type);
           },
-        )
+        ),
       ],
     ),
     GoRoute(
@@ -312,9 +304,8 @@ final router = GoRouter(
         GoRoute(
           path: '/audit-findings',
           name: auditFindingsRoute,
-          builder: (context, state) => AuditFindingsPage(
-            organizationId: '${state.extra}',
-          ),
+          builder: (context, state) =>
+              AuditFindingsPage(organizationId: '${state.extra}'),
         ),
         GoRoute(
           path: '/audit-compliance-detail',

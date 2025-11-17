@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
@@ -52,63 +53,75 @@ class _DashboardPageState extends State<DashboardPage> {
   void _onRangePicked(PickerDateRange dateRange, String periodCategory) {
     if (dateRange.startDate == null || dateRange.endDate == null) return;
 
-    _dateFilterBloc.add(ChangeDateEvent(
-      startDate: dateRange.startDate!,
-      endDate: dateRange.endDate!,
-    ));
+    _dateFilterBloc.add(
+      ChangeDateEvent(
+        startDate: dateRange.startDate!,
+        endDate: dateRange.endDate!,
+      ),
+    );
 
-    _dashboardBloc.add(_fetchDashboardSummariesMapEvent.copyWith(
-      startDate: dateRange.startDate,
-      endDate: dateRange.endDate,
-      periodCategory: periodCategory,
-    ));
+    _dashboardBloc.add(
+      _fetchDashboardSummariesMapEvent.copyWith(
+        startDate: dateRange.startDate,
+        endDate: dateRange.endDate,
+        periodCategory: periodCategory,
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      top: false,
-      child: BlocListener<DashboardBloc, DashboardState>(
-        bloc: _dashboardBloc,
-        listenWhen: (previous, current) => current is FetchDashboardSummaries,
-        listener: (context, state) {
-          if (state is FetchDashboardSummariesError &&
-              state.failure is! NetworkFailure) {
-            dangerFlushbar(state.failure.message).show(context);
-          }
-        },
-        child: Scaffold(
-          appBar: PreferredSize(
-            preferredSize: const Size.fromHeight(140),
-            child: AppBarWidget(
-              title: 'Dashboard',
-              hasSwitch: true,
-              hasBackButton: false,
-              fontSize: 22.sp,
-              onWeeklySubmit: (dateRange) =>
-                  _onRangePicked(dateRange, 'weekly'),
-              onMonthlySelectionChanged: (dateRange) =>
-                  _onRangePicked(dateRange, 'monthly'),
-              onCustomSubmit: (dateRange) =>
-                  _onRangePicked(dateRange, 'custom'),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) {
+          SystemNavigator.pop();
+        }
+      },
+      child: SafeArea(
+        top: false,
+        child: BlocListener<DashboardBloc, DashboardState>(
+          bloc: _dashboardBloc,
+          listenWhen: (previous, current) => current is FetchDashboardSummaries,
+          listener: (context, state) {
+            if (state is FetchDashboardSummariesError &&
+                state.failure is! NetworkFailure) {
+              dangerFlushbar(state.failure.message).show(context);
+            }
+          },
+          child: Scaffold(
+            appBar: PreferredSize(
+              preferredSize: const Size.fromHeight(140),
+              child: AppBarWidget(
+                title: 'Dashboard',
+                hasSwitch: true,
+                hasBackButton: false,
+                fontSize: 22.sp,
+                onWeeklySubmit: (dateRange) =>
+                    _onRangePicked(dateRange, 'weekly'),
+                onMonthlySelectionChanged: (dateRange) =>
+                    _onRangePicked(dateRange, 'monthly'),
+                onCustomSubmit: (dateRange) =>
+                    _onRangePicked(dateRange, 'custom'),
+              ),
             ),
-          ),
-          body: DefaultTabController(
-            initialIndex: 0,
-            length: 3,
-            child: Column(
-              children: [
-                _buildSectionTabBar(),
-                Expanded(
-                  child: TabBarView(
-                    children: [
-                      _buildManufacturingGroup(),
-                      _buildCustomerPromiseGroup(),
-                      _buildHealthAndSafetyGroup(),
-                    ],
+            body: DefaultTabController(
+              initialIndex: 0,
+              length: 3,
+              child: Column(
+                children: [
+                  _buildSectionTabBar(),
+                  Expanded(
+                    child: TabBarView(
+                      children: [
+                        _buildManufacturingGroup(),
+                        _buildCustomerPromiseGroup(),
+                        _buildHealthAndSafetyGroup(),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -119,23 +132,17 @@ class _DashboardPageState extends State<DashboardPage> {
   Widget _buildSectionTabBar() {
     return Container(
       height: 40.h,
-      margin: EdgeInsets.symmetric(
-        horizontal: 30.w,
-        vertical: 15.h,
-      ),
+      margin: EdgeInsets.symmetric(horizontal: 30.w, vertical: 15.h),
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
         color: context.colors.cardColor,
         borderRadius: BorderRadius.circular(8),
         boxShadow: [
-          BoxShadow(
-            blurRadius: 25,
-            color: Colors.black.withValues(alpha: 0.2),
-          ),
+          BoxShadow(blurRadius: 25, color: Colors.black.withValues(alpha: 0.2)),
           BoxShadow(
             blurRadius: 10,
             color: Colors.black.withValues(alpha: 0.05),
-          )
+          ),
         ],
       ),
       child: TabBar(
@@ -162,24 +169,9 @@ class _DashboardPageState extends State<DashboardPage> {
         indicatorSize: TabBarIndicatorSize.tab,
         tabs: const [
           // Tab(text: 'Manufacturing', ),
-          Tab(
-            child: Text(
-              'Manufacturing',
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Tab(
-            child: Text(
-              'Customer Promise',
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Tab(
-            child: Text(
-              'Health & Safety',
-              textAlign: TextAlign.center,
-            ),
-          ),
+          Tab(child: Text('Manufacturing', textAlign: TextAlign.center)),
+          Tab(child: Text('Customer Promise', textAlign: TextAlign.center)),
+          Tab(child: Text('Health & Safety', textAlign: TextAlign.center)),
         ],
       ),
     );
@@ -187,11 +179,12 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Widget _buildManufacturingGroup() {
     return RefreshIndicator(
-      onRefresh: () async =>
-          _dashboardBloc.add(_fetchDashboardSummariesMapEvent.copyWith(
-        startDate: _dateFilterBloc.startDate,
-        endDate: _dateFilterBloc.endDate,
-      )),
+      onRefresh: () async => _dashboardBloc.add(
+        _fetchDashboardSummariesMapEvent.copyWith(
+          startDate: _dateFilterBloc.startDate,
+          endDate: _dateFilterBloc.endDate,
+        ),
+      ),
       child: SingleChildScrollView(
         child: Container(
           color: context.colors.cardColor,
@@ -213,11 +206,12 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Widget _buildCustomerPromiseGroup() {
     return RefreshIndicator(
-      onRefresh: () async =>
-          _dashboardBloc.add(_fetchDashboardSummariesMapEvent.copyWith(
-        startDate: _dateFilterBloc.startDate,
-        endDate: _dateFilterBloc.endDate,
-      )),
+      onRefresh: () async => _dashboardBloc.add(
+        _fetchDashboardSummariesMapEvent.copyWith(
+          startDate: _dateFilterBloc.startDate,
+          endDate: _dateFilterBloc.endDate,
+        ),
+      ),
       child: SingleChildScrollView(
         child: Container(
           color: context.colors.cardColor,
@@ -243,11 +237,12 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Widget _buildHealthAndSafetyGroup() {
     return RefreshIndicator(
-      onRefresh: () async =>
-          _dashboardBloc.add(_fetchDashboardSummariesMapEvent.copyWith(
-        startDate: _dateFilterBloc.startDate,
-        endDate: _dateFilterBloc.endDate,
-      )),
+      onRefresh: () async => _dashboardBloc.add(
+        _fetchDashboardSummariesMapEvent.copyWith(
+          startDate: _dateFilterBloc.startDate,
+          endDate: _dateFilterBloc.endDate,
+        ),
+      ),
       child: SingleChildScrollView(
         child: Container(
           color: context.colors.cardColor,

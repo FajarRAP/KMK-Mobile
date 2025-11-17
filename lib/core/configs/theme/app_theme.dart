@@ -26,6 +26,9 @@ class AppTheme {
     extensions: <ThemeExtension<dynamic>>[
       AppColorExtension.fromInterface(_lightColors),
     ],
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {TargetPlatform.android: CupertinoPageTransitionsBuilder()},
+    ),
   );
 
   static final darkTheme = ThemeData(
@@ -46,8 +49,11 @@ class AppTheme {
     ),
     scaffoldBackgroundColor: _darkColors.bodyColor,
     extensions: <ThemeExtension<dynamic>>[
-      AppColorExtension.fromInterface(_darkColors)
+      AppColorExtension.fromInterface(_darkColors),
     ],
+    pageTransitionsTheme: const PageTransitionsTheme(
+      builders: {TargetPlatform.android: CupertinoPageTransitionsBuilder()},
+    ),
   );
 
   static AppBarTheme _appBarTheme({
@@ -57,7 +63,7 @@ class AppTheme {
     return AppBarTheme(
       actionsPadding: const EdgeInsets.only(right: 10),
       centerTitle: true,
-      color: color,
+      backgroundColor: color,
       titleTextStyle: TextStyle(
         color: fontColor,
         fontFamily: 'Plus Jakarta Sans',
@@ -532,7 +538,9 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
 
   @override
   ThemeExtension<AppColorExtension> lerp(
-      covariant ThemeExtension<AppColorExtension>? other, double t) {
+    covariant ThemeExtension<AppColorExtension>? other,
+    double t,
+  ) {
     if (other is! AppColorExtension) {
       return this;
     }
@@ -540,8 +548,11 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
     return AppColorExtension(
       primaryBlue: Color.lerp(primaryBlue, other.primaryBlue, t)!,
       primaryPurple: Color.lerp(primaryPurple, other.primaryPurple, t)!,
-      primaryIdeasBlue:
-          Color.lerp(primaryIdeasBlue, other.primaryIdeasBlue, t)!,
+      primaryIdeasBlue: Color.lerp(
+        primaryIdeasBlue,
+        other.primaryIdeasBlue,
+        t,
+      )!,
       lightBackground: Color.lerp(lightBackground, other.lightBackground, t)!,
       darkBackground: Color.lerp(darkBackground, other.darkBackground, t)!,
       loginBackground: Color.lerp(loginBackground, other.loginBackground, t)!,
@@ -549,65 +560,125 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
       enabledColor: Color.lerp(enabledColor, other.enabledColor, t)!,
       focusedColor: Color.lerp(focusedColor, other.focusedColor, t)!,
       disabledColor: Color.lerp(disabledColor, other.disabledColor, t)!,
-      enabledCheckboxColor:
-          Color.lerp(enabledCheckboxColor, other.enabledCheckboxColor, t)!,
+      enabledCheckboxColor: Color.lerp(
+        enabledCheckboxColor,
+        other.enabledCheckboxColor,
+        t,
+      )!,
       blackColor: Color.lerp(blackColor, other.blackColor, t)!,
-      activeTrackColor:
-          Color.lerp(activeTrackColor, other.activeTrackColor, t)!,
-      activeThumbColor:
-          Color.lerp(activeThumbColor, other.activeThumbColor, t)!,
-      inActiveTrackColor:
-          Color.lerp(inActiveTrackColor, other.inActiveTrackColor, t)!,
-      inActiveThumbColor:
-          Color.lerp(inActiveThumbColor, other.inActiveThumbColor, t)!,
+      activeTrackColor: Color.lerp(
+        activeTrackColor,
+        other.activeTrackColor,
+        t,
+      )!,
+      activeThumbColor: Color.lerp(
+        activeThumbColor,
+        other.activeThumbColor,
+        t,
+      )!,
+      inActiveTrackColor: Color.lerp(
+        inActiveTrackColor,
+        other.inActiveTrackColor,
+        t,
+      )!,
+      inActiveThumbColor: Color.lerp(
+        inActiveThumbColor,
+        other.inActiveThumbColor,
+        t,
+      )!,
       badgeColor: Color.lerp(badgeColor, other.badgeColor, t)!,
       softGreyColor: Color.lerp(softGreyColor, other.softGreyColor, t)!,
       hintTextColor: Color.lerp(hintTextColor, other.hintTextColor, t)!,
-      indicatorTabtColor:
-          Color.lerp(indicatorTabtColor, other.indicatorTabtColor, t)!,
+      indicatorTabtColor: Color.lerp(
+        indicatorTabtColor,
+        other.indicatorTabtColor,
+        t,
+      )!,
       softGreenColor: Color.lerp(softGreenColor, other.softGreenColor, t)!,
       darkGreenColor: Color.lerp(darkGreenColor, other.darkGreenColor, t)!,
-      linearProgressBgColor:
-          Color.lerp(linearProgressBgColor, other.linearProgressBgColor, t)!,
+      linearProgressBgColor: Color.lerp(
+        linearProgressBgColor,
+        other.linearProgressBgColor,
+        t,
+      )!,
       borderColor: Color.lerp(borderColor, other.borderColor, t)!,
-      greenBgCardColor:
-          Color.lerp(greenBgCardColor, other.greenBgCardColor, t)!,
+      greenBgCardColor: Color.lerp(
+        greenBgCardColor,
+        other.greenBgCardColor,
+        t,
+      )!,
       greenKMK: Color.lerp(greenKMK, other.greenKMK, t)!,
       redKMK: Color.lerp(redKMK, other.redKMK, t)!,
       greyKMK: Color.lerp(greyKMK, other.greyKMK, t)!,
       yellowKMK: Color.lerp(yellowKMK, other.yellowKMK, t)!,
       blackKMK: Color.lerp(blackKMK, other.blackKMK, t)!,
-      whiteGradientColor:
-          Color.lerp(whiteGradientColor, other.whiteGradientColor, t)!,
-      blackShadowColor:
-          Color.lerp(blackShadowColor, other.blackShadowColor, t)!,
-      greyShadow1Color:
-          Color.lerp(greyShadow1Color, other.greyShadow1Color, t)!,
-      greyShadow2Color:
-          Color.lerp(greyShadow2Color, other.greyShadow2Color, t)!,
-      greyShadow3Color:
-          Color.lerp(greyShadow3Color, other.greyShadow3Color, t)!,
+      whiteGradientColor: Color.lerp(
+        whiteGradientColor,
+        other.whiteGradientColor,
+        t,
+      )!,
+      blackShadowColor: Color.lerp(
+        blackShadowColor,
+        other.blackShadowColor,
+        t,
+      )!,
+      greyShadow1Color: Color.lerp(
+        greyShadow1Color,
+        other.greyShadow1Color,
+        t,
+      )!,
+      greyShadow2Color: Color.lerp(
+        greyShadow2Color,
+        other.greyShadow2Color,
+        t,
+      )!,
+      greyShadow3Color: Color.lerp(
+        greyShadow3Color,
+        other.greyShadow3Color,
+        t,
+      )!,
       greyD0D0DB: Color.lerp(greyD0D0DB, other.greyD0D0DB, t)!,
       greyF2F5F6: Color.lerp(greyF2F5F6, other.greyF2F5F6, t)!,
       redShadowColor: Color.lerp(redShadowColor, other.redShadowColor, t)!,
       greyBorderColor: Color.lerp(greyBorderColor, other.greyBorderColor, t)!,
       datePickerBackgroundColor: Color.lerp(
-          datePickerBackgroundColor, other.datePickerBackgroundColor, t)!,
+        datePickerBackgroundColor,
+        other.datePickerBackgroundColor,
+        t,
+      )!,
       cellBgColor: Color.lerp(cellBgColor, other.cellBgColor, t)!,
-      completeStatusColor:
-          Color.lerp(completeStatusColor, other.completeStatusColor, t)!,
-      inProgressStatusColor:
-          Color.lerp(inProgressStatusColor, other.inProgressStatusColor, t)!,
+      completeStatusColor: Color.lerp(
+        completeStatusColor,
+        other.completeStatusColor,
+        t,
+      )!,
+      inProgressStatusColor: Color.lerp(
+        inProgressStatusColor,
+        other.inProgressStatusColor,
+        t,
+      )!,
       neutralKMKColor: Color.lerp(neutralKMKColor, other.neutralKMKColor, t)!,
-      neutral100KMKColor:
-          Color.lerp(neutral100KMKColor, other.neutral100KMKColor, t)!,
-      neutral700KMKColor:
-          Color.lerp(neutral700KMKColor, other.neutral700KMKColor, t)!,
-      primaryFutureBlueColor:
-          Color.lerp(primaryFutureBlueColor, other.primaryFutureBlueColor, t)!,
+      neutral100KMKColor: Color.lerp(
+        neutral100KMKColor,
+        other.neutral100KMKColor,
+        t,
+      )!,
+      neutral700KMKColor: Color.lerp(
+        neutral700KMKColor,
+        other.neutral700KMKColor,
+        t,
+      )!,
+      primaryFutureBlueColor: Color.lerp(
+        primaryFutureBlueColor,
+        other.primaryFutureBlueColor,
+        t,
+      )!,
       hoursTextColor: Color.lerp(hoursTextColor, other.hoursTextColor, t)!,
-      outlinedNotifColor:
-          Color.lerp(outlinedNotifColor, other.outlinedNotifColor, t)!,
+      outlinedNotifColor: Color.lerp(
+        outlinedNotifColor,
+        other.outlinedNotifColor,
+        t,
+      )!,
       notifBgColor: Color.lerp(notifBgColor, other.notifBgColor, t)!,
       notifErrorColor: Color.lerp(notifErrorColor, other.notifErrorColor, t)!,
       softRedColor: Color.lerp(softRedColor, other.softRedColor, t)!,
@@ -617,50 +688,95 @@ class AppColorExtension extends ThemeExtension<AppColorExtension> {
       headerColor: Color.lerp(headerColor, other.headerColor, t)!,
       tabBgColor: Color.lerp(tabBgColor, other.tabBgColor, t)!,
       titleColor: Color.lerp(titleColor, other.titleColor, t)!,
-      calendarIconColor:
-          Color.lerp(calendarIconColor, other.calendarIconColor, t)!,
-      headerTitleColor:
-          Color.lerp(headerTitleColor, other.headerTitleColor, t)!,
+      calendarIconColor: Color.lerp(
+        calendarIconColor,
+        other.calendarIconColor,
+        t,
+      )!,
+      headerTitleColor: Color.lerp(
+        headerTitleColor,
+        other.headerTitleColor,
+        t,
+      )!,
       navbarIconColor: Color.lerp(navbarIconColor, other.navbarIconColor, t)!,
-      navbarTitleColor:
-          Color.lerp(navbarTitleColor, other.navbarTitleColor, t)!,
+      navbarTitleColor: Color.lerp(
+        navbarTitleColor,
+        other.navbarTitleColor,
+        t,
+      )!,
       dateBorderColor: Color.lerp(dateBorderColor, other.dateBorderColor, t)!,
       titleTextColor: Color.lerp(titleTextColor, other.titleTextColor, t)!,
       resultTextColor: Color.lerp(resultTextColor, other.resultTextColor, t)!,
       newNotifBgColor: Color.lerp(newNotifBgColor, other.newNotifBgColor, t)!,
       notifTextColor: Color.lerp(notifTextColor, other.notifTextColor, t)!,
-      newNotifTitleColor:
-          Color.lerp(newNotifTitleColor, other.newNotifTitleColor, t)!,
+      newNotifTitleColor: Color.lerp(
+        newNotifTitleColor,
+        other.newNotifTitleColor,
+        t,
+      )!,
       notifTitleColor: Color.lerp(notifTitleColor, other.notifTitleColor, t)!,
-      primaryDividerColor:
-          Color.lerp(primaryDividerColor, other.primaryDividerColor, t)!,
-      secondaryDividerColor:
-          Color.lerp(secondaryDividerColor, other.secondaryDividerColor, t)!,
-      tertiaryDividerColor:
-          Color.lerp(tertiaryDividerColor, other.tertiaryDividerColor, t)!,
+      primaryDividerColor: Color.lerp(
+        primaryDividerColor,
+        other.primaryDividerColor,
+        t,
+      )!,
+      secondaryDividerColor: Color.lerp(
+        secondaryDividerColor,
+        other.secondaryDividerColor,
+        t,
+      )!,
+      tertiaryDividerColor: Color.lerp(
+        tertiaryDividerColor,
+        other.tertiaryDividerColor,
+        t,
+      )!,
       obscuredColor: Color.lerp(obscuredColor, other.obscuredColor, t)!,
       unobscuredColor: Color.lerp(unobscuredColor, other.unobscuredColor, t)!,
-      primaryBackgroundColor:
-          Color.lerp(primaryBackgroundColor, other.primaryBackgroundColor, t)!,
-      accessLockedColor:
-          Color.lerp(accessLockedColor, other.accessLockedColor, t)!,
+      primaryBackgroundColor: Color.lerp(
+        primaryBackgroundColor,
+        other.primaryBackgroundColor,
+        t,
+      )!,
+      accessLockedColor: Color.lerp(
+        accessLockedColor,
+        other.accessLockedColor,
+        t,
+      )!,
       cardSurface: Color.lerp(cardSurface, other.cardSurface, t)!,
       onSurfaceSoft: Color.lerp(onSurfaceSoft, other.onSurfaceSoft, t)!,
       onSurface: Color.lerp(onSurface, other.onSurface, t)!,
       bodyColor: Color.lerp(bodyColor, other.bodyColor, t)!,
       cardSurfaceSoft: Color.lerp(cardSurfaceSoft, other.cardSurfaceSoft, t)!,
-      appBarTitleColor:
-          Color.lerp(appBarTitleColor, other.appBarTitleColor, t)!,
+      appBarTitleColor: Color.lerp(
+        appBarTitleColor,
+        other.appBarTitleColor,
+        t,
+      )!,
       dateFilterBackgroundColor: Color.lerp(
-          dateFilterBackgroundColor, other.dateFilterBackgroundColor, t)!,
+        dateFilterBackgroundColor,
+        other.dateFilterBackgroundColor,
+        t,
+      )!,
       dateFilterForegroundColor: Color.lerp(
-          dateFilterForegroundColor, other.dateFilterForegroundColor, t)!,
-      dateFilterBorderColor:
-          Color.lerp(dateFilterBorderColor, other.dateFilterBorderColor, t)!,
-      buttonDisabledColor:
-          Color.lerp(buttonDisabledColor, other.buttonDisabledColor, t)!,
-      costBudgetIconColor:
-          Color.lerp(costBudgetIconColor, other.costBudgetIconColor, t)!,
+        dateFilterForegroundColor,
+        other.dateFilterForegroundColor,
+        t,
+      )!,
+      dateFilterBorderColor: Color.lerp(
+        dateFilterBorderColor,
+        other.dateFilterBorderColor,
+        t,
+      )!,
+      buttonDisabledColor: Color.lerp(
+        buttonDisabledColor,
+        other.buttonDisabledColor,
+        t,
+      )!,
+      costBudgetIconColor: Color.lerp(
+        costBudgetIconColor,
+        other.costBudgetIconColor,
+        t,
+      )!,
     );
   }
 }
