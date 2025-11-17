@@ -495,7 +495,7 @@ class AppColorsDark implements AppColorsInterface {
   Color get redKMK => const Color(0xFFD2322D);
 
   @override
-  Color get greyKMK => const Color(0xFF323437);
+  Color get greyKMK => const Color(0xFF313437);
 
   @override
   Color get yellowKMK => const Color(0xFFE29F43);

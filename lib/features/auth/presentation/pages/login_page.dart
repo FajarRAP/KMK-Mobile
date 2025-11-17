@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -31,10 +32,12 @@ class _LoginPageState extends State<LoginPage> {
   void initState() {
     super.initState();
     _authBloc = context.read<AuthBloc>();
-    _userIdController =
-        TextEditingController(text: const String.fromEnvironment('username'));
-    _passwordController =
-        TextEditingController(text: const String.fromEnvironment('password'));
+    _userIdController = TextEditingController(
+      text: const String.fromEnvironment('username'),
+    );
+    _passwordController = TextEditingController(
+      text: const String.fromEnvironment('password'),
+    );
     _isChecked = const String.fromEnvironment('username').isNotEmpty;
     _formKey = GlobalKey<FormState>();
   }
@@ -48,56 +51,64 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.colors.loginBackground,
-      body: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        shrinkWrap: true,
-        children: [
-          const SizedBox(height: 100),
-          SvgPicture.asset(AppVectors.loginLogo),
-          const SizedBox(height: 18),
-          Text(
-            'Hello! Login to your KMK account',
-            style: TextStyle(
-              color: context.colors.resultTextColor,
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) {
+          SystemNavigator.pop();
+        }
+      },
+      child: Scaffold(
+        backgroundColor: context.colors.loginBackground,
+        body: ListView(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          shrinkWrap: true,
+          children: [
+            const SizedBox(height: 100),
+            SvgPicture.asset(AppVectors.loginLogo),
+            const SizedBox(height: 18),
+            Text(
+              'Hello! Login to your KMK account',
+              style: TextStyle(
+                color: context.colors.resultTextColor,
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+              ),
+              textAlign: TextAlign.center,
             ),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 32),
-          Container(
-            padding: const EdgeInsets.symmetric(vertical: 18),
-            decoration: BoxDecoration(
-              color: context.colors.cardColor,
-              borderRadius: BorderRadius.circular(10),
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 80,
-                  color: AppColors.shadowColor.withValues(alpha: 0.07),
-                ),
-              ],
-            ),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  buildUserIdField(),
-                  const SizedBox(height: 15),
-                  buildPasswordField(),
-                  const SizedBox(height: 15),
-                  buildRememberMeCheckbox(),
-                  const SizedBox(height: 20),
-                  buildLoginButton(),
-                  const SizedBox(height: 40),
-                  buildVersionApp(),
+            const SizedBox(height: 32),
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 18),
+              decoration: BoxDecoration(
+                color: context.colors.cardColor,
+                borderRadius: BorderRadius.circular(10),
+                boxShadow: [
+                  BoxShadow(
+                    blurRadius: 80,
+                    color: AppColors.shadowColor.withValues(alpha: 0.07),
+                  ),
                 ],
               ),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    buildUserIdField(),
+                    const SizedBox(height: 15),
+                    buildPasswordField(),
+                    const SizedBox(height: 15),
+                    buildRememberMeCheckbox(),
+                    const SizedBox(height: 20),
+                    buildLoginButton(),
+                    const SizedBox(height: 40),
+                    buildVersionApp(),
+                  ],
+                ),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -107,10 +118,7 @@ class _LoginPageState extends State<LoginPage> {
       alignment: Alignment.center,
       child: Text(
         'Version ${packageInfo.version}',
-        style: const TextStyle(
-          fontSize: 12,
-          color: AppColors.softGreyColor,
-        ),
+        style: const TextStyle(fontSize: 12, color: AppColors.softGreyColor),
       ),
     );
   }
@@ -201,22 +209,26 @@ class _LoginPageState extends State<LoginPage> {
           final onTap = switch (state) {
             LoginLoading() => null,
             _ => () {
-                FocusScope.of(context).unfocus();
-                if (!_formKey.currentState!.validate()) return;
+              FocusScope.of(context).unfocus();
+              if (!_formKey.currentState!.validate()) return;
 
-                _authBloc.add(LoginEvent(
+              _authBloc.add(
+                LoginEvent(
                   userId: _userIdController.text,
                   password: _passwordController.text,
                   rememberMe: _isChecked,
-                ));
-              },
+                ),
+              );
+            },
           };
 
           return LoginButton(
-            isEnabled: _userIdController.text.isNotEmpty &&
+            isEnabled:
+                _userIdController.text.isNotEmpty &&
                 _passwordController.text.isNotEmpty,
             isLoading: state is LoginLoading,
-            onTap: _userIdController.text.isEmpty ||
+            onTap:
+                _userIdController.text.isEmpty ||
                     _passwordController.text.isEmpty
                 ? null
                 : onTap,
