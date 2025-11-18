@@ -56,7 +56,7 @@ class FetchFirstTimeThroughLoading extends FetchFirstTimeThrough {
 class FetchFirstTimeThroughSuccess extends FetchFirstTimeThrough {
   const FetchFirstTimeThroughSuccess({required this.datas});
 
-  final List<(ThresholdEntity, FirstTimeThroughEntity)> datas;
+  final List<(List<ThresholdEntity>, FirstTimeThroughEntity)> datas;
 
   @override
   List<Object> get props => [datas];
@@ -80,7 +80,7 @@ class FetchFirstTimeThroughCategorySuccess
     extends FetchFirstTimeThroughCategory {
   const FetchFirstTimeThroughCategorySuccess({required this.data});
 
-  final (List<ThresholdEntity>, List<FirstTimeThroughCategoryEntity>) data;
+  final (ThresholdEntity, List<FirstTimeThroughCategoryEntity>) data;
 
   @override
   List<Object> get props => [data];

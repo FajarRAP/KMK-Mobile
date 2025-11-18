@@ -133,7 +133,7 @@ class _SuccessWidget extends StatelessWidget {
   final String category;
   final String dataType;
   final String title;
-  final (List<ThresholdEntity>, List<FirstTimeThroughCategoryEntity>) data;
+  final (ThresholdEntity, List<FirstTimeThroughCategoryEntity>) data;
 
   @override
   Widget build(BuildContext context) {
@@ -162,7 +162,7 @@ class _SuccessWidget extends StatelessWidget {
                 title: title,
                 dataType: dataType,
                 firstTimeThroughCategory: data.$2[index],
-                thresholds: data.$1,
+                threshold: data.$1,
               ),
               separatorBuilder: (context, index) => const SizedBox(height: 15),
               itemCount: data.$2.length,

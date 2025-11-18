@@ -16,19 +16,19 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
   const FirstTimeThroughOrganizationCard({
     super.key,
     required this.firstTimeThrough,
-    required this.threshold,
+    required this.thresholds,
     required this.organizationId,
   });
 
   final FirstTimeThroughEntity firstTimeThrough;
-  final ThresholdEntity threshold;
+  final List<ThresholdEntity> thresholds;
   final String organizationId;
 
   @override
   Widget build(BuildContext context) {
     final ftt = firstTimeThrough.firstTimeThrough;
     final bottom = firstTimeThrough.bottom;
-    final color = MapColorUtil.instance.mapColor(ftt.rate, threshold);
+    final color = MapColorUtil.instance.mapColor(ftt.rate, thresholds[0]);
 
     void onTap(String category, String dataType) {
       final navigation = StringUtil.parseFTTNavigation(
@@ -62,7 +62,7 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
                 FirstTimeThroughItemWidget(
                   onTap: () => onTap('FTT', 'FTT'),
                   qualityReport: ftt,
-                  threshold: threshold,
+                  threshold: thresholds[0],
                   title: 'First Time Through (FTT)',
                 ),
                 const SizedBox(height: 26),
@@ -71,7 +71,7 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
                       FirstTimeThroughItemCardWidget(
                     onTap: () => onTap('FTT', ftt.details[index].name),
                     qualityReportDetail: ftt.details[index],
-                    threshold: threshold,
+                    threshold: thresholds[1],
                   ),
                   separatorBuilder: (context, index) =>
                       const SizedBox(height: 10),
@@ -90,7 +90,7 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
                 FirstTimeThroughItemWidget(
                   onTap: () => onTap('Bottom', 'Bottom FTT'),
                   qualityReport: bottom,
-                  threshold: threshold,
+                  threshold: thresholds[0],
                   title: 'Bottom',
                 ),
                 const SizedBox(height: 26),
@@ -99,7 +99,7 @@ class FirstTimeThroughOrganizationCard extends StatelessWidget {
                       FirstTimeThroughItemCardWidget(
                     onTap: () => onTap('Bottom', bottom.details[index].name),
                     qualityReportDetail: bottom.details[index],
-                    threshold: threshold,
+                    threshold: thresholds[1],
                   ),
                   separatorBuilder: (context, index) =>
                       const SizedBox(height: 10),
