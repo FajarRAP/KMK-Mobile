@@ -22,8 +22,11 @@ class FirstTimeThroughItemCardWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final resultStr = '${qualityReportDetail.result}';
     final planStr = '${qualityReportDetail.plan}';
-    final color =
-        MapColorUtil.instance.mapColor(qualityReportDetail.rate, threshold);
+    final color = MapColorUtil.instance.mapDefectRateFTT(
+      context,
+      qualityReportDetail.rate,
+      threshold,
+    );
 
     return GestureDetector(
       onTap: onTap,
@@ -42,10 +45,7 @@ class FirstTimeThroughItemCardWidget extends StatelessWidget {
                 ),
                 color: context.colors.cardColor,
               ),
-              padding: const EdgeInsets.symmetric(
-                horizontal: 10,
-                vertical: 4,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               child: Text(
                 qualityReportDetail.name,
                 style: TextStyle(
