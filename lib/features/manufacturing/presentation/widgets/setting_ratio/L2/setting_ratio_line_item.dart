@@ -20,7 +20,7 @@ class SettingRatioLineItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (settingRatioByBuilding.line == 'TOTAL') {
-      const SizedBox();
+      return const SizedBox();
     }
 
     final textColor = MapColorUtil.instance.mapColor(
@@ -38,10 +38,7 @@ class SettingRatioLineItem extends StatelessWidget {
         children: [
           Container(
             alignment: Alignment.centerLeft,
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 4,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
               color: context.colors.cardColor,
               border: Border(
@@ -69,7 +66,7 @@ class SettingRatioLineItem extends StatelessWidget {
               spacing: 8,
               children: [
                 Expanded(
-                  flex: 3,
+                  flex: 4,
                   child: Text(
                     _parseRate(settingRatioByBuilding.rate),
                     style: TextStyle(
@@ -83,7 +80,7 @@ class SettingRatioLineItem extends StatelessWidget {
                   ),
                 ),
                 Expanded(
-                  flex: 4,
+                  flex: 5,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

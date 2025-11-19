@@ -25,31 +25,30 @@ part 'manufacturing_state.dart';
 class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
   ManufacturingBloc({
     required GetProductionByOrganizationUseCase
-        getProductionByOrganizationUseCase,
+    getProductionByOrganizationUseCase,
     required GetProductionByBuildingUseCase getProductionByBuildingUseCase,
     required GetThresholdByCategoryUseCase getThresholdByCategoryUseCase,
     required GetSettingRatioByOrganizationUseCase
-        getSettingRatioByOrganizationUseCase,
+    getSettingRatioByOrganizationUseCase,
     required GetSettingRatioByBuildingUseCase getSettingRatioByBuildingUseCase,
     required GetCostBudgetByOrganizationUseCase
-        getCostBudgetByOrganizationUseCase,
+    getCostBudgetByOrganizationUseCase,
     required GetCostBudgetByCategoryUseCase getCostBudgetByCategoryUseCase,
     required this.organizationIds,
-  })  : _getProductionByOrganizationUseCase =
-            getProductionByOrganizationUseCase,
-        _getProductionByBuildingUseCase = getProductionByBuildingUseCase,
-        _getThresholdByCategoryUseCase = getThresholdByCategoryUseCase,
-        _getSettingRatioByOrganizationUseCase =
-            getSettingRatioByOrganizationUseCase,
-        _getSettingRatioByBuildingUseCase = getSettingRatioByBuildingUseCase,
-        _getCostBudgetByOrganizationUseCase =
-            getCostBudgetByOrganizationUseCase,
-        _getCostBudgetByCategoryUseCase = getCostBudgetByCategoryUseCase,
-        super(ManufacturingInitial()) {
+  }) : _getProductionByOrganizationUseCase = getProductionByOrganizationUseCase,
+       _getProductionByBuildingUseCase = getProductionByBuildingUseCase,
+       _getThresholdByCategoryUseCase = getThresholdByCategoryUseCase,
+       _getSettingRatioByOrganizationUseCase =
+           getSettingRatioByOrganizationUseCase,
+       _getSettingRatioByBuildingUseCase = getSettingRatioByBuildingUseCase,
+       _getCostBudgetByOrganizationUseCase = getCostBudgetByOrganizationUseCase,
+       _getCostBudgetByCategoryUseCase = getCostBudgetByCategoryUseCase,
+       super(ManufacturingInitial()) {
     on<GetProductionByOrganizationEvent>(_onGetProductionByOrganizationEvent);
     on<GetProductionByBuildingEvent>(_onGetProductionByBuildingEvent);
     on<GetSettingRatioByOrganizationEvent>(
-        _onGetSettingRatioByOrganizationEvent);
+      _onGetSettingRatioByOrganizationEvent,
+    );
     on<GetSettingRatioByBuildingEvent>(_onGetSettingRatioByBuildingEvent);
     on<GetCostBudgetByOrganizationEvent>(_onGetCostBudgetByOrganizationEvent);
     on<GetCostBudgetByCategoryEvent>(_onGetCostBudgetByCategoryEvent);
@@ -59,7 +58,7 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
   final GetProductionByBuildingUseCase _getProductionByBuildingUseCase;
   final GetThresholdByCategoryUseCase _getThresholdByCategoryUseCase;
   final GetSettingRatioByOrganizationUseCase
-      _getSettingRatioByOrganizationUseCase;
+  _getSettingRatioByOrganizationUseCase;
   final GetSettingRatioByBuildingUseCase _getSettingRatioByBuildingUseCase;
   final GetCostBudgetByOrganizationUseCase _getCostBudgetByOrganizationUseCase;
   final GetCostBudgetByCategoryUseCase _getCostBudgetByCategoryUseCase;
@@ -71,10 +70,13 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
   ) async {
     emit(const ProductionByOrganizationLoading());
 
-    final datas = <(
-      GetThresholdByCategoryUseCaseParams,
-      GetProductionByOrganizationUseCaseParams
-    )>[];
+    final datas =
+        <
+          (
+            GetThresholdByCategoryUseCaseParams,
+            GetProductionByOrganizationUseCaseParams,
+          )
+        >[];
 
     for (final organizationId in organizationIds) {
       final thresholdsParams = GetThresholdByCategoryUseCaseParams(
@@ -120,8 +122,10 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
     }
 
     if (failures.isNotEmpty) {
-      final failureToEmit = failures.firstWhere((f) => f is! NotFoundFailure,
-          orElse: () => failures.first);
+      final failureToEmit = failures.firstWhere(
+        (f) => f is! NotFoundFailure,
+        orElse: () => failures.first,
+      );
 
       return emit(ProductionByOrganizationFailure(failure: failureToEmit));
     }
@@ -137,20 +141,20 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
 
     final getProductionByOrganizationUseCaseParams =
         GetProductionByBuildingUseCaseParams(
-      organizationId: event.organizationId,
-      startDate: event.startDate,
-      endDate: event.endDate,
-      building: event.building,
-    );
+          organizationId: event.organizationId,
+          startDate: event.startDate,
+          endDate: event.endDate,
+          building: event.building,
+        );
 
     final getThresholdByCategoryUseCaseParams =
         GetThresholdByCategoryUseCaseParams(
-      organizationId: event.organizationId,
-      startDate: event.startDate,
-      endDate: event.endDate,
-      category: 'production',
-      boxKey: 'L2.PRODUCTION.${event.organizationId}.THRESHOLD',
-    );
+          organizationId: event.organizationId,
+          startDate: event.startDate,
+          endDate: event.endDate,
+          category: 'production',
+          boxKey: 'L2.PRODUCTION.${event.organizationId}.THRESHOLD',
+        );
 
     final (thresholdResult, result) = await (
       _getThresholdByCategoryUseCase(getThresholdByCategoryUseCaseParams),
@@ -165,16 +169,21 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
 
         if (threshold == ThresholdEntity.empty()) {
           return emit(
-              const ProductionByBuildingFailure(failure: NotFoundFailure()));
+            const ProductionByBuildingFailure(failure: NotFoundFailure()),
+          );
         }
 
         result.fold(
           (failure) => emit(ProductionByBuildingFailure(failure: failure)),
           (productionByBuilding) => productionByBuilding.isEmpty
               ? emit(
-                  const ProductionByBuildingFailure(failure: NotFoundFailure()))
-              : emit(ProductionByBuildingSuccess(
-                  data: (threshold, productionByBuilding))),
+                  const ProductionByBuildingFailure(failure: NotFoundFailure()),
+                )
+              : emit(
+                  ProductionByBuildingSuccess(
+                    data: (threshold, productionByBuilding),
+                  ),
+                ),
         );
       },
     );
@@ -186,10 +195,13 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
   ) async {
     emit(const SettingRatioByOrganizationLoading());
 
-    final datas = <(
-      GetThresholdByCategoryUseCaseParams,
-      GetSettingRatioByOrganizationUseCaseParams
-    )>[];
+    final datas =
+        <
+          (
+            GetThresholdByCategoryUseCaseParams,
+            GetSettingRatioByOrganizationUseCaseParams,
+          )
+        >[];
 
     for (final organizationId in organizationIds) {
       final thresholdsParams = GetThresholdByCategoryUseCaseParams(
@@ -229,15 +241,22 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
         continue;
       }
 
-      dataResult.fold(
-        failures.add,
-        (settingRatios) => combinedDatas.add((threshold, settingRatios)),
-      );
+      dataResult.fold(failures.add, (settingRatio) {
+        settingRatio.buildings.sort((a, b) {
+          if (a.building.toLowerCase() == 'cvs') return 1;
+          if (b.building.toLowerCase() == 'cvs') return -1;
+          return 0;
+        });
+
+        combinedDatas.add((threshold, settingRatio));
+      });
     }
 
     if (failures.isNotEmpty) {
-      final failureToEmit = failures.firstWhere((f) => f is! NotFoundFailure,
-          orElse: () => failures.first);
+      final failureToEmit = failures.firstWhere(
+        (f) => f is! NotFoundFailure,
+        orElse: () => failures.first,
+      );
 
       return emit(SettingRatioByOrganizationFailure(failure: failureToEmit));
     }
@@ -279,16 +298,23 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
 
         if (threshold == ThresholdEntity.empty()) {
           return emit(
-              const SettingRatioByBuildingFailure(failure: NotFoundFailure()));
+            const SettingRatioByBuildingFailure(failure: NotFoundFailure()),
+          );
         }
 
         result.fold(
           (failure) => emit(SettingRatioByBuildingFailure(failure: failure)),
           (settingRatioByBuildings) => settingRatioByBuildings.isEmpty
-              ? emit(const SettingRatioByBuildingFailure(
-                  failure: NotFoundFailure()))
-              : emit(SettingRatioByBuildingSuccess(
-                  data: (threshold, settingRatioByBuildings))),
+              ? emit(
+                  const SettingRatioByBuildingFailure(
+                    failure: NotFoundFailure(),
+                  ),
+                )
+              : emit(
+                  SettingRatioByBuildingSuccess(
+                    data: (threshold, settingRatioByBuildings),
+                  ),
+                ),
         );
       },
     );
@@ -300,10 +326,13 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
   ) async {
     emit(const GetCostBudgetByOrganizationLoading());
 
-    final datas = <(
-      GetThresholdByCategoryUseCaseParams,
-      GetCostBudgetByOrganizationUseCaseParams,
-    )>[];
+    final datas =
+        <
+          (
+            GetThresholdByCategoryUseCaseParams,
+            GetCostBudgetByOrganizationUseCaseParams,
+          )
+        >[];
 
     for (final organizationId in organizationIds) {
       final thresholdsParams = GetThresholdByCategoryUseCaseParams(
@@ -349,8 +378,10 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
     }
 
     if (failures.isNotEmpty) {
-      final failureToEmit = failures.firstWhere((f) => f is! NotFoundFailure,
-          orElse: () => failures.first);
+      final failureToEmit = failures.firstWhere(
+        (f) => f is! NotFoundFailure,
+        orElse: () => failures.first,
+      );
 
       return emit(GetCostBudgetByOrganizationFailure(failure: failureToEmit));
     }
@@ -392,16 +423,23 @@ class ManufacturingBloc extends Bloc<ManufacturingEvent, ManufacturingState> {
 
         if (threshold == ThresholdEntity.empty()) {
           return emit(
-              const GetCostBudgetByCategoryFailure(failure: NotFoundFailure()));
+            const GetCostBudgetByCategoryFailure(failure: NotFoundFailure()),
+          );
         }
 
         result.fold(
           (failure) => emit(GetCostBudgetByCategoryFailure(failure: failure)),
           (costBudgets) => costBudgets.isEmpty
-              ? emit(const GetCostBudgetByCategoryFailure(
-                  failure: NotFoundFailure()))
-              : emit(GetCostBudgetByCategorySuccess(
-                  data: (threshold, costBudgets))),
+              ? emit(
+                  const GetCostBudgetByCategoryFailure(
+                    failure: NotFoundFailure(),
+                  ),
+                )
+              : emit(
+                  GetCostBudgetByCategorySuccess(
+                    data: (threshold, costBudgets),
+                  ),
+                ),
         );
       },
     );
