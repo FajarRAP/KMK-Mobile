@@ -40,13 +40,11 @@ class _FirstTimeThroughDetailCardItemWidgetState
   @override
   Widget build(BuildContext context) {
     final report = widget.firstTimeThroughCategory.report;
+    const mapColor = MapColorUtil.instance;
+
     final bucketColor = widget.isFTT
-        ? MapColorUtil.instance.mapColor(report.rate, widget.threshold)
-        : MapColorUtil.instance.mapDefectRateFTT(
-            context,
-            report.rate,
-            widget.threshold,
-          );
+        ? mapColor.mapColor(report.rate, widget.threshold)
+        : mapColor.mapDefectRateFTT(context, report.rate, widget.threshold);
 
     return Container(
       decoration: context.cardDecoration.copyWith(
@@ -75,8 +73,13 @@ class _FirstTimeThroughDetailCardItemWidgetState
                     titleRate: widget.titleRate,
                     dataType: widget.formattedDataType,
                     rows: widget.firstTimeThroughCategory.details,
-                    fttDetailRateColor: (rate) => MapColorUtil.instance
-                        .mapDefectRateFTT(context, rate, widget.threshold),
+                    fttDetailRateColor: (rate) => widget.isFTT
+                        ? mapColor.mapColor(rate, widget.threshold)
+                        : mapColor.mapDefectRateFTT(
+                            context,
+                            rate,
+                            widget.threshold,
+                          ),
                   ),
                 SizedBox(
                   height: 32,
