@@ -26,6 +26,7 @@ class FirstTimeThroughDetailCardItemWidget extends StatefulWidget {
   String get formattedDataType => this.dataType.contains('ftt'.toUpperCase())
       ? 'A-Grade'
       : this.dataType.toTrainCase;
+  bool get isFTT => this.threshold.thresholdName.toLowerCase() == 'ftt';
 
   @override
   State<FirstTimeThroughDetailCardItemWidget> createState() =>
@@ -39,6 +40,13 @@ class _FirstTimeThroughDetailCardItemWidgetState
   @override
   Widget build(BuildContext context) {
     final report = widget.firstTimeThroughCategory.report;
+    final bucketColor = widget.isFTT
+        ? MapColorUtil.instance.mapColor(report.rate, widget.threshold)
+        : MapColorUtil.instance.mapDefectRateFTT(
+            context,
+            report.rate,
+            widget.threshold,
+          );
 
     return Container(
       decoration: context.cardDecoration.copyWith(
@@ -47,16 +55,9 @@ class _FirstTimeThroughDetailCardItemWidgetState
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          BucketHeader(
-            title: report.name,
-            bucketColor:
-                MapColorUtil.instance.mapColor(report.rate, widget.threshold),
-          ),
+          BucketHeader(title: report.name, bucketColor: bucketColor),
           Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 15,
-              vertical: 10,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
             child: Column(
               spacing: 20,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -67,18 +68,15 @@ class _FirstTimeThroughDetailCardItemWidgetState
                   rate: report.rate,
                   result: report.result,
                   plan: report.plan,
-                  rateColor: MapColorUtil.instance.mapColor(
-                    report.rate,
-                    widget.threshold,
-                  ),
+                  rateColor: bucketColor,
                 ),
                 if (_isTableAppeared)
                   _Table(
                     titleRate: widget.titleRate,
                     dataType: widget.formattedDataType,
                     rows: widget.firstTimeThroughCategory.details,
-                    fttDetailRateColor: (rate) =>
-                        MapColorUtil.instance.mapColor(rate, widget.threshold),
+                    fttDetailRateColor: (rate) => MapColorUtil.instance
+                        .mapDefectRateFTT(context, rate, widget.threshold),
                   ),
                 SizedBox(
                   height: 32,
@@ -143,10 +141,7 @@ class _Table extends StatelessWidget {
 
     return Table(
       border: TableBorder(
-        bottom: BorderSide(
-          color: context.colors.borderColor,
-          width: .7,
-        ),
+        bottom: BorderSide(color: context.colors.borderColor, width: .7),
         horizontalInside: BorderSide(
           color: context.colors.borderColor,
           width: .7,
@@ -180,9 +175,7 @@ class _Table extends StatelessWidget {
               ),
               Text(
                 row.rate,
-                style: rowStyle.copyWith(
-                  color: fttDetailRateColor(row.rate),
-                ),
+                style: rowStyle.copyWith(color: fttDetailRateColor(row.rate)),
               ),
               Text(row.result.toFormattedString, style: rowStyle),
               Text(row.plan.toFormattedString, style: rowStyle),
