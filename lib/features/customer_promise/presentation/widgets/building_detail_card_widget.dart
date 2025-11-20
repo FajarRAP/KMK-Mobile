@@ -530,7 +530,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                   ),
                 ),
                 Text(
-                  '\$${building.aGrade} / \$${building.rework}',
+                  '${building.aGrade.toThousandSeparator} / ${building.rework.toThousandSeparator}',
                   style: TextStyle(
                     fontSize: 12.sp,
                     color: Colors.white,
