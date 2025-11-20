@@ -92,7 +92,8 @@ Exception handleDioException(DioException de) {
 
   if (de.error is SocketException) {
     return const SocketException(
-        'No internet connection found. Data may be outdated.');
+      'No internet connection found. Data may be outdated.',
+    );
   }
 
   return ServerException(
@@ -115,21 +116,28 @@ extension StringExtensions on String {
 
   /// Current is using comma (,) as thousand separator
   String get toThousandSeparator {
-    return NumberFormat('#,##0.###', 'en_US')
-        .format(double.tryParse(replaceAll(',', '.')) ?? 0);
+    return NumberFormat(
+      '#,##0.###',
+      'en_US',
+    ).format(double.tryParse(replaceAll(',', '.')) ?? 0);
   }
 
-  String get toTitleCase => toLowerCase().split(' ').map((word) {
+  String get toTitleCase => toLowerCase()
+      .split(' ')
+      .map((word) {
         if (word.isEmpty) return word;
         return word[0].toUpperCase() + word.substring(1);
-      }).join(' ');
+      })
+      .join(' ');
 
   String get toTrainCase {
     final words = replaceAll('-', ' ').toLowerCase().split(' ');
-    return words.map((word) {
-      if (word.isEmpty) return word;
-      return word[0].toUpperCase() + word.substring(1);
-    }).join('-');
+    return words
+        .map((word) {
+          if (word.isEmpty) return word;
+          return word[0].toUpperCase() + word.substring(1);
+        })
+        .join('-');
   }
 
   double get toDouble => double.tryParse(this) ?? 0.0;
@@ -140,36 +148,38 @@ extension ThemeContext on BuildContext {
       Theme.of(this).extension<AppColorExtension>()!;
 
   BoxDecoration get cardDecoration => BoxDecoration(
-      color: colors.cardColor,
-      border: Border.all(
-        color: colors.borderColor,
-        width: .7,
-      ),
-      borderRadius: BorderRadius.circular(10),
-      boxShadow: BoxShadows.cardBoxShadow);
+    color: colors.cardColor,
+    border: Border.all(color: colors.borderColor, width: .7),
+    borderRadius: BorderRadius.circular(10),
+    boxShadow: BoxShadows.cardBoxShadow,
+  );
 
   bool get isDarkMode => Theme.of(this).brightness == Brightness.dark;
 }
 
 extension ListThresholdEntityExtension on List<ThresholdEntity> {
-  ThresholdEntity getByName(String name) =>
-      firstWhere((threshold) => threshold.loweredName == name.toLowerCase(),
-          orElse: ThresholdEntity.empty);
+  ThresholdEntity getByName(String name) => firstWhere(
+    (threshold) => threshold.loweredName == name.toLowerCase(),
+    orElse: ThresholdEntity.empty,
+  );
   ThresholdEntity getByCategory(String category) => firstWhere(
-      (threshold) => threshold.loweredCategory == category.toLowerCase(),
-      orElse: ThresholdEntity.empty);
+    (threshold) => threshold.loweredCategory == category.toLowerCase(),
+    orElse: ThresholdEntity.empty,
+  );
   ThresholdEntity getByCategoryAndName(String category, String name) =>
       firstWhere(
-          (threshold) =>
-              threshold.loweredCategory == category.toLowerCase() &&
-              threshold.loweredName == name.toLowerCase(),
-          orElse: ThresholdEntity.empty);
+        (threshold) =>
+            threshold.loweredCategory == category.toLowerCase() &&
+            threshold.loweredName == name.toLowerCase(),
+        orElse: ThresholdEntity.empty,
+      );
 }
 
 extension ListTargetEntityExtension on List<TargetEntity> {
-  TargetEntity getByName(String name) =>
-      firstWhere((threshold) => threshold.loweredName == name.toLowerCase(),
-          orElse: TargetEntity.empty);
+  TargetEntity getByName(String name) => firstWhere(
+    (threshold) => threshold.loweredName == name.toLowerCase(),
+    orElse: TargetEntity.empty,
+  );
 }
 
 extension NumExtension on num {

@@ -23,9 +23,10 @@ class MapColorUtil {
 
     switch (threshold.thresholdType) {
       case 'Under':
-        if (parsedRate == 0.0) {
+        /*  if (parsedRate == 0.0) {
           return context.colors.greyKMK;
-        } else if (parsedRate >= threshold.max) {
+        } else */
+        if (parsedRate >= threshold.max) {
           return context.colors.redKMK;
         } else if (parsedRate >= threshold.mid && parsedRate < threshold.max) {
           return context.colors.yellowKMK;
@@ -35,9 +36,10 @@ class MapColorUtil {
           return context.colors.greyKMK;
         }
       case 'Over':
-        if (parsedRate == 0.0) {
+        /* if (parsedRate == 0.0) {
           return context.colors.greyKMK;
-        } else if (parsedRate >= threshold.max) {
+        } else */
+        if (parsedRate >= threshold.max) {
           return context.colors.greenKMK;
         } else if (parsedRate >= threshold.mid && parsedRate < threshold.max) {
           return threshold.thresholdName == 'MI Score'
@@ -67,7 +69,7 @@ class MapColorUtil {
   ) {
     final parsedRate = value.removePercentToDouble;
     if (value == 'N/A') return context.colors.greyKMK;
-    
+
     return switch (threshold.thresholdType) {
       'Under' =>
         parsedRate < threshold.max
