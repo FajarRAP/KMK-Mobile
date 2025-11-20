@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -85,11 +87,11 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
           return switch (state) {
             FetchSustainabilityDetailLoading _ => const LoadingIndicator(),
             FetchSustainabilityDetailSuccess(:final data) => _SuccessWidget(
-                organizationId: widget.organizationId,
-                bucketName: widget.bucketName,
-                groupName: widget.groupName,
-                data: data,
-              ),
+              organizationId: widget.organizationId,
+              bucketName: widget.bucketName,
+              groupName: widget.groupName,
+              data: data,
+            ),
             FetchSustainabilityDetailFailure(:final failure)
                 when failure is NotFoundFailure =>
               _NotFoundWidget(
@@ -108,15 +110,13 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
   void _onRangePicked(PickerDateRange range) {
     if (range.startDate == null || range.endDate == null) return;
 
-    _dateFilterBloc.add(ChangeDateEvent(
-      startDate: range.startDate!,
-      endDate: range.endDate!,
-    ));
+    _dateFilterBloc.add(
+      ChangeDateEvent(startDate: range.startDate!, endDate: range.endDate!),
+    );
 
-    _customerPromiseBloc.add(_event.copyWith(
-      startDate: range.startDate,
-      endDate: range.endDate,
-    ));
+    _customerPromiseBloc.add(
+      _event.copyWith(startDate: range.startDate, endDate: range.endDate),
+    );
   }
 }
 
@@ -134,8 +134,9 @@ class _SuccessWidget extends StatelessWidget {
   final (
     List<ThresholdEntity>,
     List<TargetEntity>,
-    List<SustainabilityDetailEntity>
-  ) data;
+    List<SustainabilityDetailEntity>,
+  )
+  data;
 
   @override
   Widget build(BuildContext context) {
@@ -156,9 +157,7 @@ class _SuccessWidget extends StatelessWidget {
           if (groupName == 'COSMA' || groupName == 'Compliance')
             SliverToBoxAdapter(
               child: Container(
-                decoration: context.cardDecoration.copyWith(
-                  boxShadow: [],
-                ),
+                decoration: context.cardDecoration.copyWith(boxShadow: []),
                 margin: const EdgeInsets.symmetric(
                   horizontal: 10,
                   vertical: 20,
@@ -179,21 +178,18 @@ class _SuccessWidget extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Divider(
-                      height: 1,
-                      color: context.colors.borderColor,
-                    ),
+                    Divider(height: 1, color: context.colors.borderColor),
                     switch (groupName) {
                       'COSMA' => CosmaContent(
-                          sustainabilityDetails: data.$3,
-                          targets: data.$2,
-                        ),
+                        sustainabilityDetails: data.$3,
+                        targets: data.$2,
+                      ),
                       'Compliance' => Padding(
-                          padding: const EdgeInsets.all(10),
-                          child: ComplianceContent(
-                            sustainabilityDetails: data.$3,
-                          ),
+                        padding: const EdgeInsets.all(10),
+                        child: ComplianceContent(
+                          sustainabilityDetails: data.$3,
                         ),
+                      ),
                       _ => const SizedBox(),
                     },
                   ],
@@ -260,7 +256,8 @@ List<Widget> _buildContentSlivers({
   required List<SustainabilityDetailEntity> sustainabilityDetails,
   required List<ThresholdEntity> thresholds,
 }) {
-  final isAlternativeLayout = groupName == 'Energy Usage / Pr' ||
+  final isAlternativeLayout =
+      groupName == 'Energy Usage / Pr' ||
       groupName == 'Carbon Emission / Pr' ||
       groupName == 'Waste / Pr';
 
@@ -292,17 +289,18 @@ List<Widget> _buildContentSlivers({
           },
           itemCount: element.indices.length,
         ),
-        SliverPersistentHeader(
-          pinned: true,
-          delegate: StickyHeaderDelegate(
-            height: 40.0,
-            child: _TotalRow(
-              groupName: groupName,
-              sustainabilityDetail: element,
-              thresholds: thresholds,
+        if (element.categoryName.toLowerCase() != 'women representation')
+          SliverPersistentHeader(
+            pinned: true,
+            delegate: StickyHeaderDelegate(
+              height: 40.0,
+              child: _TotalRow(
+                groupName: groupName,
+                sustainabilityDetail: element,
+                thresholds: thresholds,
+              ),
             ),
           ),
-        ),
       ],
     ),
     const SliverToBoxAdapter(child: SizedBox(height: 20)),
@@ -310,10 +308,7 @@ List<Widget> _buildContentSlivers({
 }
 
 class _HeaderRow extends StatelessWidget {
-  const _HeaderRow({
-    required this.groupName,
-    required this.isAlternative,
-  });
+  const _HeaderRow({required this.groupName, required this.isAlternative});
 
   final String groupName;
   final bool isAlternative;
@@ -328,11 +323,7 @@ class _HeaderRow extends StatelessWidget {
 
     final List<Widget> columns = [
       Expanded(
-        child: Text(
-          'Category',
-          style: style,
-          textAlign: TextAlign.center,
-        ),
+        child: Text('Category', style: style, textAlign: TextAlign.center),
       ),
       const VerticalDivider(),
       Expanded(
@@ -348,19 +339,11 @@ class _HeaderRow extends StatelessWidget {
     if (isAlternative) {
       columns.addAll([
         Expanded(
-          child: Text(
-            groupName,
-            style: style,
-            textAlign: TextAlign.center,
-          ),
+          child: Text(groupName, style: style, textAlign: TextAlign.center),
         ),
         const VerticalDivider(),
         Expanded(
-          child: Text(
-            'Result',
-            style: style,
-            textAlign: TextAlign.center,
-          ),
+          child: Text('Result', style: style, textAlign: TextAlign.center),
         ),
       ]);
     } else {
@@ -429,12 +412,16 @@ class _DataRow extends StatelessWidget {
           builder: (context, state) {
             final bucketColor = switch (groupName.toLowerCase()) {
               'gender equity index' => MapColorUtil.instance.mapColor(
-                  index.result, thresholds.getByName('gender equity index')),
+                index.result,
+                thresholds.getByName('gender equity index'),
+              ),
               _ => context.colors.resultTextColor,
             };
 
             return Text(
-              '${index.result.toThousandSeparator}',
+              categoryName.toLowerCase() == 'women representation'
+                  ? index.resultLabel
+                  : '${index.result.toThousandSeparator}',
               textAlign: TextAlign.center,
               style: textStyle.copyWith(color: bucketColor),
             );
@@ -485,7 +472,15 @@ class _TotalRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final totalRate = sustainabilityDetail.totalResult;
+    log('${sustainabilityDetail.categoryName}', name: 'BOKEP');
+    final totalRate = sustainabilityDetail.total;
+    final bucketColor = switch (groupName.toLowerCase()) {
+      'gender equity index' => MapColorUtil.instance.mapColor(
+        '$totalRate',
+        thresholds.getByName('gender equity index'),
+      ),
+      _ => context.colors.resultTextColor,
+    };
 
     return Container(
       decoration: BoxDecoration(
@@ -505,36 +500,20 @@ class _TotalRow extends StatelessWidget {
             flex: 3,
             child: Text(
               'TOTAL / AVERAGE RATE (${sustainabilityDetail.categoryName})',
-              style: const TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.w600,
-              ),
+              style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600),
               maxLines: 3,
             ),
           ),
           Expanded(
             flex: 2,
-            child: BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
-              buildWhen: (previous, current) =>
-                  current is FetchSustainabilityDetailSuccess,
-              builder: (context, state) {
-                final bucketColor = switch (groupName.toLowerCase()) {
-                  'gender equity index' => MapColorUtil.instance.mapColor(
-                      '$totalRate',
-                      thresholds.getByName('gender equity index')),
-                  _ => context.colors.resultTextColor,
-                };
-
-                return Text(
-                  '$totalRate'.toThousandSeparator,
-                  style: TextStyle(
-                    color: bucketColor,
-                    fontSize: 10,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  textAlign: TextAlign.right,
-                );
-              },
+            child: Text(
+              '${totalRate}'.toThousandSeparator,
+              style: TextStyle(
+                color: bucketColor,
+                fontSize: 10,
+                fontWeight: FontWeight.w600,
+              ),
+              textAlign: TextAlign.right,
             ),
           ),
         ],
