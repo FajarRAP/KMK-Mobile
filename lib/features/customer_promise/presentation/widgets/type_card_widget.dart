@@ -33,8 +33,10 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
   @override
   Widget build(BuildContext context) {
     final color = widget.threshold != null
-        ? MapColorUtil.instance
-            .mapColor(widget.costDefect.rate, widget.threshold!)
+        ? MapColorUtil.instance.mapColor(
+            widget.costDefect.rate,
+            widget.threshold!,
+          )
         : context.colors.greyKMK;
 
     return Container(
@@ -70,7 +72,9 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                         ),
                         border: Border(
                           bottom: BorderSide(
-                              width: 0.5.h, color: context.colors.borderColor),
+                            width: 0.5.h,
+                            color: context.colors.borderColor,
+                          ),
                         ),
                       ),
                       child: Text(
@@ -98,10 +102,10 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                   widget.costDefect.type == 'concp'
                       ? 'CoNCP'
                       : widget.costDefect.type == 'hfpapassrate'
-                          ? 'HFPA Pass Rate'
-                          : widget.costDefect.type == 'qcdataaccuracy'
-                              ? 'QC Data Accuracy'
-                              : widget.costDefect.type,
+                      ? 'HFPA Pass Rate'
+                      : widget.costDefect.type == 'qcdataaccuracy'
+                      ? 'QC Data Accuracy'
+                      : widget.costDefect.type,
                   style: TextStyle(
                     fontSize: 14.sp,
                     fontWeight: FontWeight.w600,
@@ -230,9 +234,9 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                     widget.costDefect.type == 'hfpapassrate'
                                         ? 'HFPA A Grade / Total HFPA'
                                         : widget.costDefect.type ==
-                                                'qcdataaccuracy'
-                                            ? 'QC Data Accuracy Actual / Target'
-                                            : '',
+                                              'qcdataaccuracy'
+                                        ? 'QC Data Accuracy Actual / Target'
+                                        : '',
                                     style: TextStyle(
                                       fontSize: 12.sp,
                                       color: context.colors.blackKMK,
@@ -247,24 +251,29 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                                         child: TweenAnimationBuilder<double>(
                                           tween: Tween<double>(
                                             begin: 0.0,
-                                            end: widget.costDefect.rate ==
-                                                        '-' ||
+                                            end:
+                                                widget.costDefect.rate == '-' ||
                                                     widget.costDefect.rate ==
                                                         'N/A'
                                                 ? 0.0
                                                 : double.parse(
-                                                      widget.costDefect.rate
-                                                          .replaceAll('%', ''),
-                                                    ) /
-                                                    100,
+                                                        widget.costDefect.rate
+                                                            .replaceAll(
+                                                              '%',
+                                                              '',
+                                                            ),
+                                                      ) /
+                                                      100,
                                           ),
-                                          duration:
-                                              const Duration(milliseconds: 800),
+                                          duration: const Duration(
+                                            milliseconds: 800,
+                                          ),
                                           curve: Curves.easeOut,
                                           builder: (context, value, child) {
                                             return LinearProgressIndicator(
                                               backgroundColor: context
-                                                  .colors.linearProgressBgColor,
+                                                  .colors
+                                                  .linearProgressBgColor,
                                               minHeight: 14.h,
                                               borderRadius:
                                                   BorderRadius.circular(20),
@@ -309,9 +318,7 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                           style: OutlinedButton.styleFrom(
                             overlayColor: context.colors.borderColor,
                             shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadiusGeometry.circular(
-                                8.r,
-                              ),
+                              borderRadius: BorderRadiusGeometry.circular(8.r),
                             ),
                             side: BorderSide(
                               color: context.colors.primaryIdeasBlue,
@@ -329,10 +336,10 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
                           ),
                         ),
                       ),
-                    ]
+                    ],
                   ],
                 ),
-              )
+              ),
             ],
           ),
         ),
@@ -390,128 +397,127 @@ class _TypeCardWidgetState extends State<TypeCardWidget> {
             ),
           ),
           // Rows
-          ...List.generate(
-            widget.costDefect.details.length,
-            (index) {
-              final detail = widget.costDefect.details[index];
-              return detail.type != 'Total'
-                  ? Container(
-                      decoration: BoxDecoration(
-                        border: Border(
-                          top: BorderSide(
-                              width: 0.5, color: context.colors.borderColor),
+          ...List.generate(widget.costDefect.details.length, (index) {
+            final detail = widget.costDefect.details[index];
+            return detail.type != 'Total'
+                ? Container(
+                    decoration: BoxDecoration(
+                      border: Border(
+                        top: BorderSide(
+                          width: 0.5,
+                          color: context.colors.borderColor,
                         ),
                       ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            flex: 2,
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(vertical: 5.r),
-                              child: Text(
-                                detail.type,
-                                style: TextStyle(
-                                  fontSize: 12.sp,
-                                  color: context.colors.blackKMK,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                                textAlign: TextAlign.start,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          flex: 2,
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(vertical: 5.r),
+                            child: Text(
+                              detail.type,
+                              style: TextStyle(
+                                fontSize: 12.sp,
+                                color: context.colors.blackKMK,
+                                fontWeight: FontWeight.w400,
                               ),
+                              textAlign: TextAlign.start,
                             ),
                           ),
-                          Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(vertical: 5.r),
-                              child: Text(
-                                '\$${detail.concp}',
-                                style: TextStyle(
-                                  fontSize: 12.sp,
-                                  color: context.colors.blackKMK,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                                textAlign: TextAlign.start,
+                        ),
+                        Expanded(
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(vertical: 5.r),
+                            child: Text(
+                              '\$${detail.concp}',
+                              style: TextStyle(
+                                fontSize: 12.sp,
+                                color: context.colors.blackKMK,
+                                fontWeight: FontWeight.w400,
                               ),
+                              textAlign: TextAlign.start,
                             ),
                           ),
-                          Expanded(
-                            child: Container(
-                              padding: EdgeInsets.only(
-                                top: 5.h,
-                                right: 3.w,
-                                bottom: 5.h,
+                        ),
+                        Expanded(
+                          child: Container(
+                            padding: EdgeInsets.only(
+                              top: 5.h,
+                              right: 3.w,
+                              bottom: 5.h,
+                            ),
+                            child: Text(
+                              detail.pairs.toThousandSeparator,
+                              style: TextStyle(
+                                fontSize: 12.sp,
+                                color: context.colors.blackKMK,
+                                fontWeight: FontWeight.w400,
                               ),
-                              child: Text(
-                                detail.pairs.toThousandSeparator,
-                                style: TextStyle(
-                                  fontSize: 12.sp,
-                                  color: context.colors.blackKMK,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                                textAlign: TextAlign.end,
-                              ),
+                              textAlign: TextAlign.end,
                             ),
                           ),
-                        ],
-                      ),
-                    )
-                  : Container(
-                      color: context.colors.greyD0D0DB,
-                      padding: EdgeInsets.only(left: 5.w, right: 3.w),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Flexible(
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(vertical: 5.r),
-                              child: Text(
-                                detail.type,
-                                style: TextStyle(
-                                  fontSize: 12.sp,
-                                  color: context.colors.blackKMK,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                                textAlign: TextAlign.start,
+                        ),
+                      ],
+                    ),
+                  )
+                : Container(
+                    color: context.colors.greyD0D0DB,
+                    padding: EdgeInsets.only(left: 5.w, right: 3.w),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Flexible(
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(vertical: 5.r),
+                            child: Text(
+                              detail.type,
+                              style: TextStyle(
+                                fontSize: 12.sp,
+                                color: context.colors.blackKMK,
+                                fontWeight: FontWeight.w600,
                               ),
+                              textAlign: TextAlign.start,
                             ),
                           ),
-                          SizedBox(width: 102.w),
-                          Expanded(
-                            child: Padding(
-                              padding: EdgeInsets.only(
-                                top: 5.h,
-                                right: 20.w,
-                                bottom: 5.h,
+                        ),
+                        SizedBox(width: 102.w),
+                        Expanded(
+                          child: Padding(
+                            padding: EdgeInsets.only(
+                              top: 5.h,
+                              right: 20.w,
+                              bottom: 5.h,
+                            ),
+                            child: Text(
+                              '\$${detail.concp}',
+                              style: TextStyle(
+                                fontSize: 12.sp,
+                                color: context.colors.blackKMK,
+                                fontWeight: FontWeight.w600,
                               ),
-                              child: Text(
-                                '\$${detail.concp}',
-                                style: TextStyle(
-                                  fontSize: 12.sp,
-                                  color: context.colors.blackKMK,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                                textAlign: TextAlign.start,
-                              ),
+                              textAlign: TextAlign.start,
                             ),
                           ),
-                          Expanded(
-                            child: Container(
-                              padding: EdgeInsets.symmetric(vertical: 5.r),
-                              child: Text(
-                                detail.pairs,
-                                style: TextStyle(
-                                  fontSize: 12.sp,
-                                  color: context.colors.blackKMK,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                                textAlign: TextAlign.end,
+                        ),
+                        Expanded(
+                          child: Container(
+                            padding: EdgeInsets.symmetric(vertical: 5.r),
+                            child: Text(
+                              detail.pairs.toThousandSeparator,
+                              style: TextStyle(
+                                fontSize: 12.sp,
+                                color: context.colors.blackKMK,
+                                fontWeight: FontWeight.w600,
                               ),
+                              textAlign: TextAlign.end,
                             ),
                           ),
-                        ],
-                      ),
-                    );
-            },
-          ),
+                        ),
+                      ],
+                    ),
+                  );
+          }),
           // Total
         ],
       ),

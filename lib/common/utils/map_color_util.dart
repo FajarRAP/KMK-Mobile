@@ -67,7 +67,7 @@ class MapColorUtil {
   ) {
     final parsedRate = value.removePercentToDouble;
     if (value == 'N/A') return context.colors.greyKMK;
-    
+
     return switch (threshold.thresholdType) {
       'Under' =>
         parsedRate < threshold.max

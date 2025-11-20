@@ -9,7 +9,6 @@ import '../../../../../common/widgets/app_bar_widget.dart';
 import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
-import '../../../../common/widgets/data_not_found.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/error/failure.dart';
 import '../../domain/entities/cost_defect_organization_entity.dart';
@@ -27,7 +26,7 @@ class _CostDefectPageState extends State<CostDefectPage> {
   late final DateFilterBloc _dateFilterBloc;
   late final CustomerPromiseBloc _customerPromiseBloc;
   late final FetchCostDefectByOrganizationEvent
-      _fetchCostDefectByOrganizationEvent;
+  _fetchCostDefectByOrganizationEvent;
 
   @override
   void initState() {
@@ -69,20 +68,19 @@ class _CostDefectPageState extends State<CostDefectPage> {
         builder: (context, state) {
           if (state is FetchCostDefectByOrganizationLoading) {
             return const Center(
-              child: Center(
-                child: CircularProgressIndicator.adaptive(),
-              ),
+              child: Center(child: CircularProgressIndicator.adaptive()),
             );
           }
 
           if (state is FetchCostDefectByOrganizationSuccess) {
             return RefreshIndicator(
               onRefresh: () async {
-                _customerPromiseBloc
-                    .add(_fetchCostDefectByOrganizationEvent.copyWith(
-                  startDate: _dateFilterBloc.startDate,
-                  endDate: _dateFilterBloc.endDate,
-                ));
+                _customerPromiseBloc.add(
+                  _fetchCostDefectByOrganizationEvent.copyWith(
+                    startDate: _dateFilterBloc.startDate,
+                    endDate: _dateFilterBloc.endDate,
+                  ),
+                );
               },
               child: CustomScrollView(
                 slivers: [
@@ -128,29 +126,22 @@ class _CostDefectPageState extends State<CostDefectPage> {
 
             return RefreshIndicator(
               onRefresh: () async {
-                _customerPromiseBloc
-                    .add(_fetchCostDefectByOrganizationEvent.copyWith(
-                  startDate: _dateFilterBloc.startDate,
-                  endDate: _dateFilterBloc.endDate,
-                ));
+                _customerPromiseBloc.add(
+                  _fetchCostDefectByOrganizationEvent.copyWith(
+                    startDate: _dateFilterBloc.startDate,
+                    endDate: _dateFilterBloc.endDate,
+                  ),
+                );
               },
               child: CustomScrollView(
                 slivers: [
                   const SliverToBoxAdapter(child: SizedBox(height: 20)),
                   SliverToBoxAdapter(
-                    child: _buildOrgCard(
-                      'K1',
-                      datas.$1,
-                      datas.$2,
-                    ),
+                    child: _buildOrgCard('K1', datas.$1, datas.$2),
                   ),
                   const SliverToBoxAdapter(child: SizedBox(height: 20)),
                   SliverToBoxAdapter(
-                    child: _buildOrgCard(
-                      'K6',
-                      datas.$1,
-                      datas.$2,
-                    ),
+                    child: _buildOrgCard('K6', datas.$1, datas.$2),
                   ),
                   const SliverToBoxAdapter(child: SizedBox(height: 36)),
                   const SliverFillRemaining(
@@ -177,19 +168,16 @@ class _CostDefectPageState extends State<CostDefectPage> {
     List<ThresholdEntity> costDefectThresholds,
   ) {
     return Column(
-      children: List.generate(
-        costDefects.length,
-        (index) {
-          return TypeCardWidget(
-            index: index,
-            organizationId: organizationId,
-            costDefect: costDefects[index],
-            threshold: costDefectThresholds.isNotEmpty
-                ? costDefectThresholds[index]
-                : null,
-          );
-        },
-      ),
+      children: List.generate(costDefects.length, (index) {
+        return TypeCardWidget(
+          index: index,
+          organizationId: organizationId,
+          costDefect: costDefects[index],
+          threshold: costDefectThresholds.isNotEmpty
+              ? costDefectThresholds[index]
+              : null,
+        );
+      }),
     );
   }
 
@@ -198,14 +186,15 @@ class _CostDefectPageState extends State<CostDefectPage> {
       return;
     }
 
-    _dateFilterBloc.add(ChangeDateEvent(
-      startDate: range.startDate!,
-      endDate: range.endDate!,
-    ));
+    _dateFilterBloc.add(
+      ChangeDateEvent(startDate: range.startDate!, endDate: range.endDate!),
+    );
 
-    _customerPromiseBloc.add(_fetchCostDefectByOrganizationEvent.copyWith(
-      startDate: range.startDate,
-      endDate: range.endDate,
-    ));
+    _customerPromiseBloc.add(
+      _fetchCostDefectByOrganizationEvent.copyWith(
+        startDate: range.startDate,
+        endDate: range.endDate,
+      ),
+    );
   }
 }

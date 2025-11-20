@@ -27,15 +27,13 @@ class SettingRatioBuildingItem extends StatelessWidget {
         ? _TotalWidget(building: building, textColor: textColor)
         : GestureDetector(
             onTap: onTap,
-            child: _OtherWidget(building: building, textColor: textColor));
+            child: _OtherWidget(building: building, textColor: textColor),
+          );
   }
 }
 
 class _TotalWidget extends StatelessWidget {
-  const _TotalWidget({
-    required this.building,
-    required this.textColor,
-  });
+  const _TotalWidget({required this.building, required this.textColor});
 
   final BuildingEntity building;
   final Color textColor;
@@ -43,10 +41,7 @@ class _TotalWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 6,
-        vertical: 20,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 20),
       child: _Content(
         color: textColor,
         rate: building.rate,
@@ -58,10 +53,7 @@ class _TotalWidget extends StatelessWidget {
 }
 
 class _OtherWidget extends StatelessWidget {
-  const _OtherWidget({
-    required this.building,
-    required this.textColor,
-  });
+  const _OtherWidget({required this.building, required this.textColor});
 
   final BuildingEntity building;
   final Color textColor;
@@ -77,10 +69,7 @@ class _OtherWidget extends StatelessWidget {
         children: [
           Container(
             alignment: Alignment.centerLeft,
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 4,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
             decoration: BoxDecoration(
               color: context.colors.cardColor,
               border: Border(
@@ -138,7 +127,7 @@ class _Content extends StatelessWidget {
         Expanded(
           flex: 3,
           child: Text(
-            rate,
+            rate == '.00%' ? 'N/A' : rate,
             style: TextStyle(
               color: color == context.colors.greyKMK
                   ? context.colors.resultTextColor

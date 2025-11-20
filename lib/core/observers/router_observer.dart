@@ -14,14 +14,18 @@ class RouterObserver extends NavigatorObserver {
   void didPush(Route route, Route? previousRoute) {
     super.didPush(route, previousRoute);
 
-    log('Navigated to ${route.settings.name} from ${previousRoute?.settings.name}');
+    log(
+      'Navigated to ${route.settings.name} from ${previousRoute?.settings.name}',
+    );
   }
 
   @override
   void didPop(Route route, Route? previousRoute) {
     super.didPop(route, previousRoute);
 
-    log('Navigated back to ${previousRoute?.settings.name} from ${route.settings.name}');
+    log(
+      'Navigated back to ${previousRoute?.settings.name} from ${route.settings.name}',
+    );
 
     final routeName = route.settings.name ?? '';
 
@@ -97,13 +101,12 @@ class RouterObserver extends NavigatorObserver {
                 );
                 break;
               case 'L2':
-                manufacturingBloc
-                  ..add(
-                    GetCostBudgetByOrganizationEvent(
-                      startDate: dateFilterBloc.startDate,
-                      endDate: dateFilterBloc.endDate,
-                    ),
-                  );
+                manufacturingBloc..add(
+                  GetCostBudgetByOrganizationEvent(
+                    startDate: dateFilterBloc.startDate,
+                    endDate: dateFilterBloc.endDate,
+                  ),
+                );
                 break;
             }
             break;
@@ -262,6 +265,14 @@ class RouterObserver extends NavigatorObserver {
                     startDate: dateFilterBloc.startDate,
                     endDate: dateFilterBloc.endDate,
                     periodCategory: 'WEEKLY',
+                  ),
+                );
+                break;
+              case 'L2':
+                healthSafetyBloc.add(
+                  FetchAuditComplianceEvent(
+                    startDate: dateFilterBloc.startDate,
+                    endDate: dateFilterBloc.endDate,
                   ),
                 );
                 break;

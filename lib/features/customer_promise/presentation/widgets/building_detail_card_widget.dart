@@ -57,68 +57,74 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
         children: [
           switch (widget.typeName) {
             'concp' => Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _buildDetailBuildingId(),
-                  Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 15.w, vertical: 10.h),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _buildCopq(),
-                        SizedBox(height: 10.h),
-                        _buildConcp(),
-                        SizedBox(height: 15.h),
-                        if (isTableAppeared) _buildConcpDetailsTable(),
-                        _buildViewDetailsButton(),
-                      ],
-                    ),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _buildDetailBuildingId(),
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 15.w,
+                    vertical: 10.h,
                   ),
-                ],
-              ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _buildCopq(),
+                      SizedBox(height: 10.h),
+                      _buildConcp(),
+                      SizedBox(height: 15.h),
+                      if (isTableAppeared) _buildConcpDetailsTable(),
+                      _buildViewDetailsButton(),
+                    ],
+                  ),
+                ),
+              ],
+            ),
             'hfpapassrate' => Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _buildHfpaPassRateBuildingId(),
-                  Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 15.w, vertical: 10.h),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _buildAchievement(),
-                        SizedBox(height: 10.h),
-                        _buildAGrade(),
-                        SizedBox(height: 15.h),
-                        if (isTableAppeared) _buildHfpaDetailsTable(),
-                        _buildViewDetailsButton(),
-                      ],
-                    ),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _buildHfpaPassRateBuildingId(),
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 15.w,
+                    vertical: 10.h,
                   ),
-                ],
-              ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _buildAchievement(),
+                      SizedBox(height: 10.h),
+                      _buildAGrade(),
+                      SizedBox(height: 15.h),
+                      if (isTableAppeared) _buildHfpaDetailsTable(),
+                      _buildViewDetailsButton(),
+                    ],
+                  ),
+                ),
+              ],
+            ),
             'qcdataaccuracy' => Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _buildQcDataAccuracyBuildingId(),
-                  Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 15.w, vertical: 10.h),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        _buildGapVsTarget(),
-                        SizedBox(height: 10.h),
-                        _buildQcDataAccuracy(),
-                        SizedBox(height: 15.h),
-                        if (isTableAppeared) _buildQcDetailsTable(),
-                        _buildViewDetailsButton(),
-                      ],
-                    ),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _buildQcDataAccuracyBuildingId(),
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 15.w,
+                    vertical: 10.h,
                   ),
-                ],
-              ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _buildGapVsTarget(),
+                      SizedBox(height: 10.h),
+                      _buildQcDataAccuracy(),
+                      SizedBox(height: 15.h),
+                      if (isTableAppeared) _buildQcDetailsTable(),
+                      _buildViewDetailsButton(),
+                    ],
+                  ),
+                ),
+              ],
+            ),
             _ => const SizedBox(),
           },
         ],
@@ -129,12 +135,17 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
   // Concp
   Container _buildDetailBuildingId() {
     final building = widget.building as CostDefectDetailsDetailEntity;
-    final color =
-        MapColorUtil.instance.mapColor(building.achievement, widget.threshold);
+    final buildingRate =
+        (building.concp.toDouble / building.target.toDouble) * 100;
+    final headerColor = MapColorUtil.instance.mapColor(
+      buildingRate.toString(),
+      widget.threshold,
+    );
+
     return Container(
       padding: EdgeInsets.fromLTRB(10.w, 4.h, 10.w, 4.h),
       decoration: BoxDecoration(
-        color: color,
+        color: headerColor,
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(10.r),
           topRight: Radius.circular(10.r),
@@ -156,8 +167,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
 
   Row _buildCopq() {
     final building = widget.building as CostDefectDetailsDetailEntity;
-    final color =
-        MapColorUtil.instance.mapColor(building.achievement, widget.threshold);
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -174,7 +184,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.w600,
-            color: color,
+            color: context.colors.blackKMK,
           ),
         ),
       ],
@@ -183,8 +193,13 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
 
   Row _buildConcp() {
     final building = widget.building as CostDefectDetailsDetailEntity;
-    final color =
-        MapColorUtil.instance.mapColor(building.achievement, widget.threshold);
+    final buildingRate =
+        (building.concp.toDouble / building.target.toDouble) * 100;
+    final progressBarColor = MapColorUtil.instance.mapColor(
+      buildingRate.toString(),
+      widget.threshold,
+    );
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -215,15 +230,9 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                   child: TweenAnimationBuilder<double>(
                     tween: Tween<double>(
                       begin: 0.0,
-                      end: building.achievement == '-' ||
-                              building.achievement == 'N/A'
-                          ? 0.0
-                          : double.parse(
-                                building.plan,
-                              ) /
-                              double.parse(
-                                building.target,
-                              ),
+                      end:
+                          double.parse(building.concp) /
+                          double.parse(building.target),
                     ),
                     duration: const Duration(milliseconds: 800),
                     curve: Curves.easeOut,
@@ -233,13 +242,13 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                         minHeight: 14.h,
                         borderRadius: BorderRadius.circular(20),
                         value: value,
-                        valueColor: AlwaysStoppedAnimation(color),
+                        valueColor: AlwaysStoppedAnimation(progressBarColor),
                       );
                     },
                   ),
                 ),
                 Text(
-                  '\$${building.plan} / \$${building.target}',
+                  '\$${building.concp} / \$${building.target}',
                   style: TextStyle(
                     fontSize: 12.sp,
                     color: Colors.white,
@@ -257,6 +266,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
 
   Widget _buildConcpDetailsTable() {
     final building = widget.building as CostDefectDetailsDetailEntity;
+
     return Container(
       margin: EdgeInsets.only(top: 12.h, bottom: 20.h),
       decoration: BoxDecoration(
@@ -320,77 +330,82 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
             ),
           ),
           // Rows
-          ...List.generate(
-            building.lines.length,
-            (index) {
-              final line = building.lines[index];
-              // final concpColor = _mapConcpColor(widget.target, line.concp);
-              final concpColor = MapColorUtil.instance
-                  .mapColor(line.achievement, widget.threshold);
+          ...List.generate(building.lines.length, (index) {
+            final line = building.lines[index];
+            final lineRate =
+                ((line.concp.toDouble / building.target.toDouble) * 100);
+            log('lineRate: $lineRate');
+            final lineColor = MapColorUtil.instance.mapColor(
+              lineRate.toString(),
+              widget.threshold,
+            );
 
-              return Container(
-                decoration: BoxDecoration(
-                  border: Border(
-                    top: BorderSide(
-                        width: 0.5, color: context.colors.borderColor),
+            return Container(
+              decoration: BoxDecoration(
+                border: Border(
+                  top: BorderSide(
+                    width: 0.5,
+                    color: context.colors.borderColor,
                   ),
                 ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      flex: 6,
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(vertical: 5.r),
-                        child: Text(
-                          line.line,
-                          style: TextStyle(
-                            fontSize: 12.sp,
-                            color: context.colors.blackKMK,
-                            fontWeight: FontWeight.w400,
-                          ),
-                          textAlign: TextAlign.start,
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    flex: 6,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(vertical: 5.r),
+                      child: Text(
+                        line.line,
+                        style: TextStyle(
+                          fontSize: 12.sp,
+                          color: context.colors.blackKMK,
+                          fontWeight: FontWeight.w400,
                         ),
+                        textAlign: TextAlign.start,
                       ),
                     ),
-                    Expanded(
-                      flex: 5,
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(vertical: 5.r),
-                        child: Text(
-                          '\$${line.concp}',
-                          style: TextStyle(
-                            fontSize: 12.sp,
-                            color: concpColor,
-                            fontWeight: FontWeight.w400,
-                          ),
-                          textAlign: TextAlign.start,
+                  ),
+                  Expanded(
+                    flex: 5,
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(vertical: 5.r),
+                      child: Text(
+                        '\$${line.concp}',
+                        style: TextStyle(
+                          fontSize: 12.sp,
+                          color: lineColor == context.colors.greyKMK
+                              ? context.colors.greenKMK
+                              : lineColor,
+                          fontWeight: FontWeight.w400,
                         ),
+                        textAlign: TextAlign.start,
                       ),
                     ),
-                    Expanded(
-                      flex: 3,
-                      child: Container(
-                        padding: EdgeInsets.only(
-                          top: 5.h,
-                          right: 3.w,
-                          bottom: 5.h,
+                  ),
+                  Expanded(
+                    flex: 3,
+                    child: Container(
+                      padding: EdgeInsets.only(
+                        top: 5.h,
+                        right: 3.w,
+                        bottom: 5.h,
+                      ),
+                      child: Text(
+                        '\$${line.copq.toThousandSeparator}',
+                        style: TextStyle(
+                          fontSize: 12.sp,
+                          color: context.colors.blackKMK,
+                          fontWeight: FontWeight.w400,
                         ),
-                        child: Text(
-                          '\$${line.copq.toThousandSeparator}',
-                          style: TextStyle(
-                            fontSize: 12.sp,
-                            color: context.colors.blackKMK,
-                            fontWeight: FontWeight.w400,
-                          ),
-                          textAlign: TextAlign.start,
-                        ),
+                        textAlign: TextAlign.start,
                       ),
                     ),
-                  ],
-                ),
-              );
-            },
-          ),
+                  ),
+                ],
+              ),
+            );
+          }),
         ],
       ),
     );
@@ -399,8 +414,10 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
   // HFPA Pass Rate
   Container _buildHfpaPassRateBuildingId() {
     final building = widget.building as CostDefectQcDetectionDetailEntity;
-    final color =
-        MapColorUtil.instance.mapColor(building.achievement, widget.threshold);
+    final color = MapColorUtil.instance.mapColor(
+      building.achievement,
+      widget.threshold,
+    );
     return Container(
       padding: EdgeInsets.fromLTRB(10.w, 4.h, 10.w, 4.h),
       decoration: BoxDecoration(
@@ -426,8 +443,10 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
 
   Row _buildAchievement() {
     final building = widget.building as CostDefectQcDetectionDetailEntity;
-    final color =
-        MapColorUtil.instance.mapColor(building.achievement, widget.threshold);
+    final color = MapColorUtil.instance.mapColor(
+      building.achievement,
+      widget.threshold,
+    );
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -453,8 +472,10 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
 
   Row _buildAGrade() {
     final building = widget.building as CostDefectQcDetectionDetailEntity;
-    final color =
-        MapColorUtil.instance.mapColor(building.achievement, widget.threshold);
+    final color = MapColorUtil.instance.mapColor(
+      building.achievement,
+      widget.threshold,
+    );
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -485,18 +506,15 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                   child: TweenAnimationBuilder<double>(
                     tween: Tween<double>(
                       begin: 0.0,
-                      end: building.achievement == '-' ||
+                      end:
+                          building.achievement == '-' ||
                               building.achievement == 'N/A' ||
                               building.rework == '0' ||
                               building.rework == '.00'
                           ? 0.0
-                          : double.parse(
-                                building.aGrade,
-                              ) /
-                              double.parse(
-                                building.rework,
-                              ) /
-                              100,
+                          : double.parse(building.aGrade) /
+                                double.parse(building.rework) /
+                                100,
                     ),
                     duration: const Duration(milliseconds: 800),
                     curve: Curves.easeOut,
@@ -512,7 +530,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                   ),
                 ),
                 Text(
-                  '\$${building.aGrade} / \$${building.rework}',
+                  '${building.aGrade.toThousandSeparator} / ${building.rework.toThousandSeparator}',
                   style: TextStyle(
                     fontSize: 12.sp,
                     color: Colors.white,
@@ -590,15 +608,19 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
             ),
           ),
           // Rows
-          ...List.generate(4, (index) {
+          ...List.generate(building.lines.length, (index) {
             final line = building.lines[index];
-            final aGradeColor = MapColorUtil.instance
-                .mapColor(line.achievement, widget.threshold);
+            final aGradeColor = MapColorUtil.instance.mapColor(
+              line.achievement,
+              widget.threshold,
+            );
             return Container(
               decoration: BoxDecoration(
                 border: Border(
-                  top:
-                      BorderSide(width: 0.5, color: context.colors.borderColor),
+                  top: BorderSide(
+                    width: 0.5,
+                    color: context.colors.borderColor,
+                  ),
                 ),
               ),
               child: Row(
@@ -664,8 +686,10 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
   // QC Data Accuracy
   Container _buildQcDataAccuracyBuildingId() {
     final building = widget.building as CostDefectQcAccuracyDetailEntity;
-    final color =
-        MapColorUtil.instance.mapColor(building.achievement, widget.threshold);
+    final color = MapColorUtil.instance.mapColor(
+      building.achievement,
+      widget.threshold,
+    );
     return Container(
       padding: EdgeInsets.fromLTRB(10.w, 4.h, 10.w, 4.h),
       decoration: BoxDecoration(
@@ -691,8 +715,10 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
 
   Row _buildGapVsTarget() {
     final building = widget.building as CostDefectQcAccuracyDetailEntity;
-    final color =
-        MapColorUtil.instance.mapColor(building.achievement, widget.threshold);
+    final color = MapColorUtil.instance.mapColor(
+      building.achievement,
+      widget.threshold,
+    );
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -718,8 +744,10 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
 
   Row _buildQcDataAccuracy() {
     final building = widget.building as CostDefectQcAccuracyDetailEntity;
-    final color =
-        MapColorUtil.instance.mapColor(building.achievement, widget.threshold);
+    final color = MapColorUtil.instance.mapColor(
+      building.achievement,
+      widget.threshold,
+    );
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       spacing: 20.w,
@@ -752,15 +780,16 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                     child: TweenAnimationBuilder<double>(
                       tween: Tween<double>(
                         begin: 0.0,
-                        end: building.achievement == '-' ||
+                        end:
+                            building.achievement == '-' ||
                                 building.achievement == 'N/A'
                             ? 0.0
                             : double.parse(
-                                  building.accuracy.replaceAll('%', ''),
-                                ) /
-                                double.parse(
-                                  building.target.replaceAll('%', ''),
-                                ),
+                                    building.accuracy.replaceAll('%', ''),
+                                  ) /
+                                  double.parse(
+                                    building.target.replaceAll('%', ''),
+                                  ),
                       ),
                       duration: const Duration(milliseconds: 800),
                       curve: Curves.easeOut,
@@ -867,14 +896,18 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
           // Rows
           ...List.generate(building.lines.length, (index) {
             final line = building.lines[index];
-            final qcDataAccuracyColor = MapColorUtil.instance
-                .mapColor(line.achievement, widget.threshold);
+            final qcDataAccuracyColor = MapColorUtil.instance.mapColor(
+              line.achievement,
+              widget.threshold,
+            );
 
             return Container(
               decoration: BoxDecoration(
                 border: Border(
-                  top:
-                      BorderSide(width: 0.5, color: context.colors.borderColor),
+                  top: BorderSide(
+                    width: 0.5,
+                    color: context.colors.borderColor,
+                  ),
                 ),
               ),
               child: Row(
@@ -951,8 +984,10 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadiusGeometry.circular(8.r),
           ),
-          side:
-              BorderSide(color: context.colors.primaryIdeasBlue, width: 0.7.w),
+          side: BorderSide(
+            color: context.colors.primaryIdeasBlue,
+            width: 0.7.w,
+          ),
         ),
         child: Text(
           isTableAppeared ? 'Hide' : 'View Details',

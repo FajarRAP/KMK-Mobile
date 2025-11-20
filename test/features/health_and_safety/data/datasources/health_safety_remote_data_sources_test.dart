@@ -41,12 +41,17 @@ void main() {
       () async {
         // Arrange
         final jsonString = fixtureReader(
-            'health_and_safety/datasources/success_get_audit_compliance.json');
+          'health_and_safety/datasources/success_get_audit_compliance.json',
+        );
         final json = jsonDecode(jsonString);
 
         when(() => mockDio.post(any(), data: any(named: 'data'))).thenAnswer(
-            (_) async => Response(
-                data: json, requestOptions: RequestOptions(), statusCode: 200));
+          (_) async => Response(
+            data: json,
+            requestOptions: RequestOptions(),
+            statusCode: 200,
+          ),
+        );
 
         // Act
         final result = await dataSource.fetchAuditCompliance(params);
@@ -57,30 +62,34 @@ void main() {
       },
     );
 
-    test('should throw ServerException when request status code is not 200',
-        () async {
-      // Arrange
-      when(() => mockDio.post(any(), data: any(named: 'data')))
-          .thenThrow(DioException(
-        response: Response(
-          data: {'error': 'Server error'},
-          requestOptions: RequestOptions(),
-          statusCode: 500,
-        ),
-        requestOptions: RequestOptions(),
-      ));
+    test(
+      'should throw ServerException when request status code is not 200',
+      () async {
+        // Arrange
+        when(() => mockDio.post(any(), data: any(named: 'data'))).thenThrow(
+          DioException(
+            response: Response(
+              data: {'error': 'Server error'},
+              requestOptions: RequestOptions(),
+              statusCode: 500,
+            ),
+            requestOptions: RequestOptions(),
+          ),
+        );
 
-      // Act
-      final result = dataSource.fetchAuditCompliance;
+        // Act
+        final result = dataSource.fetchAuditCompliance;
 
-      // Assert
-      expect(() => result(params), throwsA(isA<ServerException>()));
-    });
+        // Assert
+        expect(() => result(params), throwsA(isA<ServerException>()));
+      },
+    );
 
     test('should throw InternalException when error is not from server', () {
       // Arrange
-      when(() => mockDio.post(any(), data: any(named: 'data')))
-          .thenThrow(String);
+      when(
+        () => mockDio.post(any(), data: any(named: 'data')),
+      ).thenThrow(String);
 
       // Act
       final result = dataSource.fetchAuditCompliance;
@@ -98,61 +107,68 @@ void main() {
     );
 
     test(
-        'should return List<AuditFindingEntity> when request status code is 200',
-        () async {
-      // arrange
-      final jsonString = fixtureReader(
-          'health_and_safety/datasources/success_get_audit_findings.json');
-      final json = jsonDecode(jsonString);
-      when(() => mockDio.post(any(), data: any(named: 'data'))).thenAnswer(
-        (_) async => Response(
-          requestOptions: RequestOptions(),
-          data: json,
-          statusCode: 200,
-        ),
-      );
-
-      // act
-      final result = await dataSource.fetchAuditFindings(params);
-
-      // assert
-      expect(result, isA<List<AuditFindingEntity>>());
-      expect(result, isNot(isA<List<AuditFindingModel>>()));
-    });
-
-    test('should throw ServerException when request status code is not 200',
-        () async {
-      // arrange
-      when(() => mockDio.post(any(), data: any(named: 'data'))).thenThrow(
-        DioException(
-          requestOptions: RequestOptions(),
-          response: Response(
+      'should return List<AuditFindingEntity> when request status code is 200',
+      () async {
+        // arrange
+        final jsonString = fixtureReader(
+          'health_and_safety/datasources/success_get_audit_findings.json',
+        );
+        final json = jsonDecode(jsonString);
+        when(() => mockDio.post(any(), data: any(named: 'data'))).thenAnswer(
+          (_) async => Response(
             requestOptions: RequestOptions(),
-            data: {'message': 'Unauthorized'},
-            statusCode: 401,
+            data: json,
+            statusCode: 200,
           ),
-        ),
-      );
+        );
 
-      // act
-      final result = dataSource.fetchAuditFindings(params);
+        // act
+        final result = await dataSource.fetchAuditFindings(params);
 
-      // assert
-      await expectLater(result, throwsA(isA<ServerException>()));
-    });
+        // assert
+        expect(result, isA<List<AuditFindingEntity>>());
+        expect(result, isNot(isA<List<AuditFindingModel>>()));
+      },
+    );
 
-    test('should throw InternalException when an unexpected error occurs',
-        () async {
-      // arrange
-      when(() => mockDio.post(any(), data: any(named: 'data')))
-          .thenThrow(const InternalException());
+    test(
+      'should throw ServerException when request status code is not 200',
+      () async {
+        // arrange
+        when(() => mockDio.post(any(), data: any(named: 'data'))).thenThrow(
+          DioException(
+            requestOptions: RequestOptions(),
+            response: Response(
+              requestOptions: RequestOptions(),
+              data: {'message': 'Unauthorized'},
+              statusCode: 401,
+            ),
+          ),
+        );
 
-      // act
-      final result = dataSource.fetchAuditFindings(params);
+        // act
+        final result = dataSource.fetchAuditFindings(params);
 
-      // assert
-      await expectLater(result, throwsA(isA<InternalException>()));
-    });
+        // assert
+        await expectLater(result, throwsA(isA<ServerException>()));
+      },
+    );
+
+    test(
+      'should throw InternalException when an unexpected error occurs',
+      () async {
+        // arrange
+        when(
+          () => mockDio.post(any(), data: any(named: 'data')),
+        ).thenThrow(const InternalException());
+
+        // act
+        final result = dataSource.fetchAuditFindings(params);
+
+        // assert
+        await expectLater(result, throwsA(isA<InternalException>()));
+      },
+    );
   });
 
   group('fetch near miss data sources test', () {
@@ -166,12 +182,17 @@ void main() {
       () async {
         // Arrange
         final jsonString = fixtureReader(
-            'health_and_safety/datasources/success_get_near_miss.json');
+          'health_and_safety/datasources/success_get_near_miss.json',
+        );
         final json = jsonDecode(jsonString);
 
         when(() => mockDio.post(any(), data: any(named: 'data'))).thenAnswer(
-            (_) async => Response(
-                data: json, requestOptions: RequestOptions(), statusCode: 200));
+          (_) async => Response(
+            data: json,
+            requestOptions: RequestOptions(),
+            statusCode: 200,
+          ),
+        );
 
         // Act
         final result = await dataSource.fetchNearMiss(params);
@@ -182,30 +203,34 @@ void main() {
       },
     );
 
-    test('should throw ServerException when request status code is not 200',
-        () async {
-      // Arrange
-      when(() => mockDio.post(any(), data: any(named: 'data')))
-          .thenThrow(DioException(
-        response: Response(
-          data: {'error': 'Server error'},
-          requestOptions: RequestOptions(),
-          statusCode: 500,
-        ),
-        requestOptions: RequestOptions(),
-      ));
+    test(
+      'should throw ServerException when request status code is not 200',
+      () async {
+        // Arrange
+        when(() => mockDio.post(any(), data: any(named: 'data'))).thenThrow(
+          DioException(
+            response: Response(
+              data: {'error': 'Server error'},
+              requestOptions: RequestOptions(),
+              statusCode: 500,
+            ),
+            requestOptions: RequestOptions(),
+          ),
+        );
 
-      // Act
-      final result = dataSource.fetchNearMiss;
+        // Act
+        final result = dataSource.fetchNearMiss;
 
-      // Assert
-      expect(() => result(params), throwsA(isA<ServerException>()));
-    });
+        // Assert
+        expect(() => result(params), throwsA(isA<ServerException>()));
+      },
+    );
 
     test('should throw InternalException when error is not from server', () {
       // Arrange
-      when(() => mockDio.post(any(), data: any(named: 'data')))
-          .thenThrow(String);
+      when(
+        () => mockDio.post(any(), data: any(named: 'data')),
+      ).thenThrow(String);
 
       // Act
       final result = dataSource.fetchNearMiss;
@@ -251,55 +276,65 @@ void main() {
     final params = FetchAuditComplianceDetailsUseCaseParams(
       organizationId: 'K1',
       category: 'MESH',
-      name: 'MESH AUGUST',
+      indexName: 'MESH AUGUST',
       startDate: DateTime.now(),
       endDate: DateTime.now(),
     );
 
     test(
-        'should return List<AuditComplianceDetailedEntity> when request status code is 200',
-        () async {
-      // Arrange
-      final jsonString = fixtureReader(
-          'health_and_safety/datasources/success_get_audit_compliance_detail.json');
-      final json = jsonDecode(jsonString);
+      'should return List<AuditComplianceDetailedEntity> when request status code is 200',
+      () async {
+        // Arrange
+        final jsonString = fixtureReader(
+          'health_and_safety/datasources/success_get_audit_compliance_detail.json',
+        );
+        final json = jsonDecode(jsonString);
 
-      when(() => mockDio.post(any(), data: any(named: 'data'))).thenAnswer(
+        when(() => mockDio.post(any(), data: any(named: 'data'))).thenAnswer(
           (_) async => Response(
-              data: json, requestOptions: RequestOptions(), statusCode: 200));
+            data: json,
+            requestOptions: RequestOptions(),
+            statusCode: 200,
+          ),
+        );
 
-      // Act
-      final result = await dataSource.fetchAuditComplianceDetails(params);
+        // Act
+        final result = await dataSource.fetchAuditComplianceDetails(params);
 
-      // Assert
-      expect(result, tResult);
-      expect(result, isNot(isA<List<NearMissModel>>()));
-    });
+        // Assert
+        expect(result, tResult);
+        expect(result, isNot(isA<List<NearMissModel>>()));
+      },
+    );
 
-    test('should throw ServerException when request status code is not 200',
-        () async {
-      // Arrange
-      when(() => mockDio.post(any(), data: any(named: 'data')))
-          .thenThrow(DioException(
-        response: Response(
-          data: {'error': 'Server error'},
-          requestOptions: RequestOptions(),
-          statusCode: 500,
-        ),
-        requestOptions: RequestOptions(),
-      ));
+    test(
+      'should throw ServerException when request status code is not 200',
+      () async {
+        // Arrange
+        when(() => mockDio.post(any(), data: any(named: 'data'))).thenThrow(
+          DioException(
+            response: Response(
+              data: {'error': 'Server error'},
+              requestOptions: RequestOptions(),
+              statusCode: 500,
+            ),
+            requestOptions: RequestOptions(),
+          ),
+        );
 
-      // Act
-      final result = dataSource.fetchAuditComplianceDetails;
+        // Act
+        final result = dataSource.fetchAuditComplianceDetails;
 
-      // Assert
-      expect(() => result(params), throwsA(isA<ServerException>()));
-    });
+        // Assert
+        expect(() => result(params), throwsA(isA<ServerException>()));
+      },
+    );
 
     test('should throw InternalException when error is not from server', () {
       // Arrange
-      when(() => mockDio.post(any(), data: any(named: 'data')))
-          .thenThrow(String);
+      when(
+        () => mockDio.post(any(), data: any(named: 'data')),
+      ).thenThrow(String);
 
       // Act
       final result = dataSource.fetchAuditComplianceDetails;

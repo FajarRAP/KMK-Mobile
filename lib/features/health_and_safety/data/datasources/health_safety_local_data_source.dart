@@ -26,34 +26,52 @@ import '../models/near_miss_details/near_miss_details_model.dart';
 
 abstract interface class HealthSafetyLocalDataSource {
   Future<void> cacheNearMiss(
-      FetchNearMissUseCaseParams params, NearMissEntity entity);
+    FetchNearMissUseCaseParams params,
+    NearMissEntity entity,
+  );
   Future<NearMissEntity> getNearMiss(FetchNearMissUseCaseParams params);
-  Future<void> cacheNearMissDetails(FetchNearMissDetailsUseCaseParams params,
-      List<NearMissDetailsEntity> entities);
+  Future<void> cacheNearMissDetails(
+    FetchNearMissDetailsUseCaseParams params,
+    List<NearMissDetailsEntity> entities,
+  );
   Future<List<NearMissDetailsEntity>> getNearMissDetails(
-      FetchNearMissDetailsUseCaseParams params);
-  Future<void> cacheAuditCompliance(FetchAuditComplianceUseCaseParams params,
-      AuditComplianceSummaryEntity entity);
+    FetchNearMissDetailsUseCaseParams params,
+  );
+  Future<void> cacheAuditCompliance(
+    FetchAuditComplianceUseCaseParams params,
+    AuditComplianceSummaryEntity entity,
+  );
   Future<AuditComplianceSummaryEntity> getAuditCompliance(
-      FetchAuditComplianceUseCaseParams params);
-  Future<void> cacheAuditFindings(FetchAuditFindingsUseCaseParams params,
-      List<AuditFindingEntity> entities);
+    FetchAuditComplianceUseCaseParams params,
+  );
+  Future<void> cacheAuditFindings(
+    FetchAuditFindingsUseCaseParams params,
+    List<AuditFindingEntity> entities,
+  );
   Future<List<AuditFindingEntity>> getAuditFindings(
-      FetchAuditFindingsUseCaseParams params);
+    FetchAuditFindingsUseCaseParams params,
+  );
   Future<void> cacheAccidentsByOrganization(
-      GetAccidentsByOrganizationUseCaseParams params,
-      AccidentsSummaryEntity entity);
+    GetAccidentsByOrganizationUseCaseParams params,
+    AccidentsSummaryEntity entity,
+  );
   Future<AccidentsSummaryEntity> getAccidentsByOrganization(
-      GetAccidentsByOrganizationUseCaseParams params);
-  Future<void> cacheAccidentsDetails(GetAccidentsDetailsUseCaseParams params,
-      List<AccidentsDetailL2Entity> entities);
+    GetAccidentsByOrganizationUseCaseParams params,
+  );
+  Future<void> cacheAccidentsDetails(
+    GetAccidentsDetailsUseCaseParams params,
+    List<AccidentsDetailL2Entity> entities,
+  );
   Future<List<AccidentsDetailL2Entity>> getAccidentsDetails(
-      GetAccidentsDetailsUseCaseParams params);
+    GetAccidentsDetailsUseCaseParams params,
+  );
   Future<void> cacheAuditComplianceDetails(
-      FetchAuditComplianceDetailsUseCaseParams params,
-      List<AuditComplianceDetailedEntity> entities);
+    FetchAuditComplianceDetailsUseCaseParams params,
+    List<AuditComplianceDetailedEntity> entities,
+  );
   Future<List<AuditComplianceDetailedEntity>> getAuditComplianceDetails(
-      FetchAuditComplianceDetailsUseCaseParams params);
+    FetchAuditComplianceDetailsUseCaseParams params,
+  );
 }
 
 class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
@@ -63,7 +81,9 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
 
   @override
   Future<void> cacheNearMiss(
-      FetchNearMissUseCaseParams params, NearMissEntity entity) async {
+    FetchNearMissUseCaseParams params,
+    NearMissEntity entity,
+  ) async {
     try {
       final box = hive.box(HiveBox.dataBox);
       await box.put(
@@ -82,7 +102,8 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
       final result = box.get(
         'L1.NEARMISS.${params.organizationId}',
         defaultValue: NearMissModel.fromEntity(
-            NearMissEntity.empty(params.organizationId)),
+          NearMissEntity.empty(params.organizationId),
+        ),
       );
 
       return (result as NearMissModel).toEntity();
@@ -92,8 +113,10 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
   }
 
   @override
-  Future<void> cacheNearMissDetails(FetchNearMissDetailsUseCaseParams params,
-      List<NearMissDetailsEntity> entities) async {
+  Future<void> cacheNearMissDetails(
+    FetchNearMissDetailsUseCaseParams params,
+    List<NearMissDetailsEntity> entities,
+  ) async {
     try {
       final box = hive.box(HiveBox.dataBox);
       await box.put(
@@ -107,7 +130,8 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
 
   @override
   Future<List<NearMissDetailsEntity>> getNearMissDetails(
-      FetchNearMissDetailsUseCaseParams params) async {
+    FetchNearMissDetailsUseCaseParams params,
+  ) async {
     try {
       final box = hive.box(HiveBox.dataBox);
       final result = box.get(
@@ -115,17 +139,19 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
         defaultValue: <NearMissDetailsModel>[],
       );
 
-      return List<NearMissDetailsModel>.from(result)
-          .map((e) => e.toEntity())
-          .toList();
+      return List<NearMissDetailsModel>.from(
+        result,
+      ).map((e) => e.toEntity()).toList();
     } catch (e) {
       throw CacheException(message: '$e');
     }
   }
 
   @override
-  Future<void> cacheAuditCompliance(FetchAuditComplianceUseCaseParams params,
-      AuditComplianceSummaryEntity entity) async {
+  Future<void> cacheAuditCompliance(
+    FetchAuditComplianceUseCaseParams params,
+    AuditComplianceSummaryEntity entity,
+  ) async {
     try {
       final box = hive.box(HiveBox.dataBox);
       await box.put(
@@ -139,13 +165,15 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
 
   @override
   Future<AuditComplianceSummaryEntity> getAuditCompliance(
-      FetchAuditComplianceUseCaseParams params) async {
+    FetchAuditComplianceUseCaseParams params,
+  ) async {
     try {
       final box = hive.box(HiveBox.dataBox);
       final result = box.get(
         'L1.AUDIT.${params.organizationId}',
         defaultValue: AuditComplianceSummaryModel.fromEntity(
-            AuditComplianceSummaryEntity.empty(params.organizationId)),
+          AuditComplianceSummaryEntity.empty(params.organizationId),
+        ),
       );
 
       return (result as AuditComplianceSummaryModel).toEntity();
@@ -155,8 +183,10 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
   }
 
   @override
-  Future<void> cacheAuditFindings(FetchAuditFindingsUseCaseParams params,
-      List<AuditFindingEntity> entities) async {
+  Future<void> cacheAuditFindings(
+    FetchAuditFindingsUseCaseParams params,
+    List<AuditFindingEntity> entities,
+  ) async {
     try {
       final box = hive.box(HiveBox.dataBox);
       await box.put(
@@ -170,7 +200,8 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
 
   @override
   Future<List<AuditFindingEntity>> getAuditFindings(
-      FetchAuditFindingsUseCaseParams params) async {
+    FetchAuditFindingsUseCaseParams params,
+  ) async {
     try {
       final box = hive.box(HiveBox.dataBox);
       final result = box.get(
@@ -178,9 +209,9 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
         defaultValue: <AuditFindingEntity>[],
       );
 
-      return List<AuditFindingModel>.from(result)
-          .map((e) => e.toEntity())
-          .toList();
+      return List<AuditFindingModel>.from(
+        result,
+      ).map((e) => e.toEntity()).toList();
     } catch (e) {
       throw CacheException(message: '$e');
     }
@@ -188,8 +219,9 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
 
   @override
   Future<void> cacheAccidentsByOrganization(
-      GetAccidentsByOrganizationUseCaseParams params,
-      AccidentsSummaryEntity entity) async {
+    GetAccidentsByOrganizationUseCaseParams params,
+    AccidentsSummaryEntity entity,
+  ) async {
     try {
       final box = hive.box(HiveBox.dataBox);
       await box.put(
@@ -203,7 +235,8 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
 
   @override
   Future<AccidentsSummaryEntity> getAccidentsByOrganization(
-      GetAccidentsByOrganizationUseCaseParams params) async {
+    GetAccidentsByOrganizationUseCaseParams params,
+  ) async {
     try {
       final box = hive.box(HiveBox.dataBox);
       final result = box.get(
@@ -218,8 +251,10 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
   }
 
   @override
-  Future<void> cacheAccidentsDetails(GetAccidentsDetailsUseCaseParams params,
-      List<AccidentsDetailL2Entity> entities) async {
+  Future<void> cacheAccidentsDetails(
+    GetAccidentsDetailsUseCaseParams params,
+    List<AccidentsDetailL2Entity> entities,
+  ) async {
     try {
       final box = hive.box(HiveBox.dataBox);
       await box.put(
@@ -233,7 +268,8 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
 
   @override
   Future<List<AccidentsDetailL2Entity>> getAccidentsDetails(
-      GetAccidentsDetailsUseCaseParams params) async {
+    GetAccidentsDetailsUseCaseParams params,
+  ) async {
     try {
       final box = hive.box(HiveBox.dataBox);
       final result = box.get(
@@ -241,9 +277,9 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
         defaultValue: <AccidentsDetailL2Entity>[],
       );
 
-      return List<AccidentsDetailL2Model>.from(result)
-          .map((e) => e.toEntity())
-          .toList();
+      return List<AccidentsDetailL2Model>.from(
+        result,
+      ).map((e) => e.toEntity()).toList();
     } catch (e) {
       throw CacheException(message: '$e');
     }
@@ -251,12 +287,13 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
 
   @override
   Future<void> cacheAuditComplianceDetails(
-      FetchAuditComplianceDetailsUseCaseParams params,
-      List<AuditComplianceDetailedEntity> entities) async {
+    FetchAuditComplianceDetailsUseCaseParams params,
+    List<AuditComplianceDetailedEntity> entities,
+  ) async {
     try {
       final box = hive.box(HiveBox.dataBox);
       await box.put(
-        'L2.AUDIT.COMPLIANCE.${params.organizationId}.${params.category}.${params.name}',
+        'L2.AUDIT.COMPLIANCE.${params.organizationId}.${params.category}.${params.indexName}',
         entities.map(AuditComplianceDetailedModel.fromEntity).toList(),
       );
     } catch (e) {
@@ -266,19 +303,20 @@ class HealthSafetyLocalDataSourceImpl implements HealthSafetyLocalDataSource {
 
   @override
   Future<List<AuditComplianceDetailedEntity>> getAuditComplianceDetails(
-      FetchAuditComplianceDetailsUseCaseParams params) async {
+    FetchAuditComplianceDetailsUseCaseParams params,
+  ) async {
     try {
       final box = hive.box(HiveBox.dataBox);
       final result = box.get(
-        'L2.AUDIT.COMPLIANCE.${params.organizationId}.${params.category}.${params.name}',
-        defaultValue: [AuditComplianceDetailedEntity.empty()]
-            .map(AuditComplianceDetailedModel.fromEntity)
-            .toList(),
+        'L2.AUDIT.COMPLIANCE.${params.organizationId}.${params.category}.${params.indexName}',
+        defaultValue: [
+          AuditComplianceDetailedEntity.empty(),
+        ].map(AuditComplianceDetailedModel.fromEntity).toList(),
       );
 
-      return List<AuditComplianceDetailedModel>.from(result)
-          .map((e) => e.toEntity())
-          .toList();
+      return List<AuditComplianceDetailedModel>.from(
+        result,
+      ).map((e) => e.toEntity()).toList();
     } catch (e) {
       throw CacheException(message: '$e');
     }
