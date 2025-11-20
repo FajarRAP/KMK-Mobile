@@ -314,12 +314,12 @@ final router = GoRouter(
             final extras = state.extra as Map<String, String>;
             final organizationId = extras['organizationId'] as String;
             final category = extras['category'] as String;
-            final name = extras['name'] as String;
+            final indexName = extras['indexName'] as String;
 
             return AuditComplianceDetailPage(
               organizationId: organizationId,
               category: category,
-              name: name,
+              indexName: indexName,
             );
           },
         ),

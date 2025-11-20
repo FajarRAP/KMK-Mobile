@@ -28,18 +28,24 @@ import '../models/near_miss_details/near_miss_details_model.dart';
 
 abstract class HealthSafetyRemoteDataSource {
   Future<AuditComplianceSummaryEntity> fetchAuditCompliance(
-      FetchAuditComplianceUseCaseParams params);
+    FetchAuditComplianceUseCaseParams params,
+  );
   Future<List<AuditFindingEntity>> fetchAuditFindings(
-      FetchAuditFindingsUseCaseParams params);
+    FetchAuditFindingsUseCaseParams params,
+  );
   Future<List<AuditComplianceDetailedEntity>> fetchAuditComplianceDetails(
-      FetchAuditComplianceDetailsUseCaseParams params);
+    FetchAuditComplianceDetailsUseCaseParams params,
+  );
   Future<NearMissEntity> fetchNearMiss(FetchNearMissUseCaseParams params);
   Future<List<NearMissDetailsEntity>> fetchNearMissDetails(
-      FetchNearMissDetailsUseCaseParams params);
+    FetchNearMissDetailsUseCaseParams params,
+  );
   Future<AccidentsSummaryEntity> getAccidentsByOrganization(
-      GetAccidentsByOrganizationUseCaseParams params);
+    GetAccidentsByOrganizationUseCaseParams params,
+  );
   Future<List<AccidentsDetailL2Entity>> getAccidentsDetails(
-      GetAccidentsDetailsUseCaseParams params);
+    GetAccidentsDetailsUseCaseParams params,
+  );
 }
 
 class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
@@ -49,7 +55,8 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
 
   @override
   Future<AuditComplianceSummaryEntity> fetchAuditCompliance(
-      FetchAuditComplianceUseCaseParams params) async {
+    FetchAuditComplianceUseCaseParams params,
+  ) async {
     try {
       final response = await client.post(
         'compliance/getDataByOrg',
@@ -81,7 +88,8 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
 
   @override
   Future<List<AuditFindingEntity>> fetchAuditFindings(
-      FetchAuditFindingsUseCaseParams params) async {
+    FetchAuditFindingsUseCaseParams params,
+  ) async {
     try {
       final response = await client.post(
         'compliance/getMajorFindingDetails',
@@ -114,7 +122,8 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
 
   @override
   Future<NearMissEntity> fetchNearMiss(
-      FetchNearMissUseCaseParams params) async {
+    FetchNearMissUseCaseParams params,
+  ) async {
     try {
       final response = await client.post(
         'hseNearmiss/getDataByOrg',
@@ -143,7 +152,8 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
 
   @override
   Future<List<NearMissDetailsEntity>> fetchNearMissDetails(
-      FetchNearMissDetailsUseCaseParams params) async {
+    FetchNearMissDetailsUseCaseParams params,
+  ) async {
     try {
       final response = await client.post(
         'hseNearmiss/getDataDetails',
@@ -175,7 +185,8 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
 
   @override
   Future<AccidentsSummaryEntity> getAccidentsByOrganization(
-      GetAccidentsByOrganizationUseCaseParams params) async {
+    GetAccidentsByOrganizationUseCaseParams params,
+  ) async {
     try {
       final response = await client.post(
         'hseAccidents/getDataByOrg',
@@ -204,7 +215,8 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
 
   @override
   Future<List<AccidentsDetailL2Entity>> getAccidentsDetails(
-      GetAccidentsDetailsUseCaseParams params) async {
+    GetAccidentsDetailsUseCaseParams params,
+  ) async {
     try {
       final response = await client.post(
         'hseAccidents/getDataDetails',
@@ -232,15 +244,17 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
 
   @override
   Future<List<AuditComplianceDetailedEntity>> fetchAuditComplianceDetails(
-      FetchAuditComplianceDetailsUseCaseParams params) async {
+    FetchAuditComplianceDetailsUseCaseParams params,
+  ) async {
     try {
       final response = await client.post(
         'compliance/getComplianceIssueDetails',
         data: {
           'orgId': params.organizationId,
-          'category': params.category,
           'startDate': params.startDate.toYmdFormat,
           'endDate': params.endDate.toYmdFormat,
+          'category': params.category,
+          'indexName': params.indexName,
         },
       );
 

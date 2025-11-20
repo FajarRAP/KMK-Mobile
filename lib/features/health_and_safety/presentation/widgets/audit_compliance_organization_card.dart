@@ -58,7 +58,8 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
                   borderRadius: const BorderRadius.vertical(
                     top: Radius.circular(10),
                   ),
-                  color: majorFindingsColor,
+                  // color: majorFindingsColor,
+                  color: context.colors.greenKMK,
                 ),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,
@@ -131,7 +132,7 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
               extra: {
                 'organizationId': organizationId,
                 'category': otherAudit.category,
-                'name': otherAudit.details[firstIndex].name,
+                'indexName': otherAudit.details[firstIndex].name,
               },
             ),
             child: OtherAuditCard(otherAudit: otherAudit.details[firstIndex]),
@@ -146,7 +147,7 @@ class AuditComplianceOrganizationCard extends StatelessWidget {
                     extra: {
                       'organizationId': organizationId,
                       'category': otherAudit.category,
-                      'name': otherAudit.details[secondIndex].name,
+                      'indexName': otherAudit.details[secondIndex].name,
                     },
                   ),
                   child: OtherAuditCard(
@@ -277,9 +278,10 @@ class _DailyCard extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          '${int.tryParse(majorFindings.achievement) ?? 0}',
+                          '${int.tryParse(majorFindings.target) ?? 0}',
                           style: TextStyle(
-                            color: majorFindingsColor,
+                            // color: majorFindingsColor,
+                            color: context.colors.blackKMK,
                             fontSize: 20,
                             fontWeight: FontWeight.w700,
                           ),

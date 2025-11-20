@@ -7,15 +7,18 @@ import '../repositories/health_safety_repository.dart';
 
 class FetchAuditComplianceDetailsUseCase
     implements
-        UseCase<List<AuditComplianceDetailedEntity>,
-            FetchAuditComplianceDetailsUseCaseParams> {
+        UseCase<
+          List<AuditComplianceDetailedEntity>,
+          FetchAuditComplianceDetailsUseCaseParams
+        > {
   const FetchAuditComplianceDetailsUseCase({required this.repository});
 
   final HealthSafetyRepository repository;
 
   @override
   Future<Either<Failure, List<AuditComplianceDetailedEntity>>> call(
-      FetchAuditComplianceDetailsUseCaseParams params) async {
+    FetchAuditComplianceDetailsUseCaseParams params,
+  ) async {
     return await repository.fetchAuditComplianceDetails(params);
   }
 }
@@ -23,15 +26,15 @@ class FetchAuditComplianceDetailsUseCase
 class FetchAuditComplianceDetailsUseCaseParams {
   const FetchAuditComplianceDetailsUseCaseParams({
     required this.organizationId,
-    required this.category,
-    required this.name,
     required this.startDate,
     required this.endDate,
+    required this.category,
+    required this.indexName,
   });
 
   final String organizationId;
   final String category;
-  final String name;
+  final String indexName;
   final DateTime startDate;
   final DateTime endDate;
 }
