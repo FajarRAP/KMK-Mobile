@@ -512,9 +512,7 @@ class _BuildingDetailCardWidgetState extends State<BuildingDetailCardWidget> {
                               building.rework == '0' ||
                               building.rework == '.00'
                           ? 0.0
-                          : double.parse(building.aGrade) /
-                                double.parse(building.rework) /
-                                100,
+                          : building.aGrade.toDouble / building.rework.toDouble,
                     ),
                     duration: const Duration(milliseconds: 800),
                     curve: Curves.easeOut,
