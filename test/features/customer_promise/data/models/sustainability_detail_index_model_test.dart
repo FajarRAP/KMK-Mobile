@@ -12,6 +12,7 @@ void main() {
       indexName: 'Leadership acknowledgement of Hoshin Kanri process ',
       target: '10.0000',
       result: '6.0000',
+      resultLabel: '',
       achievement: '60.00%',
     );
 

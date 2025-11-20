@@ -755,6 +755,7 @@ class SustainabilityDetailIndexModelAdapter
       indexName: fields[0] as String,
       target: fields[1] as String,
       result: fields[2] as String,
+      resultLabel: fields[4] as String,
       achievement: fields[3] as String,
     );
   }
@@ -762,7 +763,7 @@ class SustainabilityDetailIndexModelAdapter
   @override
   void write(BinaryWriter writer, SustainabilityDetailIndexModel obj) {
     writer
-      ..writeByte(4)
+      ..writeByte(5)
       ..writeByte(0)
       ..write(obj.indexName)
       ..writeByte(1)
@@ -770,7 +771,9 @@ class SustainabilityDetailIndexModelAdapter
       ..writeByte(2)
       ..write(obj.result)
       ..writeByte(3)
-      ..write(obj.achievement);
+      ..write(obj.achievement)
+      ..writeByte(4)
+      ..write(obj.resultLabel);
   }
 
   @override
@@ -1571,8 +1574,8 @@ class CostDefectQcDetectionModelAdapter
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return CostDefectQcDetectionModel(
-      data:
-          (fields[0] as Map).cast<String, CostDefectQcDetectionDetailEntity>(),
+      data: (fields[0] as Map)
+          .cast<String, CostDefectQcDetectionDetailEntity>(),
     );
   }
 

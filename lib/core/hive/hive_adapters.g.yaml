@@ -205,7 +205,7 @@ types:
         index: 3
   SustainabilityDetailIndexModel:
     typeId: 17
-    nextIndex: 4
+    nextIndex: 5
     fields:
       indexName:
         index: 0
@@ -215,6 +215,8 @@ types:
         index: 2
       achievement:
         index: 3
+      resultLabel:
+        index: 4
   NearMissDetailModel:
     typeId: 18
     nextIndex: 3
