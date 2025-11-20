@@ -51,7 +51,7 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyAEBWw-L2ViG7nRITpXeYFURsm8obu8SW0',
-    appId: '1:1089407609872:android:5e2e3a9b3d1af2f33aae95',
+    appId: '1:1089407609872:android:6039f781538b14da3aae95',
     messagingSenderId: '1089407609872',
     projectId: 'kmk-mobile',
     storageBucket: 'kmk-mobile.firebasestorage.app',
@@ -59,11 +59,10 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyD5pnr5F96cF0A3bFqhGjY6pcRkyZh4xo0',
-    appId: '1:1089407609872:ios:3b886472c44a07033aae95',
+    appId: '1:1089407609872:ios:8e38b1a39adda91e3aae95',
     messagingSenderId: '1089407609872',
     projectId: 'kmk-mobile',
     storageBucket: 'kmk-mobile.firebasestorage.app',
-    iosBundleId: 'com.mobile.kmk',
+    iosBundleId: 'id.co.kmk.kdashboard',
   );
-
 }
