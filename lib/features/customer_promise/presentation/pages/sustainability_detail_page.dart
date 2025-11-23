@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -158,18 +156,12 @@ class _SuccessWidget extends StatelessWidget {
             SliverToBoxAdapter(
               child: Container(
                 decoration: context.cardDecoration.copyWith(boxShadow: []),
-                margin: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 20,
-                ),
+                margin: const .symmetric(horizontal: 10, vertical: 20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 4,
-                      ),
+                      padding: const .symmetric(horizontal: 10, vertical: 4),
                       child: Text(
                         '${organizationId} - ${groupName}',
                         style: TextStyle(
@@ -185,7 +177,7 @@ class _SuccessWidget extends StatelessWidget {
                         targets: data.$2,
                       ),
                       'Compliance' => Padding(
-                        padding: const EdgeInsets.all(10),
+                        padding: const .all(10),
                         child: ComplianceContent(
                           sustainabilityDetails: data.$3,
                         ),
@@ -266,7 +258,7 @@ List<Widget> _buildContentSlivers({
     SliverPersistentHeader(
       pinned: true,
       delegate: StickyHeaderDelegate(
-        height: 40.0,
+        height: 50.0,
         child: _HeaderRow(
           isAlternative: isAlternativeLayout,
           groupName: groupName,
@@ -293,8 +285,9 @@ List<Widget> _buildContentSlivers({
           SliverPersistentHeader(
             pinned: true,
             delegate: StickyHeaderDelegate(
-              height: 40.0,
+              height: 50.0,
               child: _TotalRow(
+                isAlternative: isAlternativeLayout,
                 groupName: groupName,
                 sustainabilityDetail: element,
                 thresholds: thresholds,
@@ -318,52 +311,61 @@ class _HeaderRow extends StatelessWidget {
     final style = TextStyle(
       color: context.colors.resultTextColor,
       fontSize: 11,
-      fontWeight: FontWeight.w500,
+      fontWeight: .w500,
     );
 
     final List<Widget> columns = [
       Expanded(
-        child: Text('Category', style: style, textAlign: TextAlign.center),
+        child: Text('Category', style: style, textAlign: .center),
       ),
       const VerticalDivider(),
       Expanded(
         child: Text(
           'Sustainability Index Name',
           style: style,
-          textAlign: TextAlign.center,
+          textAlign: .center,
         ),
       ),
       const VerticalDivider(),
     ];
 
     if (isAlternative) {
+      final title = switch (groupName) {
+        'Energy Usage / Pr' => 'Energy Usage (kWh)',
+        'Carbon Emission / Pr' => 'Carbon Emission (kgCO2e)',
+        'Waste / Pr' => 'Waste (Gr)',
+        _ => 'Result',
+      };
+
       columns.addAll([
         Expanded(
-          child: Text(groupName, style: style, textAlign: TextAlign.center),
+          child: Text(groupName, style: style, textAlign: .center),
         ),
         const VerticalDivider(),
         Expanded(
-          child: Text('Result', style: style, textAlign: TextAlign.center),
+          child: Text(
+            title,
+            style: style,
+            textAlign: .center,
+            overflow: .ellipsis,
+          ),
         ),
       ]);
     } else {
       columns.add(
         Expanded(
-          child: Text(
-            'Rate (%) / Cost (\$)',
-            style: style,
-            textAlign: TextAlign.center,
-          ),
+          child: Text('Rate (%) / Cost (\$)', style: style, textAlign: .center),
         ),
       );
     }
 
     return Container(
       decoration: BoxDecoration(
-        border: Border.all(color: context.colors.borderColor),
+        border: .all(color: context.colors.borderColor),
         color: context.colors.greyF2F5F6,
       ),
-      margin: const EdgeInsets.symmetric(horizontal: 10),
+      margin: const .symmetric(horizontal: 10),
+
       child: Row(children: columns),
     );
   }
@@ -387,45 +389,38 @@ class _DataRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textStyle = TextStyle(color: context.colors.onSurface, fontSize: 10);
+    final formattedResult = index.result.toThousandSeparator;
+    final formattedTarget = index.target.toThousandSeparator;
+    final result = isAlternative
+        ? (formattedResult == '0' ? 'N/A' : formattedResult)
+        : formattedResult;
+    final target = isAlternative
+        ? (formattedTarget == '0' ? 'N/A' : formattedTarget)
+        : formattedTarget;
+    final bucketColor = switch (groupName.toLowerCase()) {
+      'gender equity index' => MapColorUtil.instance.mapColor(
+        index.result,
+        thresholds.getByName('gender equity index'),
+      ),
+      _ => context.colors.resultTextColor,
+    };
 
     final List<Widget> columns = [
       Expanded(
-        child: Text(
-          categoryName,
-          style: textStyle,
-          textAlign: TextAlign.center,
-        ),
+        child: Text(categoryName, style: textStyle, textAlign: .center),
+      ),
+      VerticalDivider(color: context.colors.borderColor),
+      Expanded(
+        child: Text(index.indexName, style: textStyle, textAlign: .center),
       ),
       VerticalDivider(color: context.colors.borderColor),
       Expanded(
         child: Text(
-          index.indexName,
-          style: textStyle,
-          textAlign: TextAlign.center,
-        ),
-      ),
-      VerticalDivider(color: context.colors.borderColor),
-      Expanded(
-        child: BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
-          buildWhen: (previous, current) =>
-              current is FetchSustainabilityDetailSuccess,
-          builder: (context, state) {
-            final bucketColor = switch (groupName.toLowerCase()) {
-              'gender equity index' => MapColorUtil.instance.mapColor(
-                index.result,
-                thresholds.getByName('gender equity index'),
-              ),
-              _ => context.colors.resultTextColor,
-            };
-
-            return Text(
-              categoryName.toLowerCase() == 'women representation'
-                  ? index.resultLabel
-                  : '${index.result.toThousandSeparator}',
-              textAlign: TextAlign.center,
-              style: textStyle.copyWith(color: bucketColor),
-            );
-          },
+          categoryName.toLowerCase() == 'women representation'
+              ? index.resultLabel
+              : result,
+          textAlign: .center,
+          style: textStyle.copyWith(color: bucketColor),
         ),
       ),
     ];
@@ -434,11 +429,7 @@ class _DataRow extends StatelessWidget {
       columns.addAll([
         VerticalDivider(color: context.colors.borderColor),
         Expanded(
-          child: Text(
-            index.target.toThousandSeparator,
-            style: textStyle,
-            textAlign: TextAlign.center,
-          ),
+          child: Text(target, style: textStyle, textAlign: .center),
         ),
       ]);
     }
@@ -452,7 +443,7 @@ class _DataRow extends StatelessWidget {
         ),
         color: context.colors.cardColor,
       ),
-      margin: const EdgeInsets.symmetric(horizontal: 10),
+      margin: const .symmetric(horizontal: 10),
       height: 50,
       child: Row(children: columns),
     );
@@ -461,18 +452,19 @@ class _DataRow extends StatelessWidget {
 
 class _TotalRow extends StatelessWidget {
   const _TotalRow({
+    required this.isAlternative,
     required this.groupName,
     required this.sustainabilityDetail,
     required this.thresholds,
   });
 
+  final bool isAlternative;
   final String groupName;
   final SustainabilityDetailEntity sustainabilityDetail;
   final List<ThresholdEntity> thresholds;
 
   @override
   Widget build(BuildContext context) {
-    log('${sustainabilityDetail.categoryName}', name: 'BOKEP');
     final totalRate = sustainabilityDetail.total;
     final bucketColor = switch (groupName.toLowerCase()) {
       'gender equity index' => MapColorUtil.instance.mapColor(
@@ -481,6 +473,7 @@ class _TotalRow extends StatelessWidget {
       ),
       _ => context.colors.resultTextColor,
     };
+    const textStyle = TextStyle(fontSize: 10, fontWeight: .w600);
 
     return Container(
       decoration: BoxDecoration(
@@ -491,29 +484,34 @@ class _TotalRow extends StatelessWidget {
           bottom: BorderSide(color: context.colors.borderColor),
         ),
       ),
-      margin: const EdgeInsets.symmetric(horizontal: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      height: 40,
+      margin: const .symmetric(horizontal: 10),
+      height: 50,
       child: Row(
         children: [
           Expanded(
-            flex: 3,
-            child: Text(
-              'TOTAL / AVERAGE RATE (${sustainabilityDetail.categoryName})',
-              style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w600),
-              maxLines: 3,
+            flex: 2,
+            child: Padding(
+              padding: const .symmetric(horizontal: 8),
+              child: Text(
+                'TOTAL / AVERAGE RATE (${sustainabilityDetail.categoryName})',
+                style: textStyle,
+                maxLines: 3,
+              ),
             ),
           ),
+          if (isAlternative)
+            Expanded(
+              child: Text(
+                '${sustainabilityDetail.totalResult}'.toThousandSeparator,
+                style: textStyle.copyWith(color: bucketColor),
+                textAlign: .center,
+              ),
+            ),
           Expanded(
-            flex: 2,
             child: Text(
               '${totalRate}'.toThousandSeparator,
-              style: TextStyle(
-                color: bucketColor,
-                fontSize: 10,
-                fontWeight: FontWeight.w600,
-              ),
-              textAlign: TextAlign.right,
+              style: textStyle.copyWith(color: bucketColor),
+              textAlign: .center,
             ),
           ),
         ],
