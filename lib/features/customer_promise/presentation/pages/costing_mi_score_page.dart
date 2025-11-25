@@ -10,6 +10,7 @@ import '../../../../../core/shared/shared_methods.dart';
 import '../../../../common/utils/map_color_util.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/error/failure.dart';
+import '../../../../core/presentation/widgets/loading_indicator.dart';
 import '../../../dashboard/presentation/widgets/bucket_header.dart';
 import '../../domain/entities/costing_mi_score_entity.dart';
 import '../bloc/customer_promise_bloc.dart';
@@ -66,9 +67,7 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
         },
         builder: (context, state) {
           if (state is FetchCostingMiScoreLoading) {
-            return const Center(
-              child: CircularProgressIndicator.adaptive(),
-            );
+            return const LoadingIndicator();
           }
 
           if (state is FetchCostingMiScoreSuccess) {
@@ -85,6 +84,9 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
                 endDate: _dateFilterBloc.endDate,
               )),
               child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
                 slivers: [
                   SliverToBoxAdapter(
                     child: Container(
@@ -129,6 +131,9 @@ class _CostingMiScorePageState extends State<CostingMiScorePage> {
                 endDate: _dateFilterBloc.endDate,
               )),
               child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
                 slivers: [
                   SliverToBoxAdapter(
                     child: Container(

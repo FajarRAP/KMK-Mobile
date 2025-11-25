@@ -9,6 +9,7 @@ import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/error/failure.dart';
+import '../../../../core/presentation/widgets/loading_indicator.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/on_time_production_entity.dart';
 import '../bloc/customer_promise_bloc.dart';
@@ -64,11 +65,7 @@ class _OnTimeProductionPageState extends State<OnTimeProductionPage> {
         },
         builder: (context, state) {
           if (state is FetchOnTimeProductionLoading) {
-            return const Center(
-              child: Center(
-                child: CircularProgressIndicator.adaptive(),
-              ),
-            );
+            return const LoadingIndicator();
           }
 
           if (state is FetchOnTimeProductionSuccess) {
@@ -86,6 +83,9 @@ class _OnTimeProductionPageState extends State<OnTimeProductionPage> {
               },
               child: LayoutBuilder(builder: (context, constraints) {
                 return SingleChildScrollView(
+                  physics: const ClampingScrollPhysics(
+                      parent: AlwaysScrollableScrollPhysics(),
+                    ),
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
                       minHeight: constraints.maxHeight,
@@ -138,6 +138,9 @@ class _OnTimeProductionPageState extends State<OnTimeProductionPage> {
               },
               child: LayoutBuilder(builder: (context, constraints) {
                 return SingleChildScrollView(
+                  physics: const ClampingScrollPhysics(
+                      parent: AlwaysScrollableScrollPhysics(),
+                    ),
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
                       minHeight: constraints.maxHeight,

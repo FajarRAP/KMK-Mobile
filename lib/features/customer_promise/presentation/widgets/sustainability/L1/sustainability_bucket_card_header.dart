@@ -33,7 +33,7 @@ class SustainabilityBucketCardHeader extends StatelessWidget {
         Row(
           children: [
             Expanded(
-              flex: 4,
+              flex: 5,
               child: Padding(
                 padding: const EdgeInsets.all(10),
                 child: Text(
@@ -49,7 +49,7 @@ class SustainabilityBucketCardHeader extends StatelessWidget {
               ),
             ),
             Expanded(
-              flex: 5,
+              flex: 6,
               child: AnimatedLinearProgressIndicator(
                 color: color,
                 result: '${bucket.rate.removePercentToDouble}',

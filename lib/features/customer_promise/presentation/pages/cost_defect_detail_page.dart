@@ -8,6 +8,7 @@ import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../common/widgets/data_not_found.dart';
 import '../../../../core/error/failure.dart';
+import '../../../../core/presentation/widgets/loading_indicator.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../bloc/customer_promise_bloc.dart';
 import '../helpers/cost_defect_helper.dart';
@@ -89,11 +90,7 @@ class _CostDefectDetailPageState extends State<CostDefectDetailPage> {
         },
         builder: (context, state) {
           if (state is FetchCostDefectDetailsLoading) {
-            return const Center(
-              child: Center(
-                child: CircularProgressIndicator.adaptive(),
-              ),
-            );
+            return const LoadingIndicator();
           }
 
           if (state is FetchCostDefectDetailsSuccess) {
@@ -124,6 +121,9 @@ class _CostDefectDetailPageState extends State<CostDefectDetailPage> {
                 }
               },
               child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
                 slivers: [
                   const SliverToBoxAdapter(child: SizedBox(height: 20)),
                   SliverList.builder(
@@ -178,6 +178,9 @@ class _CostDefectDetailPageState extends State<CostDefectDetailPage> {
                 }
               },
               child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
                 slivers: [
                   SliverToBoxAdapter(
                     child: DataNotFound(

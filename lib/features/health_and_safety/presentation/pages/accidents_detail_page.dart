@@ -10,6 +10,7 @@ import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../common/widgets/data_not_found.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../core/presentation/widgets/loading_indicator.dart';
 import '../bloc/health_safety_bloc.dart';
 import '../widgets/accidents_detail_widget.dart';
 
@@ -86,9 +87,7 @@ class _AccidentsDetailPageState extends State<AccidentsDetailPage> {
         },
         builder: (context, state) {
           if (state is GetAccidentsDetailsLoading) {
-            return const Center(
-              child: CircularProgressIndicator.adaptive(),
-            );
+            return const LoadingIndicator();
           }
 
           if (state is GetAccidentsDetailsSuccess) {
@@ -101,6 +100,9 @@ class _AccidentsDetailPageState extends State<AccidentsDetailPage> {
                 endDate: _dateFilterBloc.endDate,
               )),
               child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
                 slivers: [
                   const SliverToBoxAdapter(child: SizedBox(height: 20)),
                   SliverPadding(
@@ -152,6 +154,9 @@ class _AccidentsDetailPageState extends State<AccidentsDetailPage> {
                 endDate: _dateFilterBloc.endDate,
               )),
               child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
                 slivers: [
                   SliverToBoxAdapter(
                     child: DataNotFound(

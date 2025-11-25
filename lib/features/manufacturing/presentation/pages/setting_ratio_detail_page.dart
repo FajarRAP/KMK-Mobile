@@ -138,6 +138,9 @@ class _SuccessWidget extends StatelessWidget {
     return RefreshIndicator(
       onRefresh: () async => manufacturingBloc.add(event),
       child: CustomScrollView(
+        physics: const ClampingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
         slivers: [
           SliverPadding(
             padding: const EdgeInsets.symmetric(
@@ -183,6 +186,9 @@ class _NotFoundWidget extends StatelessWidget {
     return RefreshIndicator(
       onRefresh: () async => manufacturingBloc.add(event),
       child: CustomScrollView(
+        physics: const ClampingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
         slivers: [
           SliverToBoxAdapter(
             child: DataNotFound(

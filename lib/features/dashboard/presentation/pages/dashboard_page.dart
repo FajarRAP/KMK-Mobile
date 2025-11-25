@@ -186,6 +186,9 @@ class _DashboardPageState extends State<DashboardPage> {
         ),
       ),
       child: SingleChildScrollView(
+        physics: const ClampingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
         child: Container(
           color: context.colors.cardColor,
           padding: const EdgeInsets.all(15),
@@ -213,6 +216,9 @@ class _DashboardPageState extends State<DashboardPage> {
         ),
       ),
       child: SingleChildScrollView(
+        physics: const ClampingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
         child: Container(
           color: context.colors.cardColor,
           padding: const EdgeInsets.all(15),
@@ -244,6 +250,9 @@ class _DashboardPageState extends State<DashboardPage> {
         ),
       ),
       child: SingleChildScrollView(
+        physics: const ClampingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
         child: Container(
           color: context.colors.cardColor,
           padding: const EdgeInsets.all(15),

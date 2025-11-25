@@ -11,6 +11,7 @@ import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../core/presentation/widgets/loading_indicator.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/audit_compliance_detailed_entity.dart';
 import '../bloc/health_safety_bloc.dart';
@@ -78,7 +79,7 @@ class _AuditComplianceDetailPageState extends State<AuditComplianceDetailPage> {
         },
         builder: (context, state) {
           if (state is FetchAuditComplianceDetailsLoading) {
-            return const Center(child: CircularProgressIndicator.adaptive());
+            return const LoadingIndicator();
           }
 
           if (state is FetchAuditComplianceDetailsLoaded) {
@@ -90,6 +91,9 @@ class _AuditComplianceDetailPageState extends State<AuditComplianceDetailPage> {
                 ),
               ),
               child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
                 slivers: [
                   SliverToBoxAdapter(
                     child: _MainCard(
@@ -119,6 +123,9 @@ class _AuditComplianceDetailPageState extends State<AuditComplianceDetailPage> {
                 ),
               ),
               child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
                 slivers: [
                   SliverToBoxAdapter(
                     child: DataNotFound(

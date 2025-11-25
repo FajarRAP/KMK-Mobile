@@ -11,6 +11,7 @@ import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/error/failure.dart';
+import '../../../../core/presentation/widgets/loading_indicator.dart';
 import '../../domain/entities/cost_defect_organization_entity.dart';
 import '../bloc/customer_promise_bloc.dart';
 import '../widgets/type_card_widget.dart';
@@ -67,9 +68,7 @@ class _CostDefectPageState extends State<CostDefectPage> {
         },
         builder: (context, state) {
           if (state is FetchCostDefectByOrganizationLoading) {
-            return const Center(
-              child: Center(child: CircularProgressIndicator.adaptive()),
-            );
+            return const LoadingIndicator();
           }
 
           if (state is FetchCostDefectByOrganizationSuccess) {
@@ -83,6 +82,9 @@ class _CostDefectPageState extends State<CostDefectPage> {
                 );
               },
               child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
                 slivers: [
                   const SliverToBoxAdapter(child: SizedBox(height: 20)),
                   SliverToBoxAdapter(
@@ -134,6 +136,9 @@ class _CostDefectPageState extends State<CostDefectPage> {
                 );
               },
               child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
                 slivers: [
                   const SliverToBoxAdapter(child: SizedBox(height: 20)),
                   SliverToBoxAdapter(
