@@ -1,9 +1,10 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
-import '../../../../common/utils/map_color_util.dart';
 import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/data_not_found.dart';
 import '../../../../core/domain/entities/target_entity.dart';
@@ -59,6 +60,18 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
     _customerPromiseBloc.add(_event);
   }
 
+  void _onRangePicked(PickerDateRange range) {
+    if (range.startDate == null || range.endDate == null) return;
+
+    _dateFilterBloc.add(
+      ChangeDateEvent(startDate: range.startDate!, endDate: range.endDate!),
+    );
+
+    _customerPromiseBloc.add(
+      _event.copyWith(startDate: range.startDate, endDate: range.endDate),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -104,18 +117,6 @@ class _SustainabilityDetailPageState extends State<SustainabilityDetailPage> {
       ),
     );
   }
-
-  void _onRangePicked(PickerDateRange range) {
-    if (range.startDate == null || range.endDate == null) return;
-
-    _dateFilterBloc.add(
-      ChangeDateEvent(startDate: range.startDate!, endDate: range.endDate!),
-    );
-
-    _customerPromiseBloc.add(
-      _event.copyWith(startDate: range.startDate, endDate: range.endDate),
-    );
-  }
 }
 
 class _SuccessWidget extends StatelessWidget {
@@ -135,6 +136,64 @@ class _SuccessWidget extends StatelessWidget {
     List<SustainabilityDetailEntity>,
   )
   data;
+
+  List<Widget> _buildContentSlivers({
+    required String groupName,
+    required List<SustainabilityDetailEntity> sustainabilityDetails,
+    required List<ThresholdEntity> thresholds,
+  }) {
+    final isAlternativeLayout =
+        groupName == 'Energy Usage / Pr' ||
+        groupName == 'Carbon Emission / Pr' ||
+        groupName == 'Waste / Pr';
+
+    return [
+      const SliverToBoxAdapter(child: SizedBox(height: 20)),
+      SliverPersistentHeader(
+        pinned: true,
+        delegate: StickyHeaderDelegate(
+          height: 50.0,
+          child: _HeaderRow(
+            isAlternative: isAlternativeLayout,
+            groupName: groupName,
+          ),
+        ),
+      ),
+      ...sustainabilityDetails.expand(
+        (element) => [
+          SliverList.builder(
+            itemBuilder: (context, index) {
+              final item = element.indices[index];
+              log('categoryName: ${element.categoryName}');
+
+              return _DataRow(
+                isAlternative: isAlternativeLayout,
+                groupName: groupName,
+                categoryName: element.categoryName,
+                index: item,
+                thresholds: thresholds,
+              );
+            },
+            itemCount: element.indices.length,
+          ),
+          if (element.categoryName.toLowerCase() != 'women representation')
+            SliverPersistentHeader(
+              pinned: true,
+              delegate: StickyHeaderDelegate(
+                height: 50.0,
+                child: _TotalRow(
+                  isAlternative: isAlternativeLayout,
+                  groupName: groupName,
+                  sustainabilityDetail: element,
+                  thresholds: thresholds,
+                ),
+              ),
+            ),
+        ],
+      ),
+      const SliverToBoxAdapter(child: SizedBox(height: 20)),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -243,63 +302,6 @@ class _NotFoundWidget extends StatelessWidget {
   }
 }
 
-List<Widget> _buildContentSlivers({
-  required String groupName,
-  required List<SustainabilityDetailEntity> sustainabilityDetails,
-  required List<ThresholdEntity> thresholds,
-}) {
-  final isAlternativeLayout =
-      groupName == 'Energy Usage / Pr' ||
-      groupName == 'Carbon Emission / Pr' ||
-      groupName == 'Waste / Pr';
-
-  return [
-    const SliverToBoxAdapter(child: SizedBox(height: 20)),
-    SliverPersistentHeader(
-      pinned: true,
-      delegate: StickyHeaderDelegate(
-        height: 50.0,
-        child: _HeaderRow(
-          isAlternative: isAlternativeLayout,
-          groupName: groupName,
-        ),
-      ),
-    ),
-    ...sustainabilityDetails.expand(
-      (element) => [
-        SliverList.builder(
-          itemBuilder: (context, index) {
-            final item = element.indices[index];
-
-            return _DataRow(
-              isAlternative: isAlternativeLayout,
-              groupName: groupName,
-              categoryName: element.categoryName,
-              index: item,
-              thresholds: thresholds,
-            );
-          },
-          itemCount: element.indices.length,
-        ),
-        if (element.categoryName.toLowerCase() != 'women representation')
-          SliverPersistentHeader(
-            pinned: true,
-            delegate: StickyHeaderDelegate(
-              height: 50.0,
-              child: _TotalRow(
-                isAlternative: isAlternativeLayout,
-                groupName: groupName,
-                sustainabilityDetail: element,
-                thresholds: thresholds,
-              ),
-            ),
-          ),
-      ],
-    ),
-    const SliverToBoxAdapter(child: SizedBox(height: 20)),
-  ];
-}
-
 class _HeaderRow extends StatelessWidget {
   const _HeaderRow({required this.groupName, required this.isAlternative});
 
@@ -354,7 +356,7 @@ class _HeaderRow extends StatelessWidget {
     } else {
       columns.add(
         Expanded(
-          child: Text('Rate (%) / Cost (\$)', style: style, textAlign: .center),
+          child: Text('Rate (%)', style: style, textAlign: .center),
         ),
       );
     }
@@ -386,6 +388,26 @@ class _DataRow extends StatelessWidget {
   final SustainabilityDetailIndexEntity index;
   final List<ThresholdEntity> thresholds;
 
+  Color _mapColor(
+    BuildContext context,
+    String categoryName,
+    String result,
+    ThresholdEntity threshold,
+  ) {
+    if (categoryName.toLowerCase() == 'critical enablers' ||
+        categoryName.toLowerCase() == 'domain scores') {
+      final parsedResult = result.toDouble;
+
+      if (parsedResult == 100) {
+        return context.colors.greenKMK;
+      } else {
+        return context.colors.redKMK;
+      }
+    }
+
+    return context.colors.greyKMK;
+  }
+
   @override
   Widget build(BuildContext context) {
     final textStyle = TextStyle(color: context.colors.onSurface, fontSize: 10);
@@ -398,10 +420,13 @@ class _DataRow extends StatelessWidget {
         ? (formattedTarget == '0' ? 'N/A' : formattedTarget)
         : formattedTarget;
     final bucketColor = switch (groupName.toLowerCase()) {
-      'gender equity index' => MapColorUtil.instance.mapColor(
+      'gender equity index' => _mapColor(
+        context,
+        categoryName,
         index.result,
-        thresholds.getByName('gender equity index'),
+        thresholds.getByName('gender equity index detail'),
       ),
+
       _ => context.colors.resultTextColor,
     };
 
@@ -463,13 +488,35 @@ class _TotalRow extends StatelessWidget {
   final SustainabilityDetailEntity sustainabilityDetail;
   final List<ThresholdEntity> thresholds;
 
+  Color _mapColor(
+    BuildContext context,
+    String categoryName,
+    String result,
+    ThresholdEntity threshold,
+  ) {
+    if (categoryName.toLowerCase() == 'critical enablers' ||
+        categoryName.toLowerCase() == 'domain scores') {
+      final parsedResult = result.toDouble;
+
+      if (parsedResult == 100) {
+        return context.colors.greenKMK;
+      } else {
+        return context.colors.redKMK;
+      }
+    }
+
+    return context.colors.greyKMK;
+  }
+
   @override
   Widget build(BuildContext context) {
     final totalRate = sustainabilityDetail.total;
     final bucketColor = switch (groupName.toLowerCase()) {
-      'gender equity index' => MapColorUtil.instance.mapColor(
-        '$totalRate',
-        thresholds.getByName('gender equity index'),
+      'gender equity index' => _mapColor(
+        context,
+        sustainabilityDetail.categoryName,
+        totalRate,
+        thresholds.getByName('gender equity index detail'),
       ),
       _ => context.colors.resultTextColor,
     };

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
@@ -56,7 +57,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     final checkRememberMe = await _getRememberMeUseCase(NoParams());
     checkRememberMe.fold((_) => null, (r) => isRemembered = r ?? false);
 
-    print('isRemembered: $isRemembered');
+    log('isRemembered: $isRemembered');
 
     if (!isRemembered) {
       await _logoutUseCase();
