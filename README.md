@@ -5,8 +5,8 @@ This project uses the Dart programming language and Flutter framework.
 ## Requirement
 
 - Android Studio or Visual Studio Code
-- Dart v.3.10.0
-- Flutter v.3.38.1
+- Dart v.3.10.1
+- Flutter v.3.38.3
 
 Clone this project into your local computer:
 

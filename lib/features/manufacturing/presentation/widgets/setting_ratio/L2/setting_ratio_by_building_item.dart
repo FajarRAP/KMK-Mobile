@@ -21,6 +21,33 @@ class SettingRatioByBuildingItem extends StatelessWidget {
   final List<SettingRatioByBuildingEntity> settingRatioByBuildings;
   final ThresholdEntity threshold;
 
+  Color _mapHeaderColor(BuildContext context) {
+    final colors = <Color>[];
+
+    settingRatioByBuildings.forEach((element) {
+      final result = MapColorUtil.instance.mapColor(element.rate, threshold);
+      colors.add(result);
+    });
+
+    final isAnyRed = colors.any((element) => element == context.colors.redKMK);
+    final isAnyYellow = colors.any(
+      (element) => element == context.colors.yellowKMK,
+    );
+    final isAnyGreen = colors.any(
+      (element) => element == context.colors.greenKMK,
+    );
+
+    if (isAnyRed) {
+      return context.colors.redKMK;
+    } else if (isAnyYellow) {
+      return context.colors.yellowKMK;
+    } else if (isAnyGreen) {
+      return context.colors.greenKMK;
+    }
+
+    return context.colors.greyKMK;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -33,10 +60,7 @@ class SettingRatioByBuildingItem extends StatelessWidget {
         children: [
           BucketHeader(
             title: '${organizationId} - ${building}',
-            bucketColor: MapColorUtil.instance.mapColor(
-              settingRatioByBuildings.first.rate,
-              threshold,
-            ),
+            bucketColor: _mapHeaderColor(context),
           ),
           ListView.separated(
             itemBuilder: (context, index) => SettingRatioLineItem(

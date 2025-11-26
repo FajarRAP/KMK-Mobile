@@ -9,6 +9,7 @@ import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../core/presentation/widgets/loading_indicator.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/audit_finding_entity.dart';
 import '../bloc/health_safety_bloc.dart';
@@ -63,9 +64,7 @@ class _AuditComplianceDetailPageState extends State<AuditFindingsPage> {
         buildWhen: (previous, current) => current is FetchAuditFindings,
         builder: (context, state) {
           if (state is FetchAuditFindingsLoading) {
-            return const Center(
-              child: CircularProgressIndicator.adaptive(),
-            );
+            return const LoadingIndicator();
           }
 
           if (state is FetchAuditFindingsLoaded) {
@@ -75,6 +74,9 @@ class _AuditComplianceDetailPageState extends State<AuditFindingsPage> {
                 endDate: _dateFilterBloc.endDate,
               )),
               child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
                 slivers: [
                   SliverToBoxAdapter(
                     child: _MainCard(
@@ -99,6 +101,9 @@ class _AuditComplianceDetailPageState extends State<AuditFindingsPage> {
             return RefreshIndicator(
               onRefresh: () async => _healthSafetyBloc.add(_event),
               child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
                 slivers: [
                   SliverToBoxAdapter(
                     child: DataNotFound(

@@ -9,6 +9,7 @@ import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/error/failure.dart';
+import '../../../../core/presentation/widgets/loading_indicator.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/accidents_by_organization/accidents_detail_entity.dart';
 import '../../domain/entities/accidents_by_organization/accidents_summary_entity.dart';
@@ -81,9 +82,7 @@ class _AccidentsPageState extends State<AccidentsPage> {
         },
         builder: (context, state) {
           if (state is GetAccidentsByOrganizationLoading) {
-            return const Center(
-              child: CircularProgressIndicator.adaptive(),
-            );
+            return const LoadingIndicator();
           }
 
           if (state is GetAccidentsByOrganizationSuccess) {
@@ -94,6 +93,9 @@ class _AccidentsPageState extends State<AccidentsPage> {
                 endDate: _dateFilterBloc.endDate,
               )),
               child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
                 slivers: [
                   const SliverToBoxAdapter(child: SizedBox(height: 20)),
                   SliverPadding(
@@ -164,6 +166,9 @@ class _AccidentsPageState extends State<AccidentsPage> {
                 endDate: _dateFilterBloc.endDate,
               )),
               child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
                 slivers: [
                   const SliverToBoxAdapter(child: SizedBox(height: 20)),
                   SliverPadding(

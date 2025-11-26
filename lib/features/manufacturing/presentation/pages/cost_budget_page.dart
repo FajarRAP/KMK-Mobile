@@ -116,6 +116,9 @@ class _SuccessWidget extends StatelessWidget {
         endDate: dateFilterBloc.endDate,
       )),
       child: CustomScrollView(
+        physics: const ClampingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
         slivers: [
           SliverPadding(
             padding: const EdgeInsets.symmetric(
@@ -162,6 +165,9 @@ class _NotFoundWidget extends StatelessWidget {
         endDate: dateFilterBloc.endDate,
       )),
       child: CustomScrollView(
+        physics: const ClampingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
         slivers: [
           SliverPadding(
             padding: const EdgeInsets.symmetric(
