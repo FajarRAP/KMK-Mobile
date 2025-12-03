@@ -34,6 +34,18 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
   final DateRangePickerController _customController =
       DateRangePickerController();
 
+  late DateFilterBloc _dateFilterBloc;
+
+  DateTime? tempStart;
+  DateTime? tempEnd;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _dateFilterBloc = context.read<DateFilterBloc>();
+  }
+
   @override
   void dispose() {
     _weeklyController.dispose();
@@ -67,7 +79,7 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
               return Text(
                 'Data displayed for ${state.startDate.toYmdFormat} - ${state.endDate.toYmdFormat}',
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: 12.sp,
                   color: context.colors.softGreyColor,
                   fontWeight: FontWeight.w400,
                   letterSpacing: -0.02,
@@ -107,6 +119,9 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
     showDialog(
       context: context,
       builder: (context) {
+        _weeklyController.selectedDate = context
+            .select((DateFilterBloc bloc) => bloc.state.selectedWeeklyDate);
+
         return Dialog(
           insetAnimationCurve: Curves.easeIn,
           insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -116,14 +131,9 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
               height: 400.h,
               child: SfDateRangePicker(
                 controller: _weeklyController,
-                backgroundColor: context.colors.primaryBackgroundColor,
-                selectionMode: DateRangePickerSelectionMode.extendableRange,
-                selectionTextStyle: TextStyle(
-                  color: Colors.white,
-                  fontSize: 12.sp,
-                ),
+                backgroundColor: context.colors.cardColor,
+                selectionMode: DateRangePickerSelectionMode.single,
                 todayHighlightColor: context.colors.resultTextColor,
-                showActionButtons: true,
                 showNavigationArrow: true,
                 confirmText: 'SAVE',
                 headerStyle: DateRangePickerHeaderStyle(
@@ -141,19 +151,24 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                     color: AppColors.primaryPurple,
                   ),
                   textStyle: TextStyle(
-                      fontSize: 12.sp, color: context.colors.resultTextColor),
-                  todayTextStyle: TextStyle(
-                    color: context.colors.resultTextColor,
                     fontSize: 12.sp,
-                    fontWeight: FontWeight.w500,
+                  ),
+                  todayTextStyle: TextStyle(
+                    color: Colors.white,
+                    fontSize: 12.sp,
                   ),
                 ),
                 selectionShape: DateRangePickerSelectionShape.circle,
-                startRangeSelectionColor: AppColors.primaryPurple,
-                endRangeSelectionColor: AppColors.primaryPurple,
+                selectionTextStyle: TextStyle(
+                  color: context.colors.resultTextColor,
+                  fontSize: 12.sp,
+                ),
+                selectionColor: AppColors.softGreyColor.withValues(alpha: 0.4),
                 yearCellStyle: const DateRangePickerYearCellStyle(
                   todayCellDecoration: BoxDecoration(shape: BoxShape.rectangle),
-                  textStyle: TextStyle(color: Colors.black),
+                  textStyle: TextStyle(
+                    color: Colors.black,
+                  ),
                 ),
                 monthViewSettings: DateRangePickerMonthViewSettings(
                   showWeekNumber: true,
@@ -161,7 +176,7 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                   weekNumberStyle: DateRangePickerWeekNumberStyle(
                     textStyle: TextStyle(
                       fontWeight: FontWeight.w500,
-                      fontSize: 14.sp,
+                      fontSize: 12.sp,
                     ),
                   ),
                   viewHeaderStyle: DateRangePickerViewHeaderStyle(
@@ -176,57 +191,32 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                   firstDayOfWeek: 1,
                   dayFormat: 'EEE',
                 ),
-                onSelectionChanged: (args) {
-                  int getWeekNumber(DateTime date) {
-                    final firstDayOfYear = DateTime(date.year, 1, 1);
-                    final daysDifference =
-                        date.difference(firstDayOfYear).inDays;
-                    return ((daysDifference + firstDayOfYear.weekday) / 7)
-                        .ceil();
-                  }
-
-                  if (args.value is PickerDateRange) {
-                    final PickerDateRange range = args.value;
-                    final start = range.startDate;
-                    final end = range.endDate ?? start;
-                    final allowedWeekNumber = getWeekNumber(start!);
-                    final startWeek = getWeekNumber(start);
-                    final endWeek = getWeekNumber(end!);
-
-                    if (startWeek != allowedWeekNumber ||
-                        endWeek != allowedWeekNumber) {
-                      _weeklyController.selectedRange = null;
-                    }
-                  }
-                },
-                onSubmit: (date) async {
+                onSelectionChanged: (dateRangePickerSelectionChangedArgs) {
                   _monthlyController.selectedDate = null;
-                  _monthlyController.selectedRange = null;
                   _customController.selectedRange = null;
 
-                  if (date is PickerDateRange) {
-                    final startDate = date.startDate!;
-                    final endDate = date.endDate ?? startDate;
-                    final adjustedstartDate = startDate.subtract(
-                      Duration(days: startDate.weekday - 1),
-                    );
-                    final adjustedEndDate = endDate.add(
-                      Duration(days: 7 - endDate.weekday),
-                    );
-                    final adjustedRange = PickerDateRange(
-                      adjustedstartDate,
-                      adjustedEndDate,
-                    );
+                  _dateFilterBloc.add(ChangeFilterDateEvent(
+                    selectedWeeklyDate: _weeklyController.selectedDate,
+                    selectedMonthlyDate: null,
+                    selectedCustomRange: null,
+                  ));
 
-                    _weeklyController.selectedRange = adjustedRange;
+                  final selectedDate =
+                      dateRangePickerSelectionChangedArgs.value as DateTime;
 
-                    widget.onWeeklySubmit?.call(adjustedRange);
-                  }
-                  context.pop(context);
-                },
-                onCancel: () {
-                  _weeklyController.selectedRange = null;
-                  context.pop(context);
+                  final adjustedstartDate = selectedDate
+                      .subtract(Duration(days: selectedDate.weekday - 1));
+                  final adjustedEndDate = selectedDate.add(
+                    Duration(days: 7 - selectedDate.weekday),
+                  );
+                  final adjustedRange = PickerDateRange(
+                    adjustedstartDate,
+                    adjustedEndDate,
+                  );
+
+                  widget.onWeeklySubmit?.call(adjustedRange);
+
+                  context.pop();
                 },
               ),
             ),
@@ -240,6 +230,9 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
     showDialog(
       context: context,
       builder: (context) {
+        _monthlyController.selectedDate = context
+            .select((DateFilterBloc bloc) => bloc.state.selectedMonthlyDate);
+
         return Dialog(
           insetAnimationCurve: Curves.easeIn,
           insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -251,15 +244,13 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                 controller: _monthlyController,
                 view: DateRangePickerView.year,
                 allowViewNavigation: false,
-                backgroundColor: context.colors.primaryBackgroundColor,
+                backgroundColor: context.colors.cardColor,
                 selectionMode: DateRangePickerSelectionMode.single,
-                selectionColor: AppColors.greyShadow3Color.withValues(
-                  alpha: 0.4,
-                ),
+                selectionColor: AppColors.softGreyColor.withValues(alpha: 0.4),
                 selectionRadius: 100.r,
                 selectionShape: DateRangePickerSelectionShape.rectangle,
                 selectionTextStyle: TextStyle(
-                  color: Colors.black,
+                  color: context.colors.resultTextColor,
                   fontSize: 14.sp,
                 ),
                 showNavigationArrow: true,
@@ -283,14 +274,25 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                     borderRadius: BorderRadius.circular(4),
                   ),
                   textStyle: TextStyle(
-                      color: context.colors.resultTextColor, fontSize: 14.sp),
+                    color: context.colors.resultTextColor,
+                    fontSize: 14.sp,
+                  ),
                 ),
                 onSelectionChanged: (args) {
-                  _weeklyController.selectedRange = null;
+                  _weeklyController.selectedDate = null;
                   _customController.selectedRange = null;
+
+                  _dateFilterBloc.add(ChangeFilterDateEvent(
+                    selectedWeeklyDate: null,
+                    selectedMonthlyDate: _monthlyController.selectedDate,
+                    selectedCustomRange: null,
+                  ));
 
                   if (args.value is DateTime) {
                     final selectedDate = args.value as DateTime;
+
+                    _monthlyController.selectedDate = selectedDate;
+
                     final firstDayOfMonth = DateTime(
                       selectedDate.year,
                       selectedDate.month,
@@ -324,6 +326,9 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
     showDialog(
       context: context,
       builder: (context) {
+        _customController.selectedRange = context
+            .select((DateFilterBloc bloc) => bloc.state.selectedCustomRange);
+
         return Dialog(
           insetAnimationCurve: Curves.easeIn,
           insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -333,7 +338,7 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
               height: 400.h,
               child: SfDateRangePicker(
                 controller: _customController,
-                backgroundColor: context.colors.primaryBackgroundColor,
+                backgroundColor: context.colors.cardColor,
                 selectionMode: DateRangePickerSelectionMode.extendableRange,
                 selectionColor: AppColors.primaryPurple,
                 selectionTextStyle: TextStyle(
@@ -342,10 +347,9 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                 ),
                 startRangeSelectionColor: AppColors.primaryPurple,
                 endRangeSelectionColor: AppColors.primaryPurple,
-                rangeSelectionColor: AppColors.greyShadow3Color.withValues(
-                  alpha: 0.4,
-                ),
-                showActionButtons: true,
+                rangeSelectionColor:
+                    AppColors.softGreyColor.withValues(alpha: 0.4),
+                // showActionButtons: true,
                 selectionShape: DateRangePickerSelectionShape.circle,
                 showNavigationArrow: true,
                 headerStyle: DateRangePickerHeaderStyle(
@@ -402,25 +406,27 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                   todayCellDecoration: BoxDecoration(shape: BoxShape.rectangle),
                   textStyle: TextStyle(color: Colors.black),
                 ),
-                onSubmit: (date) {
-                  _weeklyController.selectedRange = null;
-                  _monthlyController.selectedDate = null;
-                  _monthlyController.selectedRange = null;
+                onSelectionChanged: (args) {
+                  if (args.value is PickerDateRange) {
+                    final range = args.value as PickerDateRange;
+                    final start = range.startDate;
+                    final end = range.endDate;
 
-                  if (date is PickerDateRange) {
-                    final startDate = date.startDate!;
-                    final endDate = date.endDate ?? startDate;
-                    final adjustedRange = PickerDateRange(startDate, endDate);
+                    if (start != null && end != null) {
+                      _weeklyController.selectedDate = null;
+                      _monthlyController.selectedDate = null;
 
-                    _customController.selectedRange = adjustedRange;
+                      _dateFilterBloc.add(ChangeFilterDateEvent(
+                        selectedWeeklyDate: null,
+                        selectedMonthlyDate: null,
+                        selectedCustomRange: _customController.selectedRange,
+                      ));
 
-                    widget.onCustomSubmit?.call(adjustedRange);
+                      widget.onCustomSubmit?.call(range);
+
+                      context.pop();
+                    }
                   }
-                  context.pop(context);
-                },
-                onCancel: () {
-                  _customController.selectedRange = null;
-                  Navigator.pop(context);
                 },
               ),
             ),
@@ -449,7 +455,7 @@ class _DateTimeRangePicker extends StatelessWidget {
             blurRadius: 5,
           ),
         ],
-        color: context.colors.dateFilterBackgroundColor,
+        color: context.colors.cardColor,
       ),
       padding: const EdgeInsets.all(10),
       child: Row(

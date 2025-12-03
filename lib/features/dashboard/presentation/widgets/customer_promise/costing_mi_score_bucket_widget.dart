@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../core/configs/router/app_router.dart';
+import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../domain/entities/summary_entity.dart';
@@ -25,35 +29,11 @@ class CostingMiScoreCardWidget extends StatelessWidget {
           return const _BucketCard();
         }
 
-        if (state is FetchDashboardSummariesLoaded) {
-          final isUserAccessNull = authBloc.userAccess == null;
-          final canAccessMiScore = isUserAccessNull
-              ? authBloc.user.access.miScore
-              : authBloc.userAccess!.miScore;
-          final threshold = state.thresholds
-              .firstWhere((e) => e.category.toLowerCase() == 'mi score');
-          final miScore = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'miscore');
-          final bucketColor =
-              MapColorUtil.instance.mapColor(miScore.rate, threshold);
-
-          return GestureDetector(
-            onTap: !canAccessMiScore
-                ? null
-                : () => context.pushNamed(costingMiScoreRoute),
-            child: Stack(
-              children: [
-                _BucketCard(
-                  bucketColor: bucketColor,
-                  miScore: miScore,
-                ),
-                if (!canAccessMiScore) const AccessLockedWidget(),
-              ],
-            ),
-          );
-        }
-
         if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
           final isUserAccessNull = authBloc.userAccess == null;
           final canAccessMiScore = isUserAccessNull
               ? authBloc.user.access.miScore
@@ -61,8 +41,6 @@ class CostingMiScoreCardWidget extends StatelessWidget {
           final miScore = state.summaries['miscore']!;
           final threshold = state.thresholds
               .firstWhere((e) => e.category.toLowerCase() == 'mi score');
-          final bucketColor =
-              MapColorUtil.instance.mapColor(miScore.result, threshold);
 
           return GestureDetector(
             onTap: !canAccessMiScore
@@ -71,8 +49,8 @@ class CostingMiScoreCardWidget extends StatelessWidget {
             child: Stack(
               children: [
                 _BucketCard(
-                  bucketColor: bucketColor,
                   miScore: miScore,
+                  threshold: threshold,
                 ),
                 if (!canAccessMiScore) const AccessLockedWidget(),
               ],
@@ -88,15 +66,20 @@ class CostingMiScoreCardWidget extends StatelessWidget {
 
 class _BucketCard extends StatelessWidget {
   const _BucketCard({
-    this.bucketColor,
     this.miScore,
+    this.threshold,
   });
 
-  final Color? bucketColor;
   final SummaryEntity? miScore;
+  final ThresholdEntity? threshold;
 
   @override
   Widget build(BuildContext context) {
+    final isDataNull = miScore == null && threshold == null;
+    final bucketColor = !isDataNull
+        ? MapColorUtil.instance.mapColor(miScore!.result, threshold!)
+        : context.colors.greyKMK;
+
     return Container(
       decoration: BoxDecoration(
         border: Border.all(
@@ -104,14 +87,15 @@ class _BucketCard extends StatelessWidget {
           width: 0.8,
         ),
         borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          BoxShadow(
-            offset: const Offset(0, 4),
-            color: context.colors.blackShadowColor.withValues(alpha: 0.07),
-            blurRadius: 100,
-          ),
-        ],
-        color: context.colors.cardSurfaceSoft,
+        boxShadow: context.read<ThemeBloc>().theme == ThemeMode.light
+            ? [
+                BoxShadow(
+                  color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+                  blurRadius: 20,
+                ),
+              ]
+            : null,
+        color: context.colors.cardColor,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -140,8 +124,10 @@ class _BucketCard extends StatelessWidget {
                 Text(
                   miScore?.result ?? '0',
                   style: TextStyle(
-                    color: context.colors.onSurface,
-                    fontSize: 42,
+                    color: bucketColor == context.colors.greyKMK
+                        ? context.colors.resultTextColor
+                        : bucketColor,
+                    fontSize: 40.sp,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -2,
                   ),

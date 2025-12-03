@@ -7,10 +7,11 @@ import '../../../../../common/widgets/divider_widget.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../../core/enums/enums.dart';
+import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../domain/entities/summary_entity.dart';
-import '../../../domain/entities/target_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 import '../bucket_header.dart';
@@ -30,52 +31,11 @@ class CostVsBudgetBucketWidget extends StatelessWidget {
           return const _BucketCard();
         }
 
-        if (state is FetchDashboardSummariesLoaded) {
-          final isUserAccessNull = authBloc.userAccess == null;
-          final canAccessCostBudget = isUserAccessNull
-              ? authBloc.user.access.costBudget
-              : authBloc.userAccess!.costBudget;
-          final costLabor = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'costlabor');
-          final costMaterial = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'costmaterial');
-          final costOverhead = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'costoverhead');
-          final threshold = state.thresholds
-              .firstWhere((e) => e.category.toLowerCase() == 'cost and budget');
-          final colors = [
-            MapColorUtil.instance.mapColor(costLabor.rate, threshold),
-            MapColorUtil.instance.mapColor(costMaterial.rate, threshold),
-            MapColorUtil.instance.mapColor(costOverhead.rate, threshold)
-          ];
-          final bucketColor = colors.contains(context.colors.redKMK)
-              ? context.colors.redKMK
-              : colors.contains(context.colors.yellowKMK)
-                  ? context.colors.yellowKMK
-                  : colors.every((e) => e == context.colors.greenKMK)
-                      ? context.colors.greenKMK
-                      : context.colors.greyKMK;
-
-          return GestureDetector(
-            onTap: !canAccessCostBudget
-                ? null
-                : () => context.pushNamed(costBudgetRoute),
-            child: Stack(
-              children: [
-                _BucketCard(
-                  bucketColor: bucketColor,
-                  costLabor: costLabor,
-                  costMaterial: costMaterial,
-                  costOverhead: costOverhead,
-                  threshold: threshold,
-                ),
-                if (!canAccessCostBudget) const AccessLockedWidget()
-              ],
-            ),
-          );
-        }
-
         if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
           final isUserAccessNull = authBloc.userAccess == null;
           final canAccessCostBudget = isUserAccessNull
               ? authBloc.user.access.costBudget
@@ -159,17 +119,14 @@ class _BucketCard extends StatelessWidget {
         color: context.colors.cardColor,
         border: Border.all(color: context.colors.borderColor, width: 0.7),
         borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          // BoxShadow(
-          //   offset: const Offset(0, 5),
-          //   color: AppColors.greyShadow1Color.withValues(alpha: 0.2),
-          //   blurRadius: 30,
-          // ),
-          BoxShadow(
-            color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
-            blurRadius: 20,
-          ),
-        ],
+        boxShadow: context.read<ThemeBloc>().theme == ThemeMode.light
+            ? [
+                BoxShadow(
+                  color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+                  blurRadius: 20,
+                ),
+              ]
+            : null,
       ),
       child: Column(
         children: [
@@ -255,7 +212,9 @@ class _BucketItem extends StatelessWidget {
               Text(
                 '\$${summary?.result ?? '0.0000'}',
                 style: TextStyle(
-                  color: color,
+                  color: color == context.colors.greyKMK
+                      ? context.colors.resultTextColor
+                      : color,
                   fontSize: 24,
                   fontWeight: FontWeight.w700,
                   letterSpacing: -0.02,
@@ -266,7 +225,7 @@ class _BucketItem extends StatelessWidget {
                 style: const TextStyle(
                   color: AppColors.softGreyColor,
                   fontSize: 12,
-                  fontWeight: FontWeight.w400,
+                  fontWeight: FontWeight.w600,
                   letterSpacing: -0.02,
                 ),
               ),

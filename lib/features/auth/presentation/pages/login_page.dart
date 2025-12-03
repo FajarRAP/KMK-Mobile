@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../common/widgets/custom_form_field_widget.dart';
 import '../../../../core/configs/assets/app_vectors.dart';
+import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/configs/theme/app_colors.dart';
 import '../../../../core/shared/shared_methods.dart';
@@ -30,10 +32,12 @@ class _LoginPageState extends State<LoginPage> {
   void initState() {
     super.initState();
     _authBloc = context.read<AuthBloc>();
-    _userIdController =
-        TextEditingController(text: const String.fromEnvironment('username'));
-    _passwordController =
-        TextEditingController(text: const String.fromEnvironment('password'));
+    _userIdController = TextEditingController(
+      text: const String.fromEnvironment('username'),
+    );
+    _passwordController = TextEditingController(
+      text: const String.fromEnvironment('password'),
+    );
     _isChecked = const String.fromEnvironment('username').isNotEmpty;
     _formKey = GlobalKey<FormState>();
   }
@@ -47,48 +51,74 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: context.colors.loginBackground,
-      body: ListView(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        children: [
-          const SizedBox(height: 100),
-          SvgPicture.asset(AppVectors.loginLogo),
-          const SizedBox(height: 18),
-          const Text(
-            'Hello! Login to your KMK account',
-            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 32),
-          Container(
-            padding: const EdgeInsets.symmetric(vertical: 18),
-            decoration: BoxDecoration(
-              color: context.colors.cardColor,
-              borderRadius: BorderRadius.circular(10),
-              boxShadow: [
-                BoxShadow(
-                  blurRadius: 80,
-                  color: AppColors.shadowColor.withValues(alpha: 0.07),
-                ),
-              ],
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) {
+          SystemNavigator.pop();
+        }
+      },
+      child: Scaffold(
+        backgroundColor: context.colors.loginBackground,
+        body: ListView(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          shrinkWrap: true,
+          children: [
+            const SizedBox(height: 100),
+            SvgPicture.asset(AppVectors.loginLogo),
+            const SizedBox(height: 18),
+            Text(
+              'Hello! Login to your KMK account',
+              style: TextStyle(
+                color: context.colors.resultTextColor,
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+              ),
+              textAlign: TextAlign.center,
             ),
-            child: Form(
-              key: _formKey,
-              child: Column(
-                children: [
-                  buildUserIdField(),
-                  const SizedBox(height: 15),
-                  buildPasswordField(),
-                  const SizedBox(height: 20),
-                  buildRememberMeCheckbox(),
-                  const SizedBox(height: 20),
-                  buildLoginButton(),
+            const SizedBox(height: 32),
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 18),
+              decoration: BoxDecoration(
+                color: context.colors.cardColor,
+                borderRadius: BorderRadius.circular(10),
+                boxShadow: [
+                  BoxShadow(
+                    blurRadius: 80,
+                    color: AppColors.shadowColor.withValues(alpha: 0.07),
+                  ),
                 ],
               ),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    buildUserIdField(),
+                    const SizedBox(height: 15),
+                    buildPasswordField(),
+                    const SizedBox(height: 15),
+                    buildRememberMeCheckbox(),
+                    const SizedBox(height: 20),
+                    buildLoginButton(),
+                    const SizedBox(height: 40),
+                    buildVersionApp(),
+                  ],
+                ),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget buildVersionApp() {
+    return Align(
+      alignment: Alignment.center,
+      child: Text(
+        'Version ${packageInfo.version}',
+        style: const TextStyle(fontSize: 12, color: AppColors.softGreyColor),
       ),
     );
   }
@@ -142,26 +172,22 @@ class _LoginPageState extends State<LoginPage> {
   Widget buildRememberMeCheckbox() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 5),
-      child: CheckboxListTile(
-        onChanged: (value) => setState(() => _isChecked = value ?? false),
-        value: _isChecked,
-        title: const Text(
-          'Remember me',
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w400,
+      child: Row(
+        children: [
+          Checkbox(
+            value: _isChecked,
+            onChanged: (value) => setState(() => _isChecked = value ?? false),
+            visualDensity: VisualDensity.compact,
           ),
-        ),
-        controlAffinity: ListTileControlAffinity.leading,
-        side: BorderSide(
-          color: context.colors.enabledCheckboxColor,
-          width: 2.2,
-        ),
-        activeColor: context.colors.focusedColor,
-        splashRadius: 0,
-        dense: true,
-        visualDensity: VisualDensity.compact,
-        contentPadding: EdgeInsets.zero,
+          Text(
+            'Remember me',
+            style: TextStyle(
+              color: context.colors.resultTextColor,
+              fontSize: 12,
+              fontWeight: FontWeight.w400,
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -183,19 +209,26 @@ class _LoginPageState extends State<LoginPage> {
           final onTap = switch (state) {
             LoginLoading() => null,
             _ => () {
-                FocusScope.of(context).unfocus();
-                if (!_formKey.currentState!.validate()) return;
+              FocusScope.of(context).unfocus();
+              if (!_formKey.currentState!.validate()) return;
 
-                _authBloc.add(LoginEvent(
+              _authBloc.add(
+                LoginEvent(
                   userId: _userIdController.text,
                   password: _passwordController.text,
                   rememberMe: _isChecked,
-                ));
-              },
+                ),
+              );
+            },
           };
 
           return LoginButton(
-            onTap: _userIdController.text.isEmpty ||
+            isEnabled:
+                _userIdController.text.isNotEmpty &&
+                _passwordController.text.isNotEmpty,
+            isLoading: state is LoginLoading,
+            onTap:
+                _userIdController.text.isEmpty ||
                     _passwordController.text.isEmpty
                 ? null
                 : onTap,

@@ -10,8 +10,8 @@ class AppBarWidget extends StatelessWidget {
   const AppBarWidget({
     super.key,
     required this.title,
-    this.hasSwitch = true,
-    this.hasBackButton = false,
+    this.hasSwitch = false,
+    this.hasBackButton = true,
     this.onBackButtonPressed,
     this.onWeeklySubmit,
     this.onMonthlySelectionChanged,
@@ -31,9 +31,16 @@ class AppBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      title: Text(title),
+      title: Text(
+        title,
+        style: TextStyle(fontSize: fontSize ?? 20),
+      ),
       flexibleSpace: context.isDarkMode
-          ? null
+          ? Container(
+              decoration: BoxDecoration(
+                color: context.colors.cardColor,
+              ),
+            )
           : Container(
               decoration: const BoxDecoration(
                 gradient: LinearGradient(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -7,57 +8,38 @@ import '../../core/configs/assets/app_vectors.dart';
 import '../../core/configs/router/app_router.dart';
 import '../../core/configs/theme/app_colors.dart';
 import '../../core/presentation/blocs/network_info/network_info_cubit.dart';
+import '../../core/presentation/blocs/theme/theme_bloc.dart';
 import '../../core/shared/shared_methods.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
 
-class MainWrapperWidget extends StatefulWidget {
-  const MainWrapperWidget({
-    super.key,
-    required this.child,
-  });
+class MainWrapperWidget extends StatelessWidget {
+  const MainWrapperWidget({super.key, required this.navigationShell});
 
-  final Widget child;
+  final StatefulNavigationShell navigationShell;
 
-  @override
-  State<MainWrapperWidget> createState() => _MainWrapperWidgetState();
-}
-
-class _MainWrapperWidgetState extends State<MainWrapperWidget> {
-  int _calculateSelectedIndex(BuildContext context) {
-    final location = GoRouterState.of(context).uri.toString();
-    if (location.startsWith('/dashboard')) return 0;
-    if (location.startsWith('/notification')) return 1;
-    if (location.startsWith('/profile')) return 2;
-    return 0;
-  }
-
-  void _onItemTapped(BuildContext context, int index) {
-    switch (index) {
-      case 0:
-        context.goNamed(dashboardRoute);
-        break;
-      case 1:
-        context.goNamed(notificationRoute);
-        break;
-      case 2:
-        context.goNamed(profileRoute);
-        break;
-    }
+  void _goBranch(int index) {
+    navigationShell.goBranch(
+      index,
+      initialLocation: index == navigationShell.currentIndex,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final selectedIndex = _calculateSelectedIndex(context);
-
     return MultiBlocListener(
       listeners: [
         BlocListener<AuthBloc, AuthState>(
           bloc: context.read<AuthBloc>(),
-          listenWhen: (previous, current) => current is TokenExpired,
+          listenWhen: (previous, current) =>
+              current is TokenExpired || current is LogoutLoaded,
           listener: (context, state) {
             if (state is TokenExpired) {
               context.goNamed(loginRoute);
+            }
+
+            if (state is TokenExpired || state is LogoutLoaded) {
+              context.read<ThemeBloc>().add(ResetThemeEvent());
             }
           },
         ),
@@ -75,31 +57,41 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
               dangerFlushbar(message).show(context);
             }
           },
-        )
+        ),
       ],
       child: BlocBuilder<DashboardBloc, DashboardState>(
         buildWhen: (previous, current) => current is FetchDashboardSummaries,
         builder: (context, state) {
-          return Stack(
-            children: [
-              Scaffold(
-                bottomNavigationBar: buildNavBar(context, selectedIndex),
-                body: widget.child,
-              ),
-              if (state is FetchDashboardSummariesLoading)
-                Container(
-                  alignment: Alignment.center,
-                  color: AppColors.whiteGradientColor.withValues(alpha: 0.3),
-                  child: const CircularProgressIndicator(strokeWidth: 5),
+          return PopScope(
+            canPop: false,
+            onPopInvokedWithResult: (didPop, _) {
+              if (!didPop) {
+                SystemNavigator.pop();
+              }
+            },
+            child: Stack(
+              children: [
+                Scaffold(
+                  bottomNavigationBar: buildNavBar(context),
+                  body: navigationShell,
                 ),
-            ],
+                if (state is FetchDashboardSummariesLoading)
+                  Container(
+                    alignment: Alignment.center,
+                    color: AppColors.whiteGradientColor.withValues(alpha: 0.3),
+                    child: const CircularProgressIndicator(strokeWidth: 5),
+                  ),
+              ],
+            ),
           );
         },
       ),
     );
   }
 
-  Container buildNavBar(BuildContext context, int selectedIndex) {
+  Container buildNavBar(BuildContext context) {
+    final currentIndex = navigationShell.currentIndex;
+
     return Container(
       decoration: BoxDecoration(
         border: Border(
@@ -109,8 +101,8 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
       child: NavigationBar(
         height: 87,
         backgroundColor: context.colors.titleColor,
-        selectedIndex: selectedIndex,
-        onDestinationSelected: (index) => _onItemTapped(context, index),
+        selectedIndex: navigationShell.currentIndex,
+        onDestinationSelected: (index) => _goBranch(index),
         destinations: [
           // Label 'Dashboard'
           Stack(
@@ -142,7 +134,7 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
                   ),
                 ),
               ),
-              selectedIndex == 0
+              currentIndex == 0
                   ? Align(
                       alignment: Alignment.topCenter,
                       child: Container(
@@ -212,7 +204,7 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
                   ),
                 ),
               ),
-              selectedIndex == 1
+              currentIndex == 1
                   ? Align(
                       alignment: Alignment.topCenter,
                       child: Container(
@@ -260,7 +252,7 @@ class _MainWrapperWidgetState extends State<MainWrapperWidget> {
                   ),
                 ),
               ),
-              selectedIndex == 2
+              currentIndex == 2
                   ? Align(
                       alignment: Alignment.topCenter,
                       child: Container(

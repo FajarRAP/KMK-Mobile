@@ -7,6 +7,8 @@ import '../../../../common/widgets/app_bar_widget.dart';
 import '../../../../common/widgets/footer_widget.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../core/presentation/widgets/loading_indicator.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/near_miss_by_org/near_miss_entity.dart';
 import '../bloc/health_safety_bloc.dart';
 import '../widgets/near_miss_organization_item_card.dart';
@@ -50,13 +52,16 @@ class _CriticalNearMissPageState extends State<CriticalNearMissPage> {
           hasBackButton: true,
         ),
       ),
-      body: BlocBuilder<HealthSafetyBloc, HealthSafetyState>(
+      body: BlocConsumer<HealthSafetyBloc, HealthSafetyState>(
+        listener: (context, state) {
+          if (state is FetchNearMissError) {
+            dangerFlushbar(state.failure.message).show(context);
+          }
+        },
         buildWhen: (previous, current) => current is FetchNearMiss,
         builder: (context, state) {
           if (state is FetchNearMissLoading) {
-            return const Center(
-              child: CircularProgressIndicator.adaptive(),
-            );
+            return const LoadingIndicator();
           }
 
           if (state is FetchNearMissLoaded) {
@@ -66,8 +71,14 @@ class _CriticalNearMissPageState extends State<CriticalNearMissPage> {
             final k6NearMissThresholds = state.k6Thresholds;
 
             return RefreshIndicator(
-              onRefresh: () async => _healthSafetyBloc.add(_event),
+              onRefresh: () async => _healthSafetyBloc.add(_event.copyWith(
+                startDate: _dateFilterBloc.startDate,
+                endDate: _dateFilterBloc.endDate,
+              )),
               child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
                 slivers: [
                   SliverPadding(
                     padding: const EdgeInsets.symmetric(vertical: 20),
@@ -108,6 +119,9 @@ class _CriticalNearMissPageState extends State<CriticalNearMissPage> {
             return RefreshIndicator(
               onRefresh: () async => _healthSafetyBloc.add(_event),
               child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
                 slivers: [
                   SliverPadding(
                     padding: const EdgeInsets.symmetric(vertical: 20),
@@ -150,7 +164,7 @@ class _CriticalNearMissPageState extends State<CriticalNearMissPage> {
   void onRangePicked(PickerDateRange range) {
     if (range.startDate == null || range.endDate == null) return;
 
-    _dateFilterBloc.add(ChangeDate(
+    _dateFilterBloc.add(ChangeDateEvent(
       startDate: range.startDate!,
       endDate: range.endDate!,
     ));

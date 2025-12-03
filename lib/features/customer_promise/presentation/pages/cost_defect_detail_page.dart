@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../../common/widgets/app_bar_widget.dart';
 import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../common/widgets/data_not_found.dart';
+import '../../../../core/error/failure.dart';
+import '../../../../core/presentation/widgets/loading_indicator.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../bloc/customer_promise_bloc.dart';
 import '../helpers/cost_defect_helper.dart';
@@ -88,16 +90,10 @@ class _CostDefectDetailPageState extends State<CostDefectDetailPage> {
         },
         builder: (context, state) {
           if (state is FetchCostDefectDetailsLoading) {
-            return const Center(
-              child: Center(
-                child: CircularProgressIndicator.adaptive(),
-              ),
-            );
-          } else if (state is FetchCostDefectDetailsFailure) {
-            return Center(
-              child: Text(state.failure.message),
-            );
-          } else if (state is FetchCostDefectDetailsSuccess) {
+            return const LoadingIndicator();
+          }
+
+          if (state is FetchCostDefectDetailsSuccess) {
             final (costDefectKeys, costDefectValues) =
                 extractCostDefectByType(state.costDefects);
             final threshold = state.threshold;
@@ -124,46 +120,87 @@ class _CostDefectDetailPageState extends State<CostDefectDetailPage> {
                   ));
                 }
               },
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  return SingleChildScrollView(
-                    child: ConstrainedBox(
-                      constraints:
-                          BoxConstraints(minHeight: constraints.maxHeight),
-                      child: IntrinsicHeight(
-                        child: Column(
-                          children: [
-                            SizedBox(height: 20.h),
-                            ...List.generate(
-                              costDefectKeys.length,
-                              (index) {
-                                final buildingId = costDefectKeys[index];
-                                final building = costDefectValues[index];
+              child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
+                slivers: [
+                  const SliverToBoxAdapter(child: SizedBox(height: 20)),
+                  SliverList.builder(
+                    itemBuilder: (context, index) {
+                      final buildingId = costDefectKeys[index];
+                      final building = costDefectValues[index];
 
-                                return BuildingDetailCardWidget(
-                                  typeName: widget.type,
-                                  buildingId: buildingId,
-                                  building: building,
-                                  threshold: threshold,
-                                );
-                              },
-                            ),
-                            SizedBox(height: 36.h),
-                            const Spacer(),
-                            const FooterWidget(
-                              text: 'KPI Master Plan Footer Information',
-                            ),
-                          ],
-                        ),
-                      ),
+                      return BuildingDetailCardWidget(
+                        typeName: widget.type,
+                        buildingId: buildingId,
+                        building: building,
+                        threshold: threshold,
+                      );
+                    },
+                    itemCount: costDefectKeys.length,
+                  ),
+                  const SliverToBoxAdapter(child: SizedBox(height: 36)),
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: const FooterWidget(text: '-'),
                     ),
-                  );
-                },
+                  ),
+                ],
               ),
             );
-          } else {
-            return const SizedBox.shrink();
           }
+
+          if (state is FetchCostDefectDetailsFailure &&
+              state.failure is NotFoundFailure) {
+            return RefreshIndicator(
+              onRefresh: () async {
+                if (widget.type == 'concp') {
+                  _customerPromiseBloc
+                      .add(_fetchCostDefectDetailsEvent.copyWith(
+                    startDate: _dateFilterBloc.startDate,
+                    endDate: _dateFilterBloc.endDate,
+                  ));
+                } else if (widget.type == 'hfpapassrate') {
+                  _customerPromiseBloc
+                      .add(_fetchCostDefectQcDetectionEvent.copyWith(
+                    startDate: _dateFilterBloc.startDate,
+                    endDate: _dateFilterBloc.endDate,
+                  ));
+                } else if (widget.type == 'qcdataaccuracy') {
+                  _customerPromiseBloc
+                      .add(_fetchCostDefectQcAccuracyEvent.copyWith(
+                    startDate: _dateFilterBloc.startDate,
+                    endDate: _dateFilterBloc.endDate,
+                  ));
+                }
+              },
+              child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
+                slivers: [
+                  SliverToBoxAdapter(
+                    child: DataNotFound(
+                      title: '${widget.organizationId}',
+                      message: 'Data ${widget.organizationId} Not Found',
+                    ),
+                  ),
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: const FooterWidget(text: '-'),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          return const SizedBox();
         },
       ),
     );
@@ -174,7 +211,7 @@ class _CostDefectDetailPageState extends State<CostDefectDetailPage> {
       return;
     }
 
-    _dateFilterBloc.add(ChangeDate(
+    _dateFilterBloc.add(ChangeDateEvent(
       startDate: range.startDate!,
       endDate: range.endDate!,
     ));

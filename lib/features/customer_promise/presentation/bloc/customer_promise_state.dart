@@ -49,20 +49,21 @@ class FetchCostingMiScoreState extends CustomerPromiseState {
   const FetchCostingMiScoreState();
 }
 
-class FetchFirstTimeThroughLoading extends FetchFirstTimeThrough {}
-
-class FetchFirstTimeThroughLoaded extends FetchFirstTimeThrough {
-  const FetchFirstTimeThroughLoaded(this.k1Datas, this.k6Datas);
-
-  final (FirstTimeThroughEntity, List<ThresholdEntity>) k1Datas;
-  final (FirstTimeThroughEntity, List<ThresholdEntity>) k6Datas;
-
-  @override
-  List<Object> get props => [k1Datas, k6Datas];
+class FetchFirstTimeThroughLoading extends FetchFirstTimeThrough {
+  const FetchFirstTimeThroughLoading();
 }
 
-class FetchFirstTimeThroughError extends FetchFirstTimeThrough {
-  const FetchFirstTimeThroughError(this.failure);
+class FetchFirstTimeThroughSuccess extends FetchFirstTimeThrough {
+  const FetchFirstTimeThroughSuccess({required this.datas});
+
+  final List<(List<ThresholdEntity>, FirstTimeThroughEntity)> datas;
+
+  @override
+  List<Object> get props => [datas];
+}
+
+class FetchFirstTimeThroughFailure extends FetchFirstTimeThrough {
+  const FetchFirstTimeThroughFailure(this.failure);
 
   final Failure failure;
 
@@ -71,21 +72,23 @@ class FetchFirstTimeThroughError extends FetchFirstTimeThrough {
 }
 
 class FetchFirstTimeThroughCategoryLoading
-    extends FetchFirstTimeThroughCategory {}
-
-class FetchFirstTimeThroughCategoryLoaded
     extends FetchFirstTimeThroughCategory {
-  const FetchFirstTimeThroughCategoryLoaded(this.categories, this.thresholds);
-
-  final List<FirstTimeThroughCategoryEntity> categories;
-  final List<ThresholdEntity> thresholds;
-
-  @override
-  List<Object> get props => [categories, thresholds];
+  const FetchFirstTimeThroughCategoryLoading();
 }
 
-class FetchFirstTimeThroughCategoryError extends FetchFirstTimeThroughCategory {
-  const FetchFirstTimeThroughCategoryError(this.failure);
+class FetchFirstTimeThroughCategorySuccess
+    extends FetchFirstTimeThroughCategory {
+  const FetchFirstTimeThroughCategorySuccess({required this.data});
+
+  final (ThresholdEntity, List<FirstTimeThroughCategoryEntity>) data;
+
+  @override
+  List<Object> get props => [data];
+}
+
+class FetchFirstTimeThroughCategoryFailure
+    extends FetchFirstTimeThroughCategory {
+  const FetchFirstTimeThroughCategoryFailure(this.failure);
 
   final Failure failure;
 
@@ -96,19 +99,19 @@ class FetchFirstTimeThroughCategoryError extends FetchFirstTimeThroughCategory {
 class FetchOnTimeProductionLoading extends FetchOnTimeProductionState {}
 
 class FetchOnTimeProductionSuccess extends FetchOnTimeProductionState {
-  final Map<String, List<OnTimeProductionEntity>> allOnTimeProductions;
-  final Map<String, ThresholdEntity> allThresholds;
-
   FetchOnTimeProductionSuccess({
     required this.allOnTimeProductions,
     required this.allThresholds,
   });
+
+  final Map<String, List<OnTimeProductionEntity>> allOnTimeProductions;
+  final Map<String, ThresholdEntity> allThresholds;
 }
 
 class FetchOnTimeProductionFailure extends FetchOnTimeProductionState {
-  final Failure failure;
-
   FetchOnTimeProductionFailure({required this.failure});
+
+  final Failure failure;
 }
 
 class FetchCostDefectByOrganizationLoading
@@ -116,87 +119,21 @@ class FetchCostDefectByOrganizationLoading
 
 class FetchCostDefectByOrganizationSuccess
     extends FetchCostDefectByOrganizationState {
-  final Map<String, List<CostDefectOrganizationEntity>> allCostDefects;
-  final Map<String, List<ThresholdEntity>> allThresholds;
-
-  FetchCostDefectByOrganizationSuccess({
-    required this.allCostDefects,
-    required this.allThresholds,
+  const FetchCostDefectByOrganizationSuccess({
+    required this.k1Datas,
+    required this.k6Datas,
   });
-}
 
-class FetchCostDefectByOrganizationFailure
-    extends FetchCostDefectByOrganizationState {
-  final Failure failure;
-
-  FetchCostDefectByOrganizationFailure({required this.failure});
-}
-
-class FetchCostDefectDetailsLoading extends FetchCostDefectDetailsState {}
-
-class FetchCostDefectDetailsSuccess extends FetchCostDefectDetailsState {
-  final dynamic costDefects;
-  final ThresholdEntity threshold;
-
-  FetchCostDefectDetailsSuccess({
-    required this.costDefects,
-    required this.threshold,
-  });
-}
-
-class FetchCostDefectDetailsFailure extends FetchCostDefectDetailsState {
-  final Failure failure;
-
-  FetchCostDefectDetailsFailure({required this.failure});
-}
-
-// class FetchCostDefectQcDetectionLoading
-//     extends FetchCostDefectQcDetectionState {}
-
-// class FetchCostDefectQcDetectionSuccess
-//     extends FetchCostDefectQcDetectionState {}
-
-// class FetchCostDefectQcDetectionFailure
-//     extends FetchCostDefectQcDetectionState {}
-
-// class FetchCostDefectQcAccuracyLoading extends FetchCostDefectQcAccuracyState {}
-
-// class FetchCostDefectQcAccuracySuccess extends FetchCostDefectQcAccuracyState {}
-
-// class FetchCostDefectQcAccuracyFailure extends FetchCostDefectQcAccuracyState {}
-
-class FetchCostingMiScoreLoading extends FetchCostingMiScoreState {}
-
-class FetchCostingMiScoreSuccess extends FetchCostingMiScoreState {
-  final List<CostingMiScoreEntity> costingMiScores;
-  final ThresholdEntity threshold;
-
-  FetchCostingMiScoreSuccess({
-    required this.costingMiScores,
-    required this.threshold,
-  });
-}
-
-class FetchCostingMiScoreFailure extends FetchCostingMiScoreState {
-  final Failure failure;
-
-  FetchCostingMiScoreFailure({required this.failure});
-}
-
-class FetchSustainabilityLoading extends FetchSustainability {}
-
-class FetchSustainabilityLoaded extends FetchSustainability {
-  const FetchSustainabilityLoaded(this.k1Datas, this.k6Datas);
-
-  final (SustainabilityEntity, List<ThresholdEntity>) k1Datas;
-  final (SustainabilityEntity, List<ThresholdEntity>) k6Datas;
+  final (List<CostDefectOrganizationEntity>, List<ThresholdEntity>) k1Datas;
+  final (List<CostDefectOrganizationEntity>, List<ThresholdEntity>) k6Datas;
 
   @override
   List<Object> get props => [k1Datas, k6Datas];
 }
 
-class FetchSustainabilityError extends FetchSustainability {
-  const FetchSustainabilityError(this.failure);
+class FetchCostDefectByOrganizationFailure
+    extends FetchCostDefectByOrganizationState {
+  const FetchCostDefectByOrganizationFailure({required this.failure});
 
   final Failure failure;
 
@@ -204,21 +141,104 @@ class FetchSustainabilityError extends FetchSustainability {
   List<Object> get props => [failure];
 }
 
-class FetchSustainabilityDetailLoading extends FetchSustainabilityDetail {}
+class FetchCostDefectDetailsLoading extends FetchCostDefectDetailsState {}
 
-class FetchSustainabilityDetailLoaded extends FetchSustainabilityDetail {
-  const FetchSustainabilityDetailLoaded(
-      this.sustainabilityDetails, this.thresholds);
+class FetchCostDefectDetailsSuccess extends FetchCostDefectDetailsState {
+  const FetchCostDefectDetailsSuccess({
+    required this.costDefects,
+    required this.threshold,
+    required this.thresholds,
+  });
 
-  final List<SustainabilityDetailEntity> sustainabilityDetails;
+  final dynamic costDefects;
+  final ThresholdEntity threshold;
   final List<ThresholdEntity> thresholds;
 
   @override
-  List<Object> get props => [sustainabilityDetails, thresholds];
+  List<Object> get props => [costDefects, threshold, thresholds];
 }
 
-class FetchSustainabilityDetailError extends FetchSustainabilityDetail {
-  const FetchSustainabilityDetailError(this.failure);
+class FetchCostDefectDetailsFailure extends FetchCostDefectDetailsState {
+  const FetchCostDefectDetailsFailure({required this.failure});
+
+  final Failure failure;
+
+  @override
+  List<Object> get props => [failure];
+}
+
+class FetchCostingMiScoreLoading extends FetchCostingMiScoreState {}
+
+class FetchCostingMiScoreSuccess extends FetchCostingMiScoreState {
+  const FetchCostingMiScoreSuccess({
+    required this.costingMiScores,
+    required this.threshold,
+    required this.thresholds,
+  });
+
+  final List<CostingMiScoreEntity> costingMiScores;
+  final List<ThresholdEntity> thresholds;
+  final ThresholdEntity threshold;
+
+  String get totalScore => costingMiScores
+      .map((costingMiScore) => costingMiScore.finalScore.toDouble)
+      .fold(0.0, (sum, item) => sum + item)
+      .toStringAsFixed(0);
+
+  @override
+  List<Object> get props => [costingMiScores, thresholds, threshold];
+}
+
+class FetchCostingMiScoreFailure extends FetchCostingMiScoreState {
+  const FetchCostingMiScoreFailure({required this.failure});
+
+  final Failure failure;
+
+  @override
+  List<Object> get props => [failure];
+}
+
+class FetchSustainabilityLoading extends FetchSustainability {
+  const FetchSustainabilityLoading();
+}
+
+class FetchSustainabilitySuccess extends FetchSustainability {
+  const FetchSustainabilitySuccess({required this.datas});
+
+  final List<(List<ThresholdEntity>, SustainabilityEntity)> datas;
+
+  @override
+  List<Object> get props => [datas];
+}
+
+class FetchSustainabilityFailure extends FetchSustainability {
+  const FetchSustainabilityFailure(this.failure);
+
+  final Failure failure;
+
+  @override
+  List<Object> get props => [failure];
+}
+
+class FetchSustainabilityDetailLoading extends FetchSustainabilityDetail {
+  const FetchSustainabilityDetailLoading();
+}
+
+class FetchSustainabilityDetailSuccess extends FetchSustainabilityDetail {
+  const FetchSustainabilityDetailSuccess({required this.data});
+
+  final (
+    List<ThresholdEntity>,
+    List<TargetEntity>,
+    List<SustainabilityDetailEntity>
+  ) data;
+
+  @override
+  List<Object> get props => [data];
+}
+
+class FetchSustainabilityDetailFailure extends FetchSustainabilityDetail {
+  const FetchSustainabilityDetailFailure(this.failure);
 
   final Failure failure;
 

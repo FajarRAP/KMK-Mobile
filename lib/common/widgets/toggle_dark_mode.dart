@@ -9,13 +9,13 @@ class ToggleDarkMode extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ThemeBloc, ThemeData>(
-      builder: (context, theme) {
+    return BlocBuilder<ThemeBloc, ThemeMode>(
+      builder: (context, themeMode) {
         return Switch(
-          value: theme.brightness == Brightness.light,
+          value: !context.read<ThemeBloc>().isDarkMode,
           onChanged: (value) => context
               .read<ThemeBloc>()
-              .add(ChangeThemeEvent(isDarkMode: !value)),
+              .add(ChangeThemeEvent(themeMode: themeMode)),
           thumbIcon: const WidgetStateProperty<Icon>.fromMap(
             <WidgetStatesConstraint, Icon>{
               WidgetState.selected: Icon(

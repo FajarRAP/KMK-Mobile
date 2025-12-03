@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
@@ -8,8 +7,12 @@ import '../../../../../common/widgets/app_bar_widget.dart';
 import '../../../../../common/widgets/custom_card_widget.dart';
 import '../../../../../common/widgets/footer_widget.dart';
 import '../../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/error/failure.dart';
+import '../../../../core/presentation/widgets/loading_indicator.dart';
 import '../../../../core/shared/shared_methods.dart';
+import '../../domain/entities/accidents_by_organization/accidents_detail_entity.dart';
+import '../../domain/entities/accidents_by_organization/accidents_summary_entity.dart';
 import '../bloc/health_safety_bloc.dart';
 import '../utils/accidents_util.dart';
 import '../widgets/accidents_severity_status_widget.dart';
@@ -45,7 +48,7 @@ class _AccidentsPageState extends State<AccidentsPage> {
   void _onRangePicked(PickerDateRange range) {
     if (range.startDate == null || range.endDate == null) return;
 
-    _dateFilterBloc.add(ChangeDate(
+    _dateFilterBloc.add(ChangeDateEvent(
       startDate: range.startDate!,
       endDate: range.endDate!,
     ));
@@ -74,83 +77,133 @@ class _AccidentsPageState extends State<AccidentsPage> {
       body: BlocConsumer<HealthSafetyBloc, HealthSafetyState>(
         listener: (context, state) {
           if (state is GetAccidentsByOrganizationFailure) {
-            if (state.failure is NotFoundFailure) {
-              showCustomSnackbar(context, 'Data Not Found');
-            } else {
-              showCustomSnackbar(context, state.failure.message);
-            }
+            dangerFlushbar(state.failure.message).show(context);
           }
         },
         builder: (context, state) {
           if (state is GetAccidentsByOrganizationLoading) {
-            return const Center(
-              child: CircularProgressIndicator.adaptive(),
-            );
-          } else if (state is GetAccidentsByOrganizationSuccess) {
-            final k1Accidents = state.allAccidents['K1'];
-            final k6Accidents = state.allAccidents['K6'];
-            final k1Threshold = state.allThresholds['K1'];
-            final k6Threshold = state.allThresholds['K6'];
+            return const LoadingIndicator();
+          }
 
-            return LayoutBuilder(
-              builder: (context, constraints) {
-                return RefreshIndicator(
-                  onRefresh: () async => _healthSafetyBloc
-                      .add(_getAccidentsByOrganizationEvent.copyWith(
-                    startDate: _dateFilterBloc.startDate,
-                    endDate: _dateFilterBloc.startDate,
-                  )),
-                  child: SingleChildScrollView(
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        minHeight: constraints.maxHeight,
-                      ),
-                      child: Padding(
-                        padding: EdgeInsets.fromLTRB(10.w, 20.h, 10.w, 0),
-                        child: Column(
-                          spacing: 20.h,
-                          children: [
-                            CustomCardWidget(
-                              title: 'K1',
-                              color: AccidentsUtil.mapBucketColor(
-                                  k1Accidents!, k1Threshold!),
-                              children: [
-                                AccidentsSeverityStatusWidget(
-                                  medium: k1Accidents.medium,
-                                  serious: k1Accidents.serious,
-                                  fatality: k1Accidents.fatality,
-                                ),
-                                AccidentsSeverityTableWidget(
-                                  orgId: 'K1',
-                                  details: k1Accidents.details,
-                                ),
-                              ],
-                            ),
-                            CustomCardWidget(
-                              title: 'K6',
-                              color: AccidentsUtil.mapBucketColor(
-                                  k6Accidents!, k6Threshold!),
-                              children: [
-                                AccidentsSeverityStatusWidget(
-                                  medium: k1Accidents.medium,
-                                  serious: k1Accidents.serious,
-                                  fatality: k1Accidents.fatality,
-                                ),
-                                AccidentsSeverityTableWidget(
-                                  orgId: 'K6',
-                                  details: k6Accidents.details,
-                                ),
-                              ],
-                            ),
-                            // const Spacer(),
-                            const FooterWidget(text: '-'),
-                          ],
+          if (state is GetAccidentsByOrganizationSuccess) {
+            return RefreshIndicator(
+              onRefresh: () async => _healthSafetyBloc
+                  .add(_getAccidentsByOrganizationEvent.copyWith(
+                startDate: _dateFilterBloc.startDate,
+                endDate: _dateFilterBloc.endDate,
+              )),
+              child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
+                slivers: [
+                  const SliverToBoxAdapter(child: SizedBox(height: 20)),
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    sliver: SliverList.separated(
+                      itemBuilder: (context, index) => CustomCardWidget(
+                        title: Constants.organizationIds[index],
+                        color: AccidentsUtil.mapBucketColor(
+                          context,
+                          state.combinedDatas[index].$1,
+                          state.combinedDatas[index].$2,
                         ),
+                        children: [
+                          AccidentsSeverityStatusWidget(
+                            medium: state.combinedDatas[index].$1.medium,
+                            serious: state.combinedDatas[index].$1.serious,
+                            fatality: state.combinedDatas[index].$1.fatality,
+                          ),
+                          AccidentsSeverityTableWidget(
+                            orgId: Constants.organizationIds[index],
+                            details: state.combinedDatas[index].$1.details,
+                          ),
+                        ],
                       ),
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: 20),
+                      itemCount: Constants.organizationIds.length,
                     ),
                   ),
-                );
-              },
+                  const SliverToBoxAdapter(child: SizedBox(height: 20)),
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: FooterWidget(text: '-'),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }
+
+          if (state is GetAccidentsByOrganizationFailure &&
+              state.failure is NotFoundFailure) {
+            final emptyDatas = [
+              AccidentsSummaryEntity.empty([
+                AccidentsDetailEntity.empty('D1'),
+                AccidentsDetailEntity.empty('D2'),
+                AccidentsDetailEntity.empty('D3'),
+                AccidentsDetailEntity.empty('D4'),
+                AccidentsDetailEntity.empty('D5'),
+                AccidentsDetailEntity.empty('D6'),
+                AccidentsDetailEntity.empty('D7'),
+                AccidentsDetailEntity.empty('Others'),
+              ]),
+              AccidentsSummaryEntity.empty([
+                AccidentsDetailEntity.empty('MAIN OFFICE'),
+                AccidentsDetailEntity.empty('T1'),
+                AccidentsDetailEntity.empty('T2'),
+                AccidentsDetailEntity.empty('Others'),
+              ]),
+            ];
+
+            return RefreshIndicator(
+              onRefresh: () async => _healthSafetyBloc
+                  .add(_getAccidentsByOrganizationEvent.copyWith(
+                startDate: _dateFilterBloc.startDate,
+                endDate: _dateFilterBloc.endDate,
+              )),
+              child: CustomScrollView(
+                physics: const ClampingScrollPhysics(
+                  parent: AlwaysScrollableScrollPhysics(),
+                ),
+                slivers: [
+                  const SliverToBoxAdapter(child: SizedBox(height: 20)),
+                  SliverPadding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    sliver: SliverList.separated(
+                      itemBuilder: (context, index) => CustomCardWidget(
+                        title: Constants.organizationIds[index],
+                        color: context.colors.greyKMK,
+                        children: [
+                          AccidentsSeverityStatusWidget(
+                            medium: emptyDatas[index].medium,
+                            serious: emptyDatas[index].serious,
+                            fatality: emptyDatas[index].fatality,
+                          ),
+                          AccidentsSeverityTableWidget(
+                            orgId: Constants.organizationIds[index],
+                            details: emptyDatas[index].details,
+                          ),
+                        ],
+                      ),
+                      separatorBuilder: (context, index) =>
+                          const SizedBox(height: 20),
+                      itemCount: Constants.organizationIds.length,
+                    ),
+                  ),
+                  const SliverToBoxAdapter(child: SizedBox(height: 20)),
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Align(
+                      alignment: Alignment.bottomCenter,
+                      child: FooterWidget(text: '-'),
+                    ),
+                  ),
+                ],
+              ),
             );
           }
 

@@ -14,6 +14,10 @@ class FetchAuditCompliance extends HealthSafetyState {
   const FetchAuditCompliance();
 }
 
+class FetchAuditComplianceDetails extends HealthSafetyState {
+  const FetchAuditComplianceDetails();
+}
+
 class FetchAuditFindings extends HealthSafetyState {
   const FetchAuditFindings();
 }
@@ -37,13 +41,12 @@ class GetAccidentsDetails extends HealthSafetyState {
 class GetAccidentsByOrganizationLoading extends GetAccidentsByOrganization {}
 
 class GetAccidentsByOrganizationSuccess extends GetAccidentsByOrganization {
-  GetAccidentsByOrganizationSuccess({
-    required this.allAccidents,
-    required this.allThresholds,
-  });
+  const GetAccidentsByOrganizationSuccess({required this.combinedDatas});
 
-  final Map<String, AccidentsSummaryEntity> allAccidents;
-  final Map<String, ThresholdEntity> allThresholds;
+  final List<(AccidentsSummaryEntity, ThresholdEntity)> combinedDatas;
+
+  @override
+  List<Object> get props => [combinedDatas];
 }
 
 class GetAccidentsByOrganizationFailure extends GetAccidentsByOrganization {
@@ -58,9 +61,16 @@ class GetAccidentsByOrganizationFailure extends GetAccidentsByOrganization {
 class GetAccidentsDetailsLoading extends GetAccidentsDetails {}
 
 class GetAccidentsDetailsSuccess extends GetAccidentsDetails {
-  GetAccidentsDetailsSuccess({required this.accidentsDetails});
+  const GetAccidentsDetailsSuccess({
+    required this.accidentsDetails,
+    required this.threshold,
+  });
 
-  final List<AccidentsDetailEntity> accidentsDetails;
+  final List<AccidentsDetailL2Entity> accidentsDetails;
+  final ThresholdEntity threshold;
+
+  @override
+  List<Object> get props => [accidentsDetails];
 }
 
 class GetAccidentsDetailsFailure extends GetAccidentsDetails {
@@ -126,6 +136,30 @@ class FetchAuditComplianceError extends FetchAuditCompliance {
   List<Object> get props => [failure];
 }
 
+class FetchAuditComplianceDetailsLoading extends FetchAuditComplianceDetails {}
+
+class FetchAuditComplianceDetailsLoaded extends FetchAuditComplianceDetails {
+  const FetchAuditComplianceDetailsLoaded(
+    this.auditComplianceDetails,
+    this.threshold,
+  );
+
+  final List<AuditComplianceDetailedEntity> auditComplianceDetails;
+  final ThresholdEntity threshold;
+
+  @override
+  List<Object> get props => [auditComplianceDetails, threshold];
+}
+
+class FetchAuditComplianceDetailsError extends FetchAuditComplianceDetails {
+  const FetchAuditComplianceDetailsError(this.failure);
+
+  final Failure failure;
+
+  @override
+  List<Object> get props => [failure];
+}
+
 class FetchAuditFindingsLoading extends FetchAuditFindings {
   const FetchAuditFindingsLoading();
 }
@@ -153,19 +187,19 @@ class FetchNearMissDetailsLoading extends FetchNearMissDetails {}
 class FetchNearMissDetailsLoaded extends FetchNearMissDetails {
   const FetchNearMissDetailsLoaded({required this.nearMissDetails});
 
-  final List<NearMissDetailEntity> nearMissDetails;
+  final List<NearMissDetailsEntity> nearMissDetails;
 
   @override
   List<Object> get props => [nearMissDetails];
 }
 
 class FetchNearMissDetailsError extends FetchNearMissDetails {
-  const FetchNearMissDetailsError({required this.message});
+  const FetchNearMissDetailsError({required this.failure});
 
-  final String message;
+  final Failure failure;
 
   @override
-  List<Object> get props => [message];
+  List<Object> get props => [failure];
 }
 
 class NearMissDetailsAction extends HealthSafetyState {

@@ -2,9 +2,10 @@ import 'dart:developer';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:kmk/core/di/injections.dart';
-import 'package:kmk/core/services/local_notification_service.dart';
-import 'package:kmk/firebase_options.dart';
+
+import '../../firebase_options.dart';
+import '../di/injections.dart';
+import 'local_notification_service.dart';
 
 @pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
@@ -39,19 +40,24 @@ class FirebaseMessagingService {
     // Request permissiion
     await _requestPermission();
 
-    // Get fcm token
-    final token = await _getToken();
-    log('fcm token: $token');
+    try {
+      // Get fcm token
+      final token = await _getToken();
+      log('fcm token: $token');
 
-    // Set background handler
-    FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+      // Set background handler
+      FirebaseMessaging.onBackgroundMessage(
+          _firebaseMessagingBackgroundHandler);
 
-    // Set foreground handler
-    FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      log('Got a message whilst in the foreground!');
-      log('Message contained a notification: ${message.notification}');
-      injection<LocalNotificationService>().showNotification(message);
-    });
+      // Set foreground handler
+      FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+        log('Got a message whilst in the foreground!');
+        log('Message contained a notification: ${message.notification}');
+        injection<LocalNotificationService>().showNotification(message);
+      });
+    } catch (e) {
+      log('Error initializing FCM: $e');
+    }
   }
 
   Future<String?> _getToken() async => await _messaging.getToken();

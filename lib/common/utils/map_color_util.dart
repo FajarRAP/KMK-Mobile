@@ -59,4 +59,25 @@ class MapColorUtil {
         return context.colors.greyKMK;
     }
   }
+
+  Color mapDefectRateFTT(
+    BuildContext context,
+    String value,
+    ThresholdEntity threshold,
+  ) {
+    final parsedRate = value.removePercentToDouble;
+    if (value == 'N/A') return context.colors.greyKMK;
+
+    return switch (threshold.thresholdType) {
+      'Under' =>
+        parsedRate < threshold.max
+            ? context.colors.greenKMK
+            : context.colors.redKMK,
+      'Over' =>
+        parsedRate < threshold.max
+            ? context.colors.redKMK
+            : context.colors.greenKMK,
+      _ => context.colors.greyKMK,
+    };
+  }
 }

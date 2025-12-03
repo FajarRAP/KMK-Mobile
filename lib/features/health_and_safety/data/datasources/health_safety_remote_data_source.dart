@@ -6,10 +6,12 @@ import '../../../../core/exceptions/exceptions.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/accidents_by_organization/accidents_summary_entity.dart';
 import '../../domain/entities/accidents_details/accidents_detail_entity.dart';
+import '../../domain/entities/audit_compliance_detailed_entity.dart';
 import '../../domain/entities/audit_compliance_summary_entity.dart';
 import '../../domain/entities/audit_finding_entity.dart';
 import '../../domain/entities/near_miss_by_org/near_miss_entity.dart';
 import '../../domain/entities/near_miss_details/near_miss_detail_entity.dart';
+import '../../domain/usecases/fetch_audit_compliance_details_use_case.dart';
 import '../../domain/usecases/fetch_audit_compliance_use_case.dart';
 import '../../domain/usecases/fetch_audit_findings_use_case.dart';
 import '../../domain/usecases/fetch_near_miss_details_use_case.dart';
@@ -18,23 +20,32 @@ import '../../domain/usecases/get_accidents_by_organization_use_case.dart';
 import '../../domain/usecases/get_accidents_details_use_case.dart';
 import '../models/accidents_by_organization/accidents_summary_model.dart';
 import '../models/accidents_details/accidents_detail_model.dart';
+import '../models/audit_compliance_detailed_model.dart';
 import '../models/audit_compliance_summary_model.dart';
 import '../models/audit_finding_model.dart';
 import '../models/near_miss_by_org/near_miss_model.dart';
-import '../models/near_miss_details/near_miss_detail_model.dart';
+import '../models/near_miss_details/near_miss_details_model.dart';
 
 abstract class HealthSafetyRemoteDataSource {
   Future<AuditComplianceSummaryEntity> fetchAuditCompliance(
-      FetchAuditComplianceUseCaseParams params);
+    FetchAuditComplianceUseCaseParams params,
+  );
   Future<List<AuditFindingEntity>> fetchAuditFindings(
-      FetchAuditFindingsUseCaseParams params);
+    FetchAuditFindingsUseCaseParams params,
+  );
+  Future<List<AuditComplianceDetailedEntity>> fetchAuditComplianceDetails(
+    FetchAuditComplianceDetailsUseCaseParams params,
+  );
   Future<NearMissEntity> fetchNearMiss(FetchNearMissUseCaseParams params);
-  Future<List<NearMissDetailEntity>> fetchNearMissDetails(
-      FetchNearMissDetailsUseCaseParams params);
+  Future<List<NearMissDetailsEntity>> fetchNearMissDetails(
+    FetchNearMissDetailsUseCaseParams params,
+  );
   Future<AccidentsSummaryEntity> getAccidentsByOrganization(
-      GetAccidentsByOrganizationUseCaseParams params);
-  Future<List<AccidentsDetailEntity>> getAccidentsDetails(
-      GetAccidentsDetailsUseCaseParams params);
+    GetAccidentsByOrganizationUseCaseParams params,
+  );
+  Future<List<AccidentsDetailL2Entity>> getAccidentsDetails(
+    GetAccidentsDetailsUseCaseParams params,
+  );
 }
 
 class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
@@ -44,7 +55,8 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
 
   @override
   Future<AuditComplianceSummaryEntity> fetchAuditCompliance(
-      FetchAuditComplianceUseCaseParams params) async {
+    FetchAuditComplianceUseCaseParams params,
+  ) async {
     try {
       final response = await client.post(
         'compliance/getDataByOrg',
@@ -76,7 +88,8 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
 
   @override
   Future<List<AuditFindingEntity>> fetchAuditFindings(
-      FetchAuditFindingsUseCaseParams params) async {
+    FetchAuditFindingsUseCaseParams params,
+  ) async {
     try {
       final response = await client.post(
         'compliance/getMajorFindingDetails',
@@ -109,7 +122,8 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
 
   @override
   Future<NearMissEntity> fetchNearMiss(
-      FetchNearMissUseCaseParams params) async {
+    FetchNearMissUseCaseParams params,
+  ) async {
     try {
       final response = await client.post(
         'hseNearmiss/getDataByOrg',
@@ -137,8 +151,9 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
   }
 
   @override
-  Future<List<NearMissDetailEntity>> fetchNearMissDetails(
-      FetchNearMissDetailsUseCaseParams params) async {
+  Future<List<NearMissDetailsEntity>> fetchNearMissDetails(
+    FetchNearMissDetailsUseCaseParams params,
+  ) async {
     try {
       final response = await client.post(
         'hseNearmiss/getDataDetails',
@@ -153,7 +168,7 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
       final contents = List.from(response.data['data']);
 
       return contents
-          .map((e) => NearMissDetailModel.fromJson(e).toEntity())
+          .map((e) => NearMissDetailsModel.fromJson(e).toEntity())
           .toList();
     } on DioException catch (de) {
       throw handleDioException(de);
@@ -170,7 +185,8 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
 
   @override
   Future<AccidentsSummaryEntity> getAccidentsByOrganization(
-      GetAccidentsByOrganizationUseCaseParams params) async {
+    GetAccidentsByOrganizationUseCaseParams params,
+  ) async {
     try {
       final response = await client.post(
         'hseAccidents/getDataByOrg',
@@ -198,8 +214,9 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
   }
 
   @override
-  Future<List<AccidentsDetailEntity>> getAccidentsDetails(
-      GetAccidentsDetailsUseCaseParams params) async {
+  Future<List<AccidentsDetailL2Entity>> getAccidentsDetails(
+    GetAccidentsDetailsUseCaseParams params,
+  ) async {
     try {
       final response = await client.post(
         'hseAccidents/getDataDetails',
@@ -213,7 +230,39 @@ class HealthSafetyRemoteDataSourceImpl implements HealthSafetyRemoteDataSource {
 
       final contents = List.from(response.data['data']);
 
-      return contents.map((e) => AccidentsDetailModel.fromJson(e)).toList();
+      return contents.map((e) => AccidentsDetailL2Model.fromJson(e)).toList();
+    } on DioException catch (de) {
+      throw handleDioException(de);
+    } on NotFoundException catch (_) {
+      rethrow;
+    } on ServerException catch (_) {
+      rethrow;
+    } catch (e) {
+      throw InternalException(message: '$e');
+    }
+  }
+
+  @override
+  Future<List<AuditComplianceDetailedEntity>> fetchAuditComplianceDetails(
+    FetchAuditComplianceDetailsUseCaseParams params,
+  ) async {
+    try {
+      final response = await client.post(
+        'compliance/getComplianceIssueDetails',
+        data: {
+          'orgId': params.organizationId,
+          'startDate': params.startDate.toYmdFormat,
+          'endDate': params.endDate.toYmdFormat,
+          'category': params.category,
+          'indexName': params.indexName,
+        },
+      );
+
+      final content = response.data['data'];
+
+      return List.from(content)
+          .map((e) => AuditComplianceDetailedModel.fromJson(e).toEntity())
+          .toList();
     } on DioException catch (de) {
       throw handleDioException(de);
     } on NotFoundException catch (_) {

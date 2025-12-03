@@ -24,7 +24,7 @@ class AccidentsSeverityTableWidget extends StatelessWidget {
         color: context.colors.cardSurface,
         border: Border.all(width: 0.7, color: context.colors.borderColor),
         borderRadius: BorderRadius.circular(10),
-        boxShadow: cardBoxShadow,
+        boxShadow: BoxShadows.cardBoxShadow,
       ),
       child: Column(
         children: [
@@ -145,6 +145,7 @@ class AccidentsSeverityTableWidget extends StatelessWidget {
           Expanded(
             flex: 3,
             child: _TableCell(
+              type: 'Medium',
               orgId: orgId,
               location: location,
               value: medium,
@@ -153,6 +154,7 @@ class AccidentsSeverityTableWidget extends StatelessWidget {
           Expanded(
             flex: 3,
             child: _TableCell(
+              type: 'Serious',
               orgId: orgId,
               location: location,
               value: serious,
@@ -161,6 +163,7 @@ class AccidentsSeverityTableWidget extends StatelessWidget {
           Expanded(
             flex: 3,
             child: _TableCell(
+              type: 'Fatality',
               orgId: orgId,
               location: location,
               value: fatality,
@@ -174,11 +177,13 @@ class AccidentsSeverityTableWidget extends StatelessWidget {
 
 class _TableCell extends StatelessWidget {
   const _TableCell({
+    required this.type,
     required this.orgId,
     required this.location,
     required this.value,
   });
 
+  final String type;
   final String orgId;
   final String location;
   final int value;
@@ -201,8 +206,19 @@ class _TableCell extends StatelessWidget {
           value.toString(),
           style: TextStyle(
             fontSize: 14,
-            color: value > 0 ? context.colors.redKMK : context.colors.blackKMK,
-            fontWeight: FontWeight.w400,
+            color: switch (type) {
+              'Medium' => value > 0
+                  ? context.colors.yellowKMK
+                  : context.colors.resultTextColor,
+              'Serious' => value > 0
+                  ? context.colors.redKMK
+                  : context.colors.resultTextColor,
+              'Fatality' => value > 0
+                  ? context.colors.redKMK
+                  : context.colors.resultTextColor,
+              _ => null,
+            },
+            fontWeight: value > 0 ? FontWeight.w600 : FontWeight.w400,
             letterSpacing: -0.02,
           ),
           textAlign: TextAlign.center,

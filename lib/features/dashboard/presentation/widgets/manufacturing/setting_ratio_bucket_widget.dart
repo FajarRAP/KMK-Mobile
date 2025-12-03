@@ -3,16 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../common/utils/map_color_util.dart';
-import '../../../../../common/utils/number_util.dart';
 import '../../../../../common/widgets/divider_widget.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../../core/enums/enums.dart';
+import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
 import '../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../domain/entities/summary_entity.dart';
-import '../../../domain/entities/target_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 import '../bucket_header.dart';
@@ -32,36 +32,11 @@ class SettingRatioBucketWidget extends StatelessWidget {
           return const _BucketCard();
         }
 
-        if (state is FetchDashboardSummariesLoaded) {
-          final isUserAccessNull = authBloc.userAccess == null;
-          final canAccessSettingRatio = isUserAccessNull
-              ? authBloc.user.access.settingRatio
-              : authBloc.userAccess!.settingRatio;
-          final threshold = state.thresholds
-              .firstWhere((e) => e.category.toLowerCase() == 'setting ratio');
-          final settingRatio = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'settingratio');
-          final spkAccuracy = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'spkaccuracy');
-
-          return GestureDetector(
-            onTap: !canAccessSettingRatio
-                ? null
-                : () => context.pushNamed(settingRatioRoute),
-            child: Stack(
-              children: [
-                _BucketCard(
-                  settingRatio: settingRatio,
-                  spkAccuracy: spkAccuracy,
-                  threshold: threshold,
-                ),
-                if (!canAccessSettingRatio) const AccessLockedWidget(),
-              ],
-            ),
-          );
-        }
-
         if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
           final isUserAccessNull = authBloc.userAccess == null;
           final canAccessSettingRatio = isUserAccessNull
               ? authBloc.user.access.settingRatio
@@ -121,17 +96,14 @@ class _BucketCard extends StatelessWidget {
         color: context.colors.cardColor,
         border: Border.all(color: context.colors.borderColor, width: 0.8),
         borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          // BoxShadow(
-          //   offset: const Offset(0, 5),
-          //   color: AppColors.greyShadow1Color.withValues(alpha: 0.2),
-          //   blurRadius: 30,
-          // ),
-          BoxShadow(
-            color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
-            blurRadius: 20,
-          ),
-        ],
+        boxShadow: context.read<ThemeBloc>().theme == ThemeMode.light
+            ? [
+                BoxShadow(
+                  color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+                  blurRadius: 20,
+                ),
+              ]
+            : null,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -151,6 +123,7 @@ class _BucketCard extends StatelessWidget {
               children: [
                 // Left Section
                 Expanded(
+                  flex: 9,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -175,7 +148,9 @@ class _BucketCard extends StatelessWidget {
                       Text(
                         settingRatio?.rate ?? 'N/A',
                         style: TextStyle(
-                          color: settingRatioColor,
+                          color: settingRatioColor == context.colors.greyKMK
+                              ? context.colors.resultTextColor
+                              : settingRatioColor,
                           fontSize: 36,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.02,
@@ -186,6 +161,7 @@ class _BucketCard extends StatelessWidget {
                 ),
                 // Right Section
                 Expanded(
+                  flex: 8,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -198,10 +174,10 @@ class _BucketCard extends StatelessWidget {
                             color: settingRatioColor,
                           ),
                           Text(
-                            NumberUtil.calculateDays(
-                              settingRatio?.result ?? '0',
-                              settingRatio?.target ?? '0',
-                            ),
+                            settingRatio == null ||
+                                    settingRatio?.result == '0.0'
+                                ? '0'
+                                : '${settingRatio!.result.toDouble} Days',
                             style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.w500,
@@ -252,7 +228,9 @@ class _BucketCard extends StatelessWidget {
                       ? 'N/A'
                       : spkAccuracy?.rate ?? 'N/A',
                   style: TextStyle(
-                    color: spkAccuracyColor,
+                    color: spkAccuracyColor == context.colors.greyKMK
+                        ? context.colors.resultTextColor
+                        : spkAccuracyColor,
                     fontSize: 36,
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.02,

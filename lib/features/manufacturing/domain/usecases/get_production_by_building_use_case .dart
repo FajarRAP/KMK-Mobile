@@ -24,12 +24,12 @@ class GetProductionByBuildingUseCase
 }
 
 class GetProductionByBuildingUseCaseParams extends BaseParams {
-  final String building;
-
-  GetProductionByBuildingUseCaseParams({
+  const GetProductionByBuildingUseCaseParams({
     required super.organizationId,
     required super.startDate,
     required super.endDate,
     required this.building,
   });
+
+  final String building;
 }

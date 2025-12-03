@@ -3,14 +3,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../core/shared/shared_methods.dart';
 
-import '../../core/shared/shared_methods.dart';
-
 class FooterWidget extends StatelessWidget {
   const FooterWidget({
     super.key,
     required this.text,
   });
-  
+
   final String text;
 
   @override
@@ -22,7 +20,7 @@ class FooterWidget extends StatelessWidget {
         child: Text.rich(
           TextSpan(
             children: [
-               TextSpan(
+              TextSpan(
                 text: 'INFORMATION | ',
                 style: TextStyle(
                   fontWeight: FontWeight.w600,
@@ -33,7 +31,7 @@ class FooterWidget extends StatelessWidget {
               ),
               TextSpan(
                 text: text,
-                style:  TextStyle(
+                style: TextStyle(
                   fontWeight: FontWeight.w400,
                   color: context.colors.softGreyColor,
                   fontSize: 10,

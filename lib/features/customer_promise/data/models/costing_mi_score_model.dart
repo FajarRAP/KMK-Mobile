@@ -1,6 +1,8 @@
+import 'package:hive_ce/hive.dart';
+
 import '../../domain/entities/costing_mi_score_entity.dart';
 
-class CostingMiScoreModel extends CostingMiScoreEntity {
+class CostingMiScoreModel extends CostingMiScoreEntity with HiveObjectMixin {
   CostingMiScoreModel({
     required super.month,
     required super.indexName,
@@ -19,8 +21,28 @@ class CostingMiScoreModel extends CostingMiScoreEntity {
     );
   }
 
+  factory CostingMiScoreModel.fromEntity(CostingMiScoreEntity entity) {
+    return CostingMiScoreModel(
+      month: entity.month,
+      indexName: entity.indexName,
+      weight: entity.weight,
+      score: entity.score,
+      finalScore: entity.finalScore,
+    );
+  }
+
   static List<CostingMiScoreModel> fromList(List data) {
     if (data.isEmpty) return [];
     return data.map((e) => CostingMiScoreModel.fromJson(e)).toList();
+  }
+
+  CostingMiScoreEntity toEntity() {
+    return CostingMiScoreEntity(
+      month: month,
+      indexName: indexName,
+      weight: weight,
+      score: score,
+      finalScore: finalScore,
+    );
   }
 }

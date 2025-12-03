@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/shared/shared_methods.dart';
 
 class BucketHeader extends StatelessWidget {
   const BucketHeader({
@@ -24,7 +24,7 @@ class BucketHeader extends StatelessWidget {
         borderRadius: const BorderRadius.vertical(
           top: Radius.circular(8),
         ),
-        color: bucketColor ?? AppColors.greyKMK,
+        color: bucketColor ?? context.colors.greyKMK,
       ),
       child: Text(
         title,

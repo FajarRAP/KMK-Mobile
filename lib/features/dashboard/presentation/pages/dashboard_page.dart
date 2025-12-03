@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
-import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../core/shared/shared_methods.dart';
@@ -33,7 +33,7 @@ class _DashboardPageState extends State<DashboardPage> {
   late final DateFilterBloc _dateFilterBloc;
   late final DashboardBloc _dashboardBloc;
   late final AuthBloc _authBloc;
-  late final FetchDashboardSummariesMapEvent _event;
+  late final FetchDashboardSummariesMapEvent _fetchDashboardSummariesMapEvent;
 
   @override
   void initState() {
@@ -41,65 +41,85 @@ class _DashboardPageState extends State<DashboardPage> {
     _authBloc = context.read<AuthBloc>();
     _dateFilterBloc = context.read<DateFilterBloc>();
     _dashboardBloc = context.read<DashboardBloc>();
-    _event = FetchDashboardSummariesMapEvent(
+    _fetchDashboardSummariesMapEvent = FetchDashboardSummariesMapEvent(
       organizationId: _authBloc.user.organizationId,
       startDate: _dateFilterBloc.startDate,
       endDate: _dateFilterBloc.endDate,
-      periodCategory: 'WEEKLY',
+      periodCategory: 'monthly',
     );
-    _dashboardBloc.add(_event);
+    _dashboardBloc.add(_fetchDashboardSummariesMapEvent);
   }
 
-  void _onRangePicked(PickerDateRange range) {
-    if (range.startDate == null || range.endDate == null) return;
+  void _onRangePicked(PickerDateRange dateRange, String periodCategory) {
+    if (dateRange.startDate == null || dateRange.endDate == null) return;
 
-    _dateFilterBloc.add(ChangeDate(
-      startDate: range.startDate!,
-      endDate: range.endDate!,
-    ));
+    _dateFilterBloc.add(
+      ChangeDateEvent(
+        startDate: dateRange.startDate!,
+        endDate: dateRange.endDate!,
+      ),
+    );
 
-    _dashboardBloc.add(_event.copyWith(
-      startDate: range.startDate,
-      endDate: range.endDate,
-    ));
+    _dashboardBloc.add(
+      _fetchDashboardSummariesMapEvent.copyWith(
+        startDate: dateRange.startDate,
+        endDate: dateRange.endDate,
+        periodCategory: periodCategory,
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      top: false,
-      child: BlocListener<DashboardBloc, DashboardState>(
-        bloc: _dashboardBloc,
-        listenWhen: (previous, current) => current is FetchDashboardSummaries,
-        listener: (context, state) {
-          if (state is FetchDashboardSummariesError &&
-              state.failure is! NetworkFailure) {
-            dangerFlushbar(state.failure.message).show(context);
-          }
-        },
-        child: Scaffold(
-          appBar: PreferredSize(
-            preferredSize: const Size.fromHeight(140),
-            child: AppBarWidget(
-              title: 'Dashboard',
-              onWeeklySubmit: _onRangePicked,
-              onMonthlySelectionChanged: _onRangePicked,
-              onCustomSubmit: _onRangePicked,
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) {
+          SystemNavigator.pop();
+        }
+      },
+      child: SafeArea(
+        top: false,
+        child: BlocListener<DashboardBloc, DashboardState>(
+          bloc: _dashboardBloc,
+          listenWhen: (previous, current) => current is FetchDashboardSummaries,
+          listener: (context, state) {
+            if (state is FetchDashboardSummariesError &&
+                state.failure is! NetworkFailure) {
+              dangerFlushbar(state.failure.message).show(context);
+            }
+          },
+          child: Scaffold(
+            appBar: PreferredSize(
+              preferredSize: const Size.fromHeight(140),
+              child: AppBarWidget(
+                title: 'Dashboard',
+                hasSwitch: true,
+                hasBackButton: false,
+                fontSize: 22.sp,
+                onWeeklySubmit: (dateRange) =>
+                    _onRangePicked(dateRange, 'weekly'),
+                onMonthlySelectionChanged: (dateRange) =>
+                    _onRangePicked(dateRange, 'monthly'),
+                onCustomSubmit: (dateRange) =>
+                    _onRangePicked(dateRange, 'custom'),
+              ),
             ),
-          ),
-          body: DefaultTabController(
-            initialIndex: 0,
-            length: 3,
-            child: NestedScrollView(
-              headerSliverBuilder: (context, innerBoxIsScrolled) => [
-                SliverToBoxAdapter(child: _buildSectionTabBar()),
-              ],
-              body: TabBarView(
-                // physics: const NeverScrollableScrollPhysics(),
+            body: DefaultTabController(
+              initialIndex: 0,
+              length: 3,
+              child: Column(
                 children: [
-                  _buildManufacturingGroup(),
-                  _buildCustomerPromiseGroup(),
-                  _buildHealthAndSafetyGroup(),
+                  _buildSectionTabBar(),
+                  Expanded(
+                    child: TabBarView(
+                      children: [
+                        _buildManufacturingGroup(),
+                        _buildCustomerPromiseGroup(),
+                        _buildHealthAndSafetyGroup(),
+                      ],
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -111,26 +131,31 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Widget _buildSectionTabBar() {
     return Container(
-      height: 40,
-      margin: EdgeInsets.symmetric(
-        horizontal: 25.w,
-        vertical: 15.h,
-      ),
+      height: 40.h,
+      margin: EdgeInsets.symmetric(horizontal: 30.w, vertical: 15.h),
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: context.colors.tabBgColor,
+        color: context.colors.cardColor,
         borderRadius: BorderRadius.circular(8),
-        boxShadow: cardBoxShadow,
+        boxShadow: [
+          BoxShadow(blurRadius: 25, color: Colors.black.withValues(alpha: 0.2)),
+          BoxShadow(
+            blurRadius: 10,
+            color: Colors.black.withValues(alpha: 0.05),
+          ),
+        ],
       ),
       child: TabBar(
-        labelStyle: const TextStyle(
+        padding: EdgeInsets.zero,
+        labelPadding: EdgeInsets.symmetric(horizontal: 4.w),
+        labelStyle: TextStyle(
           color: Colors.white,
-          fontSize: 12,
+          fontSize: 12.sp,
           fontWeight: FontWeight.w600,
         ),
         physics: const ClampingScrollPhysics(),
-        isScrollable: true,
-        tabAlignment: TabAlignment.center,
+        // isScrollable: true,
+        tabAlignment: TabAlignment.fill,
         dividerHeight: 0,
         indicator: ShapeDecoration(
           color: context.colors.indicatorTabtColor,
@@ -138,14 +163,15 @@ class _DashboardPageState extends State<DashboardPage> {
         ),
         unselectedLabelStyle: TextStyle(
           color: context.colors.softGreyColor,
-          fontSize: 12,
+          fontSize: 12.sp,
           fontWeight: FontWeight.w500,
         ),
         indicatorSize: TabBarIndicatorSize.tab,
         tabs: const [
-          Tab(text: 'Manufacturing'),
-          Tab(text: 'Customer Promise'),
-          Tab(text: 'Health & Safety'),
+          // Tab(text: 'Manufacturing', ),
+          Tab(child: Text('Manufacturing', textAlign: TextAlign.center)),
+          Tab(child: Text('Customer Promise', textAlign: TextAlign.center)),
+          Tab(child: Text('Health & Safety', textAlign: TextAlign.center)),
         ],
       ),
     );
@@ -153,22 +179,29 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Widget _buildManufacturingGroup() {
     return RefreshIndicator(
-      onRefresh: () async => _dashboardBloc.add(_event.copyWith(
-        startDate: _dateFilterBloc.startDate,
-        endDate: _dateFilterBloc.endDate,
-      )),
-      child: Container(
-        color: context.colors.backgroundColor,
-        child: ListView(
+      onRefresh: () async => _dashboardBloc.add(
+        _fetchDashboardSummariesMapEvent.copyWith(
+          startDate: _dateFilterBloc.startDate,
+          endDate: _dateFilterBloc.endDate,
+        ),
+      ),
+      child: SingleChildScrollView(
+        physics: const ClampingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
+        child: Container(
+          color: context.colors.cardColor,
           padding: const EdgeInsets.all(15),
-          physics: const NeverScrollableScrollPhysics(),
-          children: [
-            const ProductionBucketWidget(),
-            const SizedBox(height: 10),
-            const SettingRatioBucketWidget(),
-            const SizedBox(height: 10),
-            const CostVsBudgetBucketWidget(),
-          ],
+          margin: const EdgeInsets.only(bottom: 20),
+          child: const Column(
+            children: [
+              ProductionBucketWidget(),
+              SizedBox(height: 10),
+              SettingRatioBucketWidget(),
+              SizedBox(height: 10),
+              CostVsBudgetBucketWidget(),
+            ],
+          ),
         ),
       ),
     );
@@ -176,26 +209,33 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Widget _buildCustomerPromiseGroup() {
     return RefreshIndicator(
-      onRefresh: () async => _dashboardBloc.add(_event.copyWith(
-        startDate: _dateFilterBloc.startDate,
-        endDate: _dateFilterBloc.endDate,
-      )),
-      child: Container(
-        color: context.colors.bodyColor,
-        child: ListView(
+      onRefresh: () async => _dashboardBloc.add(
+        _fetchDashboardSummariesMapEvent.copyWith(
+          startDate: _dateFilterBloc.startDate,
+          endDate: _dateFilterBloc.endDate,
+        ),
+      ),
+      child: SingleChildScrollView(
+        physics: const ClampingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
+        child: Container(
+          color: context.colors.cardColor,
           padding: const EdgeInsets.all(15),
-          physics: const NeverScrollableScrollPhysics(),
-          children: [
-            const FirstTimeThroughBucketWidget(),
-            const SizedBox(height: 10),
-            const OnTimeProductionBucketWidget(),
-            const SizedBox(height: 10),
-            const CostOfDefectReworkBucketWidget(),
-            const SizedBox(height: 10),
-            const SustainabilityBucketWidget(),
-            const SizedBox(height: 10),
-            const CostingMiScoreCardWidget(),
-          ],
+          margin: const EdgeInsets.only(bottom: 20),
+          child: const Column(
+            children: [
+              OnTimeProductionBucketWidget(),
+              SizedBox(height: 10),
+              FirstTimeThroughBucketWidget(),
+              SizedBox(height: 10),
+              CostOfDefectReworkBucketWidget(),
+              SizedBox(height: 10),
+              SustainabilityBucketWidget(),
+              SizedBox(height: 10),
+              CostingMiScoreCardWidget(),
+            ],
+          ),
         ),
       ),
     );
@@ -203,22 +243,29 @@ class _DashboardPageState extends State<DashboardPage> {
 
   Widget _buildHealthAndSafetyGroup() {
     return RefreshIndicator(
-      onRefresh: () async => _dashboardBloc.add(_event.copyWith(
-        startDate: _dateFilterBloc.startDate,
-        endDate: _dateFilterBloc.endDate,
-      )),
-      child: Container(
-        color: context.colors.bodyColor,
-        child: ListView(
+      onRefresh: () async => _dashboardBloc.add(
+        _fetchDashboardSummariesMapEvent.copyWith(
+          startDate: _dateFilterBloc.startDate,
+          endDate: _dateFilterBloc.endDate,
+        ),
+      ),
+      child: SingleChildScrollView(
+        physics: const ClampingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
+        child: Container(
+          color: context.colors.cardColor,
           padding: const EdgeInsets.all(15),
-          physics: const NeverScrollableScrollPhysics(),
-          children: [
-            const AccidentsBucketWidget(),
-            const SizedBox(height: 10),
-            const NearMissBucketWidget(),
-            const SizedBox(height: 10),
-            const AuditComplianceBucketWidget(),
-          ],
+          margin: const EdgeInsets.only(bottom: 20),
+          child: const Column(
+            children: [
+              AccidentsBucketWidget(),
+              SizedBox(height: 10),
+              NearMissBucketWidget(),
+              SizedBox(height: 10),
+              AuditComplianceBucketWidget(),
+            ],
+          ),
         ),
       ),
     );

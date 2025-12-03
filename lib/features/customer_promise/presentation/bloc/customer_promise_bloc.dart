@@ -4,9 +4,12 @@ import 'dart:developer';
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
+import '../../../../core/domain/entities/target_entity.dart';
 import '../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../core/domain/usecases/fetch_targets_use_case.dart';
 import '../../../../core/domain/usecases/get_threshold_by_category_use_case.dart';
 import '../../../../core/error/failure.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/cost_defect_organization_entity.dart';
 import '../../domain/entities/costing_mi_score_entity.dart';
 import '../../domain/entities/first_time_through_category_entity.dart';
@@ -45,6 +48,8 @@ class CustomerPromiseBloc
         fetchCostDefectQcDetectionUseCase,
     required FetchCostDefectQcAccuracyUseCase fetchCostDefectQcAccuracyUseCase,
     required FetchCostingMiScoreUseCase fetchCostingMiScoreUseCase,
+    required FetchTargetsUseCase fetchTargetsUseCase,
+    required this.organizationIds,
   })  : _fetchFirstTimeThroughUseCase = fetchFirstTimeThroughUseCase,
         _fetchFirstTimeThroughCategoriesUseCase =
             fetchFirstTimeThroughCategoriesUseCase,
@@ -58,6 +63,7 @@ class CustomerPromiseBloc
         _fetchCostDefectQcDetectionUseCase = fetchCostDefectQcDetectionUseCase,
         _fetchCostDefectQcAccuracyUseCase = fetchCostDefectQcAccuracyUseCase,
         _fetchCostingMiScoreUseCase = fetchCostingMiScoreUseCase,
+        _fetchTargetsUseCase = fetchTargetsUseCase,
         super(CustomerPromiseInitial()) {
     on<FetchFirstTimeThroughEvent>(_fetchFirstTimeThrough);
     on<FetchFirstTimeThroughCategoryEvent>(_fetchFirstTimeThroughCategory);
@@ -84,81 +90,101 @@ class CustomerPromiseBloc
   final FetchCostDefectQcDetectionUseCase _fetchCostDefectQcDetectionUseCase;
   final FetchCostDefectQcAccuracyUseCase _fetchCostDefectQcAccuracyUseCase;
   final FetchCostingMiScoreUseCase _fetchCostingMiScoreUseCase;
-
-  final organizationIds = ['K1', 'K6'];
+  final FetchTargetsUseCase _fetchTargetsUseCase;
+  final List<String> organizationIds;
 
   FutureOr<void> _fetchFirstTimeThrough(
     FetchFirstTimeThroughEvent event,
     Emitter<CustomerPromiseState> emit,
   ) async {
-    emit(FetchFirstTimeThroughLoading());
+    emit(const FetchFirstTimeThroughLoading());
 
-    final k1ThresholdParams = GetThresholdByCategoryUseCaseParams(
-      organizationId: 'K1',
-      startDate: event.startDate,
-      endDate: event.endDate,
-      category: 'FTT',
-      boxKey: 'L1.FTT.K1.THRESHOLDS',
-    );
-    final k6ThresholdParams = GetThresholdByCategoryUseCaseParams(
-      organizationId: 'K6',
-      startDate: event.startDate,
-      endDate: event.endDate,
-      category: 'FTT',
-      boxKey: 'L1.FTT.K6.THRESHOLDS',
-    );
-    final k1params = FetchFirstTimeThroughUseCaseParams(
-      organizationId: 'K1',
-      startDate: event.startDate,
-      endDate: event.endDate,
-    );
-    final k6params = FetchFirstTimeThroughUseCaseParams(
-      organizationId: 'K6',
-      startDate: event.startDate,
-      endDate: event.endDate,
-    );
+    final datas = <(
+      GetThresholdByCategoryUseCaseParams,
+      FetchFirstTimeThroughUseCaseParams
+    )>[];
 
-    final (k1ThresholdsResult, k6ThresholdsResult, k1Result, k6Result) = await (
-      _getThresholdByCategoryUseCase(k1ThresholdParams),
-      _getThresholdByCategoryUseCase(k6ThresholdParams),
-      _fetchFirstTimeThroughUseCase(k1params),
-      _fetchFirstTimeThroughUseCase(k6params)
-    ).wait;
+    for (final organizationId in organizationIds) {
+      final thresholdParams = GetThresholdByCategoryUseCaseParams(
+        organizationId: organizationId,
+        startDate: event.startDate,
+        endDate: event.endDate,
+        category: 'FTT',
+        boxKey: 'L1.FTT.$organizationId.THRESHOLDS',
+      );
+      final dataParams = FetchFirstTimeThroughUseCaseParams(
+        organizationId: organizationId,
+        startDate: event.startDate,
+        endDate: event.endDate,
+      );
+      datas.add((thresholdParams, dataParams));
+    }
 
-    final k1Thresholds = k1ThresholdsResult.getOrElse(() => []);
-    final k6Thresholds = k6ThresholdsResult.getOrElse(() => []);
+    final result = await Future.wait([
+      for (final data in datas)
+        (
+          _getThresholdByCategoryUseCase(data.$1),
+          _fetchFirstTimeThroughUseCase(data.$2),
+        ).wait,
+    ]);
 
-    final firstTimeThroughs = <FirstTimeThroughEntity>[];
+    final combinedDatas = <(List<ThresholdEntity>, FirstTimeThroughEntity)>[];
     final failures = <Failure>[];
-    k1Result.fold(failures.add,
-        (firstTimeThrough) => firstTimeThroughs.add(firstTimeThrough));
-    k6Result.fold(failures.add,
-        (firstTimeThrough) => firstTimeThroughs.add(firstTimeThrough));
 
-    final isNotFound =
-        (failures.every((e) => e is NotFoundFailure) && failures.isNotEmpty) ||
-            (k1Thresholds.isEmpty && k6Thresholds.isEmpty);
+    for (var i = 0; i < organizationIds.length; i++) {
+      final (thresholdsResult, dataResult) = result[i];
 
-    if (isNotFound) {
-      return emit(const FetchFirstTimeThroughError(
-          NotFoundFailure(message: 'Data Not Found')));
+      thresholdsResult.fold(
+        (thresholdFailure) =>
+            emit(FetchFirstTimeThroughCategoryFailure(thresholdFailure)),
+        (thresholdList) {
+          ThresholdEntity? ftt;
+          ThresholdEntity? defectRate;
+          for (final e in thresholdList) {
+            final name = e.thresholdName.toLowerCase();
+            if (name == 'ftt') {
+              ftt = e;
+            } else if (name == 'defect rate') {
+              defectRate = e;
+            }
+
+            if (ftt != null && defectRate != null) {
+              break;
+            }
+          }
+
+          final thresholds = [
+            ftt ?? ThresholdEntity.empty(),
+            defectRate ?? ThresholdEntity.empty(),
+          ];
+
+          if (thresholds.contains(ThresholdEntity.empty())) {
+            return emit(
+                const FetchFirstTimeThroughCategoryFailure(NotFoundFailure()));
+          }
+
+          dataResult.fold(
+              failures.add,
+              (firstTimeThroughs) =>
+                  combinedDatas.add((thresholds, firstTimeThroughs)));
+        },
+      );
     }
 
-    if (firstTimeThroughs.length < 2) {
-      return emit(const FetchFirstTimeThroughError(
-          Failure(message: 'An error occurred')));
+    if (failures.isNotEmpty) {
+      final failureToEmit = failures.firstWhere((f) => f is! NotFoundFailure,
+          orElse: () => failures.first);
+
+      return emit(FetchFirstTimeThroughFailure(failureToEmit));
     }
 
-    emit(FetchFirstTimeThroughLoaded(
-      (firstTimeThroughs.first, k1Thresholds),
-      (firstTimeThroughs.last, k6Thresholds),
-    ));
+    emit(FetchFirstTimeThroughSuccess(datas: combinedDatas));
   }
 
   FutureOr<void> _fetchFirstTimeThroughCategory(
       FetchFirstTimeThroughCategoryEvent event,
       Emitter<CustomerPromiseState> emit) async {
-    emit(FetchFirstTimeThroughCategoryLoading());
+    emit(const FetchFirstTimeThroughCategoryLoading());
 
     final thresholdParams = GetThresholdByCategoryUseCaseParams(
       organizationId: event.organizationId,
@@ -181,91 +207,121 @@ class CustomerPromiseBloc
       _fetchFirstTimeThroughCategoriesUseCase(params)
     ).wait;
 
-    final thresholds = thresholdResult.getOrElse(() => []);
+    thresholdResult.fold(
+      (thresholdFailure) =>
+          emit(FetchFirstTimeThroughCategoryFailure(thresholdFailure)),
+      (thresholdList) {
+        ThresholdEntity? ftt;
+        ThresholdEntity? defectRate;
+        for (final e in thresholdList) {
+          final name = e.thresholdName.toLowerCase();
+          if (name == 'ftt') {
+            ftt = e;
+          } else if (name == 'defect rate') {
+            defectRate = e;
+          }
 
-    if (thresholds.isEmpty) {
-      final message =
-          'data ${event.organizationId} ${event.dataType} ${event.category} not found';
-      return emit(FetchFirstTimeThroughCategoryError(
-          NotFoundFailure(message: message.toUpperCase())));
-    }
+          if (ftt != null && defectRate != null) {
+            break;
+          }
+        }
 
-    result.fold(
-      (failure) => emit(FetchFirstTimeThroughCategoryError(failure)),
-      (categories) =>
-          emit(FetchFirstTimeThroughCategoryLoaded(categories, thresholds)),
+        final thresholds = [
+          ftt ?? ThresholdEntity.empty(),
+          defectRate ?? ThresholdEntity.empty(),
+        ];
+
+        if (thresholds.contains(ThresholdEntity.empty())) {
+          final message =
+              'data ${event.organizationId} ${event.dataType} ${event.category} not found';
+          return emit(FetchFirstTimeThroughCategoryFailure(
+              NotFoundFailure(message: message.toUpperCase())));
+        }
+
+        result.fold(
+            (resultFailure) =>
+                emit(FetchFirstTimeThroughCategoryFailure(resultFailure)),
+            (firstTimeThroughs) => firstTimeThroughs.isEmpty
+                ? emit(const FetchFirstTimeThroughCategoryFailure(
+                    NotFoundFailure()))
+                : emit(FetchFirstTimeThroughCategorySuccess(data: (
+                    event.dataType.toLowerCase().contains('ftt')
+                        ? thresholds.first
+                        : thresholds.last,
+                    firstTimeThroughs
+                  ))));
+      },
     );
   }
 
   FutureOr<void> _fetchSustainability(FetchSustainabilityEvent event,
       Emitter<CustomerPromiseState> emit) async {
-    emit(FetchSustainabilityLoading());
+    emit(const FetchSustainabilityLoading());
 
-    final k1ThresholdParams = GetThresholdByCategoryUseCaseParams(
-      organizationId: 'K1',
-      startDate: event.startDate,
-      endDate: event.endDate,
-      category: 'Sustainability',
-      boxKey: 'L1.SUSTAINABILITY.K1.THRESHOLDS',
-    );
-    final k6ThresholdParams = GetThresholdByCategoryUseCaseParams(
-      organizationId: 'K6',
-      startDate: event.startDate,
-      endDate: event.endDate,
-      category: 'Sustainability',
-      boxKey: 'L1.SUSTAINABILITY.K6.THRESHOLDS',
-    );
-    final k1Params = FetchSustainabilityUseCaseParams(
-      organizationId: 'K1',
-      startDate: event.startDate,
-      endDate: event.endDate,
-    );
-    final k6Params = FetchSustainabilityUseCaseParams(
-      organizationId: 'K6',
-      startDate: event.startDate,
-      endDate: event.endDate,
-    );
-    final (k1ThresholdsResult, k6ThresholdsResult, k1Result, k6Result) = await (
-      _getThresholdByCategoryUseCase(k1ThresholdParams),
-      _getThresholdByCategoryUseCase(k6ThresholdParams),
-      _fetchSustainabilityUseCase(k1Params),
-      _fetchSustainabilityUseCase(k6Params),
-    ).wait;
+    final datas = <(
+      GetThresholdByCategoryUseCaseParams,
+      FetchSustainabilityUseCaseParams
+    )>[];
 
-    final k1Thresholds = k1ThresholdsResult.getOrElse(() => []);
-    final k6Thresholds = k6ThresholdsResult.getOrElse(() => []);
+    for (final organizationId in organizationIds) {
+      final thresholdParams = GetThresholdByCategoryUseCaseParams(
+        organizationId: organizationId,
+        startDate: event.startDate,
+        endDate: event.endDate,
+        category: 'Sustainability',
+        boxKey: 'L1.SUSTAINABILITY.$organizationId.THRESHOLDS',
+      );
+      final dataParams = FetchSustainabilityUseCaseParams(
+        organizationId: organizationId,
+        startDate: event.startDate,
+        endDate: event.endDate,
+      );
+      datas.add((thresholdParams, dataParams));
+    }
 
-    final sustainabilities = <SustainabilityEntity>[];
+    final result = await Future.wait([
+      for (final data in datas)
+        (
+          _getThresholdByCategoryUseCase(data.$1),
+          _fetchSustainabilityUseCase(data.$2),
+        ).wait,
+    ]);
+
+    final combinedDatas = <(List<ThresholdEntity>, SustainabilityEntity)>[];
     final failures = <Failure>[];
-    k1Result.fold(failures.add,
-        (firstTimeThrough) => sustainabilities.add(firstTimeThrough));
-    k6Result.fold(failures.add,
-        (firstTimeThrough) => sustainabilities.add(firstTimeThrough));
+    bool _condition(ThresholdEntity e) =>
+        e.category.toLowerCase() == 'sustainability';
 
-    final isNotFound =
-        (failures.every((e) => e is NotFoundFailure) && failures.isNotEmpty) ||
-            (k1Thresholds.isEmpty && k6Thresholds.isEmpty);
+    for (var i = 0; i < organizationIds.length; i++) {
+      final (thresholdsResult, dataResult) = result[i];
+      final thresholds =
+          thresholdsResult.getOrElse(() => []).where(_condition).toList();
 
-    if (isNotFound) {
-      return emit(const FetchSustainabilityError(
-          NotFoundFailure(message: 'Data Not Found')));
+      if (thresholds.contains(ThresholdEntity.empty()) || thresholds.isEmpty) {
+        failures.add(const NotFoundFailure());
+        continue;
+      }
+
+      dataResult.fold(
+        failures.add,
+        (sustainabilities) => combinedDatas.add((thresholds, sustainabilities)),
+      );
     }
 
-    if (sustainabilities.length < 2) {
-      return emit(const FetchSustainabilityError(
-          Failure(message: 'An error occurred')));
+    if (failures.isNotEmpty) {
+      final failureToEmit = failures.firstWhere((f) => f is! NotFoundFailure,
+          orElse: () => failures.first);
+
+      return emit(FetchSustainabilityFailure(failureToEmit));
     }
 
-    emit(FetchSustainabilityLoaded(
-      (sustainabilities.first, k1Thresholds),
-      (sustainabilities.last, k6Thresholds),
-    ));
+    emit(FetchSustainabilitySuccess(datas: combinedDatas));
   }
 
   FutureOr<void> _fetchSustainabilityDetail(
       FetchSustainabilityDetailEvent event,
       Emitter<CustomerPromiseState> emit) async {
-    emit(FetchSustainabilityDetailLoading());
+    emit(const FetchSustainabilityDetailLoading());
 
     final thresholdParams = GetThresholdByCategoryUseCaseParams(
       organizationId: event.organizationId,
@@ -275,6 +331,11 @@ class CustomerPromiseBloc
       boxKey:
           'L2.SUSTAINABILITY.${event.organizationId}.${event.bucketName}.${event.groupName}.THRESHOLDS',
     );
+    final targetsParams = FetchTargetsUseCaseParams(
+      organizationId: event.organizationId,
+      startDate: event.startDate,
+      endDate: event.endDate,
+    );
     final params = FetchSustainabilityDetailUseCaseParams(
       organizationId: event.organizationId,
       startDate: event.startDate,
@@ -283,24 +344,41 @@ class CustomerPromiseBloc
       groupName: event.groupName,
     );
 
-    final (thresholdResult, result) = await (
+    final (thresholdResult, targetResult, result) = await (
       _getThresholdByCategoryUseCase(thresholdParams),
+      _fetchTargetsUseCase(targetsParams),
       _fetchSustainabilityDetailUseCase(params)
     ).wait;
 
-    final thresholds = thresholdResult.getOrElse(() => []);
+    thresholdResult.fold(
+      (thresholdFailure) =>
+          emit(FetchSustainabilityDetailFailure(thresholdFailure)),
+      (thresholdList) {
+        if (thresholdList.contains(ThresholdEntity.empty())) {
+          final message =
+              'data ${event.organizationId} ${event.groupName} not found';
+          return emit(FetchSustainabilityDetailFailure(
+              NotFoundFailure(message: message.toUpperCase())));
+        }
 
-    if (thresholds.isEmpty) {
-      final message =
-          'data ${event.organizationId} ${event.groupName} not found';
-      return emit(FetchSustainabilityDetailError(
-          NotFoundFailure(message: message.toUpperCase())));
-    }
+        targetResult.fold(
+            (targetFailure) =>
+                emit(FetchSustainabilityDetailFailure(targetFailure)),
+            (targetList) {
+          if (targetList.isEmpty) {
+            final message =
+                'data ${event.organizationId} ${event.groupName} not found';
+            return emit(FetchSustainabilityDetailFailure(
+                NotFoundFailure(message: message.toUpperCase())));
+          }
 
-    result.fold(
-      (failure) => emit(FetchSustainabilityDetailError(failure)),
-      (sustainabilityDetail) => emit(
-          FetchSustainabilityDetailLoaded(sustainabilityDetail, thresholds)),
+          result.fold(
+              (resultFailure) =>
+                  emit(FetchSustainabilityDetailFailure(resultFailure)),
+              (sustainability) => emit(FetchSustainabilityDetailSuccess(
+                  data: (thresholdList, targetList, sustainability))));
+        });
+      },
     );
   }
 
@@ -326,6 +404,7 @@ class CustomerPromiseBloc
         organizationId: organizationId,
         startDate: event.startDate,
         endDate: event.endDate,
+        boxKey: 'L1.ONTIMEPRODUCTION.$organizationId.THRESHOLD',
       );
 
       final (onTimeProductionsEither, thresholdsResult) = await (
@@ -339,8 +418,11 @@ class CustomerPromiseBloc
           return;
         },
         (r) {
-          allThresholds[organizationId] =
-              r.singleWhere((e) => e.thresholdName == 'FOTP');
+          if (r.isNotEmpty) {
+            allThresholds[organizationId] = r.singleWhere(
+              (threshold) => threshold.thresholdName == 'FOTP',
+            );
+          }
         },
       );
 
@@ -365,7 +447,7 @@ class CustomerPromiseBloc
     } else {
       emit(FetchOnTimeProductionFailure(
         failure: const NotFoundFailure(
-          message: 'On Time Production Data Not Found',
+          message: 'Data Not Found',
         ),
       ));
     }
@@ -377,70 +459,68 @@ class CustomerPromiseBloc
   ) async {
     emit(FetchCostDefectByOrganizationLoading());
 
-    final allCostDefects = <String, List<CostDefectOrganizationEntity>>{};
-    final allThresholds = <String, List<ThresholdEntity>>{};
+    bool _condition(ThresholdEntity e) =>
+        e.thresholdName.toLowerCase() == 'concp' ||
+        e.thresholdName.toLowerCase() == 'qc detection' ||
+        e.thresholdName.toLowerCase() == 'qc accuracy';
 
-    for (var organizationId in organizationIds) {
-      final fetchCostDefectByOrganizationUseCaseParams =
-          FetchCostDefectByOrganizationUseCaseParams(
-        organizationId: organizationId,
-        startDate: event.startDate,
-        endDate: event.endDate,
-      );
+    final k1ThresholdsParams = GetThresholdByCategoryUseCaseParams(
+      organizationId: 'K1',
+      startDate: event.startDate,
+      endDate: event.endDate,
+      boxKey: 'L1.COST_DEFECT.K1.THRESHOLDS',
+    );
+    final k6ThresholdsParams = GetThresholdByCategoryUseCaseParams(
+      organizationId: 'K6',
+      startDate: event.startDate,
+      endDate: event.endDate,
+      boxKey: 'L1.COST_DEFECT.K6.THRESHOLDS',
+    );
 
-      final getThresholdByCategoryUseCaseParams =
-          GetThresholdByCategoryUseCaseParams(
-        organizationId: organizationId,
-        startDate: event.startDate,
-        endDate: event.endDate,
-      );
+    final k1Params = FetchCostDefectByOrganizationUseCaseParams(
+      organizationId: 'K1',
+      startDate: event.startDate,
+      endDate: event.endDate,
+    );
+    final k6Params = FetchCostDefectByOrganizationUseCaseParams(
+      organizationId: 'K6',
+      startDate: event.startDate,
+      endDate: event.endDate,
+    );
 
-      final (costDefectsEither, thresholdsResult) = await (
-        _fetchCostDefectByOrganizationUseCase(
-            fetchCostDefectByOrganizationUseCaseParams),
-        _getThresholdByCategoryUseCase(getThresholdByCategoryUseCaseParams),
-      ).wait;
+    final (k1ThresholdsResult, k6ThresholdsResult, k1Result, k6Result) = await (
+      _getThresholdByCategoryUseCase(k1ThresholdsParams),
+      _getThresholdByCategoryUseCase(k6ThresholdsParams),
+      _fetchCostDefectByOrganizationUseCase(k1Params),
+      _fetchCostDefectByOrganizationUseCase(k6Params),
+    ).wait;
 
-      thresholdsResult.fold(
-        (l) {
-          emit(FetchOnTimeProductionFailure(failure: l));
-          return;
-        },
-        (r) {
-          allThresholds[organizationId] = r
-              .where((e) =>
-                  e.thresholdName == 'CoNCP' ||
-                  e.thresholdName == 'QC Detection' ||
-                  e.thresholdName == 'QC Accuracy')
-              .toList();
-        },
-      );
+    final k1Thresholds = k1ThresholdsResult.getOrElse(() => []);
+    final k6Thresholds = k6ThresholdsResult.getOrElse(() => []);
 
-      costDefectsEither.fold(
-        (l) {
-          emit(FetchOnTimeProductionFailure(failure: l));
-          return;
-        },
-        (r) {
-          allCostDefects[organizationId] = r;
-        },
-      );
+    final costDefects = <List<CostDefectOrganizationEntity>>[];
+    final failures = <Failure>[];
+    k1Result.fold(failures.add, costDefects.add);
+    k6Result.fold(failures.add, costDefects.add);
+
+    final isNotFound =
+        (failures.every((e) => e is NotFoundFailure) && failures.isNotEmpty) ||
+            (k1Thresholds.isEmpty && k6Thresholds.isEmpty);
+
+    if (isNotFound) {
+      return emit(const FetchCostDefectByOrganizationFailure(
+          failure: NotFoundFailure(message: 'Data Not Found')));
     }
 
-    log('result _fetchCostDefectByOrganizationEvent: $allCostDefects, $allThresholds');
-
-    if (allCostDefects.isNotEmpty && allThresholds.isNotEmpty) {
-      emit(FetchCostDefectByOrganizationSuccess(
-        allCostDefects: allCostDefects,
-        allThresholds: allThresholds,
-      ));
-    } else {
-      emit(FetchCostDefectByOrganizationFailure(
-        failure: const NotFoundFailure(
-          message: 'Cost Defect Data Not Found',
-        ),
-      ));
+    if (costDefects.length < 2) {
+      return emit(const FetchCostDefectByOrganizationFailure(
+          failure: Failure(message: 'An error occurred')));
     }
+
+    emit(FetchCostDefectByOrganizationSuccess(
+      k1Datas: (costDefects.first, k1Thresholds.where(_condition).toList()),
+      k6Datas: (costDefects.last, k6Thresholds.where(_condition).toList()),
+    ));
   }
 
   FutureOr<void> _fetchCostDefectDetailsEvent(
@@ -461,6 +541,7 @@ class CustomerPromiseBloc
       organizationId: event.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
+      boxKey: 'L2.COST_DEFECT.${event.organizationId}.CONCP.THRESHOLDS',
     );
 
     final (costDefectsEither, thresholdsResult) = await (
@@ -468,29 +549,22 @@ class CustomerPromiseBloc
       _getThresholdByCategoryUseCase(getThresholdByCategoryUseCaseParams),
     ).wait;
 
-    ThresholdEntity? threshold;
+    final thresholds = thresholdsResult.getOrElse(() => []);
 
-    thresholdsResult.fold(
-      (l) {
-        emit(FetchCostDefectDetailsFailure(failure: l));
-        return;
-      },
-      (r) {
-        threshold = r.singleWhere((e) => e.thresholdName == 'CoNCP');
-      },
-    );
+    if (thresholds.isEmpty) {
+      return emit(const FetchCostDefectDetailsFailure(
+        failure: NotFoundFailure(message: 'Data Not Found'),
+      ));
+    }
 
     costDefectsEither.fold(
-      (l) {
-        emit(FetchCostDefectDetailsFailure(failure: l));
-        return;
-      },
-      (r) {
-        emit(FetchCostDefectDetailsSuccess(
-          costDefects: r,
-          threshold: threshold!,
-        ));
-      },
+      (l) => emit(FetchCostDefectDetailsFailure(failure: l)),
+      (r) => emit(FetchCostDefectDetailsSuccess(
+        costDefects: r,
+        threshold: thresholds
+            .singleWhere((e) => e.thresholdName.toLowerCase() == 'concp'),
+        thresholds: thresholds,
+      )),
     );
   }
 
@@ -512,6 +586,7 @@ class CustomerPromiseBloc
       organizationId: event.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
+      boxKey: 'L2.COST_DEFECT.${event.organizationId}.HFPA.THRESHOLDS',
     );
 
     final (costDefectsEither, thresholdsResult) = await (
@@ -520,29 +595,22 @@ class CustomerPromiseBloc
       _getThresholdByCategoryUseCase(getThresholdByCategoryUseCaseParams),
     ).wait;
 
-    ThresholdEntity? threshold;
+    final thresholds = thresholdsResult.getOrElse(() => []);
 
-    thresholdsResult.fold(
-      (l) {
-        emit(FetchCostDefectDetailsFailure(failure: l));
-        return;
-      },
-      (r) {
-        threshold = r.singleWhere((e) => e.thresholdName == 'QC Detection');
-      },
-    );
+    if (thresholds.isEmpty) {
+      return emit(const FetchCostDefectDetailsFailure(
+        failure: NotFoundFailure(message: 'Data Not Found'),
+      ));
+    }
 
     costDefectsEither.fold(
-      (l) {
-        emit(FetchCostDefectDetailsFailure(failure: l));
-        return;
-      },
-      (r) {
-        emit(FetchCostDefectDetailsSuccess(
-          costDefects: r,
-          threshold: threshold!,
-        ));
-      },
+      (l) => emit(FetchCostDefectDetailsFailure(failure: l)),
+      (r) => emit(FetchCostDefectDetailsSuccess(
+        costDefects: r,
+        threshold: thresholds.singleWhere(
+            (e) => e.thresholdName.toLowerCase() == 'qc detection'),
+        thresholds: thresholds,
+      )),
     );
   }
 
@@ -564,6 +632,7 @@ class CustomerPromiseBloc
       organizationId: event.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
+      boxKey: 'L2.COST_DEFECT.${event.organizationId}.QC.THRESHOLDS',
     );
 
     final (costDefectsEither, thresholdsResult) = await (
@@ -571,29 +640,22 @@ class CustomerPromiseBloc
       _getThresholdByCategoryUseCase(getThresholdByCategoryUseCaseParams),
     ).wait;
 
-    ThresholdEntity? threshold;
+    final thresholds = thresholdsResult.getOrElse(() => []);
 
-    thresholdsResult.fold(
-      (l) {
-        emit(FetchCostDefectDetailsFailure(failure: l));
-        return;
-      },
-      (r) {
-        threshold = r.singleWhere((e) => e.thresholdName == 'QC Accuracy');
-      },
-    );
+    if (thresholds.isEmpty) {
+      return emit(const FetchCostDefectDetailsFailure(
+        failure: NotFoundFailure(message: 'Data Not Found'),
+      ));
+    }
 
     costDefectsEither.fold(
-      (l) {
-        emit(FetchCostDefectDetailsFailure(failure: l));
-        return;
-      },
-      (r) {
-        emit(FetchCostDefectDetailsSuccess(
-          costDefects: r,
-          threshold: threshold!,
-        ));
-      },
+      (l) => emit(FetchCostDefectDetailsFailure(failure: l)),
+      (r) => emit(FetchCostDefectDetailsSuccess(
+        costDefects: r,
+        threshold: thresholds
+            .singleWhere((e) => e.thresholdName.toLowerCase() == 'qc accuracy'),
+        thresholds: thresholdsResult.getOrElse(() => []),
+      )),
     );
   }
 
@@ -603,47 +665,45 @@ class CustomerPromiseBloc
   ) async {
     emit(FetchCostingMiScoreLoading());
 
-    final fetchCostingMiScoreUseCaseParams = FetchCostingMiScoreUseCaseParams(
+    final params = FetchCostingMiScoreUseCaseParams(
       organizationId: event.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
     );
 
-    final getThresholdByCategoryUseCaseParams =
-        GetThresholdByCategoryUseCaseParams(
+    final threholdsParams = GetThresholdByCategoryUseCaseParams(
       organizationId: event.organizationId,
       startDate: event.startDate,
       endDate: event.endDate,
+      category: 'mi score',
+      boxKey: 'L1.COSTING_MI_SCORE.${event.organizationId}.THRESHOLDS',
     );
 
-    final (costDefectsEither, thresholdsResult) = await (
-      _fetchCostingMiScoreUseCase(fetchCostingMiScoreUseCaseParams),
-      _getThresholdByCategoryUseCase(getThresholdByCategoryUseCaseParams),
+    final (thresholdsResults, result) = await (
+      _getThresholdByCategoryUseCase(threholdsParams),
+      _fetchCostingMiScoreUseCase(params),
     ).wait;
 
-    ThresholdEntity? threshold;
+    final thresholds = thresholdsResults.getOrElse(() => []);
 
-    thresholdsResult.fold(
-      (l) {
-        emit(FetchCostingMiScoreFailure(failure: l));
-        return;
-      },
-      (r) {
-        threshold = r.singleWhere((e) => e.thresholdName == 'MI Score');
-      },
-    );
+    final costingMiScores = <CostingMiScoreEntity>[];
+    final failures = <Failure>[];
 
-    costDefectsEither.fold(
-      (l) {
-        emit(FetchCostingMiScoreFailure(failure: l));
-        return;
-      },
-      (r) {
-        emit(FetchCostingMiScoreSuccess(
-          costingMiScores: r,
-          threshold: threshold!,
-        ));
-      },
-    );
+    result.fold(failures.add, costingMiScores.addAll);
+
+    final isNotFound =
+        (failures.every((e) => e is NotFoundFailure) && failures.isNotEmpty) ||
+            thresholds.isEmpty;
+
+    if (isNotFound) {
+      return emit(const FetchCostingMiScoreFailure(
+          failure: NotFoundFailure(message: 'Data Not Found')));
+    }
+
+    emit(FetchCostingMiScoreSuccess(
+      costingMiScores: costingMiScores,
+      thresholds: thresholds,
+      threshold: thresholds.first,
+    ));
   }
 }

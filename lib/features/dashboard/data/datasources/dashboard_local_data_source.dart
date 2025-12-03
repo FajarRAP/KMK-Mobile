@@ -3,19 +3,15 @@ import 'package:hive_ce/hive.dart';
 import '../../../../core/configs/constants/hive_box.dart';
 import '../../../../core/exceptions/exceptions.dart';
 import '../../domain/entities/summary_entity.dart';
-import '../../domain/usecases/fetch_dashboard_summaries_use_case.dart';
+import '../../domain/usecases/fetch_dashboard_summaries_map_use_case.dart';
 import '../models/summary_model.dart';
 
 abstract interface class DashboardLocalDataSource {
-  Future<void> cacheDashboardSummaries(
-      FetchDashboardSummariesUseCaseParams params, List<SummaryEntity> entites);
-  Future<List<SummaryEntity>> fetchDashboardSummaries(
-      FetchDashboardSummariesUseCaseParams params);
   Future<void> cacheDashboardSummariesMap(
-      FetchDashboardSummariesUseCaseParams params,
+      FetchDashboardSummariesMapUseCaseParams params,
       Map<String, SummaryEntity> entities);
   Future<Map<String, SummaryEntity>> fetchDashboardSummariesMap(
-      FetchDashboardSummariesUseCaseParams params);
+      FetchDashboardSummariesMapUseCaseParams params);
 }
 
 class DashboardLocalDataSourceImpl implements DashboardLocalDataSource {
@@ -24,39 +20,8 @@ class DashboardLocalDataSourceImpl implements DashboardLocalDataSource {
   final HiveInterface hive;
 
   @override
-  Future<void> cacheDashboardSummaries(
-      FetchDashboardSummariesUseCaseParams params,
-      List<SummaryEntity> entites) async {
-    try {
-      final box = hive.box(HiveBox.dataBox);
-      await box.put(
-        'DASHBOARD',
-        entites.map(SummaryModel.fromEntity).toList(),
-      );
-    } catch (e) {
-      throw CacheException(message: '$e');
-    }
-  }
-
-  @override
-  Future<List<SummaryEntity>> fetchDashboardSummaries(
-      FetchDashboardSummariesUseCaseParams params) async {
-    try {
-      final box = hive.box(HiveBox.dataBox);
-      final result = box.get(
-        'DASHBOARD',
-        defaultValue: <SummaryEntity>[],
-      );
-
-      return List<SummaryModel>.from(result).map((e) => e.toEntity()).toList();
-    } catch (e) {
-      throw CacheException(message: '$e');
-    }
-  }
-
-  @override
   Future<void> cacheDashboardSummariesMap(
-      FetchDashboardSummariesUseCaseParams params,
+      FetchDashboardSummariesMapUseCaseParams params,
       Map<String, SummaryEntity> entities) async {
     try {
       final box = hive.box(HiveBox.dataBox);
@@ -72,7 +37,7 @@ class DashboardLocalDataSourceImpl implements DashboardLocalDataSource {
 
   @override
   Future<Map<String, SummaryEntity>> fetchDashboardSummariesMap(
-      FetchDashboardSummariesUseCaseParams params) async {
+      FetchDashboardSummariesMapUseCaseParams params) async {
     try {
       final box = hive.box(HiveBox.dataBox);
       final result = box.get(

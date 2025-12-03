@@ -34,12 +34,12 @@ import '../../features/dashboard/data/datasources/dashboard_remote_data_source.d
 import '../../features/dashboard/data/repositories/dashboard_repository_impl.dart';
 import '../../features/dashboard/domain/repositories/dashboard_repository.dart';
 import '../../features/dashboard/domain/usecases/fetch_dashboard_summaries_map_use_case.dart';
-import '../../features/dashboard/domain/usecases/fetch_dashboard_summaries_use_case.dart';
 import '../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
 import '../../features/health_and_safety/data/datasources/health_safety_local_data_source.dart';
 import '../../features/health_and_safety/data/datasources/health_safety_remote_data_source.dart';
 import '../../features/health_and_safety/data/repositories/health_safety_repository_impl.dart';
 import '../../features/health_and_safety/domain/repositories/health_safety_repository.dart';
+import '../../features/health_and_safety/domain/usecases/fetch_audit_compliance_details_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_audit_compliance_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_audit_findings_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/fetch_near_miss_details_use_case.dart';
@@ -47,6 +47,7 @@ import '../../features/health_and_safety/domain/usecases/fetch_near_miss_use_cas
 import '../../features/health_and_safety/domain/usecases/get_accidents_by_organization_use_case.dart';
 import '../../features/health_and_safety/domain/usecases/get_accidents_details_use_case.dart';
 import '../../features/health_and_safety/presentation/bloc/health_safety_bloc.dart';
+import '../../features/manufacturing/data/datasources/local/manufacturing_local_data_source.dart';
 import '../../features/manufacturing/data/datasources/remote/manufacturing_remote_data_source.dart';
 import '../../features/manufacturing/data/repositories/manufacturing_repository_impl.dart';
 import '../../features/manufacturing/domain/repositories/manufacturing_repository.dart';
@@ -56,14 +57,25 @@ import '../../features/manufacturing/domain/usecases/get_production_by_building_
 import '../../features/manufacturing/domain/usecases/get_production_by_organization_use_case.dart';
 import '../../features/manufacturing/domain/usecases/get_setting_ratio_by_building_use_case.dart';
 import '../../features/manufacturing/domain/usecases/get_setting_ratio_by_organization_use_case.dart';
-import '../../features/manufacturing/domain/usecases/get_setting_ratio_threshold_use_case.dart';
 import '../../features/manufacturing/presentation/bloc/manufacturing_bloc.dart';
-import '../configs/constants/api_endpoints.dart';
+import '../configs/constants/constants.dart';
+import '../data/datasources/local/target_local_data_source.dart';
+import '../data/datasources/local/theme_local_data_source.dart';
 import '../data/datasources/local/threshold_local_data_source.dart';
+import '../data/datasources/remote/target_remote_data_source.dart';
 import '../data/datasources/remote/threshold_remote_data_source.dart';
+import '../data/repositories/target_repository_impl.dart';
+import '../data/repositories/theme_repository_impl.dart';
 import '../data/repositories/threshold_repository_impl.dart';
+import '../domain/repositories/target_repository.dart';
+import '../domain/repositories/theme_repository.dart';
 import '../domain/repositories/threshold_repository.dart';
+import '../domain/usecases/cache_theme_mode_use_case.dart';
+import '../domain/usecases/clear_theme_mode_use_case.dart';
+import '../domain/usecases/fetch_targets_use_case.dart';
+import '../domain/usecases/get_theme_mode_use_case.dart';
 import '../domain/usecases/get_threshold_by_category_use_case.dart';
+import '../network/dio_client.dart';
 import '../network/interceptors.dart';
 import '../presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../presentation/blocs/network_info/network_info_cubit.dart';
@@ -84,15 +96,7 @@ Future<void> initDependencies() async {
         internetConnectionChecker: InternetConnectionChecker.instance))
     ..registerLazySingleton(() => NetworkInfoCubit(injection()));
 
-  injection.registerLazySingleton<Dio>(
-    () => Dio(
-      BaseOptions(
-        baseUrl: apiUrl,
-        connectTimeout: const Duration(seconds: 10),
-        receiveTimeout: const Duration(seconds: 6),
-      ),
-    ),
-  );
+  injection.registerLazySingleton<Dio>(() => dioClient);
 
   injection.registerLazySingleton<FirebaseMessagingService>(
     () => FirebaseMessagingService(),
@@ -106,9 +110,18 @@ Future<void> initDependencies() async {
     () => DateFilterBloc(),
   );
 
-  injection.registerLazySingleton<ThemeBloc>(
-    () => ThemeBloc(),
-  );
+  injection
+    ..registerLazySingleton<ThemeLocalDataSource>(
+        () => ThemeLocalDataSourceImpl(hive: injection()))
+    ..registerLazySingleton<ThemeRepository>(
+        () => ThemeRepositoryImpl(themeLocalDataSource: injection()))
+    ..registerSingleton(CacheThemeModeUseCase(themeRepository: injection()))
+    ..registerSingleton(ClearThemeModeUseCase(themeRepository: injection()))
+    ..registerSingleton(GetThemeModeUseCase(themeRepository: injection()))
+    ..registerLazySingleton(() => ThemeBloc(
+        cacheThemeModeUseCase: injection(),
+        clearThemeModeUseCase: injection(),
+        getThemeModeUseCase: injection()));
 
   injection
     ..registerLazySingleton<ThresholdLocalDataSource>(
@@ -121,6 +134,17 @@ Future<void> initDependencies() async {
         networkInfoService: injection()))
     ..registerLazySingleton<GetThresholdByCategoryUseCase>(
         () => GetThresholdByCategoryUseCase(thresholdRepository: injection()));
+
+  injection
+    ..registerLazySingleton<TargetLocalDataSource>(
+        () => TargetLocalDataSourceImpl(hive: injection()))
+    ..registerLazySingleton<TargetRemoteDataSource>(
+        () => TargetRemoteDataSourceImpl(dio: injection()))
+    ..registerLazySingleton<TargetRepository>(() => TargetRepositoryImpl(
+        localDataSource: injection(),
+        remoteDataSource: injection(),
+        networkInfoService: injection()))
+    ..registerSingleton(FetchTargetsUseCase(targetRepository: injection()));
 
   /// Feature - Authentication
   injectAuthentication();
@@ -198,12 +222,9 @@ void injectDashboard() {
         dashboardRemoteDataSource: injection(),
         networkInfoService: injection()))
     ..registerSingleton(
-        FetchDashboardSummariesUseCase(dashboardRepository: injection()))
-    ..registerSingleton(
         FetchDashboardSummariesMapUseCase(dashboardRepository: injection()))
     ..registerLazySingleton(
       () => DashboardBloc(
-          fetchDashboardSummariesUseCase: injection(),
           fetchDashboardSummariesMapUseCase: injection(),
           getThresholdByCategoryUseCase: injection()),
     );
@@ -220,32 +241,35 @@ void injectCustomerPromise() {
             customerPromiseLocalDataSource: injection(),
             customerPromiseRemoteDataSource: injection(),
             networkInfoService: injection()))
-    ..registerLazySingleton<CustomerPromiseBloc>(
-      () => CustomerPromiseBloc(
-        fetchFirstTimeThroughUseCase:
-            FetchFirstTimeThroughUseCase(repository: injection()),
-        fetchFirstTimeThroughCategoriesUseCase:
-            FetchFirstTimeThroughCategoriesUseCase(repository: injection()),
-        fetchSustainabilityUseCase:
-            FetchSustainabilityUseCase(repository: injection()),
-        fetchSustainabilityDetailUseCase:
-            FetchSustainabilityDetailUseCase(repository: injection()),
-        getThresholdByCategoryUseCase:
-            GetThresholdByCategoryUseCase(thresholdRepository: injection()),
-        fetchOnTimeProductionUseCase:
-            FetchOnTimeProductionUseCase(repository: injection()),
-        fetchCostDefectByOrganizationUseCase:
-            FetchCostDefectByOrganizationUseCase(repository: injection()),
-        fetchCostDefectDetailsUseCase:
-            FetchCostDefectDetailsUseCase(repository: injection()),
-        fetchCostDefectQcDetectionUseCase:
-            FetchCostDefectQcDetectionUseCase(repository: injection()),
-        fetchCostDefectQcAccuracyUseCase:
-            FetchCostDefectQcAccuracyUseCase(repository: injection()),
-        fetchCostingMiScoreUseCase:
-            FetchCostingMiScoreUseCase(repository: injection()),
-      ),
-    );
+    ..registerSingleton(FetchFirstTimeThroughUseCase(repository: injection()))
+    ..registerSingleton(
+        FetchFirstTimeThroughCategoriesUseCase(repository: injection()))
+    ..registerSingleton(FetchSustainabilityUseCase(repository: injection()))
+    ..registerSingleton(
+        FetchSustainabilityDetailUseCase(repository: injection()))
+    ..registerSingleton(FetchOnTimeProductionUseCase(repository: injection()))
+    ..registerSingleton(
+        FetchCostDefectByOrganizationUseCase(repository: injection()))
+    ..registerSingleton(FetchCostDefectDetailsUseCase(repository: injection()))
+    ..registerSingleton(
+        FetchCostDefectQcDetectionUseCase(repository: injection()))
+    ..registerSingleton(
+        FetchCostDefectQcAccuracyUseCase(repository: injection()))
+    ..registerSingleton(FetchCostingMiScoreUseCase(repository: injection()))
+    ..registerLazySingleton<CustomerPromiseBloc>(() => CustomerPromiseBloc(
+        fetchFirstTimeThroughUseCase: injection(),
+        fetchFirstTimeThroughCategoriesUseCase: injection(),
+        fetchSustainabilityUseCase: injection(),
+        fetchSustainabilityDetailUseCase: injection(),
+        getThresholdByCategoryUseCase: injection(),
+        fetchOnTimeProductionUseCase: injection(),
+        fetchCostDefectByOrganizationUseCase: injection(),
+        fetchCostDefectDetailsUseCase: injection(),
+        fetchCostDefectQcDetectionUseCase: injection(),
+        fetchCostDefectQcAccuracyUseCase: injection(),
+        fetchCostingMiScoreUseCase: injection(),
+        fetchTargetsUseCase: injection(),
+        organizationIds: Constants.organizationIds));
 }
 
 void injectHealthAndSafety() {
@@ -260,6 +284,8 @@ void injectHealthAndSafety() {
             healthSafetyRemoteDataSource: injection(),
             networkInfoService: injection()))
     ..registerSingleton(FetchAuditComplianceUseCase(repository: injection()))
+    ..registerSingleton(
+        FetchAuditComplianceDetailsUseCase(repository: injection()))
     ..registerSingleton(FetchAuditFindingsUseCase(repository: injection()))
     ..registerSingleton(FetchNearMissUseCase(repository: injection()))
     ..registerSingleton(FetchNearMissDetailsUseCase(repository: injection()))
@@ -267,22 +293,28 @@ void injectHealthAndSafety() {
         GetAccidentsByOrganizationUseCase(repository: injection()))
     ..registerSingleton(GetAccidentsDetailsUseCase(repository: injection()))
     ..registerLazySingleton<HealthSafetyBloc>(() => HealthSafetyBloc(
-          fetchAuditComplianceUseCase: injection(),
-          fetchAuditFindingsUseCase: injection(),
-          fetchNearMissUseCase: injection(),
-          fetchNearMissDetailsUseCase: injection(),
-          getThresholdByCategoryUseCase: injection(),
-          getAccidentsByOrganizationUseCase: injection(),
-          getAccidentsDetailsUseCase: injection(),
-        ));
+        fetchAuditComplianceUseCase: injection(),
+        fetchAuditComplianceDetailsUseCase: injection(),
+        fetchAuditFindingsUseCase: injection(),
+        fetchNearMissUseCase: injection(),
+        fetchNearMissDetailsUseCase: injection(),
+        getThresholdByCategoryUseCase: injection(),
+        getAccidentsByOrganizationUseCase: injection(),
+        getAccidentsDetailsUseCase: injection(),
+        organizationIds: Constants.organizationIds));
 }
 
 void injectManufacturing() {
   injection
+    ..registerLazySingleton<ManufacturingLocalDataSource>(
+        () => ManufacturingLocalDataSourceImpl(hive: injection()))
     ..registerLazySingleton<ManufacturingRemoteDataSource>(
         () => ManufacturingRemoteDataSourceImpl(client: injection()))
     ..registerLazySingleton<ManufacturingRepository>(() =>
-        ManufacturingRepositoryImpl(manufacturingRemoteDataSource: injection()))
+        ManufacturingRepositoryImpl(
+            manufacturingLocalDataSource: injection(),
+            manufacturingRemoteDataSource: injection(),
+            networkInfoService: injection()))
     ..registerLazySingleton<GetProductionByOrganizationUseCase>(() =>
         GetProductionByOrganizationUseCase(
             manufacturingRepository: injection()))
@@ -292,8 +324,6 @@ void injectManufacturing() {
         () => GetSettingRatioByOrganizationUseCase(repository: injection()))
     ..registerLazySingleton<GetSettingRatioByBuildingUseCase>(
         () => GetSettingRatioByBuildingUseCase(repository: injection()))
-    ..registerLazySingleton<GetSettingRatioThresholdUseCase>(
-        () => GetSettingRatioThresholdUseCase(repository: injection()))
     ..registerLazySingleton<GetCostBudgetByOrganizationUseCase>(
         () => GetCostBudgetByOrganizationUseCase(repository: injection()))
     ..registerLazySingleton<GetCostBudgetByCategoryUseCase>(
@@ -305,9 +335,9 @@ void injectManufacturing() {
         getThresholdByCategoryUseCase: injection(),
         getSettingRatioByOrganizationUseCase: injection(),
         getSettingRatioByBuildingUseCase: injection(),
-        getSettingRatioThresholdUseCase: injection(),
         getCostBudgetByOrganizationUseCase: injection(),
         getCostBudgetByCategoryUseCase: injection(),
+        organizationIds: Constants.organizationIds,
       ),
     );
 }

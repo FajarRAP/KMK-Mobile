@@ -14,14 +14,18 @@ class RouterObserver extends NavigatorObserver {
   void didPush(Route route, Route? previousRoute) {
     super.didPush(route, previousRoute);
 
-    log('Navigated to ${route.settings.name} from ${previousRoute?.settings.name}');
+    log(
+      'Navigated to ${route.settings.name} from ${previousRoute?.settings.name}',
+    );
   }
 
   @override
   void didPop(Route route, Route? previousRoute) {
     super.didPop(route, previousRoute);
 
-    log('Navigated back to ${previousRoute?.settings.name} from ${route.settings.name}');
+    log(
+      'Navigated back to ${previousRoute?.settings.name} from ${route.settings.name}',
+    );
 
     final routeName = route.settings.name ?? '';
 
@@ -53,21 +57,12 @@ class RouterObserver extends NavigatorObserver {
                 );
                 break;
               case 'L2':
-                manufacturingBloc
-                  ..add(
-                    GetProductionByOrganizationEvent(
-                      organizationId: 'K1',
-                      startDate: dateFilterBloc.startDate,
-                      endDate: dateFilterBloc.endDate,
-                    ),
-                  )
-                  ..add(
-                    GetProductionByOrganizationEvent(
-                      organizationId: 'K6',
-                      startDate: dateFilterBloc.startDate,
-                      endDate: dateFilterBloc.endDate,
-                    ),
-                  );
+                manufacturingBloc.add(
+                  GetProductionByOrganizationEvent(
+                    startDate: dateFilterBloc.startDate,
+                    endDate: dateFilterBloc.endDate,
+                  ),
+                );
                 break;
             }
             break;
@@ -84,21 +79,12 @@ class RouterObserver extends NavigatorObserver {
                 );
                 break;
               case 'L2':
-                manufacturingBloc
-                  ..add(
-                    GetSettingRatioByOrganizationEvent(
-                      organizationId: 'K1',
-                      startDate: dateFilterBloc.startDate,
-                      endDate: dateFilterBloc.endDate,
-                    ),
-                  )
-                  ..add(
-                    GetSettingRatioByOrganizationEvent(
-                      organizationId: 'K6',
-                      startDate: dateFilterBloc.startDate,
-                      endDate: dateFilterBloc.endDate,
-                    ),
-                  );
+                manufacturingBloc.add(
+                  GetSettingRatioByOrganizationEvent(
+                    startDate: dateFilterBloc.startDate,
+                    endDate: dateFilterBloc.endDate,
+                  ),
+                );
                 break;
             }
             break;
@@ -115,13 +101,12 @@ class RouterObserver extends NavigatorObserver {
                 );
                 break;
               case 'L2':
-                manufacturingBloc
-                  ..add(
-                    GetCostBudgetByOrganizationEvent(
-                      startDate: dateFilterBloc.startDate,
-                      endDate: dateFilterBloc.endDate,
-                    ),
-                  );
+                manufacturingBloc..add(
+                  GetCostBudgetByOrganizationEvent(
+                    startDate: dateFilterBloc.startDate,
+                    endDate: dateFilterBloc.endDate,
+                  ),
+                );
                 break;
             }
             break;
@@ -261,6 +246,14 @@ class RouterObserver extends NavigatorObserver {
                   ),
                 );
                 break;
+              case 'L2':
+                healthSafetyBloc.add(
+                  FetchNearMissEvent(
+                    startDate: dateFilterBloc.startDate,
+                    endDate: dateFilterBloc.endDate,
+                  ),
+                );
+                break;
             }
             break;
           case 'audit-compliance':
@@ -272,6 +265,14 @@ class RouterObserver extends NavigatorObserver {
                     startDate: dateFilterBloc.startDate,
                     endDate: dateFilterBloc.endDate,
                     periodCategory: 'WEEKLY',
+                  ),
+                );
+                break;
+              case 'L2':
+                healthSafetyBloc.add(
+                  FetchAuditComplianceEvent(
+                    startDate: dateFilterBloc.startDate,
+                    endDate: dateFilterBloc.endDate,
                   ),
                 );
                 break;

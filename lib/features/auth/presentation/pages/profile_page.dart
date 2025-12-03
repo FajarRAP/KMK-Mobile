@@ -1,16 +1,16 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/configs/assets/app_images.dart';
-import '../../../../core/configs/constants/constants.dart';
 import '../../../../core/configs/router/app_router.dart';
 import '../../../../core/configs/theme/app_colors.dart';
-import '../../../../core/configs/theme/app_theme.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../../../core/presentation/blocs/theme/theme_bloc.dart';
+import '../../../../core/presentation/widgets/loading_indicator.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/user_entity.dart';
 import '../bloc/auth_bloc.dart';
@@ -23,86 +23,100 @@ class ProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final authBloc = context.read<AuthBloc>();
 
-    return Scaffold(
-      body: BlocBuilder<AuthBloc, AuthState>(
-        bloc: authBloc..add(const GetUserEvent()),
-        buildWhen: (previous, current) => current is GetUser,
-        builder: (context, state) {
-          if (state is GetUserLoading) {
-            return const Center(
-              child: CircularProgressIndicator.adaptive(),
-            );
-          }
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) {
+          SystemNavigator.pop();
+        }
+      },
+      child: Scaffold(
+        body: BlocBuilder<AuthBloc, AuthState>(
+          bloc: authBloc..add(const GetUserEvent()),
+          buildWhen: (previous, current) => current is GetUser,
+          builder: (context, state) {
+            if (state is GetUserLoading) {
+              return const LoadingIndicator();
+            }
 
-          if (state is GetUserLoaded) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(
-                  height: 500.h,
-                  child: Stack(
-                    children: [
-                      BlocBuilder<ThemeBloc, ThemeData>(
-                        builder: (context, theme) {
-                          return Container(
-                            alignment: Alignment.center,
-                            height: 147.h,
-                            width: double.infinity,
-                            decoration: theme == AppTheme.lightTheme
-                                ? BoxDecoration(
-                                    gradient: LinearGradient(
-                                      colors: [
-                                        context.colors.primaryPurple,
-                                        context.colors.primaryBlue
-                                      ],
+            if (state is GetUserLoaded) {
+              return LayoutBuilder(
+                builder: (context, constraints) {
+                  final screenHeight = constraints.maxHeight;
+
+                  return Padding(
+                    padding: EdgeInsets.only(
+                      bottom: screenHeight <= 640 ? 20 : 30,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        SizedBox(
+                          height: screenHeight * 0.9,
+                          child: Stack(
+                            children: [
+                              BlocBuilder<ThemeBloc, ThemeMode>(
+                                builder: (context, themeMode) {
+                                  return Container(
+                                    alignment: Alignment.center,
+                                    height: 147.h,
+                                    width: double.infinity,
+                                    decoration: themeMode == ThemeMode.light
+                                        ? BoxDecoration(
+                                            gradient: LinearGradient(
+                                              colors: [
+                                                context.colors.primaryPurple,
+                                                context.colors.primaryBlue,
+                                              ],
+                                            ),
+                                          )
+                                        : BoxDecoration(
+                                            color: context.colors.headerColor,
+                                          ),
+                                    child: Text(
+                                      'Profile',
+                                      style: TextStyle(
+                                        fontFamily: 'Plus Jakarta Sans',
+                                        fontSize: 22.sp,
+                                        fontWeight: FontWeight.w800,
+                                        color: Colors.white,
+                                        letterSpacing: -0.02,
+                                      ),
                                     ),
-                                  )
-                                : BoxDecoration(
-                                    color: context.colors.headerColor,
-                                  ),
-                            child: Text(
-                              'Profile',
-                              style: TextStyle(
-                                fontFamily: 'Plus Jakarta Sans',
-                                fontSize: 22.sp,
-                                fontWeight: FontWeight.w800,
-                                color: Colors.white,
-                                letterSpacing: -0.02,
+                                  );
+                                },
+                              ),
+                              Positioned(
+                                left: 0,
+                                top: 98.h,
+                                right: 0,
+                                child: _EmployeeProfile(state.user),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const Expanded(
+                          child: Align(
+                            alignment: Alignment.bottomCenter,
+                            child: Padding(
+                              padding: EdgeInsets.fromLTRB(20, 0, 20, 0),
+                              child: SizedBox(
+                                width: double.infinity,
+                                child: _LogoutButton(),
                               ),
                             ),
-                          );
-                        },
-                      ),
-                      Positioned(
-                        left: 0,
-                        top: 98.h,
-                        right: 0,
-                        child: _EmployeeProfile(state.user),
-                      ),
-                    ],
-                  ),
-                ),
-                const Spacer(),
-                Text(
-                  'Version ${packageInfo.version}',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: AppColors.softGreyColor,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 20),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 20.w),
-                  child: const _LogoutButton(),
-                ),
-                const SizedBox(height: 30),
-              ],
-            );
-          }
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              );
+            }
 
-          return const SizedBox();
-        },
+            return const SizedBox();
+          },
+        ),
       ),
     );
   }
@@ -122,12 +136,10 @@ class _EmployeeProfile extends StatelessWidget {
           imageUrl: user?.profilePicture ?? '',
           imageBuilder: (context, imageProvider) =>
               ProfilePicture(image: imageProvider),
-          placeholder: (context, _) => const ProfilePicture(
-            image: AssetImage(AppImages.profileIcon),
-          ),
-          errorWidget: (context, _, __) => const ProfilePicture(
-            image: AssetImage(AppImages.profileIcon),
-          ),
+          placeholder: (context, _) =>
+              const ProfilePicture(image: AssetImage(AppImages.profileIcon)),
+          errorWidget: (context, _, __) =>
+              const ProfilePicture(image: AssetImage(AppImages.profileIcon)),
           fit: BoxFit.cover,
           fadeInDuration: const Duration(milliseconds: 300),
           fadeInCurve: Curves.easeIn,
@@ -135,17 +147,17 @@ class _EmployeeProfile extends StatelessWidget {
         SizedBox(height: 10.h),
         // Name
         Text(
-          user?.employeeName ?? '',
+          user?.employeeName != '' ? user?.employeeName ?? '-' : '-',
           style: TextStyle(
             fontSize: 18.sp,
             fontWeight: FontWeight.w600,
-            color: context.colors.notifTextColor,
+            color: context.colors.resultTextColor,
           ),
         ),
         SizedBox(height: 10.h),
         // Position,
         Text(
-          '${user?.departmentName ?? ''} | ${(user?.departmentDetail ?? '').toTitleCase}',
+          '${user?.departmentName != '' ? user?.departmentName ?? '-' : '-'} | ${(user?.departmentDetail != '' ? user?.departmentDetail ?? '-' : '-').toTitleCase}',
           style: TextStyle(
             fontSize: 14.sp,
             fontWeight: FontWeight.w400,
@@ -155,7 +167,7 @@ class _EmployeeProfile extends StatelessWidget {
         SizedBox(height: 5.h),
         // Telephone number
         Text(
-          user?.employeeNumber ?? '',
+          user?.employeeNumber != '' ? user?.employeeNumber ?? '-' : '-',
           style: TextStyle(
             fontSize: 16.sp,
             fontWeight: FontWeight.w400,
@@ -166,10 +178,7 @@ class _EmployeeProfile extends StatelessWidget {
         // Card
         Container(
           margin: EdgeInsets.symmetric(horizontal: 20.w),
-          padding: EdgeInsets.symmetric(
-            horizontal: 15.w,
-            vertical: 12.h,
-          ),
+          padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 12.h),
           decoration: BoxDecoration(
             color: context.colors.cardColor,
             borderRadius: BorderRadius.circular(5.r),
@@ -180,16 +189,15 @@ class _EmployeeProfile extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+                  Text('Organization ID:', style: TextStyle(fontSize: 14.sp)),
                   Text(
-                    'Organization ID:',
-                    style: TextStyle(fontSize: 14.sp),
-                  ),
-                  Text(
-                    user?.organizationId ?? '',
+                    user?.organizationId != ''
+                        ? user?.organizationId ?? '-'
+                        : '-',
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w500,
-                      color: context.colors.notifTextColor,
+                      color: context.colors.resultTextColor,
                     ),
                   ),
                 ],
@@ -197,16 +205,27 @@ class _EmployeeProfile extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+                  Text('Job Role:', style: TextStyle(fontSize: 14.sp)),
                   Text(
-                    'Employee Status:',
-                    style: TextStyle(fontSize: 14.sp),
-                  ),
-                  Text(
-                    'Active',
+                    user?.jobName != '' ? user?.jobName ?? '-' : '-',
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w500,
-                      color: AppColors.greenKMK,
+                      color: context.colors.resultTextColor,
+                    ),
+                  ),
+                ],
+              ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('Level:', style: TextStyle(fontSize: 14.sp)),
+                  Text(
+                    user?.levelName != '' ? user?.levelName ?? '-' : '-',
+                    style: TextStyle(
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w500,
+                      color: context.colors.resultTextColor,
                     ),
                   ),
                 ],
@@ -216,11 +235,11 @@ class _EmployeeProfile extends StatelessWidget {
                 children: [
                   Text('Sex:', style: TextStyle(fontSize: 14.sp)),
                   Text(
-                    (user?.sex ?? '').toTitleCase,
+                    (user?.sex != '' ? user?.sex ?? '-' : '-').toTitleCase,
                     style: TextStyle(
                       fontSize: 16.sp,
                       fontWeight: FontWeight.w500,
-                      color: context.colors.notifTextColor,
+                      color: context.colors.resultTextColor,
                     ),
                   ),
                 ],

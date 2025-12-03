@@ -10,7 +10,7 @@ class AccidentsDetailWidget extends StatelessWidget {
     required this.accidentsDetail,
   });
 
-  final AccidentsDetailEntity accidentsDetail;
+  final AccidentsDetailL2Entity accidentsDetail;
 
   @override
   Widget build(BuildContext context) {
@@ -20,13 +20,16 @@ class AccidentsDetailWidget extends StatelessWidget {
         color: context.colors.cardSurface,
         border: Border.all(color: context.colors.borderColor, width: 0.7),
         borderRadius: BorderRadius.circular(10),
-        boxShadow: [
-          BoxShadow(blurRadius: 25, color: Colors.black.withValues(alpha: 0.2)),
-          BoxShadow(
-            blurRadius: 10,
-            color: Colors.black.withValues(alpha: 0.05),
-          ),
-        ],
+        // boxShadow: [
+        //   BoxShadow(
+        //     blurRadius: 10,
+        //     color: Colors.black.withValues(alpha: 0.2),
+        //   ),
+        //   BoxShadow(
+        //     blurRadius: 10,
+        //     color: Colors.black.withValues(alpha: 0.05),
+        //   ),
+        // ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -214,7 +217,7 @@ class AccidentsDetailWidget extends StatelessWidget {
 
   Dialog _buildDialog(
     BuildContext context,
-    AccidentsDetailEntity accidentDetail,
+    AccidentsDetailL2Entity accidentDetail,
   ) {
     return Dialog(
       backgroundColor: Colors.transparent,
@@ -226,7 +229,7 @@ class AccidentsDetailWidget extends StatelessWidget {
             margin: const EdgeInsets.only(top: 34),
             padding: const EdgeInsets.only(left: 15),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: context.colors.cardColor,
               border: Border.all(color: context.colors.borderColor, width: 0.7),
               borderRadius: BorderRadius.circular(10),
               boxShadow: [
@@ -433,8 +436,8 @@ class AccidentsDetailWidget extends StatelessWidget {
               child: Container(
                 width: 24,
                 height: 24,
-                decoration: const BoxDecoration(
-                  color: Colors.white,
+                decoration: BoxDecoration(
+                  color: context.colors.cardSurface,
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(Icons.close_rounded, size: 20),

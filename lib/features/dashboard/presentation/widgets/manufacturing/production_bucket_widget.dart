@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../common/utils/map_color_util.dart';
@@ -7,11 +8,12 @@ import '../../../../../common/utils/number_util.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
 import '../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../../core/enums/enums.dart';
+import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
 import '../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
 import '../../../../../core/shared/shared_methods.dart';
 import '../../../../auth/presentation/bloc/auth_bloc.dart';
 import '../../../domain/entities/summary_entity.dart';
-import '../../../domain/entities/target_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
 import '../bucket_header.dart';
@@ -31,33 +33,11 @@ class ProductionBucketWidget extends StatelessWidget {
           return const _BucketCard();
         }
 
-        if (state is FetchDashboardSummariesLoaded) {
-          final isUserAccessNull = authBloc.userAccess == null;
-          final canAccessProduction = isUserAccessNull
-              ? authBloc.user.access.production
-              : authBloc.userAccess!.production;
-          final threshold = state.thresholds
-              .firstWhere((e) => e.category.toLowerCase() == 'production');
-          final production = state.summaries
-              .firstWhere((e) => e.name.toLowerCase() == 'production');
-
-          return GestureDetector(
-            onTap: !canAccessProduction
-                ? null
-                : () => context.pushNamed(productionRoute),
-            child: Stack(
-              children: [
-                _BucketCard(
-                  summary: production,
-                  threshold: threshold,
-                ),
-                if (!canAccessProduction) const AccessLockedWidget(),
-              ],
-            ),
-          );
-        }
-
         if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
           final isUserAccessNull = authBloc.userAccess == null;
           final canAccessProduction = isUserAccessNull
               ? authBloc.user.access.production
@@ -108,17 +88,14 @@ class _BucketCard extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border.all(color: context.colors.borderColor, width: 0.7),
         borderRadius: BorderRadius.circular(8),
-        boxShadow: [
-          // BoxShadow(
-          //   blurRadius: 100,
-          //   color: AppColors.blackShadowColor.withValues(alpha: 0.07),
-          //   offset: const Offset(0, 4),
-          // ),
-          BoxShadow(
-            color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
-            blurRadius: 20,
-          ),
-        ],
+        boxShadow: context.read<ThemeBloc>().theme == ThemeMode.light
+            ? [
+                BoxShadow(
+                  color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+                  blurRadius: 20,
+                ),
+              ]
+            : null,
         color: context.colors.cardColor,
       ),
       child: Column(
@@ -139,6 +116,7 @@ class _BucketCard extends StatelessWidget {
               children: [
                 // Left Section
                 Expanded(
+                  flex: 9,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -165,8 +143,10 @@ class _BucketCard extends StatelessWidget {
                       Text(
                         summary?.rate ?? 'N/A',
                         style: TextStyle(
-                          color: bucketColor,
-                          fontSize: 36,
+                          color: bucketColor == context.colors.greyKMK
+                              ? context.colors.resultTextColor
+                              : bucketColor,
+                          fontSize: 40.sp,
                           fontWeight: FontWeight.w700,
                           letterSpacing: -0.02,
                         ),
@@ -176,6 +156,7 @@ class _BucketCard extends StatelessWidget {
                 ),
                 // Right Section
                 Expanded(
+                  flex: 8,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -189,33 +170,32 @@ class _BucketCard extends StatelessWidget {
                                 fontFamily: 'Inter',
                                 fontWeight: FontWeight.w600,
                                 color: context.colors.resultTextColor,
-                                fontSize: 14,
+                                fontSize: 14.sp,
                                 letterSpacing: -0.02,
                               ),
                             ),
-                            const TextSpan(
+                            TextSpan(
                               text: ' / ',
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w400,
+                              style: TextStyle(
+                                fontWeight: FontWeight.w600,
                                 color: AppColors.softGreyColor,
-                                fontSize: 14,
+                                fontSize: 14.sp,
                                 letterSpacing: -0.02,
                               ),
                             ),
                             TextSpan(
                               text:
                                   summary?.target.toThousandSeparator ?? '\$0',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontFamily: 'Inter',
-                                fontWeight: FontWeight.w400,
+                                fontWeight: FontWeight.w600,
                                 color: AppColors.softGreyColor,
-                                fontSize: 14,
+                                fontSize: 14.sp,
                                 letterSpacing: -0.02,
                               ),
                             ),
                           ],
                         ),
-                        textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 10),
                       // Linear Percentage With Text

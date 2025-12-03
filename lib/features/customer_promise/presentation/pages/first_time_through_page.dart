@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
-import '../../../../common/widgets/footer_widget.dart';
+import '../../../../core/configs/constants/constants.dart';
+import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../core/presentation/widgets/loading_indicator.dart';
+import '../../../../core/presentation/widgets/sliver_footer.dart';
+import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/first_time_through_entity.dart';
 import '../bloc/customer_promise_bloc.dart';
-import '../widgets/first_time_through_organization_card.dart';
+import '../widgets/first_time_through/L1/first_time_through_organization_card.dart';
 
 class FirstTimeThroughPage extends StatefulWidget {
   const FirstTimeThroughPage({super.key});
@@ -29,10 +32,12 @@ class _FirstTimeThroughPageState extends State<FirstTimeThroughPage> {
     super.initState();
     _customerPromiseBloc = context.read<CustomerPromiseBloc>();
     _dateFilterBloc = context.read<DateFilterBloc>();
+
     _event = FetchFirstTimeThroughEvent(
       startDate: _dateFilterBloc.startDate,
       endDate: _dateFilterBloc.endDate,
     );
+
     _customerPromiseBloc.add(_event);
   }
 
@@ -47,105 +52,26 @@ class _FirstTimeThroughPageState extends State<FirstTimeThroughPage> {
           onMonthlySelectionChanged: _onRangePicked,
           onCustomSubmit: _onRangePicked,
           title: 'First Time Through',
-          hasSwitch: false,
-          hasBackButton: true,
         ),
       ),
-      body: BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
-        bloc: _customerPromiseBloc,
+      body: BlocConsumer<CustomerPromiseBloc, CustomerPromiseState>(
         buildWhen: (previous, current) => current is FetchFirstTimeThrough,
-        builder: (context, state) {
-          if (state is FetchFirstTimeThroughLoading) {
-            return const Center(
-              child: CircularProgressIndicator.adaptive(),
-            );
-          }
-
-          if (state is FetchFirstTimeThroughLoaded) {
-            return RefreshIndicator(
-              onRefresh: () async => _customerPromiseBloc..add(_event),
-              child: CustomScrollView(
-                slivers: [
-                  SliverPadding(
-                    padding: const EdgeInsets.symmetric(vertical: 20),
-                    sliver: SliverList.list(
-                      children: [
-                        FirstTimeThroughOrganizationCard(
-                          organizationId: 'K1',
-                          firstTimeThrough: state.k1Datas.$1,
-                          thresholds: state.k1Datas.$2,
-                        ),
-                        SizedBox(height: 27.h),
-                        FirstTimeThroughOrganizationCard(
-                          organizationId: 'K6',
-                          firstTimeThrough: state.k6Datas.$1,
-                          thresholds: state.k6Datas.$2,
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Align(
-                      alignment: Alignment.bottomCenter,
-                      child: FooterWidget(
-                        text: 'KPI Master Plan Footer Information',
-                      ),
-                    ),
-                  )
-                ],
-              ),
-            );
-          }
-
-          if (state is FetchFirstTimeThroughError &&
+        listener: (context, state) {
+          if (state is FetchFirstTimeThroughFailure &&
               state.failure is NotFoundFailure) {
-            final k1Datas = FirstTimeThroughEntity.empty('K1');
-            final k6Datas = FirstTimeThroughEntity.empty('K6');
-
-            return RefreshIndicator(
-              onRefresh: () async => _customerPromiseBloc..add(_event),
-              child: CustomScrollView(
-                slivers: [
-                  SliverPadding(
-                    padding: const EdgeInsets.symmetric(vertical: 20),
-                    sliver: SliverList.list(
-                      children: [
-                        FirstTimeThroughOrganizationCard(
-                          organizationId: 'K1',
-                          firstTimeThrough: k1Datas,
-                          thresholds: [],
-                        ),
-                        SizedBox(height: 27.h),
-                        FirstTimeThroughOrganizationCard(
-                          organizationId: 'K6',
-                          firstTimeThrough: k6Datas,
-                          thresholds: [],
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Align(
-                      alignment: Alignment.bottomCenter,
-                      child: FooterWidget(
-                        text: 'KPI Master Plan Footer Information',
-                      ),
-                    ),
-                  )
-                ],
-              ),
-            );
+            dangerFlushbar(state.failure.message).show(context);
           }
-
-          if (state is FetchFirstTimeThroughError) {
-            return Center(
-              child: Text(state.failure.message),
-            );
-          }
-
-          return const SizedBox();
+        },
+        builder: (context, state) {
+          return switch (state) {
+            FetchFirstTimeThroughLoading _ => const LoadingIndicator(),
+            FetchFirstTimeThroughSuccess(:final datas) =>
+              _SuccessWidget(datas: datas),
+            FetchFirstTimeThroughFailure(:final failure)
+                when failure is NotFoundFailure =>
+              const _NotFoundWidget(),
+            _ => const SizedBox(),
+          };
         },
       ),
     );
@@ -154,7 +80,7 @@ class _FirstTimeThroughPageState extends State<FirstTimeThroughPage> {
   void _onRangePicked(PickerDateRange range) {
     if (range.startDate == null || range.endDate == null) return;
 
-    _dateFilterBloc.add(ChangeDate(
+    _dateFilterBloc.add(ChangeDateEvent(
       startDate: range.startDate!,
       endDate: range.endDate!,
     ));
@@ -163,5 +89,97 @@ class _FirstTimeThroughPageState extends State<FirstTimeThroughPage> {
       startDate: range.startDate,
       endDate: range.endDate,
     ));
+  }
+}
+
+class _SuccessWidget extends StatelessWidget {
+  const _SuccessWidget({required this.datas});
+
+  final List<(List<ThresholdEntity>, FirstTimeThroughEntity)> datas;
+
+  @override
+  Widget build(BuildContext context) {
+    final customerPromiseBloc = context.read<CustomerPromiseBloc>();
+    final dateFilterBloc = context.read<DateFilterBloc>();
+    final event = FetchFirstTimeThroughEvent(
+      startDate: dateFilterBloc.startDate,
+      endDate: dateFilterBloc.endDate,
+    );
+
+    return RefreshIndicator(
+      onRefresh: () async => customerPromiseBloc.add(event.copyWith(
+        startDate: dateFilterBloc.startDate,
+        endDate: dateFilterBloc.endDate,
+      )),
+      child: CustomScrollView(
+        physics: const ClampingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 20,
+            ),
+            sliver: SliverList.separated(
+              itemBuilder: (context, index) => FirstTimeThroughOrganizationCard(
+                organizationId: Constants.organizationIds[index],
+                firstTimeThrough: datas[index].$2,
+                thresholds: datas[index].$1,
+              ),
+              separatorBuilder: (context, index) => const SizedBox(height: 27),
+              itemCount: Constants.organizationIds.length,
+            ),
+          ),
+          const SliverFooter(text: 'KPI Master Plan Footer Information'),
+        ],
+      ),
+    );
+  }
+}
+
+class _NotFoundWidget extends StatelessWidget {
+  const _NotFoundWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final customerPromiseBloc = context.read<CustomerPromiseBloc>();
+    final dateFilterBloc = context.read<DateFilterBloc>();
+    final event = FetchFirstTimeThroughEvent(
+      startDate: dateFilterBloc.startDate,
+      endDate: dateFilterBloc.endDate,
+    );
+
+    return RefreshIndicator(
+      onRefresh: () async => customerPromiseBloc.add(event.copyWith(
+        startDate: dateFilterBloc.startDate,
+        endDate: dateFilterBloc.endDate,
+      )),
+      child: CustomScrollView(
+        physics: const ClampingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 20,
+            ),
+            sliver: SliverList.separated(
+              itemBuilder: (context, index) => FirstTimeThroughOrganizationCard(
+                organizationId: Constants.organizationIds[index],
+                firstTimeThrough: FirstTimeThroughEntity.empty(
+                  Constants.organizationIds[index],
+                ),
+                thresholds: [ThresholdEntity.empty(), ThresholdEntity.empty()],
+              ),
+              separatorBuilder: (context, index) => const SizedBox(height: 27),
+              itemCount: Constants.organizationIds.length,
+            ),
+          ),
+          const SliverFooter(text: 'KPI Master Plan Footer Information'),
+        ],
+      ),
+    );
   }
 }

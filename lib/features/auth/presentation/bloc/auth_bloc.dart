@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
@@ -23,12 +24,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     required GetUserFromLocalUseCase getUserFromLocalUseCase,
     required LoginUseCase loginUseCase,
     required LogoutUseCase logoutUseCase,
-  })  : _fetchUserAccessUseCase = fetchUserAccessUseCase,
-        _getRememberMeUseCase = getRememberMeUseCase,
-        _getUserFromLocalUseCase = getUserFromLocalUseCase,
-        _loginUseCase = loginUseCase,
-        _logoutUseCase = logoutUseCase,
-        super(AuthInitial()) {
+  }) : _fetchUserAccessUseCase = fetchUserAccessUseCase,
+       _getRememberMeUseCase = getRememberMeUseCase,
+       _getUserFromLocalUseCase = getUserFromLocalUseCase,
+       _loginUseCase = loginUseCase,
+       _logoutUseCase = logoutUseCase,
+       super(AuthInitial()) {
     on<FetchUserAccessEvent>(_fetchUserAccessEvent);
     on<CheckAuthEvent>(_checkAuth);
     on<GetUserEvent>(_getUserFromLocal);
@@ -47,50 +48,57 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   UserAccessEntity? userAccess;
 
   FutureOr<void> _checkAuth(
-      CheckAuthEvent event, Emitter<AuthState> emit) async {
-    emit(CheckingAuthentication());
+    CheckAuthEvent event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(const CheckingAuthentication());
     var isRemembered = false;
 
     final checkRememberMe = await _getRememberMeUseCase(NoParams());
-    checkRememberMe.fold((_) => _, (r) => isRemembered = r ?? false);
+    checkRememberMe.fold((_) => null, (r) => isRemembered = r ?? false);
+
+    log('isRemembered: $isRemembered');
 
     if (!isRemembered) {
       await _logoutUseCase();
-      return emit(Unauthenticated());
+      return emit(const Unauthenticated());
     }
 
     final (getUser, getUserAccess) = await (
       _getUserFromLocalUseCase(NoParams()),
-      _fetchUserAccessUseCase(NoParams())
+      _fetchUserAccessUseCase(NoParams()),
     ).wait;
 
     getUser.fold(
-        (_) => emit(Unauthenticated()),
-        (user) => user == null
-            ? emit(Unauthenticated())
-            : emit(Authenticated(this.user = user)));
+      (_) => emit(const Unauthenticated()),
+      (user) => user == null
+          ? emit(const Unauthenticated())
+          : emit(Authenticated(this.user = user)),
+    );
     getUserAccess.fold(
-      (_) => FetchUserAccessFailure(),
+      (_) => emit(const FetchUserAccessFailure()),
       (r) => emit(FetchUserAccessSuccess(this.userAccess = r)),
     );
   }
 
   FutureOr<void> _getUserFromLocal(
-      GetUserEvent event, Emitter<AuthState> emit) async {
-    emit(GetUserLoading());
+    GetUserEvent event,
+    Emitter<AuthState> emit,
+  ) async {
+    emit(const GetUserLoading());
 
     final result = await _getUserFromLocalUseCase(NoParams());
 
     result.fold(
       (failure) => emit(GetUserError(failure)),
       (user) => user == null
-          ? emit(GetUserEmpty())
+          ? emit(const GetUserEmpty())
           : emit(GetUserLoaded(this.user = user)),
     );
   }
 
   FutureOr<void> _login(LoginEvent event, Emitter<AuthState> emit) async {
-    emit(LoginLoading());
+    emit(const LoginLoading());
 
     final params = LoginUseCaseParams(
       userId: event.userId,
@@ -106,7 +114,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   FutureOr<void> _logout(LogoutEvent event, Emitter<AuthState> emit) async {
-    emit(LogoutLoading());
+    emit(const LogoutLoading());
 
     final result = await _logoutUseCase();
 
@@ -117,22 +125,21 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   FutureOr<void> _tokenExpired(
-          TokenExpiredEvent event, Emitter<AuthState> emit) async =>
-      emit(TokenExpired());
+    TokenExpiredEvent event,
+    Emitter<AuthState> emit,
+  ) async => emit(const TokenExpired());
 
   Future<void> _fetchUserAccessEvent(
     FetchUserAccessEvent event,
     Emitter<AuthState> emit,
   ) async {
-    emit(FetchUserAccessLoading());
-
+    emit(const FetchUserAccessLoading());
     final result = await _fetchUserAccessUseCase(NoParams());
 
     result.fold(
-      (failure) => emit(FetchUserAccessFailure()),
-      (userAccess) => emit(FetchUserAccessSuccess(
-        this.userAccess = userAccess,
-      )),
+      (failure) => emit(const FetchUserAccessFailure()),
+      (userAccess) =>
+          emit(FetchUserAccessSuccess(this.userAccess = userAccess)),
     );
   }
 }

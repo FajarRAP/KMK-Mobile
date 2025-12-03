@@ -8,10 +8,7 @@ sealed class HealthSafetyEvent extends Equatable {
 }
 
 class FetchNearMissEvent extends HealthSafetyEvent {
-  const FetchNearMissEvent({
-    required this.startDate,
-    required this.endDate,
-  });
+  const FetchNearMissEvent({required this.startDate, required this.endDate});
 
   FetchNearMissEvent copyWith({
     String? organizationId,
@@ -47,6 +44,47 @@ class FetchAuditComplianceEvent extends HealthSafetyEvent {
 
   final DateTime startDate;
   final DateTime endDate;
+}
+
+class FetchAuditComplianceDetailsEvent extends HealthSafetyEvent {
+  FetchAuditComplianceDetailsEvent({
+    required this.organizationId,
+    required this.startDate,
+    required this.endDate,
+    required this.category,
+    required this.indexName,
+  });
+
+  FetchAuditComplianceDetailsEvent copyWith({
+    String? organizationId,
+    DateTime? startDate,
+    DateTime? endDate,
+    String? category,
+    String? name,
+  }) {
+    return FetchAuditComplianceDetailsEvent(
+      organizationId: organizationId ?? this.organizationId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      category: category ?? this.category,
+      indexName: name ?? this.indexName,
+    );
+  }
+
+  final String organizationId;
+  final DateTime startDate;
+  final DateTime endDate;
+  final String category;
+  final String indexName;
+
+  @override
+  List<Object> get props => [
+    organizationId,
+    startDate,
+    endDate,
+    category,
+    indexName,
+  ];
 }
 
 class FetchNearMissDetailsEvent extends HealthSafetyEvent {

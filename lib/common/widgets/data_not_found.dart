@@ -15,11 +15,7 @@ class DataNotFound extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: context.colors.borderColor),
-        color: context.colors.cardSurface,
-      ),
+      decoration: context.cardDecoration.copyWith(boxShadow: []),
       margin: const EdgeInsets.symmetric(
         horizontal: 10,
         vertical: 20,
@@ -35,6 +31,7 @@ class DataNotFound extends StatelessWidget {
             child: Text(
               title,
               style: TextStyle(
+                fontSize: 14,
                 color: context.colors.onSurface,
                 fontWeight: FontWeight.w600,
               ),
@@ -43,14 +40,16 @@ class DataNotFound extends StatelessWidget {
           Divider(
             height: 1,
             color: context.colors.borderColor,
+            thickness: 0.7,
           ),
           Padding(
             padding: const EdgeInsets.all(15),
             child: Text(
               message,
               style: TextStyle(
+                fontSize: 14,
                 color: context.colors.onSurface,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w500,
               ),
               textAlign: TextAlign.center,
             ),

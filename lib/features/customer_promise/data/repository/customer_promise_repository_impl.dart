@@ -233,10 +233,26 @@ class CustomerPromiseRepositoryImpl implements CustomerPromiseRepository {
   Future<Either<Failure, List<OnTimeProductionEntity>>> fetchOnTimeProduction(
       FetchOnTimeProductionUseCaseParams params) async {
     try {
-      final result =
-          await customerPromiseRemoteDataSource.fetchOnTimeProduction(params);
+      final hasConnection = await networkInfoService.hasConnection;
 
-      return Right(result);
+      if (hasConnection) {
+        final result =
+            await customerPromiseRemoteDataSource.fetchOnTimeProduction(params);
+        await customerPromiseLocalDataSource.cacheOnTimeProduction(
+            params, result);
+
+        return Right(result);
+      } else {
+        final result =
+            await customerPromiseLocalDataSource.getOnTimeProduction(params);
+
+        return Right(result);
+      }
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
     } on NotFoundException catch (ne) {
       return Left(NotFoundFailure(
         message: '',
@@ -264,10 +280,26 @@ class CustomerPromiseRepositoryImpl implements CustomerPromiseRepository {
   Future<Either<Failure, List<CostingMiScoreEntity>>> fetchCostingMiScore(
       FetchCostingMiScoreUseCaseParams params) async {
     try {
-      final result =
-          await customerPromiseRemoteDataSource.fetchCostingMiScore(params);
+      final hasConnection = await networkInfoService.hasConnection;
 
-      return Right(result);
+      if (hasConnection) {
+        final result =
+            await customerPromiseRemoteDataSource.fetchCostingMiScore(params);
+        await customerPromiseLocalDataSource.cacheCostingMiScore(
+            params, result);
+
+        return Right(result);
+      } else {
+        final result =
+            await customerPromiseLocalDataSource.getCostingMiScore(params);
+
+        return Right(result);
+      }
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
     } on NotFoundException catch (ne) {
       return Left(NotFoundFailure(
         message: ne.message,
@@ -296,10 +328,26 @@ class CustomerPromiseRepositoryImpl implements CustomerPromiseRepository {
       fetchCostDefectByOrganization(
           FetchCostDefectByOrganizationUseCaseParams params) async {
     try {
-      final result = await customerPromiseRemoteDataSource
-          .fetchCostDefectByOrganization(params);
+      final hasConnection = await networkInfoService.hasConnection;
 
-      return Right(result);
+      if (hasConnection) {
+        final result = await customerPromiseRemoteDataSource
+            .fetchCostDefectByOrganization(params);
+        await customerPromiseLocalDataSource.cacheCostDefectByOrganization(
+            params, result);
+
+        return Right(result);
+      } else {
+        final result = await customerPromiseLocalDataSource
+            .getCostDefectByOrganization(params);
+
+        return Right(result);
+      }
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
     } on NotFoundException catch (ne) {
       return Left(NotFoundFailure(
         message: ne.message,
@@ -327,10 +375,25 @@ class CustomerPromiseRepositoryImpl implements CustomerPromiseRepository {
   Future<Either<Failure, CostDefectDetailsEntity>> fetchCostDefectDetails(
       FetchCostDefectDetailsUseCaseParams params) async {
     try {
-      final result =
-          await customerPromiseRemoteDataSource.fetchCostDefectDetails(params);
+      final hasConnection = await networkInfoService.hasConnection;
 
-      return Right(result);
+      if (hasConnection) {
+        final result = await customerPromiseRemoteDataSource
+            .fetchCostDefectDetails(params);
+        await customerPromiseLocalDataSource.cacheCostDefectDetails(
+            params, result);
+        return Right(result);
+      } else {
+        final result =
+            await customerPromiseLocalDataSource.getCostDefectDetails(params);
+
+        return Right(result);
+      }
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
     } on NotFoundException catch (ne) {
       return Left(NotFoundFailure(
         message: ne.message,
@@ -359,10 +422,26 @@ class CustomerPromiseRepositoryImpl implements CustomerPromiseRepository {
       fetchCostDefectQcDetection(
           FetchCostDefectQcDetectionUseCaseParams params) async {
     try {
-      final result = await customerPromiseRemoteDataSource
-          .fetchCostDefectQcDetection(params);
+      final hasConnection = await networkInfoService.hasConnection;
 
-      return Right(result);
+      if (hasConnection) {
+        final result = await customerPromiseRemoteDataSource
+            .fetchCostDefectQcDetection(params);
+        await customerPromiseLocalDataSource.cacheCostDefectQcDetection(
+            params, result);
+
+        return Right(result);
+      } else {
+        final result = await customerPromiseLocalDataSource
+            .getCostDefectQcDetection(params);
+
+        return Right(result);
+      }
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
     } on NotFoundException catch (ne) {
       return Left(NotFoundFailure(
         message: ne.message,
@@ -390,10 +469,25 @@ class CustomerPromiseRepositoryImpl implements CustomerPromiseRepository {
   Future<Either<Failure, CostDefectQcAccuracyEntity>> fetchCostDefectQcAccuracy(
       FetchCostDefectQcAccuracyUseCaseParams params) async {
     try {
-      final result = await customerPromiseRemoteDataSource
-          .fetchCostDefectQcAccuracy(params);
+      final hasConnection = await networkInfoService.hasConnection;
+      if (hasConnection) {
+        final result = await customerPromiseRemoteDataSource
+            .fetchCostDefectQcAccuracy(params);
+        await customerPromiseLocalDataSource.cacheCostDefectQcAccuracy(
+            params, result);
 
-      return Right(result);
+        return Right(result);
+      } else {
+        final result = await customerPromiseLocalDataSource
+            .getCostDefectQcAccuracy(params);
+
+        return Right(result);
+      }
+    } on CacheException catch (ce) {
+      return Left(CacheFailure(
+        message: ce.message,
+        code: ce.code,
+      ));
     } on NotFoundException catch (ne) {
       return Left(NotFoundFailure(
         message: ne.message,
