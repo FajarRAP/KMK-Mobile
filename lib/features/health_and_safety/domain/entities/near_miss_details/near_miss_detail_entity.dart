@@ -1,17 +1,7 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:equatable/equatable.dart';
 
-class NearMissDetailEntity {
-  final int no;
-  final int caseId;
-  final String occuredDate;
-  final String caseDescription;
-  final String location;
-  final String type;
-  final String personInvolve;
-  final String status;
-  final String updates;
-
-  NearMissDetailEntity({
+class NearMissDetailsEntity extends Equatable {
+  const NearMissDetailsEntity({
     required this.no,
     required this.caseId,
     required this.occuredDate,
@@ -21,33 +11,31 @@ class NearMissDetailEntity {
     required this.personInvolve,
     required this.status,
     required this.updates,
+    required this.deadline,
   });
 
-  Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'no': no,
-      'caseId': caseId,
-      'occuredDate': occuredDate,
-      'caseDescription': caseDescription,
-      'location': location,
-      'type': type,
-      'personInvolve': personInvolve,
-      'status': status,
-      'updates': updates,
-    };
-  }
+  final int no;
+  final String caseId;
+  final String occuredDate;
+  final String caseDescription;
+  final String location;
+  final String type;
+  final String personInvolve;
+  final String status;
+  final String updates;
+  final String deadline;
 
-  factory NearMissDetailEntity.fromMap(Map<String, dynamic> map) {
-    return NearMissDetailEntity(
-      no: map['no'] as int,
-      caseId: map['caseId'] as int,
-      occuredDate: map['occuredDate'] as String,
-      caseDescription: map['caseDescription'] as String,
-      location: map['location'] as String,
-      type: map['type'] as String,
-      personInvolve: map['personInvolve'] as String,
-      status: map['status'] as String,
-      updates: map['updates'] as String,
-    );
-  }
+  @override
+  List<Object?> get props => [
+        no,
+        caseId,
+        occuredDate,
+        caseDescription,
+        location,
+        type,
+        personInvolve,
+        status,
+        updates,
+        deadline,
+      ];
 }

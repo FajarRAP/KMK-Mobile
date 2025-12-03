@@ -1,449 +1,67 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kmk/common/utils/number_util.dart';
-import 'package:kmk/common/widgets/divider_widget.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
-import 'package:kmk/features/dashboard/presentation/widgets/percentage_rate_widget.dart';
 
+import '../../../../../common/utils/map_color_util.dart';
+import '../../../../../core/configs/router/app_router.dart';
+import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../core/enums/enums.dart';
+import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
+import '../../../../../core/shared/shared_methods.dart';
+import '../../../../auth/presentation/bloc/auth_bloc.dart';
+import '../../../domain/entities/summary_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
+import '../bucket_header.dart';
+import '../percentage_rate_widget.dart';
 
 class AuditComplianceBucketWidget extends StatelessWidget {
   const AuditComplianceBucketWidget({super.key});
 
-  double _calculateRating(String rateStr) {
-    final rateValue = double.tryParse(rateStr.replaceAll('%', '')) ?? 0;
-    final rating = (rateValue / 100) * 5;
-    return rating.floorToDouble();
-  }
-
   @override
   Widget build(BuildContext context) {
+    final authBloc = context.read<AuthBloc>();
+
     return BlocBuilder<DashboardBloc, DashboardState>(
       builder: (context, state) {
-        if (state is DashboardGetSummaryDashboardLoading ||
-            state is DashboardGetSummaryDashboardFailure) {
-          return Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: AppColors.borderColor, width: 0.8),
-              borderRadius: BorderRadius.circular(8),
-              boxShadow: [
-                BoxShadow(
-                  offset: const Offset(0, 5),
-                  color: AppColors.greyShadow1Color.withValues(alpha: 0.2),
-                  blurRadius: 30,
-                ),
-                BoxShadow(
-                  color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
-                  blurRadius: 20,
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  height: 25,
-                  padding: const EdgeInsets.only(left: 12),
-                  decoration: const BoxDecoration(
-                    color: AppColors.greyKMK,
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(8),
-                      topRight: Radius.circular(8),
-                    ),
-                  ),
-                  child: const Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      'Audit Compliance',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 15,
-                    vertical: 10,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            spacing: 3,
-                            children: [
-                              Text(
-                                'Audit Comply',
-                                style: TextStyle(
-                                  color: AppColors.softGreyColor,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w400,
-                                  letterSpacing: -0.02,
-                                ),
-                              ),
-                              PercentageRateWidget(
-                                targetName: TargetName.auditComply,
-                                percentage: '0%',
-                              ),
-                            ],
-                          ),
-                          Text(
-                            'N/A',
-                            style: TextStyle(
-                              color: AppColors.blackKMK,
-                              fontSize: 36,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: -0.02,
-                            ),
-                          ),
-                        ],
-                      ),
-                      RatingBar.builder(
-                        itemCount: 5,
-                        itemSize: 30,
-                        unratedColor: AppColors.linearProgressBgColor,
-                        itemBuilder: (context, index) =>
-                            const Icon(Icons.star_rounded),
-                        onRatingUpdate: (value) {},
-                      ),
-                    ],
-                  ),
-                ),
-                const DividerWidget(),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        spacing: 3,
-                        children: [
-                          Text(
-                            'Self Assesment',
-                            style: TextStyle(
-                              color: AppColors.softGreyColor,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w400,
-                              letterSpacing: -0.02,
-                            ),
-                          ),
-                          PercentageRateWidget(
-                            targetName: TargetName.selfAssesment,
-                            percentage: '0%',
-                          ),
-                        ],
-                      ),
-                      Text(
-                        'N/A',
-                        style: TextStyle(
-                          color: AppColors.blackKMK,
-                          fontSize: 36,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: -0.02,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const DividerWidget(),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 15, vertical: 10),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        spacing: 3,
-                        children: [
-                          Text(
-                            'Major Findings',
-                            style: TextStyle(
-                              color: AppColors.softGreyColor,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w400,
-                              letterSpacing: -0.02,
-                            ),
-                          ),
-                          PercentageRateWidget(
-                            targetName: TargetName.majorFindings,
-                            percentage: '0%',
-                          ),
-                        ],
-                      ),
-                      Text.rich(
-                        TextSpan(
-                          children: [
-                            TextSpan(
-                              text: '0',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w700,
-                                color: AppColors.blackKMK,
-                                fontSize: 36,
-                                letterSpacing: -0.03,
-                              ),
-                            ),
-                            TextSpan(
-                              text: ' / 0',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w400,
-                                color: AppColors.softGreyColor,
-                                fontSize: 18,
-                                letterSpacing: -0.04,
-                              ),
-                            ),
-                          ],
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          );
-        } else if (state is DashboardGetSummaryDashboardSuccess) {
-          final canAccessCompliance = state.accessCredentials.compliance;
-          final bucketColor =
-              state.calculatedDashboard.auditComplianceBucket.color;
-          final auditComply =
-              state.calculatedDashboard.auditComplianceBucket.auditComply;
-          final selfAssesment =
-              state.calculatedDashboard.auditComplianceBucket.selfAssesment;
-          final majorFinding =
-              state.calculatedDashboard.auditComplianceBucket.majorFindings;
+        if (state is FetchDashboardSummariesLoading ||
+            state is FetchDashboardSummariesError) {
+          return const _BucketCard();
+        }
+
+        if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessCompliance = isUserAccessNull
+              ? authBloc.user.access.compliance
+              : authBloc.userAccess!.compliance;
+          final auditCompliance = state.summaries['auditcompliance']!;
+          final selfAssesment = state.summaries['selfassesment']!;
+          final majorFinding = state.summaries['majorfinding']!;
+          final threshold = state.thresholds.firstWhere((e) =>
+              e.category.toLowerCase() == 'compliance' &&
+              e.thresholdName.toLowerCase() == 'audit');
 
           return GestureDetector(
-            onTap: () => canAccessCompliance
-                ? context.pushNamed('audit-compliance')
-                : null,
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                border: Border.all(color: AppColors.borderColor, width: 0.8),
-                borderRadius: BorderRadius.circular(8),
-                boxShadow: [
-                  BoxShadow(
-                    offset: const Offset(0, 5),
-                    color: AppColors.greyShadow1Color.withValues(alpha: 0.2),
-                    blurRadius: 30,
-                  ),
-                  BoxShadow(
-                    color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
-                    blurRadius: 20,
-                  ),
-                ],
-              ),
-              child: Stack(
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        height: 25,
-                        padding: const EdgeInsets.only(left: 12),
-                        decoration: BoxDecoration(
-                          color: switch (bucketColor) {
-                            ThresholdColor.green => AppColors.greenKMK,
-                            ThresholdColor.red => AppColors.redKMK,
-                            ThresholdColor.yellow => AppColors.yellowKMK,
-                            _ => AppColors.greyKMK,
-                          },
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(8),
-                            topRight: Radius.circular(8),
-                          ),
-                        ),
-                        child: const Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            'Audit Compliance',
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.white,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 15,
-                          vertical: 10,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  spacing: 3,
-                                  children: [
-                                    const Text(
-                                      'Audit Comply',
-                                      style: TextStyle(
-                                        color: AppColors.softGreyColor,
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w400,
-                                        letterSpacing: -0.02,
-                                      ),
-                                    ),
-                                    PercentageRateWidget(
-                                      targetName: TargetName.auditComply,
-                                      percentage: auditComply.lastResult,
-                                    ),
-                                  ],
-                                ),
-                                Text(
-                                  auditComply.rate,
-                                  style: const TextStyle(
-                                    color: AppColors.blackKMK,
-                                    fontSize: 36,
-                                    fontWeight: FontWeight.w700,
-                                    letterSpacing: -0.02,
-                                  ),
-                                ),
-                              ],
-                            ),
-                            Flexible(
-                              child: RatingBar.builder(
-                                initialRating: _calculateRating(
-                                  auditComply.rate,
-                                ),
-                                itemCount: 5,
-                                itemSize: 30,
-                                minRating: 0,
-                                maxRating: 5,
-                                ignoreGestures: true,
-                                allowHalfRating: false,
-                                unratedColor: AppColors.linearProgressBgColor,
-                                itemBuilder: (context, index) => const Icon(
-                                  Icons.star_rounded,
-                                  color: AppColors.yellowKMK,
-                                ),
-                                onRatingUpdate: (value) {},
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const DividerWidget(),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 15,
-                          vertical: 10,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              spacing: 3,
-                              children: [
-                                const Text(
-                                  'Self Assesment',
-                                  style: TextStyle(
-                                    color: AppColors.softGreyColor,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w400,
-                                    letterSpacing: -0.02,
-                                  ),
-                                ),
-                                PercentageRateWidget(
-                                  targetName: TargetName.selfAssesment,
-                                  percentage: selfAssesment.lastResult,
-                                ),
-                              ],
-                            ),
-                            Text(
-                              selfAssesment.rate,
-                              style: const TextStyle(
-                                color: AppColors.blackKMK,
-                                fontSize: 36,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: -0.02,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const DividerWidget(),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 15,
-                          vertical: 10,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              spacing: 3,
-                              children: [
-                                const Text(
-                                  'Major Findings',
-                                  style: TextStyle(
-                                    color: AppColors.softGreyColor,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w400,
-                                    letterSpacing: -0.02,
-                                  ),
-                                ),
-                                PercentageRateWidget(
-                                  targetName: TargetName.majorFindings,
-                                  percentage: majorFinding.lastResult,
-                                ),
-                              ],
-                            ),
-                            Text.rich(
-                              TextSpan(
-                                children: [
-                                  TextSpan(
-                                    text: majorFinding.result,
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w700,
-                                      color:
-                                          NumberUtil.convertStringToDouble(
-                                                majorFinding.result,
-                                              ) ==
-                                              0
-                                          ? AppColors.greenKMK
-                                          : AppColors.blackKMK,
-                                      fontSize: 36,
-                                      letterSpacing: -0.03,
-                                    ),
-                                  ),
-                                  TextSpan(
-                                    text: ' / ${majorFinding.target}',
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w400,
-                                      color: AppColors.softGreyColor,
-                                      fontSize: 18,
-                                      letterSpacing: -0.04,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  !canAccessCompliance
-                      ? const AccessLockedWidget()
-                      : const SizedBox.shrink(),
-                ],
-              ),
+            onTap: !canAccessCompliance
+                ? null
+                : () => context.pushNamed(auditComplianceRoute),
+            child: Stack(
+              children: [
+                _BucketCard(
+                  auditCompliance: auditCompliance,
+                  selfAssessment: selfAssesment,
+                  majorFindings: majorFinding,
+                  threshold: threshold,
+                ),
+                if (!canAccessCompliance) const AccessLockedWidget()
+              ],
             ),
           );
         }
@@ -452,4 +70,198 @@ class AuditComplianceBucketWidget extends StatelessWidget {
       },
     );
   }
+}
+
+class _BucketCard extends StatelessWidget {
+  const _BucketCard({
+    this.auditCompliance,
+    this.selfAssessment,
+    this.majorFindings,
+    this.threshold,
+  });
+
+  final SummaryEntity? auditCompliance;
+  final SummaryEntity? selfAssessment;
+  final SummaryEntity? majorFindings;
+  final ThresholdEntity? threshold;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDataNull = auditCompliance == null &&
+        selfAssessment == null &&
+        majorFindings == null &&
+        threshold == null;
+    final bucketColor = !isDataNull
+        ? MapColorUtil.instance.mapColor(auditCompliance!.rate, threshold!)
+        : context.colors.greyKMK;
+
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(color: context.colors.borderColor, width: .8),
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: context.read<ThemeBloc>().theme == ThemeMode.light
+            ? [
+                BoxShadow(
+                  color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+                  blurRadius: 20,
+                ),
+              ]
+            : null,
+        color: context.colors.cardColor,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          BucketHeader(
+            bucketColor: bucketColor,
+            title: 'Audit Compliance',
+          ),
+          // Audit Comply
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 15,
+              vertical: 10,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  flex: 9,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Audit Comply',
+                        style: TextStyle(
+                          color: context.colors.softGreyColor,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
+                          letterSpacing: -0.02,
+                        ),
+                      ),
+                      Text(
+                        auditCompliance?.rate ?? 'N/A',
+                        style: TextStyle(
+                          color: context.colors.resultTextColor,
+                          fontSize: 34.sp,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -0.02,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  flex: 10,
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: RatingBar.builder(
+                      onRatingUpdate: (value) {},
+                      itemBuilder: (context, index) => Icon(
+                        Icons.star_rounded,
+                        color: context.colors.yellowKMK,
+                      ),
+                      allowHalfRating: false,
+                      ignoreGestures: true,
+                      initialRating:
+                          _calculateRating(auditCompliance?.rate ?? '0%'),
+                      itemCount: 5,
+                      itemSize: 30,
+                      minRating: 0,
+                      maxRating: 5,
+                      unratedColor: context.colors.linearProgressBgColor,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Divider(
+            color: context.colors.borderColor,
+            height: 1,
+          ),
+          // Self Assessment
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 15,
+              vertical: 10,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Self Assesment',
+                  style: TextStyle(
+                    color: context.colors.softGreyColor,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w400,
+                    letterSpacing: -0.02,
+                  ),
+                ),
+                Text(
+                  selfAssessment?.rate ?? 'N/A',
+                  style: TextStyle(
+                    color: context.colors.resultTextColor,
+                    fontSize: 34.sp,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.02,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Divider(
+            color: context.colors.borderColor,
+            height: 1,
+          ),
+          // Major Findings
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 15,
+              vertical: 10,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  spacing: 3,
+                  children: [
+                    Text(
+                      'Major Findings',
+                      style: TextStyle(
+                        color: context.colors.softGreyColor,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                        letterSpacing: -0.02,
+                      ),
+                    ),
+                    PercentageRateWidget(
+                      targetName: TargetName.majorFindings,
+                      percentage: majorFindings?.lastResult ?? '0%',
+                    ),
+                  ],
+                ),
+                Text(
+                  majorFindings?.result ?? '0',
+                  style: TextStyle(
+                    fontFamily: 'Inter',
+                    fontWeight: FontWeight.w700,
+                    color: context.colors.resultTextColor,
+                    fontSize: 36,
+                    letterSpacing: -0.03,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+double _calculateRating(String rateStr) {
+  final rateValue = rateStr.removePercentToDouble;
+  final rating = (rateValue / 100) * 5;
+  return rating.floorToDouble();
 }

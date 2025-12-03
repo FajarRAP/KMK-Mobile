@@ -3,17 +3,106 @@
 // Check in to version control
 
 import 'package:hive_ce/hive.dart';
+import 'package:kmk/core/hive/hive_adapters.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {
-    // registerAdapter(AccessCredentialsModelAdapter());
-    // registerAdapter(EmployeeDataModelAdapter());
+    registerAdapter(AccidentsDetailL2ModelAdapter());
+    registerAdapter(AccidentsDetailModelAdapter());
+    registerAdapter(AccidentsSummaryModelAdapter());
+    registerAdapter(AuditComplianceDetailModelAdapter());
+    registerAdapter(AuditComplianceDetailedModelAdapter());
+    registerAdapter(AuditComplianceModelAdapter());
+    registerAdapter(AuditComplianceSummaryModelAdapter());
+    registerAdapter(AuditFindingModelAdapter());
+    registerAdapter(BucketModelAdapter());
+    registerAdapter(CostBudgetModelAdapter());
+    registerAdapter(CostDefectDetailsDetailModelAdapter());
+    registerAdapter(CostDefectDetailsLineModelAdapter());
+    registerAdapter(CostDefectDetailsModelAdapter());
+    registerAdapter(CostDefectOrganizationDetailModelAdapter());
+    registerAdapter(CostDefectOrganizationModelAdapter());
+    registerAdapter(CostDefectQcAccuracyDetailModelAdapter());
+    registerAdapter(CostDefectQcAccuracyLineModelAdapter());
+    registerAdapter(CostDefectQcAccuracyModelAdapter());
+    registerAdapter(CostDefectQcDetectionDetailModelAdapter());
+    registerAdapter(CostDefectQcDetectionLineModelAdapter());
+    registerAdapter(CostDefectQcDetectionModelAdapter());
+    registerAdapter(CostingMiScoreModelAdapter());
+    registerAdapter(DailyAuditComplianceModelAdapter());
+    registerAdapter(FirstTimeThroughCategoryModelAdapter());
+    registerAdapter(FirstTimeThroughModelAdapter());
+    registerAdapter(GroupModelAdapter());
+    registerAdapter(NearMissDetailModelAdapter());
+    registerAdapter(NearMissDetailsModelAdapter());
+    registerAdapter(NearMissModelAdapter());
+    registerAdapter(OnTimeProductionDetailModelAdapter());
+    registerAdapter(OnTimeProductionIssueModelAdapter());
+    registerAdapter(OnTimeProductionModelAdapter());
+    registerAdapter(ProductionBuildingModelAdapter());
+    registerAdapter(ProductionByBuildingModelAdapter());
+    registerAdapter(ProductionByOrganizationModelAdapter());
+    registerAdapter(QualityReportDetailModelAdapter());
+    registerAdapter(QualityReportModelAdapter());
+    registerAdapter(SettingRatioBuildingModelAdapter());
+    registerAdapter(SettingRatioByBuildingModelAdapter());
+    registerAdapter(SettingRatioByOrganizationModelAdapter());
+    registerAdapter(SummaryModelAdapter());
+    registerAdapter(SustainabilityDetailIndexModelAdapter());
+    registerAdapter(SustainabilityDetailModelAdapter());
+    registerAdapter(SustainabilityModelAdapter());
+    registerAdapter(TargetModelAdapter());
+    registerAdapter(ThresholdModelAdapter());
   }
 }
 
 extension IsolatedHiveRegistrar on IsolatedHiveInterface {
   void registerAdapters() {
-    // registerAdapter(AccessCredentialsModelAdapter());
-    // registerAdapter(EmployeeDataModelAdapter());
+    registerAdapter(AccidentsDetailL2ModelAdapter());
+    registerAdapter(AccidentsDetailModelAdapter());
+    registerAdapter(AccidentsSummaryModelAdapter());
+    registerAdapter(AuditComplianceDetailModelAdapter());
+    registerAdapter(AuditComplianceDetailedModelAdapter());
+    registerAdapter(AuditComplianceModelAdapter());
+    registerAdapter(AuditComplianceSummaryModelAdapter());
+    registerAdapter(AuditFindingModelAdapter());
+    registerAdapter(BucketModelAdapter());
+    registerAdapter(CostBudgetModelAdapter());
+    registerAdapter(CostDefectDetailsDetailModelAdapter());
+    registerAdapter(CostDefectDetailsLineModelAdapter());
+    registerAdapter(CostDefectDetailsModelAdapter());
+    registerAdapter(CostDefectOrganizationDetailModelAdapter());
+    registerAdapter(CostDefectOrganizationModelAdapter());
+    registerAdapter(CostDefectQcAccuracyDetailModelAdapter());
+    registerAdapter(CostDefectQcAccuracyLineModelAdapter());
+    registerAdapter(CostDefectQcAccuracyModelAdapter());
+    registerAdapter(CostDefectQcDetectionDetailModelAdapter());
+    registerAdapter(CostDefectQcDetectionLineModelAdapter());
+    registerAdapter(CostDefectQcDetectionModelAdapter());
+    registerAdapter(CostingMiScoreModelAdapter());
+    registerAdapter(DailyAuditComplianceModelAdapter());
+    registerAdapter(FirstTimeThroughCategoryModelAdapter());
+    registerAdapter(FirstTimeThroughModelAdapter());
+    registerAdapter(GroupModelAdapter());
+    registerAdapter(NearMissDetailModelAdapter());
+    registerAdapter(NearMissDetailsModelAdapter());
+    registerAdapter(NearMissModelAdapter());
+    registerAdapter(OnTimeProductionDetailModelAdapter());
+    registerAdapter(OnTimeProductionIssueModelAdapter());
+    registerAdapter(OnTimeProductionModelAdapter());
+    registerAdapter(ProductionBuildingModelAdapter());
+    registerAdapter(ProductionByBuildingModelAdapter());
+    registerAdapter(ProductionByOrganizationModelAdapter());
+    registerAdapter(QualityReportDetailModelAdapter());
+    registerAdapter(QualityReportModelAdapter());
+    registerAdapter(SettingRatioBuildingModelAdapter());
+    registerAdapter(SettingRatioByBuildingModelAdapter());
+    registerAdapter(SettingRatioByOrganizationModelAdapter());
+    registerAdapter(SummaryModelAdapter());
+    registerAdapter(SustainabilityDetailIndexModelAdapter());
+    registerAdapter(SustainabilityDetailModelAdapter());
+    registerAdapter(SustainabilityModelAdapter());
+    registerAdapter(TargetModelAdapter());
+    registerAdapter(ThresholdModelAdapter());
   }
 }

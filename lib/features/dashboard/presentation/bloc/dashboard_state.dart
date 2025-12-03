@@ -7,43 +7,49 @@ sealed class DashboardState extends Equatable {
   List<Object> get props => [];
 }
 
-final class DashboardInitial extends DashboardState {}
-
-final class DashboardGetSummaryDashboardLoading extends DashboardState {}
-
-final class DashboardGetSummaryDashboardFailure extends DashboardState {
-  final ErrorType type;
-  final String errorMessage;
-
-  const DashboardGetSummaryDashboardFailure({
-    required this.type,
-    required this.errorMessage,
-  });
-
-  @override
-  List<Object> get props => [errorMessage];
+final class DashboardInitial extends DashboardState {
+  const DashboardInitial();
 }
 
-final class DashboardGetSummaryDashboardSuccess extends DashboardState {
-  // final SummaryDashboardEntity summaryDashboardEntity;
-  final CalculatedDashboardEntity calculatedDashboard;
-  final UserAccessEntity accessCredentials;
-
-  const DashboardGetSummaryDashboardSuccess({
-    // required this.summaryDashboardEntity,
-    required this.calculatedDashboard,
-    required this.accessCredentials,
-  });
-
-  @override
-  List<Object> get props => [
-        /* summaryDashboardEntity, accessCredentialsEntity */ calculatedDashboard,
-        accessCredentials,
-      ];
+class FetchDashboardSummaries extends DashboardState {
+  const FetchDashboardSummaries();
 }
 
-final class DashboardGetAccessCredentialsFailure extends DashboardState {
-  final String errorMessage;
+class FetchDashboardSummariesLoading extends FetchDashboardSummaries {
+  const FetchDashboardSummariesLoading();
+}
 
-  const DashboardGetAccessCredentialsFailure({required this.errorMessage});
+class FetchDashboardSummariesLoaded extends FetchDashboardSummaries {
+  const FetchDashboardSummariesLoaded({
+    required this.summaries,
+    required this.thresholds,
+  });
+
+  final List<SummaryEntity> summaries;
+  final List<ThresholdEntity> thresholds;
+
+  @override
+  List<Object> get props => [summaries];
+}
+
+class FetchDashboardSummariesMapLoaded extends FetchDashboardSummaries {
+  const FetchDashboardSummariesMapLoaded({
+    required this.summaries,
+    required this.thresholds,
+  });
+
+  final Map<String, SummaryEntity> summaries;
+  final List<ThresholdEntity> thresholds;
+
+  @override
+  List<Object> get props => [summaries];
+}
+
+class FetchDashboardSummariesError extends FetchDashboardSummaries {
+  const FetchDashboardSummariesError({required this.failure});
+
+  final Failure failure;
+
+  @override
+  List<Object> get props => [failure];
 }

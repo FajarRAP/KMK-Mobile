@@ -1,377 +1,233 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kmk/features/dashboard/domain/entities/target_entity.dart';
 
+import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../common/utils/number_util.dart';
+import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../core/enums/enums.dart';
+import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
+import '../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
+import '../../../../../core/shared/shared_methods.dart';
+import '../../../../auth/presentation/bloc/auth_bloc.dart';
+import '../../../domain/entities/summary_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
+import '../bucket_header.dart';
 import '../percentage_rate_widget.dart';
 
 class ProductionBucketWidget extends StatelessWidget {
-  final String startDate;
-  final String endDate;
-
-  const ProductionBucketWidget({
-    super.key,
-    required this.startDate,
-    required this.endDate,
-  });
+  const ProductionBucketWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final authBloc = context.read<AuthBloc>();
+
     return BlocBuilder<DashboardBloc, DashboardState>(
       builder: (context, state) {
-        if (state is DashboardGetSummaryDashboardLoading ||
-            state is DashboardGetSummaryDashboardFailure) {
-          return Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: AppColors.borderColor, width: 0.7),
-              borderRadius: BorderRadius.circular(8),
-              boxShadow: [
-                BoxShadow(
-                  offset: const Offset(0, 4),
-                  color: AppColors.blackShadowColor.withValues(alpha: 0.07),
-                  blurRadius: 100,
-                ),
-              ],
-            ),
-            child: Column(
-              children: [
-                Container(
-                  height: 25,
-                  padding: const EdgeInsets.only(left: 12),
-                  decoration: const BoxDecoration(
-                    color: AppColors.greyKMK,
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(8),
-                      topRight: Radius.circular(8),
-                    ),
-                  ),
-                  child: const Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      'Production',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 15,
-                    vertical: 10,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              spacing: 3,
-                              children: [
-                                Text(
-                                  'Rate',
-                                  style: TextStyle(
-                                    color: AppColors.softGreyColor,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w400,
-                                    letterSpacing: -0.02,
-                                  ),
-                                ),
-                                PercentageRateWidget(
-                                  targetName: TargetName.production,
-                                  percentage: '0%',
-                                ),
-                              ],
-                            ),
-                            Text(
-                              'N/A',
-                              style: TextStyle(
-                                color: AppColors.blackKMK,
-                                fontSize: 36,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: -0.02,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text.rich(
-                              TextSpan(
-                                children: [
-                                  TextSpan(
-                                    text: '0',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w600,
-                                      color: AppColors.blackColor,
-                                      fontSize: 14,
-                                      letterSpacing: -0.02,
-                                    ),
-                                  ),
-                                  TextSpan(
-                                    text: ' / \$0',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w400,
-                                      color: AppColors.softGreyColor,
-                                      fontSize: 14,
-                                      letterSpacing: -0.02,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                            const SizedBox(height: 10),
-                            Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                LinearProgressIndicator(
-                                  backgroundColor:
-                                      AppColors.linearProgressBgColor,
-                                  minHeight: 14,
-                                  borderRadius: BorderRadius.circular(20),
-                                  value: 0,
-                                ),
-                                const Text(
-                                  '-',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          );
-        } else if (state is DashboardGetSummaryDashboardSuccess) {
-          final canAccessProduction = state.accessCredentials.production;
-          final bucketColor = state.calculatedDashboard.productionBucket.color;
-          final production =
-              state.calculatedDashboard.productionBucket.production;
+        if (state is FetchDashboardSummariesLoading ||
+            state is FetchDashboardSummariesError) {
+          return const _BucketCard();
+        }
+
+        if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessProduction = isUserAccessNull
+              ? authBloc.user.access.production
+              : authBloc.userAccess!.production;
+          final production = state.summaries['production']!;
+          final threshold = state.thresholds
+              .firstWhere((e) => e.category.toLowerCase() == 'production');
 
           return GestureDetector(
-            onTap: () => canAccessProduction
-                ? context.goNamed(
-                    'production',
-                    queryParameters: {
-                      'startDate': startDate,
-                      'endDate': endDate,
-                    },
-                  )
-                : null,
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                border: Border.all(color: AppColors.borderColor, width: 0.7),
-                borderRadius: BorderRadius.circular(8),
-                boxShadow: [
-                  BoxShadow(
-                    offset: const Offset(0, 4),
-                    color: AppColors.blackShadowColor.withValues(alpha: 0.07),
-                    blurRadius: 100,
-                  ),
-                ],
-              ),
-              child: Stack(
-                children: [
-                  Column(
-                    children: [
-                      Container(
-                        height: 25,
-                        padding: const EdgeInsets.only(left: 12),
-                        decoration: BoxDecoration(
-                          color: switch (bucketColor) {
-                            ThresholdColor.green => AppColors.greenKMK,
-                            ThresholdColor.red => AppColors.redKMK,
-                            ThresholdColor.yellow => AppColors.yellowKMK,
-                            _ => AppColors.greyKMK,
-                          },
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(8),
-                            topRight: Radius.circular(8),
-                          ),
-                        ),
-                        child: const Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            'Production',
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.white,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 15,
-                          vertical: 10,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    spacing: 3,
-                                    children: [
-                                      const Text(
-                                        'Rate',
-                                        style: TextStyle(
-                                          color: AppColors.softGreyColor,
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w400,
-                                          letterSpacing: -0.02,
-                                        ),
-                                      ),
-                                      PercentageRateWidget(
-                                        targetName: TargetName.production,
-                                        percentage: production.lastResult,
-                                      ),
-                                    ],
-                                  ),
-                                  Text(
-                                    production.rate,
-                                    style: const TextStyle(
-                                      color: AppColors.blackKMK,
-                                      fontSize: 36,
-                                      fontWeight: FontWeight.w700,
-                                      letterSpacing: -0.02,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text: NumberUtil
-                                              .formatWithThousandsAndDecimal(
-                                            production.result,
-                                          ),
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.w600,
-                                            color: AppColors.blackColor,
-                                            fontSize: 14,
-                                            letterSpacing: -0.02,
-                                          ),
-                                        ),
-                                        TextSpan(
-                                          text:
-                                              ' / ${NumberUtil.formatWithThousandsAndDecimal(production.target)}',
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.w400,
-                                            color: AppColors.softGreyColor,
-                                            fontSize: 14,
-                                            letterSpacing: -0.02,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    textAlign: TextAlign.center,
-                                  ),
-                                  const SizedBox(height: 10),
-                                  Stack(
-                                    alignment: Alignment.center,
-                                    children: [
-                                      TweenAnimationBuilder<double>(
-                                        tween: Tween<double>(
-                                          begin: 0.0,
-                                          end: NumberUtil.calculateDecimalRatio(
-                                            production.result,
-                                            production.target,
-                                          ),
-                                        ),
-                                        duration: const Duration(
-                                          milliseconds: 800,
-                                        ),
-                                        curve: Curves.easeOut,
-                                        builder: (context, value, child) {
-                                          return LinearProgressIndicator(
-                                            backgroundColor:
-                                                AppColors.linearProgressBgColor,
-                                            minHeight: 14,
-                                            borderRadius: BorderRadius.circular(
-                                              20,
-                                            ),
-                                            value: value,
-                                            valueColor: switch (bucketColor) {
-                                              ThresholdColor.green =>
-                                                const AlwaysStoppedAnimation<
-                                                    Color>(AppColors.greenKMK),
-                                              ThresholdColor.red =>
-                                                const AlwaysStoppedAnimation<
-                                                    Color>(AppColors.redKMK),
-                                              ThresholdColor.yellow =>
-                                                const AlwaysStoppedAnimation<
-                                                    Color>(AppColors.yellowKMK),
-                                              _ => const AlwaysStoppedAnimation<
-                                                  Color>(AppColors.greyKMK),
-                                            },
-                                          );
-                                        },
-                                      ),
-                                      Text(
-                                        NumberUtil.calculatePercentage(
-                                          production.result,
-                                          production.target,
-                                        ),
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 12,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  !canAccessProduction
-                      ? const AccessLockedWidget()
-                      : const SizedBox.shrink(),
-                ],
-              ),
+            onTap: !canAccessProduction
+                ? null
+                : () => context.pushNamed(productionRoute),
+            child: Stack(
+              children: [
+                _BucketCard(
+                  summary: production,
+                  threshold: threshold,
+                ),
+                if (!canAccessProduction) const AccessLockedWidget(),
+              ],
             ),
           );
         }
 
         return const SizedBox();
       },
+    );
+  }
+}
+
+class _BucketCard extends StatelessWidget {
+  const _BucketCard({
+    this.summary,
+    this.threshold,
+  });
+
+  final SummaryEntity? summary;
+  final ThresholdEntity? threshold;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDataNull = summary == null && threshold == null;
+    final bucketColor = !isDataNull
+        ? MapColorUtil.instance.mapColor(summary!.rate, threshold!)
+        : context.colors.greyKMK;
+
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(color: context.colors.borderColor, width: 0.7),
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: context.read<ThemeBloc>().theme == ThemeMode.light
+            ? [
+                BoxShadow(
+                  color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+                  blurRadius: 20,
+                ),
+              ]
+            : null,
+        color: context.colors.cardColor,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // Header
+          BucketHeader(
+            title: 'Production',
+            bucketColor: bucketColor,
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 15,
+              vertical: 10,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // Left Section
+                Expanded(
+                  flex: 9,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Production Result
+                      Row(
+                        spacing: 3,
+                        children: [
+                          Text(
+                            'Rate',
+                            style: TextStyle(
+                              color: context.colors.titleTextColor,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
+                              letterSpacing: -0.02,
+                            ),
+                          ),
+                          PercentageRateWidget(
+                            targetName: TargetName.production,
+                            percentage: summary?.lastResult ?? '0%',
+                          ),
+                        ],
+                      ),
+                      // Production Rate
+                      Text(
+                        summary?.rate ?? 'N/A',
+                        style: TextStyle(
+                          color: bucketColor == context.colors.greyKMK
+                              ? context.colors.resultTextColor
+                              : bucketColor,
+                          fontSize: 40.sp,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -0.02,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                // Right Section
+                Expanded(
+                  flex: 8,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Result / Target
+                      RichText(
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text: summary?.result.toThousandSeparator ?? '0',
+                              style: TextStyle(
+                                fontFamily: 'Inter',
+                                fontWeight: FontWeight.w600,
+                                color: context.colors.resultTextColor,
+                                fontSize: 14.sp,
+                                letterSpacing: -0.02,
+                              ),
+                            ),
+                            TextSpan(
+                              text: ' / ',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.softGreyColor,
+                                fontSize: 14.sp,
+                                letterSpacing: -0.02,
+                              ),
+                            ),
+                            TextSpan(
+                              text:
+                                  summary?.target.toThousandSeparator ?? '\$0',
+                              style: TextStyle(
+                                fontFamily: 'Inter',
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.softGreyColor,
+                                fontSize: 14.sp,
+                                letterSpacing: -0.02,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      // Linear Percentage With Text
+                      Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          AnimatedLinearProgressIndicator(
+                            result: summary?.result ?? '0',
+                            target: summary?.target ?? '0',
+                            color: bucketColor,
+                          ),
+                          Text(
+                            NumberUtil.calculatePercentage(
+                              summary?.result ?? '0',
+                              summary?.target ?? '0',
+                            ),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w500,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

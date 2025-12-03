@@ -8,6 +8,7 @@ import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../di/injections.dart';
 import '../exceptions/exceptions.dart';
 import '../params/params.dart';
+import '../presentation/blocs/date_filter/date_filter_bloc.dart';
 
 /// This interceptor is used to show request and response logs
 class LoggerInterceptor extends Interceptor {
@@ -59,6 +60,8 @@ class AuthInterceptor extends Interceptor {
     switch (err.response?.statusCode) {
       case 401:
       case 500:
+        injection<DateFilterBloc>().add(ResetDateEvent());
+        injection<AuthBloc>().userAccess = null;
         injection<AuthBloc>()
           ..add(const TokenExpiredEvent())
           ..add(const LogoutEvent());

@@ -1,8 +1,11 @@
+import 'package:hive_ce/hive.dart';
+
 import '../../domain/entities/first_time_through_entity.dart';
 import 'quality_report_model.dart';
 
-class FirstTimeThroughModel extends FirstTimeThroughEntity {
-  const FirstTimeThroughModel({
+class FirstTimeThroughModel extends FirstTimeThroughEntity
+    with HiveObjectMixin {
+  FirstTimeThroughModel({
     required super.organizationId,
     required super.firstTimeThrough,
     required super.bottom,
@@ -14,6 +17,14 @@ class FirstTimeThroughModel extends FirstTimeThroughEntity {
       organizationId: organizationId,
       firstTimeThrough: QualityReportModel.fromJson(json['FTT']),
       bottom: QualityReportModel.fromJson(json['bottom']),
+    );
+  }
+
+  factory FirstTimeThroughModel.fromEntity(FirstTimeThroughEntity entity) {
+    return FirstTimeThroughModel(
+      organizationId: entity.organizationId,
+      firstTimeThrough: entity.firstTimeThrough,
+      bottom: entity.bottom,
     );
   }
 

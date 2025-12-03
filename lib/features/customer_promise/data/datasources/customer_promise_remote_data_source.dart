@@ -1,32 +1,69 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 
 import '../../../../core/exceptions/exceptions.dart';
 import '../../../../core/shared/shared_methods.dart';
 import '../../domain/entities/bucket_entity.dart';
+import '../../domain/entities/costing_mi_score_entity.dart';
 import '../../domain/entities/first_time_through_category_entity.dart';
 import '../../domain/entities/first_time_through_entity.dart';
 import '../../domain/entities/group_entity.dart';
+import '../../domain/entities/on_time_production_entity.dart';
 import '../../domain/entities/sustainability_detail_entity.dart';
 import '../../domain/entities/sustainability_entity.dart';
+import '../../domain/usecases/fetch_cost_defect_by_organization_use_case.dart';
+import '../../domain/usecases/fetch_cost_defect_details_use_case.dart';
+import '../../domain/usecases/fetch_cost_defect_qc_accuracy_use_case.dart';
+import '../../domain/usecases/fetch_cost_defect_qc_detection_use_case.dart';
+import '../../domain/usecases/fetch_costing_mi_score_use_case.dart';
 import '../../domain/usecases/fetch_first_time_through_categories_use_case.dart';
 import '../../domain/usecases/fetch_first_time_through_use_case.dart';
+import '../../domain/usecases/fetch_on_time_production_use_case.dart';
 import '../../domain/usecases/fetch_sustainability_detail_use_case.dart';
 import '../../domain/usecases/fetch_sustainability_use_case.dart';
 import '../models/bucket_model.dart';
+import '../models/cost_defect_details_model.dart';
+import '../models/cost_defect_organization_model.dart';
+import '../models/cost_defect_qc_accuracy_model.dart';
+import '../models/cost_defect_qc_detection_model.dart';
+import '../models/costing_mi_score_model.dart';
 import '../models/first_time_through_category_model.dart';
 import '../models/first_time_through_model.dart';
+import '../models/on_time_production_model.dart';
 import '../models/sustainability_detail_model.dart';
 import '../models/sustainability_model.dart';
 
 abstract class CustomerPromiseRemoteDataSource {
+  // fetch first time through
   Future<FirstTimeThroughEntity> fetchFirstTimeThrough(
       FetchFirstTimeThroughUseCaseParams params);
   Future<List<FirstTimeThroughCategoryEntity>> fetchFirstTimeThroughCategories(
       FetchFirstTimeThroughCategoriesUseCaseParams params);
+
+  // fetch on time production
+  Future<List<OnTimeProductionEntity>> fetchOnTimeProduction(
+      FetchOnTimeProductionUseCaseParams params);
+
+  // fetch cost of defect
+  Future<List<CostDefectOrganizationModel>> fetchCostDefectByOrganization(
+      FetchCostDefectByOrganizationUseCaseParams params);
+  Future<CostDefectDetailsModel> fetchCostDefectDetails(
+      FetchCostDefectDetailsUseCaseParams params);
+  Future<CostDefectQcDetectionModel> fetchCostDefectQcDetection(
+      FetchCostDefectQcDetectionUseCaseParams params);
+  Future<CostDefectQcAccuracyModel> fetchCostDefectQcAccuracy(
+      FetchCostDefectQcAccuracyUseCaseParams params);
+
+  // fetch sustainability
   Future<SustainabilityEntity> fetchSustainability(
       FetchSustainabilityUseCaseParams params);
   Future<List<SustainabilityDetailEntity>> fetchSustainabilityDetails(
       FetchSustainabilityDetailUseCaseParams params);
+
+  // fetch costing mi score
+  Future<List<CostingMiScoreEntity>> fetchCostingMiScore(
+      FetchCostingMiScoreUseCaseParams params);
 }
 
 class CustomerPromiseRemoteDataSourceImpl
@@ -60,6 +97,8 @@ class CustomerPromiseRemoteDataSourceImpl
       rethrow;
     } on ServerException catch (_) {
       rethrow;
+    } on SocketException catch (_) {
+      rethrow;
     } catch (e) {
       throw InternalException(message: '$e');
     }
@@ -86,10 +125,44 @@ class CustomerPromiseRemoteDataSourceImpl
           .map((e) => FirstTimeThroughCategoryModel.fromJson(e).toEntity())
           .toList();
     } on DioException catch (de) {
+      final message =
+          'data ${params.organizationId} ${params.dataType} ${params.category} not found';
+      final exception = handleDioException(de);
+
+      switch (exception) {
+        case NotFoundException():
+          throw NotFoundException(message: message.toUpperCase());
+        default:
+          throw exception;
+      }
+    } catch (e) {
+      throw InternalException(message: '$e');
+    }
+  }
+
+  @override
+  Future<List<OnTimeProductionModel>> fetchOnTimeProduction(
+      FetchOnTimeProductionUseCaseParams params) async {
+    try {
+      final response = await client.post(
+        'fotp/getDataByOrg',
+        data: {
+          'orgId': params.organizationId,
+          'startDate': params.startDate.toYmdFormat,
+          'endDate': params.endDate.toYmdFormat,
+        },
+      );
+
+      final data = response.data['data'] as List<dynamic>;
+
+      return OnTimeProductionModel.fromList(data);
+    } on DioException catch (de) {
       throw handleDioException(de);
     } on NotFoundException catch (_) {
       rethrow;
     } on ServerException catch (_) {
+      rethrow;
+    } on SocketException catch (_) {
       rethrow;
     } catch (e) {
       throw InternalException(message: '$e');
@@ -135,6 +208,8 @@ class CustomerPromiseRemoteDataSourceImpl
       rethrow;
     } on ServerException catch (_) {
       rethrow;
+    } on SocketException catch (_) {
+      rethrow;
     } catch (e) {
       throw InternalException(message: '$e');
     }
@@ -162,10 +237,160 @@ class CustomerPromiseRemoteDataSourceImpl
           .map((e) => SustainabilityDetailModel.fromJson(e).toEntity())
           .toList();
     } on DioException catch (de) {
+      final exception = handleDioException(de);
+
+      switch (exception) {
+        case NotFoundException():
+          final message =
+              'data ${params.organizationId} ${params.groupName} not found';
+          throw NotFoundException(message: message.toUpperCase());
+        default:
+          throw exception;
+      }
+    } catch (e) {
+      throw InternalException(message: '$e');
+    }
+  }
+
+  @override
+  Future<List<CostDefectOrganizationModel>> fetchCostDefectByOrganization(
+      FetchCostDefectByOrganizationUseCaseParams params) async {
+    try {
+      final response = await client.post(
+        'concp/getDataByOrg',
+        data: {
+          'orgId': params.organizationId,
+          'startDate': params.startDate.toYmdFormat,
+          'endDate': params.endDate.toYmdFormat,
+        },
+      );
+
+      final data = response.data['data'] as List<dynamic>;
+
+      return CostDefectOrganizationModel.fromList(data);
+    } on DioException catch (de) {
       throw handleDioException(de);
     } on NotFoundException catch (_) {
       rethrow;
     } on ServerException catch (_) {
+      rethrow;
+    } on SocketException catch (_) {
+      rethrow;
+    } catch (e) {
+      throw InternalException(message: '$e');
+    }
+  }
+
+  @override
+  Future<CostDefectDetailsModel> fetchCostDefectDetails(
+      FetchCostDefectDetailsUseCaseParams params) async {
+    try {
+      final response = await client.post(
+        'concp/getDataDetails',
+        data: {
+          'orgId': params.organizationId,
+          'startDate': params.startDate.toYmdFormat,
+          'endDate': params.endDate.toYmdFormat,
+        },
+      );
+
+      final data = response.data['data'] as List<dynamic>;
+
+      return CostDefectDetailsModel.fromMap(data.first);
+    } on DioException catch (de) {
+      throw handleDioException(de);
+    } on NotFoundException catch (_) {
+      rethrow;
+    } on ServerException catch (_) {
+      rethrow;
+    } on SocketException catch (_) {
+      rethrow;
+    } catch (e) {
+      throw InternalException(message: '$e');
+    }
+  }
+
+  @override
+  Future<CostDefectQcDetectionModel> fetchCostDefectQcDetection(
+      FetchCostDefectQcDetectionUseCaseParams params) async {
+    try {
+      final response = await client.post(
+        'concp/getDataQCDetection',
+        data: {
+          'orgId': params.organizationId,
+          'startDate': params.startDate.toYmdFormat,
+          'endDate': params.endDate.toYmdFormat,
+        },
+      );
+
+      final data = response.data['data'] as List<dynamic>;
+
+      return CostDefectQcDetectionModel.fromMap(data.first);
+    } on DioException catch (de) {
+      throw handleDioException(de);
+    } on NotFoundException catch (_) {
+      rethrow;
+    } on ServerException catch (_) {
+      rethrow;
+    } on SocketException catch (_) {
+      rethrow;
+    } catch (e) {
+      throw InternalException(message: '$e');
+    }
+  }
+
+  @override
+  Future<CostDefectQcAccuracyModel> fetchCostDefectQcAccuracy(
+      FetchCostDefectQcAccuracyUseCaseParams params) async {
+    try {
+      final response = await client.post(
+        'concp/getDataQCAccuracy',
+        data: {
+          'orgId': params.organizationId,
+          'startDate': params.startDate.toYmdFormat,
+          'endDate': params.endDate.toYmdFormat,
+        },
+      );
+
+      final data = response.data['data'] as List<dynamic>;
+
+      return CostDefectQcAccuracyModel.fromMap(data.first);
+    } on DioException catch (de) {
+      throw handleDioException(de);
+    } on NotFoundException catch (_) {
+      rethrow;
+    } on ServerException catch (_) {
+      rethrow;
+    } on SocketException catch (_) {
+      rethrow;
+    } catch (e) {
+      throw InternalException(message: '$e');
+    }
+  }
+
+  @override
+  Future<List<CostingMiScoreModel>> fetchCostingMiScore(
+      FetchCostingMiScoreUseCaseParams params) async {
+    try {
+      final response = await client.post(
+        'costing/getDataMIScore',
+        data: {
+          'orgId': params.organizationId,
+          'startDate': params.startDate.toYmdFormat,
+          'endDate': params.endDate.toYmdFormat,
+        },
+      );
+
+      final data = response.data['data'] as List<dynamic>;
+
+      return CostingMiScoreModel.fromList(data);
+    } on DioException catch (de) {
+      throw handleDioException(de);
+    } on NotFoundException catch (_) {
+      rethrow;
+    } on ServerException catch (_) {
+      rethrow;
+    } on SocketException catch (_) {
       rethrow;
     } catch (e) {
       throw InternalException(message: '$e');

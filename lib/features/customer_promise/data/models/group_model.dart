@@ -1,7 +1,9 @@
+import 'package:hive_ce/hive.dart';
+
 import '../../domain/entities/group_entity.dart';
 
-class GroupModel extends GroupEntity {
-  const GroupModel({
+class GroupModel extends GroupEntity with HiveObjectMixin {
+  GroupModel({
     required super.achievement,
     required super.actual,
     required super.format,
@@ -9,15 +11,6 @@ class GroupModel extends GroupEntity {
     required super.target,
     required super.details,
   });
-
-  GroupEntity toEntity() => GroupEntity(
-        achievement: achievement,
-        actual: actual,
-        format: format,
-        name: name,
-        target: target,
-        details: details,
-      );
 
   factory GroupModel.fromJson(Map<String, dynamic> json) {
     final details = Map<String, dynamic>.from(
@@ -31,6 +24,28 @@ class GroupModel extends GroupEntity {
       name: json['groupName'],
       target: json['target'],
       details: details.entries.map((e) => '${e.value}').toList(),
+    );
+  }
+
+  factory GroupModel.fromEntity(GroupEntity entity) {
+    return GroupModel(
+      achievement: entity.achievement,
+      actual: entity.actual,
+      format: entity.format,
+      name: entity.name,
+      target: entity.target,
+      details: entity.details,
+    );
+  }
+
+  GroupEntity toEntity() {
+    return GroupEntity(
+      achievement: achievement,
+      actual: actual,
+      format: format,
+      name: name,
+      target: target,
+      details: details,
     );
   }
 }

@@ -4,11 +4,16 @@ import 'package:go_router/go_router.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
 import '../../../../common/widgets/app_bar_widget.dart';
-import '../../../../common/widgets/footer_widget.dart';
+import '../../../../core/configs/constants/constants.dart';
+import '../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../core/error/failure.dart';
+import '../../../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
+import '../../../../core/presentation/widgets/loading_indicator.dart';
+import '../../../../core/presentation/widgets/sliver_footer.dart';
 import '../../../../core/shared/shared_methods.dart';
+import '../../domain/entities/sustainability_entity.dart';
 import '../bloc/customer_promise_bloc.dart';
-import '../widgets/sustainability_organization_card.dart';
+import '../widgets/sustainability/L1/sustainability_organization_card.dart';
 
 class SustainabilityPage extends StatefulWidget {
   const SustainabilityPage({super.key});
@@ -18,27 +23,22 @@ class SustainabilityPage extends StatefulWidget {
 }
 
 class _SustainabilityPageState extends State<SustainabilityPage> {
+  late final DateFilterBloc _dateFilterBloc;
   late final CustomerPromiseBloc _customerPromiseBloc;
-  late final FetchSustainabilityEvent _eventK1;
-  late final FetchSustainabilityEvent _eventK6;
+  late final FetchSustainabilityEvent _event;
 
   @override
   void initState() {
     super.initState();
+    _dateFilterBloc = context.read<DateFilterBloc>();
     _customerPromiseBloc = context.read<CustomerPromiseBloc>();
-    _eventK1 = FetchSustainabilityEvent(
-      organizationId: 'K1',
-      startDate: _customerPromiseBloc.startDate,
-      endDate: _customerPromiseBloc.endDate,
+
+    _event = FetchSustainabilityEvent(
+      startDate: _dateFilterBloc.startDate,
+      endDate: _dateFilterBloc.endDate,
     );
-    _eventK6 = FetchSustainabilityEvent(
-      organizationId: 'K6',
-      startDate: _customerPromiseBloc.startDate,
-      endDate: _customerPromiseBloc.endDate,
-    );
-    _customerPromiseBloc
-      ..add(_eventK1)
-      ..add(_eventK6);
+
+    _customerPromiseBloc.add(_event);
   }
 
   @override
@@ -52,100 +52,126 @@ class _SustainabilityPageState extends State<SustainabilityPage> {
           onMonthlySelectionChanged: _onRangePicked,
           onCustomSubmit: _onRangePicked,
           title: 'Sustainability',
-          hasSwitch: false,
-          hasBackButton: true,
-          startDate: _customerPromiseBloc.startDate.toYmdFormat,
-          endDate: _customerPromiseBloc.endDate.toYmdFormat,
         ),
       ),
-      body: BlocBuilder<CustomerPromiseBloc, CustomerPromiseState>(
-        bloc: _customerPromiseBloc,
+      body: BlocConsumer<CustomerPromiseBloc, CustomerPromiseState>(
         buildWhen: (previous, current) => current is FetchSustainability,
-        builder: (context, state) {
-          if (state is FetchSustainabilityLoading) {
-            return const Center(
-              child: CircularProgressIndicator.adaptive(),
-            );
-          }
-
-          if (state is FetchSustainabilityLoaded) {
-            final [item1, item2] = state.sustainabilties;
-            final (k1Sustainability, k6Sustainability) =
-                item1.organizationId == 'K1' ? (item1, item2) : (item2, item1);
-
-            return RefreshIndicator(
-              onRefresh: () async => _customerPromiseBloc
-                ..add(_eventK1)
-                ..add(_eventK6),
-              child: CustomScrollView(
-                slivers: [
-                  SliverPadding(
-                    padding: const EdgeInsets.symmetric(vertical: 20),
-                    sliver: SliverList.list(
-                      children: [
-                        SustainabilityOrganizationCard(
-                          organizationId: 'K1',
-                          sustainability: k1Sustainability,
-                        ),
-                        const SizedBox(height: 20),
-                        SustainabilityOrganizationCard(
-                          organizationId: 'K6',
-                          sustainability: k6Sustainability,
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Align(
-                      alignment: Alignment.bottomCenter,
-                      child: const FooterWidget(
-                        text: 'KPI Master Plan Footer Information',
-                      ),
-                    ),
-                  )
-                ],
-              ),
-            );
-          }
-
-          if (state is FetchSustainabilityError &&
+        listener: (context, state) {
+          if (state is FetchSustainabilityFailure &&
               state.failure is NotFoundFailure) {
-            return Center(
-              child: Text(
-                state.failure.message,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-            );
+            dangerFlushbar(state.failure.message).show(context);
           }
-
-          return const SizedBox();
+        },
+        builder: (context, state) {
+          return switch (state) {
+            FetchSustainabilityLoading _ => const LoadingIndicator(),
+            FetchSustainabilitySuccess(:final datas) =>
+              _SuccessWidget(datas: datas),
+            FetchSustainabilityFailure(:final failure)
+                when failure is NotFoundFailure =>
+              const _NotFoundWidget(),
+            _ => const SizedBox(),
+          };
         },
       ),
     );
   }
 
   void _onRangePicked(PickerDateRange range) {
-    if (range.startDate == null || range.endDate == null) {
-      return;
-    }
+    if (range.startDate == null || range.endDate == null) return;
 
-    setState(() {
-      _customerPromiseBloc.startDate = range.startDate!;
-      _customerPromiseBloc.endDate = range.endDate!;
-    });
+    _dateFilterBloc.add(ChangeDateEvent(
+      startDate: range.startDate!,
+      endDate: range.endDate!,
+    ));
 
-    _customerPromiseBloc
-      ..add(_eventK1.copyWith(
-        startDate: _customerPromiseBloc.startDate,
-        endDate: _customerPromiseBloc.endDate,
-      ))
-      ..add(_eventK6.copyWith(
-        startDate: _customerPromiseBloc.startDate,
-        endDate: _customerPromiseBloc.endDate,
-      ));
+    _customerPromiseBloc.add(_event.copyWith(
+      startDate: range.startDate!,
+      endDate: range.endDate!,
+    ));
+  }
+}
+
+class _SuccessWidget extends StatelessWidget {
+  const _SuccessWidget({required this.datas});
+
+  final List<(List<ThresholdEntity>, SustainabilityEntity)> datas;
+
+  @override
+  Widget build(BuildContext context) {
+    final customerPromiseBloc = context.read<CustomerPromiseBloc>();
+    final dateFilterBloc = context.read<DateFilterBloc>();
+    final event = FetchSustainabilityEvent(
+      startDate: dateFilterBloc.startDate,
+      endDate: dateFilterBloc.endDate,
+    );
+
+    return RefreshIndicator(
+      onRefresh: () async => customerPromiseBloc.add(event),
+      child: CustomScrollView(
+        physics: const ClampingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 20,
+            ),
+            sliver: SliverList.separated(
+              itemBuilder: (context, index) => SustainabilityOrganizationCard(
+                organizationId: Constants.organizationIds[index],
+                sustainability: datas[index].$2,
+                thresholds: datas[index].$1,
+              ),
+              separatorBuilder: (context, index) => const SizedBox(height: 20),
+              itemCount: Constants.organizationIds.length,
+            ),
+          ),
+          const SliverFooter(),
+        ],
+      ),
+    );
+  }
+}
+
+class _NotFoundWidget extends StatelessWidget {
+  const _NotFoundWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    final customerPromiseBloc = context.read<CustomerPromiseBloc>();
+    final dateFilterBloc = context.read<DateFilterBloc>();
+    final event = FetchSustainabilityEvent(
+      startDate: dateFilterBloc.startDate,
+      endDate: dateFilterBloc.endDate,
+    );
+    return RefreshIndicator(
+      onRefresh: () async => customerPromiseBloc.add(event),
+      child: CustomScrollView(
+        physics: const ClampingScrollPhysics(
+          parent: AlwaysScrollableScrollPhysics(),
+        ),
+        slivers: [
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 10,
+              vertical: 20,
+            ),
+            sliver: SliverList.separated(
+              itemBuilder: (context, index) => SustainabilityOrganizationCard(
+                organizationId: Constants.organizationIds[index],
+                sustainability: SustainabilityEntity.empty(
+                    Constants.organizationIds[index]),
+                thresholds: [],
+              ),
+              separatorBuilder: (context, index) => const SizedBox(height: 20),
+              itemCount: Constants.organizationIds.length,
+            ),
+          ),
+          const SliverFooter(),
+        ],
+      ),
+    );
   }
 }

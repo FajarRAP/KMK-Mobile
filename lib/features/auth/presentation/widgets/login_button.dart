@@ -1,50 +1,58 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/shared/shared_methods.dart';
 
 class LoginButton extends StatelessWidget {
   const LoginButton({
     super.key,
-    this.width = double.infinity,
-    this.height = 48,
     required this.title,
-    this.onTap,
+    required this.onTap,
+    required this.isLoading,
+    required this.isEnabled,
   });
 
-  final double width;
-  final double height;
   final String title;
   final VoidCallback? onTap;
+  final bool isLoading;
+  final bool isEnabled;
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: width,
-      height: height,
-      child: FilledButton(
-        onPressed: onTap,
-        style: FilledButton.styleFrom(
-          disabledForegroundColor: Colors.white,
-          disabledBackgroundColor: AppColors.disabledColor,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-          textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-          padding: EdgeInsets.zero,
-        ),
-        child: onTap == null
-            ? Text(title)
-            : Container(
-                alignment: Alignment.center,
-                height: double.infinity,
-                width: double.infinity,
-                decoration: BoxDecoration(
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+          alignment: Alignment.center,
+          width: double.infinity,
+          height: 48.h,
+          decoration: isEnabled
+              ? BoxDecoration(
                   gradient: const LinearGradient(
                     colors: [AppColors.primaryPurple, AppColors.primaryBlue],
                   ),
-                  borderRadius: BorderRadius.circular(4),
+                  borderRadius: BorderRadius.circular(4.r),
+                )
+              : BoxDecoration(
+                  color: context.colors.buttonDisabledColor,
+                  borderRadius: BorderRadius.circular(4.r),
                 ),
-                child: Text(title),
-              ),
-      ),
+          child: isLoading
+              ? const SizedBox.square(
+                  dimension: 20,
+                  child: CircularProgressIndicator(
+                    color: Colors.white,
+                    strokeWidth: 3.5,
+                  ),
+                )
+              : Text(
+                  title,
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.w500,
+                  ),
+                )),
     );
   }
 }

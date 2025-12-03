@@ -1,14 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../../common/utils/map_color_util.dart';
 import '../../../../../common/utils/number_util.dart';
 import '../../../../../core/configs/router/app_router.dart';
 import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/domain/entities/threshold_entity.dart';
 import '../../../../../core/enums/enums.dart';
-import '../../../domain/entities/target_entity.dart';
+import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
+import '../../../../../core/presentation/widgets/animated_linear_progress_indicator.dart';
+import '../../../../../core/shared/shared_methods.dart';
+import '../../../../auth/presentation/bloc/auth_bloc.dart';
+import '../../../domain/entities/summary_entity.dart';
 import '../../bloc/dashboard_bloc.dart';
 import '../access_locked_widget.dart';
+import '../bucket_header.dart';
 import '../percentage_rate_widget.dart';
 
 class FirstTimeThroughBucketWidget extends StatelessWidget {
@@ -16,349 +24,208 @@ class FirstTimeThroughBucketWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final authBloc = context.read<AuthBloc>();
+
     return BlocBuilder<DashboardBloc, DashboardState>(
       builder: (context, state) {
-        if (state is DashboardGetSummaryDashboardLoading ||
-            state is DashboardGetSummaryDashboardFailure) {
-          return Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: AppColors.borderColor, width: 0.7),
-              borderRadius: BorderRadius.circular(8),
-              boxShadow: [
-                BoxShadow(
-                  offset: const Offset(0, 4),
-                  color: AppColors.blackShadowColor.withValues(alpha: 0.07),
-                  blurRadius: 100,
-                ),
-              ],
-            ),
-            child: Column(
-              children: [
-                Container(
-                  height: 25,
-                  padding: const EdgeInsets.only(left: 12),
-                  decoration: const BoxDecoration(
-                    color: AppColors.greyKMK,
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(8),
-                      topRight: Radius.circular(8),
-                    ),
-                  ),
-                  child: const Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      'First Time Through',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 15,
-                    vertical: 10,
-                  ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              spacing: 3,
-                              children: [
-                                Text(
-                                  'Rate',
-                                  style: TextStyle(
-                                    color: AppColors.softGreyColor,
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w400,
-                                    letterSpacing: -0.02,
-                                  ),
-                                ),
-                                PercentageRateWidget(
-                                  targetName: TargetName.ftt,
-                                  percentage: '0%',
-                                ),
-                              ],
-                            ),
-                            Text(
-                              'N/A',
-                              style: TextStyle(
-                                color: AppColors.blackKMK,
-                                fontSize: 36,
-                                fontWeight: FontWeight.w700,
-                                letterSpacing: -0.02,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text.rich(
-                              TextSpan(
-                                children: [
-                                  TextSpan(
-                                    text: '0',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w600,
-                                      color: AppColors.blackColor,
-                                      fontSize: 14,
-                                      letterSpacing: -0.02,
-                                    ),
-                                  ),
-                                  TextSpan(
-                                    text: ' / 0',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w400,
-                                      color: AppColors.softGreyColor,
-                                      fontSize: 14,
-                                      letterSpacing: -0.02,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                            const SizedBox(height: 10),
-                            Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                LinearProgressIndicator(
-                                  backgroundColor:
-                                      AppColors.linearProgressBgColor,
-                                  minHeight: 14,
-                                  borderRadius: BorderRadius.circular(20),
-                                  value: 0,
-                                ),
-                                const Text(
-                                  '-',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          );
-        } else if (state is DashboardGetSummaryDashboardSuccess) {
-          final canAccessFtt = state.accessCredentials.ftt;
-          final bucketColor = state.calculatedDashboard.fttBucket.color;
-          final ftt = state.calculatedDashboard.fttBucket.ftt;
+        if (state is FetchDashboardSummariesLoading ||
+            state is FetchDashboardSummariesError) {
+          return const _BucketCard();
+        }
+
+        if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessFtt = isUserAccessNull
+              ? authBloc.user.access.ftt
+              : authBloc.userAccess!.ftt;
+          final firstTimeThrough = state.summaries['ftt']!;
+          final threshold = state.thresholds
+              .firstWhere((e) => e.thresholdName.toLowerCase() == 'ftt');
 
           return GestureDetector(
-            onTap: () => context.pushNamed(firstTimeThroughRoute),
-            // onTap: () =>
-            //     canAccessFtt ? context.pushNamed(firstTimeThroughRoute) : null,
-            child: Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                border: Border.all(color: AppColors.borderColor, width: 0.7),
-                borderRadius: BorderRadius.circular(8),
-                boxShadow: [
-                  BoxShadow(
-                    offset: const Offset(0, 4),
-                    color: AppColors.blackShadowColor.withValues(alpha: 0.07),
-                    blurRadius: 100,
-                  ),
-                ],
-              ),
-              child: Stack(
-                children: [
-                  Column(
-                    children: [
-                      Container(
-                        height: 25,
-                        padding: const EdgeInsets.only(left: 12),
-                        decoration: BoxDecoration(
-                          color: switch (bucketColor) {
-                            ThresholdColor.green => AppColors.greenKMK,
-                            ThresholdColor.red => AppColors.redKMK,
-                            ThresholdColor.yellow => AppColors.yellowKMK,
-                            _ => AppColors.greyKMK,
-                          },
-                          borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(8),
-                            topRight: Radius.circular(8),
-                          ),
-                        ),
-                        child: const Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            'First Time Through',
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Colors.white,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 15,
-                          vertical: 10,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    spacing: 3,
-                                    children: [
-                                      const Text(
-                                        'Rate',
-                                        style: TextStyle(
-                                          color: AppColors.softGreyColor,
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w400,
-                                          letterSpacing: -0.02,
-                                        ),
-                                      ),
-                                      PercentageRateWidget(
-                                        targetName: TargetName.ftt,
-                                        percentage: ftt.lastResult,
-                                      ),
-                                    ],
-                                  ),
-                                  Text(
-                                    ftt.rate,
-                                    style: const TextStyle(
-                                      color: AppColors.blackKMK,
-                                      fontSize: 36,
-                                      fontWeight: FontWeight.w700,
-                                      letterSpacing: -0.02,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text.rich(
-                                    TextSpan(
-                                      children: [
-                                        TextSpan(
-                                          text: NumberUtil
-                                              .formatWithThousandsAndDecimal(
-                                            ftt.result,
-                                          ),
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.w600,
-                                            color: AppColors.blackColor,
-                                            fontSize: 14,
-                                            letterSpacing: -0.02,
-                                          ),
-                                        ),
-                                        TextSpan(
-                                          text:
-                                              ' / ${NumberUtil.formatWithThousandsAndDecimal(ftt.target)}',
-                                          style: const TextStyle(
-                                            fontWeight: FontWeight.w400,
-                                            color: AppColors.softGreyColor,
-                                            fontSize: 14,
-                                            letterSpacing: -0.02,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    textAlign: TextAlign.center,
-                                  ),
-                                  const SizedBox(height: 10),
-                                  Stack(
-                                    alignment: Alignment.center,
-                                    children: [
-                                      TweenAnimationBuilder<double>(
-                                        tween: Tween<double>(
-                                          begin: 0.0,
-                                          end: NumberUtil.calculateDecimalRatio(
-                                            ftt.result,
-                                            ftt.target,
-                                          ),
-                                        ),
-                                        duration: const Duration(
-                                          milliseconds: 800,
-                                        ),
-                                        curve: Curves.easeOut,
-                                        builder: (context, value, child) {
-                                          return LinearProgressIndicator(
-                                            backgroundColor:
-                                                AppColors.linearProgressBgColor,
-                                            minHeight: 14,
-                                            borderRadius: BorderRadius.circular(
-                                              20,
-                                            ),
-                                            value: value,
-                                            valueColor: switch (bucketColor) {
-                                              ThresholdColor.green =>
-                                                const AlwaysStoppedAnimation<
-                                                    Color>(AppColors.greenKMK),
-                                              ThresholdColor.red =>
-                                                const AlwaysStoppedAnimation<
-                                                    Color>(AppColors.redKMK),
-                                              ThresholdColor.yellow =>
-                                                const AlwaysStoppedAnimation<
-                                                    Color>(AppColors.yellowKMK),
-                                              _ => const AlwaysStoppedAnimation<
-                                                  Color>(AppColors.greyKMK),
-                                            },
-                                          );
-                                        },
-                                      ),
-                                      Text(
-                                        NumberUtil.calculatePercentage(
-                                          ftt.result,
-                                          ftt.target,
-                                        ),
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 12,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                  !canAccessFtt
-                      ? const AccessLockedWidget()
-                      : const SizedBox.shrink(),
-                ],
-              ),
+            onTap: !canAccessFtt
+                ? null
+                : () => context.pushNamed(firstTimeThroughRoute),
+            child: Stack(
+              children: [
+                _BucketCard(
+                  firstTimeThrough: firstTimeThrough,
+                  threshold: threshold,
+                ),
+                if (!canAccessFtt) const AccessLockedWidget(),
+              ],
             ),
           );
         }
 
         return const SizedBox();
       },
+    );
+  }
+}
+
+class _BucketCard extends StatelessWidget {
+  const _BucketCard({
+    this.firstTimeThrough,
+    this.threshold,
+  });
+
+  final SummaryEntity? firstTimeThrough;
+  final ThresholdEntity? threshold;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDataNull = firstTimeThrough == null && threshold == null;
+    final bucketColor = !isDataNull
+        ? MapColorUtil.instance.mapColor(firstTimeThrough!.rate, threshold!)
+        : context.colors.greyKMK;
+
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(color: context.colors.borderColor, width: 0.7),
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: context.read<ThemeBloc>().theme == ThemeMode.light
+            ? [
+                BoxShadow(
+                  color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+                  blurRadius: 20,
+                ),
+              ]
+            : null,
+        color: context.colors.cardColor,
+      ),
+      child: Column(
+        children: [
+          BucketHeader(
+            title: 'First Time Through',
+            bucketColor: bucketColor,
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 15,
+              vertical: 10,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // Left Section
+                Expanded(
+                  flex: 9,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        spacing: 3,
+                        children: [
+                          Text(
+                            'Rate',
+                            style: TextStyle(
+                              color: context.colors.onSurfaceSoft,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
+                              letterSpacing: -0.02,
+                            ),
+                          ),
+                          PercentageRateWidget(
+                            targetName: TargetName.ftt,
+                            percentage: firstTimeThrough?.lastResult ?? '0%',
+                          ),
+                        ],
+                      ),
+                      Text(
+                        firstTimeThrough?.rate ?? 'N/A',
+                        style: TextStyle(
+                          color: bucketColor == context.colors.greyKMK
+                              ? context.colors.resultTextColor
+                              : bucketColor,
+                          fontSize: 40.sp,
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: -0.02,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                // Right Section
+                Expanded(
+                  flex: 8,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      RichText(
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text: firstTimeThrough
+                                      ?.result.toThousandSeparator ??
+                                  '0',
+                              style: TextStyle(
+                                fontFamily: 'Inter',
+                                fontWeight: FontWeight.w600,
+                                color: context.colors.resultTextColor,
+                                fontSize: 14,
+                                letterSpacing: -0.02,
+                              ),
+                            ),
+                            const TextSpan(
+                              text: ' / ',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.softGreyColor,
+                                fontSize: 14,
+                                letterSpacing: -0.02,
+                              ),
+                            ),
+                            TextSpan(
+                              text: firstTimeThrough
+                                      ?.target.toThousandSeparator ??
+                                  '0',
+                              style: const TextStyle(
+                                fontFamily: 'Inter',
+                                fontWeight: FontWeight.w600,
+                                color: AppColors.softGreyColor,
+                                fontSize: 14,
+                                letterSpacing: -0.02,
+                              ),
+                            ),
+                          ],
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 10),
+                      Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          AnimatedLinearProgressIndicator(
+                            result: firstTimeThrough?.result ?? '0',
+                            target: firstTimeThrough?.target ?? '0',
+                            color: bucketColor,
+                          ),
+                          Text(
+                            NumberUtil.calculatePercentage(
+                              firstTimeThrough?.result ?? '0',
+                              firstTimeThrough?.target ?? '0',
+                            ),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w500,
+                              fontSize: 12,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

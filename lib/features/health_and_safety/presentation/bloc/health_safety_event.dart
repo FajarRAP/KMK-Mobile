@@ -1,4 +1,3 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 part of 'health_safety_bloc.dart';
 
 sealed class HealthSafetyEvent extends Equatable {
@@ -9,11 +8,7 @@ sealed class HealthSafetyEvent extends Equatable {
 }
 
 class FetchNearMissEvent extends HealthSafetyEvent {
-  const FetchNearMissEvent({
-    required this.organizationId,
-    required this.startDate,
-    required this.endDate,
-  });
+  const FetchNearMissEvent({required this.startDate, required this.endDate});
 
   FetchNearMissEvent copyWith({
     String? organizationId,
@@ -21,27 +16,20 @@ class FetchNearMissEvent extends HealthSafetyEvent {
     DateTime? endDate,
   }) {
     return FetchNearMissEvent(
-      organizationId: organizationId ?? this.organizationId,
       startDate: startDate ?? this.startDate,
       endDate: endDate ?? this.endDate,
     );
   }
 
-  final String organizationId;
   final DateTime startDate;
   final DateTime endDate;
 }
 
 class FetchAuditComplianceEvent extends HealthSafetyEvent {
   const FetchAuditComplianceEvent({
-    required this.organizationId,
     required this.startDate,
     required this.endDate,
   });
-
-  final String organizationId;
-  final DateTime startDate;
-  final DateTime endDate;
 
   FetchAuditComplianceEvent copyWith({
     String? organizationId,
@@ -49,11 +37,54 @@ class FetchAuditComplianceEvent extends HealthSafetyEvent {
     DateTime? endDate,
   }) {
     return FetchAuditComplianceEvent(
-      organizationId: organizationId ?? this.organizationId,
       startDate: startDate ?? this.startDate,
       endDate: endDate ?? this.endDate,
     );
   }
+
+  final DateTime startDate;
+  final DateTime endDate;
+}
+
+class FetchAuditComplianceDetailsEvent extends HealthSafetyEvent {
+  FetchAuditComplianceDetailsEvent({
+    required this.organizationId,
+    required this.startDate,
+    required this.endDate,
+    required this.category,
+    required this.indexName,
+  });
+
+  FetchAuditComplianceDetailsEvent copyWith({
+    String? organizationId,
+    DateTime? startDate,
+    DateTime? endDate,
+    String? category,
+    String? name,
+  }) {
+    return FetchAuditComplianceDetailsEvent(
+      organizationId: organizationId ?? this.organizationId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      category: category ?? this.category,
+      indexName: name ?? this.indexName,
+    );
+  }
+
+  final String organizationId;
+  final DateTime startDate;
+  final DateTime endDate;
+  final String category;
+  final String indexName;
+
+  @override
+  List<Object> get props => [
+    organizationId,
+    startDate,
+    endDate,
+    category,
+    indexName,
+  ];
 }
 
 class FetchNearMissDetailsEvent extends HealthSafetyEvent {
@@ -108,10 +139,53 @@ class FetchAuditFindingsEvent extends HealthSafetyEvent {
   final DateTime endDate;
 }
 
-class TokenExpiredEvent extends HealthSafetyEvent {}
-
 class UpdateNearMissDetailSliderIndex extends HealthSafetyEvent {
   UpdateNearMissDetailSliderIndex({required this.newIndex});
 
   final int newIndex;
+}
+
+final class GetAccidentsByOrganizationEvent extends HealthSafetyEvent {
+  GetAccidentsByOrganizationEvent({
+    required this.startDate,
+    required this.endDate,
+  });
+
+  final DateTime startDate, endDate;
+
+  GetAccidentsByOrganizationEvent copyWith({
+    DateTime? startDate,
+    DateTime? endDate,
+  }) {
+    return GetAccidentsByOrganizationEvent(
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+    );
+  }
+}
+
+final class GetAccidentsDetailsEvent extends HealthSafetyEvent {
+  GetAccidentsDetailsEvent({
+    required this.organizationId,
+    required this.startDate,
+    required this.endDate,
+    required this.location,
+  });
+
+  final String organizationId, location;
+  final DateTime startDate, endDate;
+
+  GetAccidentsDetailsEvent copyWith({
+    String? organizationId,
+    DateTime? startDate,
+    DateTime? endDate,
+    String? location,
+  }) {
+    return GetAccidentsDetailsEvent(
+      organizationId: organizationId ?? this.organizationId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      location: location ?? this.location,
+    );
+  }
 }

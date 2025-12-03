@@ -8,6 +8,15 @@ class QualityReportDetailEntity extends Equatable {
     required this.plan,
   });
 
+  factory QualityReportDetailEntity.empty(String name) {
+    return QualityReportDetailEntity(
+      name: name,
+      rate: 'N/A',
+      result: 0,
+      plan: 0,
+    );
+  }
+
   final String name;
   final String rate;
   final num result;

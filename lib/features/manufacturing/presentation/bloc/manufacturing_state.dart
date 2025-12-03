@@ -1,6 +1,5 @@
 part of 'manufacturing_bloc.dart';
 
-/// Base state for ManufacturingBloc
 sealed class ManufacturingState extends Equatable {
   const ManufacturingState();
 
@@ -8,142 +7,172 @@ sealed class ManufacturingState extends Equatable {
   List<Object> get props => [];
 }
 
-/// Initial state
 final class ManufacturingInitial extends ManufacturingState {}
 
-/// State for production
-sealed class ProductionState extends ManufacturingState {}
-
-/// State for assembly setting ratio
-sealed class AssemblySettingRatioState extends ManufacturingState {}
-
-/// State for cost budget
-sealed class CostBudgetState extends ManufacturingState {}
-
-final class GetProductionByOrganizationState extends ProductionState {}
-
-final class ProductionByOrganizationLoading extends ProductionState {}
-
-final class ProductionByOrganizationSuccess extends ProductionState {
-  final List<ProductionByOrganizationEntity> productionByOrganization;
-  final List<ThresholdEntity> productionThreshold;
-
-  ProductionByOrganizationSuccess({
-    required this.productionByOrganization,
-    required this.productionThreshold,
-  });
-
-  @override
-  List<Object> get props => [productionByOrganization, productionThreshold];
+final class ProductionByOrganizationState extends ManufacturingState {
+  const ProductionByOrganizationState();
 }
 
-final class ProductionByOrganizationFailure extends ProductionState {
-  final Failure failure;
+final class ProductionByBuildingState extends ManufacturingState {
+  const ProductionByBuildingState();
+}
 
+final class GetSettingRatioByOrganizationState extends ManufacturingState {
+  const GetSettingRatioByOrganizationState();
+}
+
+final class GetSettingRatioByBuildingState extends ManufacturingState {
+  const GetSettingRatioByBuildingState();
+}
+
+final class CostBudgetByOrganizationState extends ManufacturingState {
+  const CostBudgetByOrganizationState();
+}
+
+final class CostBudgetByCategoryState extends ManufacturingState {
+  const CostBudgetByCategoryState();
+}
+
+final class ProductionByOrganizationLoading
+    extends ProductionByOrganizationState {
+  const ProductionByOrganizationLoading();
+}
+
+final class ProductionByOrganizationSuccess
+    extends ProductionByOrganizationState {
+  const ProductionByOrganizationSuccess({required this.datas});
+
+  final List<(ThresholdEntity, ProductionByOrganizationEntity)> datas;
+
+  @override
+  List<Object> get props => [datas];
+}
+
+final class ProductionByOrganizationFailure
+    extends ProductionByOrganizationState {
   ProductionByOrganizationFailure({required this.failure});
 
-  @override
-  List<Object> get props => [failure];
-}
-
-final class GetProductionByBuildigState extends ProductionState {}
-
-final class ProductionByBuildingLoading extends ProductionState {}
-
-final class ProductionByBuildingSuccess extends ProductionState {
-  final List<ProductionByBuildingEntity> productionByBuilding;
-  final ThresholdEntity productionThreshold;
-
-  ProductionByBuildingSuccess({
-    required this.productionByBuilding,
-    required this.productionThreshold,
-  });
-
-  @override
-  List<Object> get props => [productionByBuilding, productionThreshold];
-}
-
-final class ProductionByBuildingFailure extends ProductionState {
   final Failure failure;
 
-  ProductionByBuildingFailure({required this.failure});
+  @override
+  List<Object> get props => [failure];
+}
+
+final class ProductionByBuildingLoading extends ProductionByBuildingState {
+  const ProductionByBuildingLoading();
+}
+
+final class ProductionByBuildingSuccess extends ProductionByBuildingState {
+  const ProductionByBuildingSuccess({required this.data});
+
+  final (ThresholdEntity, List<ProductionByBuildingEntity>) data;
+
+  @override
+  List<Object> get props => [data];
+}
+
+final class ProductionByBuildingFailure extends ProductionByBuildingState {
+  const ProductionByBuildingFailure({required this.failure});
+
+  final Failure failure;
 
   @override
   List<Object> get props => [failure];
 }
 
-/// -----------------------------
-/// Setting Ratio By Organization
-/// -----------------------------
-/// Base state for get setting ratio by organization
-final class GetSettingRatioByOrganizationState
-    extends AssemblySettingRatioState {}
-
 final class SettingRatioByOrganizationLoading
-    extends GetSettingRatioByOrganizationState {}
-
-final class SettingRatioByOrganizationLoaded
     extends GetSettingRatioByOrganizationState {
-  SettingRatioByOrganizationLoaded({
-    required this.settingRatioByOrganizations,
-    required this.settingRatioThresholds,
-  });
+  const SettingRatioByOrganizationLoading();
+}
 
-  final List<SettingRatioByOrganizationEntity> settingRatioByOrganizations;
-  final List<ThresholdEntity> settingRatioThresholds;
+final class SettingRatioByOrganizationSuccess
+    extends GetSettingRatioByOrganizationState {
+  const SettingRatioByOrganizationSuccess({required this.datas});
+
+  final List<(ThresholdEntity, SettingRatioByOrganizationEntity)> datas;
 
   @override
-  List<Object> get props =>
-      [settingRatioByOrganizations, settingRatioThresholds];
+  List<Object> get props => [datas];
 }
 
 final class SettingRatioByOrganizationFailure
     extends GetSettingRatioByOrganizationState {
-  SettingRatioByOrganizationFailure({required this.errorMessage});
+  const SettingRatioByOrganizationFailure({required this.failure});
 
-  final String errorMessage;
+  final Failure failure;
 
   @override
-  List<Object> get props => [errorMessage];
+  List<Object> get props => [failure];
 }
 
-/// -----------------------------
-/// Setting Ratio By Building
-/// -----------------------------
-/// Base state for get setting ratio by building
-final class GetSettingRatioByBuildingState extends AssemblySettingRatioState {}
-
 final class SettingRatioByBuildingLoading
-    extends GetSettingRatioByBuildingState {}
-
-final class SettingRatioByBuildingLoaded
     extends GetSettingRatioByBuildingState {
-  SettingRatioByBuildingLoaded({
-    required this.settingRatioByBuildings,
-    required this.settingRatioThreshold,
-  });
+  const SettingRatioByBuildingLoading();
+}
 
-  final List<SettingRatioByBuildingEntity> settingRatioByBuildings;
-  final ThresholdEntity settingRatioThreshold;
+final class SettingRatioByBuildingSuccess
+    extends GetSettingRatioByBuildingState {
+  const SettingRatioByBuildingSuccess({required this.data});
+
+  final (ThresholdEntity, List<SettingRatioByBuildingEntity>) data;
 
   @override
-  List<Object> get props => [settingRatioByBuildings, settingRatioThreshold];
+  List<Object> get props => [data];
 }
 
 final class SettingRatioByBuildingFailure
     extends GetSettingRatioByBuildingState {
-  SettingRatioByBuildingFailure({required this.errorMessage});
+  const SettingRatioByBuildingFailure({required this.failure});
 
-  final String errorMessage;
+  final Failure failure;
 
   @override
-  List<Object> get props => [errorMessage];
+  List<Object> get props => [failure];
 }
 
-/// -----------------------------
-/// Token Expired
-/// -----------------------------
-final class TokenExpiredState extends AssemblySettingRatioState {
+final class GetCostBudgetByOrganizationLoading
+    extends CostBudgetByOrganizationState {
+  const GetCostBudgetByOrganizationLoading();
+}
+
+final class GetCostBudgetByOrganizationSuccess
+    extends CostBudgetByOrganizationState {
+  const GetCostBudgetByOrganizationSuccess({required this.datas});
+
+  final List<(ThresholdEntity, List<CostBudgetEntity>)> datas;
+
   @override
-  List<Object> get props => [];
+  List<Object> get props => [datas];
+}
+
+final class GetCostBudgetByOrganizationFailure
+    extends CostBudgetByOrganizationState {
+  const GetCostBudgetByOrganizationFailure({required this.failure});
+
+  final Failure failure;
+
+  @override
+  List<Object> get props => [failure];
+}
+
+final class GetCostBudgetByCategoryLoading extends CostBudgetByCategoryState {
+  const GetCostBudgetByCategoryLoading();
+}
+
+final class GetCostBudgetByCategorySuccess extends CostBudgetByCategoryState {
+  const GetCostBudgetByCategorySuccess({required this.data});
+
+  final (ThresholdEntity, List<CostBudgetEntity>) data;
+
+  @override
+  List<Object> get props => [data];
+}
+
+final class GetCostBudgetByCategoryFailure extends CostBudgetByCategoryState {
+  const GetCostBudgetByCategoryFailure({required this.failure});
+
+  final Failure failure;
+
+  @override
+  List<Object> get props => [failure];
 }

@@ -11,20 +11,16 @@ import '../../core/presentation/blocs/date_filter/date_filter_bloc.dart';
 import '../../core/shared/shared_methods.dart';
 
 class DateFilterWidget extends StatefulWidget {
-  final String startDate;
-  final String endDate;
-  final void Function(PickerDateRange)? onWeeklySubmit;
-  final void Function(PickerDateRange)? onMonthlySelectionChanged;
-  final void Function(PickerDateRange)? onCustomSubmit;
-
   const DateFilterWidget({
     super.key,
-    required this.startDate,
-    required this.endDate,
     this.onWeeklySubmit,
     this.onMonthlySelectionChanged,
     this.onCustomSubmit,
   });
+
+  final void Function(PickerDateRange)? onWeeklySubmit;
+  final void Function(PickerDateRange)? onMonthlySelectionChanged;
+  final void Function(PickerDateRange)? onCustomSubmit;
 
   @override
   State<DateFilterWidget> createState() => _DateFilterWidgetState();
@@ -38,6 +34,18 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
   final DateRangePickerController _customController =
       DateRangePickerController();
 
+  late DateFilterBloc _dateFilterBloc;
+
+  DateTime? tempStart;
+  DateTime? tempEnd;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _dateFilterBloc = context.read<DateFilterBloc>();
+  }
+
   @override
   void dispose() {
     _weeklyController.dispose();
@@ -46,10 +54,74 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
     super.dispose();
   }
 
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: context.colors.titleColor,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: .07),
+            blurRadius: 40,
+          ),
+        ],
+      ),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 10,
+        vertical: 8,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 10,
+        children: [
+          BlocBuilder<DateFilterBloc, DateFilterState>(
+            builder: (context, state) {
+              return Text(
+                'Data displayed for ${state.startDate.toYmdFormat} - ${state.endDate.toYmdFormat}',
+                style: TextStyle(
+                  fontSize: 12.sp,
+                  color: context.colors.softGreyColor,
+                  fontWeight: FontWeight.w400,
+                  letterSpacing: -0.02,
+                ),
+              );
+            },
+          ),
+          Row(
+            spacing: 10,
+            children: [
+              Expanded(
+                child: GestureDetector(
+                  onTap: onWeeklyDateFilterTapped,
+                  child: const _DateTimeRangePicker(title: 'Weekly'),
+                ),
+              ),
+              Expanded(
+                child: GestureDetector(
+                  onTap: onMonthlyDateFilterTapped,
+                  child: const _DateTimeRangePicker(title: 'Monthly'),
+                ),
+              ),
+              Expanded(
+                child: GestureDetector(
+                  onTap: onCustomDateFilterTapped,
+                  child: const _DateTimeRangePicker(title: 'Custom'),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
   void onWeeklyDateFilterTapped() {
     showDialog(
       context: context,
       builder: (context) {
+        _weeklyController.selectedDate = context
+            .select((DateFilterBloc bloc) => bloc.state.selectedWeeklyDate);
+
         return Dialog(
           insetAnimationCurve: Curves.easeIn,
           insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -59,14 +131,9 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
               height: 400.h,
               child: SfDateRangePicker(
                 controller: _weeklyController,
-                backgroundColor: Colors.white,
-                selectionMode: DateRangePickerSelectionMode.extendableRange,
-                selectionTextStyle: TextStyle(
-                  color: Colors.white,
-                  fontSize: 12.sp,
-                ),
-                todayHighlightColor: AppColors.blackKMK,
-                showActionButtons: true,
+                backgroundColor: context.colors.cardColor,
+                selectionMode: DateRangePickerSelectionMode.single,
+                todayHighlightColor: context.colors.resultTextColor,
                 showNavigationArrow: true,
                 confirmText: 'SAVE',
                 headerStyle: DateRangePickerHeaderStyle(
@@ -83,19 +150,25 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                     shape: BoxShape.circle,
                     color: AppColors.primaryPurple,
                   ),
-                  textStyle: TextStyle(fontSize: 12.sp, color: Colors.black),
+                  textStyle: TextStyle(
+                    fontSize: 12.sp,
+                  ),
                   todayTextStyle: TextStyle(
                     color: Colors.white,
                     fontSize: 12.sp,
-                    fontWeight: FontWeight.w500,
                   ),
                 ),
                 selectionShape: DateRangePickerSelectionShape.circle,
-                startRangeSelectionColor: AppColors.primaryPurple,
-                endRangeSelectionColor: AppColors.primaryPurple,
+                selectionTextStyle: TextStyle(
+                  color: context.colors.resultTextColor,
+                  fontSize: 12.sp,
+                ),
+                selectionColor: AppColors.softGreyColor.withValues(alpha: 0.4),
                 yearCellStyle: const DateRangePickerYearCellStyle(
                   todayCellDecoration: BoxDecoration(shape: BoxShape.rectangle),
-                  textStyle: TextStyle(color: Colors.black),
+                  textStyle: TextStyle(
+                    color: Colors.black,
+                  ),
                 ),
                 monthViewSettings: DateRangePickerMonthViewSettings(
                   showWeekNumber: true,
@@ -103,7 +176,7 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                   weekNumberStyle: DateRangePickerWeekNumberStyle(
                     textStyle: TextStyle(
                       fontWeight: FontWeight.w500,
-                      fontSize: 14.sp,
+                      fontSize: 12.sp,
                     ),
                   ),
                   viewHeaderStyle: DateRangePickerViewHeaderStyle(
@@ -118,57 +191,32 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                   firstDayOfWeek: 1,
                   dayFormat: 'EEE',
                 ),
-                onSelectionChanged: (args) {
-                  int getWeekNumber(DateTime date) {
-                    final firstDayOfYear = DateTime(date.year, 1, 1);
-                    final daysDifference =
-                        date.difference(firstDayOfYear).inDays;
-                    return ((daysDifference + firstDayOfYear.weekday) / 7)
-                        .ceil();
-                  }
-
-                  if (args.value is PickerDateRange) {
-                    final PickerDateRange range = args.value;
-                    final start = range.startDate;
-                    final end = range.endDate ?? start;
-                    final allowedWeekNumber = getWeekNumber(start!);
-                    final startWeek = getWeekNumber(start);
-                    final endWeek = getWeekNumber(end!);
-
-                    if (startWeek != allowedWeekNumber ||
-                        endWeek != allowedWeekNumber) {
-                      _weeklyController.selectedRange = null;
-                    }
-                  }
-                },
-                onSubmit: (date) async {
+                onSelectionChanged: (dateRangePickerSelectionChangedArgs) {
                   _monthlyController.selectedDate = null;
-                  _monthlyController.selectedRange = null;
                   _customController.selectedRange = null;
 
-                  if (date is PickerDateRange) {
-                    final startDate = date.startDate!;
-                    final endDate = date.endDate ?? startDate;
-                    final adjustedstartDate = startDate.subtract(
-                      Duration(days: startDate.weekday - 1),
-                    );
-                    final adjustedEndDate = endDate.add(
-                      Duration(days: 7 - endDate.weekday),
-                    );
-                    final adjustedRange = PickerDateRange(
-                      adjustedstartDate,
-                      adjustedEndDate,
-                    );
+                  _dateFilterBloc.add(ChangeFilterDateEvent(
+                    selectedWeeklyDate: _weeklyController.selectedDate,
+                    selectedMonthlyDate: null,
+                    selectedCustomRange: null,
+                  ));
 
-                    _weeklyController.selectedRange = adjustedRange;
+                  final selectedDate =
+                      dateRangePickerSelectionChangedArgs.value as DateTime;
 
-                    widget.onWeeklySubmit?.call(adjustedRange);
-                  }
-                  context.pop(context);
-                },
-                onCancel: () {
-                  _weeklyController.selectedRange = null;
-                  context.pop(context);
+                  final adjustedstartDate = selectedDate
+                      .subtract(Duration(days: selectedDate.weekday - 1));
+                  final adjustedEndDate = selectedDate.add(
+                    Duration(days: 7 - selectedDate.weekday),
+                  );
+                  final adjustedRange = PickerDateRange(
+                    adjustedstartDate,
+                    adjustedEndDate,
+                  );
+
+                  widget.onWeeklySubmit?.call(adjustedRange);
+
+                  context.pop();
                 },
               ),
             ),
@@ -182,6 +230,9 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
     showDialog(
       context: context,
       builder: (context) {
+        _monthlyController.selectedDate = context
+            .select((DateFilterBloc bloc) => bloc.state.selectedMonthlyDate);
+
         return Dialog(
           insetAnimationCurve: Curves.easeIn,
           insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -193,15 +244,13 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                 controller: _monthlyController,
                 view: DateRangePickerView.year,
                 allowViewNavigation: false,
-                backgroundColor: Colors.white,
+                backgroundColor: context.colors.cardColor,
                 selectionMode: DateRangePickerSelectionMode.single,
-                selectionColor: AppColors.greyShadow3Color.withValues(
-                  alpha: 0.4,
-                ),
+                selectionColor: AppColors.softGreyColor.withValues(alpha: 0.4),
                 selectionRadius: 100.r,
                 selectionShape: DateRangePickerSelectionShape.rectangle,
                 selectionTextStyle: TextStyle(
-                  color: Colors.black,
+                  color: context.colors.resultTextColor,
                   fontSize: 14.sp,
                 ),
                 showNavigationArrow: true,
@@ -214,9 +263,9 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                todayHighlightColor: Colors.black,
                 yearCellStyle: DateRangePickerYearCellStyle(
-                  todayTextStyle: const TextStyle(color: Colors.black),
+                  todayTextStyle:
+                      TextStyle(color: context.colors.resultTextColor),
                   todayCellDecoration: BoxDecoration(
                     border: Border.all(
                       width: 1.w,
@@ -224,14 +273,26 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                     ),
                     borderRadius: BorderRadius.circular(4),
                   ),
-                  textStyle: TextStyle(color: Colors.black, fontSize: 14.sp),
+                  textStyle: TextStyle(
+                    color: context.colors.resultTextColor,
+                    fontSize: 14.sp,
+                  ),
                 ),
                 onSelectionChanged: (args) {
-                  _weeklyController.selectedRange = null;
+                  _weeklyController.selectedDate = null;
                   _customController.selectedRange = null;
+
+                  _dateFilterBloc.add(ChangeFilterDateEvent(
+                    selectedWeeklyDate: null,
+                    selectedMonthlyDate: _monthlyController.selectedDate,
+                    selectedCustomRange: null,
+                  ));
 
                   if (args.value is DateTime) {
                     final selectedDate = args.value as DateTime;
+
+                    _monthlyController.selectedDate = selectedDate;
+
                     final firstDayOfMonth = DateTime(
                       selectedDate.year,
                       selectedDate.month,
@@ -265,6 +326,9 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
     showDialog(
       context: context,
       builder: (context) {
+        _customController.selectedRange = context
+            .select((DateFilterBloc bloc) => bloc.state.selectedCustomRange);
+
         return Dialog(
           insetAnimationCurve: Curves.easeIn,
           insetPadding: EdgeInsets.symmetric(horizontal: 20.w),
@@ -274,7 +338,7 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
               height: 400.h,
               child: SfDateRangePicker(
                 controller: _customController,
-                backgroundColor: Colors.white,
+                backgroundColor: context.colors.cardColor,
                 selectionMode: DateRangePickerSelectionMode.extendableRange,
                 selectionColor: AppColors.primaryPurple,
                 selectionTextStyle: TextStyle(
@@ -283,10 +347,9 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                 ),
                 startRangeSelectionColor: AppColors.primaryPurple,
                 endRangeSelectionColor: AppColors.primaryPurple,
-                rangeSelectionColor: AppColors.greyShadow3Color.withValues(
-                  alpha: 0.4,
-                ),
-                showActionButtons: true,
+                rangeSelectionColor:
+                    AppColors.softGreyColor.withValues(alpha: 0.4),
+                // showActionButtons: true,
                 selectionShape: DateRangePickerSelectionShape.circle,
                 showNavigationArrow: true,
                 headerStyle: DateRangePickerHeaderStyle(
@@ -303,7 +366,10 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                     color: AppColors.primaryPurple,
                     shape: BoxShape.circle,
                   ),
-                  textStyle: TextStyle(fontSize: 12.sp, color: Colors.black),
+                  textStyle: TextStyle(
+                    fontSize: 12.sp,
+                    color: context.colors.resultTextColor,
+                  ),
                   todayTextStyle: TextStyle(
                     color: Colors.white,
                     fontSize: 12.sp,
@@ -335,30 +401,32 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
                   dayFormat: 'EEE',
                 ),
                 confirmText: 'SAVE',
-                todayHighlightColor: Colors.black,
+                todayHighlightColor: context.colors.resultTextColor,
                 yearCellStyle: const DateRangePickerYearCellStyle(
                   todayCellDecoration: BoxDecoration(shape: BoxShape.rectangle),
                   textStyle: TextStyle(color: Colors.black),
                 ),
-                onSubmit: (date) {
-                  _weeklyController.selectedRange = null;
-                  _monthlyController.selectedDate = null;
-                  _monthlyController.selectedRange = null;
+                onSelectionChanged: (args) {
+                  if (args.value is PickerDateRange) {
+                    final range = args.value as PickerDateRange;
+                    final start = range.startDate;
+                    final end = range.endDate;
 
-                  if (date is PickerDateRange) {
-                    final startDate = date.startDate!;
-                    final endDate = date.endDate ?? startDate;
-                    final adjustedRange = PickerDateRange(startDate, endDate);
+                    if (start != null && end != null) {
+                      _weeklyController.selectedDate = null;
+                      _monthlyController.selectedDate = null;
 
-                    _customController.selectedRange = adjustedRange;
+                      _dateFilterBloc.add(ChangeFilterDateEvent(
+                        selectedWeeklyDate: null,
+                        selectedMonthlyDate: null,
+                        selectedCustomRange: _customController.selectedRange,
+                      ));
 
-                    widget.onCustomSubmit?.call(adjustedRange);
+                      widget.onCustomSubmit?.call(range);
+
+                      context.pop();
+                    }
                   }
-                  context.pop(context);
-                },
-                onCancel: () {
-                  _customController.selectedRange = null;
-                  Navigator.pop(context);
                 },
               ),
             ),
@@ -367,141 +435,46 @@ class _DateFilterWidgetState extends State<DateFilterWidget> {
       },
     );
   }
+}
+
+class _DateTimeRangePicker extends StatelessWidget {
+  const _DateTimeRangePicker({required this.title});
+
+  final String title;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.white,
+        border: Border.all(color: context.colors.dateFilterBorderColor),
+        borderRadius: BorderRadius.circular(5),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.07),
-            blurRadius: 40,
+            color: Colors.black.withValues(alpha: 0.15),
+            offset: const Offset(2, 2),
+            blurRadius: 5,
           ),
         ],
+        color: context.colors.cardColor,
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 10,
+      padding: const EdgeInsets.all(10),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          BlocBuilder<DateFilterBloc, DateFilterState>(
-            builder: (context, state) {
-              return Text(
-                // 'Data displayed for ${widget.startDate} - ${widget.endDate}',
-                'Data displayed for ${state.startDate?.toYmdFormat} - ${state.endDate?.toYmdFormat}',
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: AppColors.softGreyColor,
-                  fontWeight: FontWeight.w400,
-                  letterSpacing: -0.02,
-                ),
-              );
-            },
+          Text(
+            title,
+            style: TextStyle(
+              color: context.colors.dateFilterForegroundColor,
+              fontSize: 12,
+              fontWeight: FontWeight.w400,
+            ),
           ),
-          Row(
-            spacing: 10,
-            children: [
-              Expanded(
-                child: GestureDetector(
-                  onTap: () => onWeeklyDateFilterTapped(),
-                  child: Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: AppColors.datePickerBackgroundColor,
-                      border: Border.all(color: AppColors.softGreyColor),
-                      borderRadius: BorderRadius.circular(5),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.15),
-                          offset: const Offset(2, 2),
-                          blurRadius: 5,
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text(
-                          'Weekly',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        SvgPicture.asset(AppVectors.calendarIcon),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: GestureDetector(
-                  onTap: () => onMonthlyDateFilterTapped(),
-                  child: Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: AppColors.datePickerBackgroundColor,
-                      border: Border.all(color: AppColors.softGreyColor),
-                      borderRadius: BorderRadius.circular(5),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.15),
-                          offset: const Offset(2, 2),
-                          blurRadius: 5,
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text(
-                          'Monthly',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        SvgPicture.asset(AppVectors.calendarIcon),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: GestureDetector(
-                  onTap: () => onCustomDateFilterTapped(),
-                  child: Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: AppColors.datePickerBackgroundColor,
-                      border: Border.all(color: AppColors.softGreyColor),
-                      borderRadius: BorderRadius.circular(5),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.15),
-                          offset: const Offset(2, 2),
-                          blurRadius: 5,
-                        ),
-                      ],
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text(
-                          'Custom',
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                        SvgPicture.asset(AppVectors.calendarIcon),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
+          SvgPicture.asset(
+            AppVectors.calendarIcon,
+            colorFilter: ColorFilter.mode(
+              context.colors.dateFilterForegroundColor,
+              BlendMode.srcIn,
+            ),
           ),
         ],
       ),

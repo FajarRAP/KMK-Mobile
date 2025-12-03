@@ -13,7 +13,7 @@ void main() {
     endDate: DateTime.now(),
   );
 
-  const tAuditComplianceSummary = AuditComplianceSummaryModel(
+  final tAuditComplianceSummary = AuditComplianceSummaryModel(
     organizationId: 'K1',
     dailyAudits: [],
     otherAudits: [],

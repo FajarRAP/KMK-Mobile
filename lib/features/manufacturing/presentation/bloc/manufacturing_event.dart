@@ -1,37 +1,37 @@
 part of 'manufacturing_bloc.dart';
 
-sealed class ManufacturingEvent {
+sealed class ManufacturingEvent extends Equatable {
   const ManufacturingEvent();
+
+  @override
+  List<Object?> get props => [];
 }
 
 final class GetProductionByOrganizationEvent extends ManufacturingEvent {
-  final String organizationId;
-  final DateTime startDate, endDate;
-
-  GetProductionByOrganizationEvent({
-    required this.organizationId,
+  const GetProductionByOrganizationEvent({
     required this.startDate,
     required this.endDate,
   });
 
   GetProductionByOrganizationEvent copyWith({
-    String? organizationId,
     DateTime? startDate,
     DateTime? endDate,
   }) {
     return GetProductionByOrganizationEvent(
-      organizationId: organizationId ?? this.organizationId,
       startDate: startDate ?? this.startDate,
       endDate: endDate ?? this.endDate,
     );
   }
+
+  final DateTime startDate;
+  final DateTime endDate;
+
+  @override
+  List<Object?> get props => [startDate, endDate];
 }
 
 final class GetProductionByBuildingEvent extends ManufacturingEvent {
-  final String organizationId, building;
-  final DateTime startDate, endDate;
-
-  GetProductionByBuildingEvent({
+  const GetProductionByBuildingEvent({
     required this.organizationId,
     required this.startDate,
     required this.endDate,
@@ -51,30 +51,37 @@ final class GetProductionByBuildingEvent extends ManufacturingEvent {
       building: building ?? this.building,
     );
   }
+
+  final String organizationId;
+  final String building;
+  final DateTime startDate;
+  final DateTime endDate;
+
+  @override
+  List<Object?> get props => [organizationId, building, startDate, endDate];
 }
 
 final class GetSettingRatioByOrganizationEvent extends ManufacturingEvent {
   const GetSettingRatioByOrganizationEvent({
-    required this.organizationId,
     required this.startDate,
     required this.endDate,
   });
 
   GetSettingRatioByOrganizationEvent copyWith({
-    String? organizationId,
     DateTime? startDate,
     DateTime? endDate,
   }) {
     return GetSettingRatioByOrganizationEvent(
-      organizationId: organizationId ?? this.organizationId,
       startDate: startDate ?? this.startDate,
       endDate: endDate ?? this.endDate,
     );
   }
 
-  final String organizationId;
   final DateTime startDate;
   final DateTime endDate;
+
+  @override
+  List<Object?> get props => [startDate, endDate];
 }
 
 final class GetSettingRatioByBuildingEvent extends ManufacturingEvent {
@@ -103,6 +110,61 @@ final class GetSettingRatioByBuildingEvent extends ManufacturingEvent {
   final DateTime startDate;
   final DateTime endDate;
   final String building;
+
+  @override
+  List<Object?> get props => [organizationId, startDate, endDate, building];
 }
 
-class TokenExpiredEvent extends ManufacturingEvent {}
+final class GetCostBudgetByOrganizationEvent extends ManufacturingEvent {
+  GetCostBudgetByOrganizationEvent({
+    required this.startDate,
+    required this.endDate,
+  });
+
+  final DateTime startDate;
+  final DateTime endDate;
+
+  GetCostBudgetByOrganizationEvent copyWith({
+    DateTime? startDate,
+    DateTime? endDate,
+  }) {
+    return GetCostBudgetByOrganizationEvent(
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+    );
+  }
+
+  @override
+  List<Object?> get props => [startDate, endDate];
+}
+
+final class GetCostBudgetByCategoryEvent extends ManufacturingEvent {
+  GetCostBudgetByCategoryEvent({
+    required this.organizationId,
+    required this.startDate,
+    required this.endDate,
+    required this.category,
+  });
+
+  final String organizationId;
+  final String category;
+  final DateTime startDate;
+  final DateTime endDate;
+
+  GetCostBudgetByCategoryEvent copyWith({
+    String? organizationId,
+    DateTime? startDate,
+    DateTime? endDate,
+    String? category,
+  }) {
+    return GetCostBudgetByCategoryEvent(
+      organizationId: organizationId ?? this.organizationId,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      category: category ?? this.category,
+    );
+  }
+
+  @override
+  List<Object?> get props => [organizationId, startDate, endDate, category];
+}

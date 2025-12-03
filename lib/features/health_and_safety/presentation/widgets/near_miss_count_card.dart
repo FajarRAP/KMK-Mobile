@@ -1,23 +1,27 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
-import '../../../../core/configs/theme/app_colors.dart';
+import '../../../../core/configs/assets/app_vectors.dart';
+import '../../../../core/shared/shared_methods.dart';
 
 class NearMissCountCard extends StatelessWidget {
   const NearMissCountCard({
     super.key,
     required this.text,
     required this.value,
+    this.hasIcon = false,
   });
 
   final String text;
   final int value;
+  final bool hasIcon;
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         border: Border.all(
-          color: AppColors.borderColor,
+          color: context.colors.borderColor,
           width: .7,
         ),
         borderRadius: BorderRadius.circular(5),
@@ -29,14 +33,16 @@ class NearMissCountCard extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(5),
-              color: AppColors.neutral100KMKColor,
+              color: context.colors.neutral100KMKColor,
             ),
             height: 37,
             width: 37,
             child: Text(
               '${value}',
-              style: const TextStyle(
-                color: AppColors.blackKMK,
+              style: TextStyle(
+                color: text == 'Opened' && value > 0
+                    ? context.colors.yellowKMK
+                    : context.colors.onSurface,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -44,24 +50,27 @@ class NearMissCountCard extends StatelessWidget {
           const SizedBox(width: 10),
           Text(
             text,
-            style: const TextStyle(
-              color: AppColors.blackKMK,
+            style: TextStyle(
+              color: context.colors.onSurface,
               fontWeight: FontWeight.w500,
             ),
           ),
-          const Spacer(),
-          Container(
-            decoration: const BoxDecoration(
-              color: AppColors.greenKMK,
-              shape: BoxShape.circle,
-            ),
-            padding: const EdgeInsets.all(2),
-            child: const Icon(
-              Icons.check,
-              color: Colors.white,
-              size: 12,
-            ),
-          ),
+          ...(hasIcon
+              ? [
+                  const Spacer(),
+                  SvgPicture.asset(
+                    value > 0 ? AppVectors.warningIcon : AppVectors.done1Icon,
+                    colorFilter: ColorFilter.mode(
+                      value > 0
+                          ? context.colors.yellowKMK
+                          : context.colors.greenKMK,
+                      BlendMode.srcIn,
+                    ),
+                    width: 18,
+                    height: 18,
+                  ),
+                ]
+              : []),
         ],
       ),
     );

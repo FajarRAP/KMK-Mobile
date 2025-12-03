@@ -7,9 +7,9 @@ import 'package:kmk/features/customer_promise/domain/entities/quality_report_det
 import '../../../../fixtures/fixture_reader.dart';
 
 void main() {
-  const tQualityReportDetailModel = QualityReportDetailModel(
+  final tQualityReportDetailModel = QualityReportDetailModel(
     name: 'name',
-    rate: "rate",
+    rate: 'rate',
     result: 0,
     plan: 0,
   );
@@ -30,8 +30,8 @@ void main() {
         'should return valid model from json',
         () {
           // arrange
-          final jsonString =
-              fixtureReader('customer_promise/models/quality_report_detail.json');
+          final jsonString = fixtureReader(
+              'customer_promise/models/quality_report_detail.json');
           final json = jsonDecode(jsonString);
 
           // act

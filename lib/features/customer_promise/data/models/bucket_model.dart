@@ -1,18 +1,14 @@
+import 'package:hive_ce/hive.dart';
+
 import 'group_model.dart';
 import '../../domain/entities/bucket_entity.dart';
 
-class BucketModel extends BucketEntity {
-  const BucketModel({
+class BucketModel extends BucketEntity with HiveObjectMixin {
+  BucketModel({
     required super.name,
     required super.rate,
     required super.groups,
   });
-
-  BucketEntity toEntity() => BucketEntity(
-        name: name,
-        rate: rate,
-        groups: groups,
-      );
 
   factory BucketModel.fromJson(Map<String, dynamic> json) {
     final groups = List<Map<String, dynamic>>.from(json['groups']);
@@ -21,6 +17,22 @@ class BucketModel extends BucketEntity {
       name: json['bucketName'],
       rate: json['rate'],
       groups: groups.map((e) => GroupModel.fromJson(e).toEntity()).toList(),
+    );
+  }
+
+  factory BucketModel.fromEntity(BucketEntity entity) {
+    return BucketModel(
+      name: entity.name,
+      rate: entity.rate,
+      groups: entity.groups.map(GroupModel.fromEntity).toList(),
+    );
+  }
+
+  BucketEntity toEntity() {
+    return BucketEntity(
+      name: name,
+      rate: rate,
+      groups: groups,
     );
   }
 }

@@ -4,6 +4,9 @@ class HiveBox {
   static const accessTokenBox = 'access_token_box';
   static const userBox = 'user_box';
   static const themeBox = 'theme_box';
+  static const dataBox = 'data_box';
+  static const thresholdBox = 'threshold_box';
+  static const targetBox = 'target_box';
 
   // Keys
   static const getAccessTokenKey = 'getAccessToken';
