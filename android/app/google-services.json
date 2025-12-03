@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "1089407609872",
+    "project_id": "kmk-mobile",
+    "storage_bucket": "kmk-mobile.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1089407609872:android:5e2e3a9b3d1af2f33aae95",
+        "android_client_info": {
+          "package_name": "com.mobile.kmk"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAEBWw-L2ViG7nRITpXeYFURsm8obu8SW0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1089407609872:android:6039f781538b14da3aae95",
+        "android_client_info": {
+          "package_name": "id.co.kmk.kdashboard"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAEBWw-L2ViG7nRITpXeYFURsm8obu8SW0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

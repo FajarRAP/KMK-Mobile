@@ -1,16 +1,50 @@
-# kmk
+# KMK Mobile
 
-A new Flutter project.
+This project uses the Dart programming language and Flutter framework.
 
-## Getting Started
+## Requirement
 
-This project is a starting point for a Flutter application.
+- Android Studio or Visual Studio Code
+- Dart v.3.10.1
+- Flutter v.3.38.3
 
-A few resources to get you started if this is your first Flutter project:
+Clone this project into your local computer:
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+```bash
+git clone https://github.com/Geekgarden-Dev/KMK-mobile
+cd KMK-mobile
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Installation & Running
+
+Install dependencies:
+
+```bash
+flutter pub get
+```
+
+Run the app on a connected device or emulator:
+
+```bash
+flutter run
+```
+
+## Build (Release)
+
+For keystore configuration and detailed release instructions, follow the official Flutter docs:
+
+- Android: https://docs.flutter.dev/deployment/android
+- iOS: https://docs.flutter.dev/deployment/ios
+
+Quick build commands (after following the platform-specific guides):
+
+```bash
+flutter clean
+flutter pub get
+flutter build apk        # build Android APK
+flutter build appbundle  # build Android App Bundle
+```
+
+## Powered By
+
+[Geekgarden Software House](https://geekgarden.id/)

@@ -1,0 +1,153 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../../common/utils/map_color_util.dart';
+import '../../../../../core/configs/router/app_router.dart';
+import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../../core/enums/enums.dart';
+import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
+import '../../../../../core/shared/shared_methods.dart';
+import '../../../../auth/presentation/bloc/auth_bloc.dart';
+import '../../../domain/entities/summary_entity.dart';
+import '../../bloc/dashboard_bloc.dart';
+import '../access_locked_widget.dart';
+import '../bucket_header.dart';
+import '../percentage_rate_widget.dart';
+
+class SustainabilityBucketWidget extends StatelessWidget {
+  const SustainabilityBucketWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final authBloc = context.read<AuthBloc>();
+
+    return BlocBuilder<DashboardBloc, DashboardState>(
+      builder: (context, state) {
+        if (state is FetchDashboardSummariesLoading ||
+            state is FetchDashboardSummariesError) {
+          return const _BucketCard();
+        }
+
+        if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAccessSustainability = isUserAccessNull
+              ? authBloc.user.access.sustainability
+              : authBloc.userAccess!.sustainability;
+          final sustainability = state.summaries['sustainability']!;
+          final threshold = state.thresholds
+              .firstWhere((e) => e.category.toLowerCase() == 'sustainability');
+
+          return GestureDetector(
+            onTap: !canAccessSustainability
+                ? null
+                : () => context.pushNamed(sustainabilityRoute),
+            child: Stack(
+              children: [
+                _BucketCard(
+                  sustainability: sustainability,
+                  threshold: threshold,
+                ),
+                if (!canAccessSustainability) const AccessLockedWidget()
+              ],
+            ),
+          );
+        }
+
+        return const SizedBox();
+      },
+    );
+  }
+}
+
+class _BucketCard extends StatelessWidget {
+  const _BucketCard({
+    this.sustainability,
+    this.threshold,
+  });
+
+  final SummaryEntity? sustainability;
+  final ThresholdEntity? threshold;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDataNull = sustainability == null && threshold == null;
+    final bucketColor = !isDataNull
+        ? MapColorUtil.instance.mapColor(sustainability!.rate, threshold!)
+        : context.colors.greyKMK;
+
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: context.colors.borderColor,
+          width: .8,
+        ),
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: context.read<ThemeBloc>().theme == ThemeMode.light
+            ? [
+                BoxShadow(
+                  color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+                  blurRadius: 20,
+                ),
+              ]
+            : null,
+        color: context.colors.cardColor,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          BucketHeader(
+            title: 'Sustainability',
+            bucketColor: bucketColor,
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 15,
+              vertical: 10,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  spacing: 3,
+                  children: [
+                    Text(
+                      'Rate',
+                      style: TextStyle(
+                        color: context.colors.onSurfaceSoft,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w400,
+                        letterSpacing: -0.02,
+                      ),
+                    ),
+                    PercentageRateWidget(
+                      targetName: TargetName.sustainability,
+                      percentage: sustainability?.lastResult ?? '0%',
+                    ),
+                  ],
+                ),
+                Text(
+                  sustainability?.rate ?? 'N/A',
+                  style: TextStyle(
+                    color: bucketColor == context.colors.greyKMK
+                        ? context.colors.resultTextColor
+                        : bucketColor,
+                    fontSize: 40.sp,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.02,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

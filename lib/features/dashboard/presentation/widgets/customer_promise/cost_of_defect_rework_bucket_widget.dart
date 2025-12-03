@@ -1,0 +1,197 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../../common/utils/map_color_util.dart';
+import '../../../../../core/configs/router/app_router.dart';
+import '../../../../../core/configs/theme/app_colors.dart';
+import '../../../../../core/domain/entities/threshold_entity.dart';
+import '../../../../../core/enums/enums.dart';
+import '../../../../../core/presentation/blocs/theme/theme_bloc.dart';
+import '../../../../../core/shared/shared_methods.dart';
+import '../../../../auth/presentation/bloc/auth_bloc.dart';
+import '../../../domain/entities/summary_entity.dart';
+import '../../bloc/dashboard_bloc.dart';
+import '../access_locked_widget.dart';
+import '../bucket_header.dart';
+import '../percentage_rate_widget.dart';
+
+class CostOfDefectReworkBucketWidget extends StatelessWidget {
+  const CostOfDefectReworkBucketWidget({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final authBloc = context.read<AuthBloc>();
+
+    return BlocBuilder<DashboardBloc, DashboardState>(
+      builder: (context, state) {
+        if (state is FetchDashboardSummariesLoading ||
+            state is FetchDashboardSummariesError) {
+          return const _BucketCard();
+        }
+
+        if (state is FetchDashboardSummariesMapLoaded) {
+          if (state.summaries.isEmpty || state.thresholds.isEmpty) {
+            return const _BucketCard();
+          }
+
+          final isUserAccessNull = authBloc.userAccess == null;
+          final canAcessConcp = isUserAccessNull
+              ? authBloc.user.access.concp
+              : authBloc.userAccess!.concp;
+          final concp = state.summaries['concp']!;
+          final threshold = state.thresholds.firstWhere(
+              (element) => element.category.toLowerCase() == 'concp');
+
+          return GestureDetector(
+            onTap: !canAcessConcp
+                ? null
+                : () => context.pushNamed(costOfDefectRoute),
+            child: Stack(
+              children: [
+                _BucketCard(
+                  costOfDefect: concp,
+                  threshold: threshold,
+                ),
+                if (!canAcessConcp) const AccessLockedWidget(),
+              ],
+            ),
+          );
+        }
+
+        return const SizedBox();
+      },
+    );
+  }
+}
+
+class _BucketCard extends StatelessWidget {
+  const _BucketCard({
+    this.costOfDefect,
+    this.threshold,
+  });
+
+  final SummaryEntity? costOfDefect;
+  final ThresholdEntity? threshold;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDataNull = costOfDefect == null && threshold == null;
+    final bucketColor = !isDataNull
+        ? MapColorUtil.instance.mapColor(costOfDefect!.rate, threshold!)
+        : context.colors.greyKMK;
+
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: context.colors.borderColor,
+          width: 0.8,
+        ),
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: context.read<ThemeBloc>().theme == ThemeMode.light
+            ? [
+                BoxShadow(
+                  color: AppColors.greyShadow2Color.withValues(alpha: 0.25),
+                  blurRadius: 20,
+                ),
+              ]
+            : null,
+        color: context.colors.cardColor,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          BucketHeader(
+            title: 'Cost of Defect/Rework',
+            bucketColor: bucketColor,
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 15,
+              vertical: 12,
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // Left Section
+                Expanded(
+                  flex: 9,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 8,
+                    children: [
+                      Row(
+                        spacing: 3,
+                        children: [
+                          Text(
+                            'CoNCP',
+                            style: TextStyle(
+                              color: context.colors.softGreyColor,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w400,
+                              letterSpacing: -0.02,
+                            ),
+                          ),
+                          PercentageRateWidget(
+                            targetName: TargetName.concp,
+                            percentage: costOfDefect?.lastResult ?? '0%',
+                          ),
+                        ],
+                      ),
+                      RichText(
+                        text: TextSpan(
+                          children: [
+                            TextSpan(
+                              text: '\$${costOfDefect?.result ?? '0.0000'}',
+                              style: TextStyle(
+                                fontFamily: 'Inter',
+                                fontWeight: FontWeight.w700,
+                                color: bucketColor == context.colors.greyKMK
+                                    ? context.colors.resultTextColor
+                                    : bucketColor,
+                                fontSize: 34.sp,
+                                letterSpacing: -0.02,
+                              ),
+                            ),
+                            TextSpan(
+                              text: ' / \$${costOfDefect?.target ?? '0.0000'}',
+                              style: TextStyle(
+                                fontFamily: 'Inter',
+                                fontWeight: FontWeight.w500,
+                                color: context.colors.softGreyColor,
+                                fontSize: 16.sp,
+                                letterSpacing: -0.02,
+                              ),
+                            ),
+                          ],
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                    ],
+                  ),
+                ),
+                // Right Section
+                Expanded(
+                  flex: 4,
+                  child: Text(
+                    isOverBudget(costOfDefect) ? 'Over Budget' : 'On Budget',
+                    style: TextStyle(
+                      color: isOverBudget(costOfDefect)
+                          ? context.colors.redKMK
+                          : context.colors.greenKMK,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      letterSpacing: -0.02,
+                    ),
+                    textAlign: TextAlign.end,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

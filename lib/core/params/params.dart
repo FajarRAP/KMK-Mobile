@@ -1,8 +1,18 @@
+import 'package:equatable/equatable.dart';
+
 class NoParams {}
 
-class LoginParams {
-  final String email;
-  final String password;
+class BaseParams extends Equatable {
+  const BaseParams({
+    required this.organizationId,
+    required this.startDate,
+    required this.endDate,
+  });
 
-  LoginParams({required this.email, required this.password});
+  final String organizationId;
+  final DateTime startDate;
+  final DateTime endDate;
+
+  @override
+  List<Object?> get props => [organizationId, startDate, endDate];
 }

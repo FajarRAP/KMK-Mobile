@@ -1,16 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
+
+import '../../core/configs/theme/app_colors.dart';
+import '../../core/shared/shared_methods.dart';
 
 class CustomFormFieldWidget extends StatelessWidget {
-  final double? width;
-  final double? height;
-  final String title;
-  final String hintText;
-  final TextEditingController? controller;
-  final bool obscureText;
-  final Widget? suffixIcon;
-  final void Function(String)? onChanged;
-
   const CustomFormFieldWidget({
     super.key,
     this.width,
@@ -21,7 +14,20 @@ class CustomFormFieldWidget extends StatelessWidget {
     this.obscureText = false,
     this.suffixIcon,
     this.onChanged,
+    this.validator,
+    this.keyboardType,
   });
+
+  final double? width;
+  final double? height;
+  final String title;
+  final String hintText;
+  final TextEditingController? controller;
+  final bool obscureText;
+  final Widget? suffixIcon;
+  final void Function(String)? onChanged;
+  final String? Function(String?)? validator;
+  final TextInputType? keyboardType;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +39,11 @@ class CustomFormFieldWidget extends StatelessWidget {
         children: [
           Text(
             title,
-            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+            style: TextStyle(
+              color: context.colors.resultTextColor,
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+            ),
           ),
           const SizedBox(height: 8),
           TextFormField(
@@ -51,18 +61,32 @@ class CustomFormFieldWidget extends StatelessWidget {
                 ),
                 borderRadius: BorderRadius.circular(4),
               ),
-              contentPadding: const EdgeInsets.only(left: 16),
+              errorBorder: OutlineInputBorder(
+                borderSide: const BorderSide(color: AppColors.redKMK, width: 2),
+                borderRadius: BorderRadius.circular(4),
+              ),
+              focusedErrorBorder: OutlineInputBorder(
+                borderSide: const BorderSide(color: AppColors.redKMK, width: 2),
+                borderRadius: BorderRadius.circular(4),
+              ),
               suffixIcon: suffixIcon,
               hintText: hintText,
               hintStyle: const TextStyle(
                 color: AppColors.hintTextColor,
-                fontSize: 14,
+                fontSize: 12,
                 fontWeight: FontWeight.w400,
+                textBaseline: TextBaseline.alphabetic,
               ),
             ),
-            style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w400,
+              textBaseline: TextBaseline.ideographic,
+            ),
             cursorColor: AppColors.primaryPurple,
             onChanged: onChanged,
+            validator: validator,
+            keyboardType: keyboardType,
           ),
         ],
       ),
