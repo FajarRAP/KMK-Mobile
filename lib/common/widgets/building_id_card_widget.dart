@@ -2,24 +2,26 @@ import 'package:flutter/material.dart';
 import 'package:kmk/common/widgets/data_result_widget.dart';
 import 'package:kmk/core/configs/theme/app_colors.dart';
 
+import '../../core/enums/enums.dart';
+
 class BuildingIdCardWidget extends StatefulWidget {
-  final String organizationId;
   final String buildingId;
   final Color? colorBucket;
   final String? rate;
   final String? result;
   final String? total;
-  final VoidCallback? onTap;
+  final VoidCallback onTap;
+  final Metrics metrics;
 
   const BuildingIdCardWidget({
     super.key,
-    required this.organizationId,
     required this.buildingId,
     this.colorBucket,
-    this.rate,
+    required this.rate,
     this.result,
     this.total,
-    this.onTap,
+    required this.onTap,
+    this.metrics = Metrics.production,
   });
 
   @override
@@ -108,9 +110,10 @@ class _BuildingIdCardWidgetState extends State<BuildingIdCardWidget> {
               padding: const EdgeInsetsGeometry.fromLTRB(14, 25, 20, 17),
               rate: widget.rate,
               isInsideOrganizationCard: false,
-              colorBucket: widget.colorBucket,
+              colorBucket: widget.colorBucket ?? AppColors.greyKMK,
               result: widget.result,
               total: widget.total,
+              metrics: widget.metrics,
             ),
           ],
         ),

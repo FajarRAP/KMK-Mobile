@@ -1,82 +1,61 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:kmk/common/bloc/theme_mode_switch_cubit.dart';
-import 'package:kmk/common/widgets/data_filter_widget.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
+import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 
-class AppBarWidget extends StatefulWidget {
-  final String title;
-  final bool hasSwitch;
-  final bool hasBackButton;
-  final VoidCallback? onBackButtonPressed;
+import '../../core/configs/theme/app_colors.dart';
+import '../../core/shared/shared_methods.dart';
+import 'date_filter_widget.dart';
+import 'toggle_dark_mode.dart';
 
+class AppBarWidget extends StatelessWidget {
   const AppBarWidget({
     super.key,
     required this.title,
     this.hasSwitch = true,
     this.hasBackButton = false,
     this.onBackButtonPressed,
+    this.onWeeklySubmit,
+    this.onMonthlySelectionChanged,
+    this.onCustomSubmit,
+    this.fontSize,
   });
 
-  @override
-  State<AppBarWidget> createState() => _AppBarWidgetState();
-}
-
-class _AppBarWidgetState extends State<AppBarWidget> {
-  void onSwitchChanged(bool value) {
-    context.read<ThemeModeSwitchCubit>().changeSwitchValue(value);
-  }
+  final String title;
+  final double? fontSize;
+  final bool hasSwitch;
+  final bool hasBackButton;
+  final VoidCallback? onBackButtonPressed;
+  final void Function(PickerDateRange)? onWeeklySubmit;
+  final void Function(PickerDateRange)? onMonthlySelectionChanged;
+  final void Function(PickerDateRange)? onCustomSubmit;
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      title: Text(widget.title),
-      backgroundColor: Colors.black,
-      flexibleSpace: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [AppColors.primaryPurple, AppColors.primaryBlue],
-          ),
+      title: Text(title),
+      flexibleSpace: context.isDarkMode
+          ? null
+          : Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    AppColors.primaryPurple,
+                    AppColors.primaryBlue,
+                  ],
+                ),
+              ),
+            ),
+      actions: hasSwitch ? [const ToggleDarkMode()] : null,
+      bottom: PreferredSize(
+        preferredSize: Size.zero,
+        child: DateFilterWidget(
+          onWeeklySubmit: onWeeklySubmit,
+          onMonthlySelectionChanged: onMonthlySelectionChanged,
+          onCustomSubmit: onCustomSubmit,
         ),
       ),
-      actions: widget.hasSwitch
-          ? [
-              BlocBuilder<ThemeModeSwitchCubit, bool>(
-                builder: (context, value) {
-                  return Switch(
-                    value: value,
-                    onChanged: (value) => onSwitchChanged(value),
-                    thumbIcon: const WidgetStateProperty<Icon>.fromMap(
-                      <WidgetStatesConstraint, Icon>{
-                        WidgetState.selected: Icon(
-                          Icons.light_mode,
-                          color: Colors.white,
-                        ),
-                        WidgetState.any: Icon(
-                          Icons.dark_mode,
-                          color: Colors.white,
-                        ),
-                      },
-                    ),
-                    activeTrackColor: AppColors.activeTrackColor,
-                    activeColor: AppColors.activeThumbColor,
-                    inactiveTrackColor: AppColors.inActiveTrackColor,
-                    inactiveThumbColor: AppColors.inActiveThumbColor,
-                    trackOutlineColor: const WidgetStatePropertyAll(
-                      Colors.transparent,
-                    ),
-                  );
-                },
-              ),
-            ]
-          : null,
-      bottom: const PreferredSize(
-        preferredSize: Size.zero,
-        child: DataFilterWidget(),
-      ),
-      leading: widget.hasBackButton
+      leading: hasBackButton
           ? IconButton(
-              onPressed: widget.onBackButtonPressed,
+              onPressed: onBackButtonPressed,
               icon: const Icon(
                 Icons.arrow_back_ios_new_rounded,
                 color: Colors.white,

@@ -1,0 +1,64 @@
+{
+    "bucketName": "Health & Safety Improvement",
+    "rate": "40.00%",
+    "groups": [
+        {
+            "groupName": "COSMA",
+            "format": "%",
+            "achievement": "N/A",
+            "actual": "0",
+            "target": "0",
+            "detail": []
+        },
+        {
+            "groupName": "Injury Illness Rate",
+            "format": "%",
+            "achievement": "100.00%",
+            "actual": "0",
+            "target": "0",
+            "detail": {
+                "total": "0",
+                "minor": "0",
+                "medium": "0",
+                "serious": "0",
+                "totalemployee": ".0000"
+            }
+        },
+        {
+            "groupName": "LTIR",
+            "format": "%",
+            "achievement": "100.00%",
+            "actual": "0",
+            "target": "0",
+            "detail": {
+                "total": "0",
+                "medium": "0",
+                "serious": "0",
+                "totalworkinghours": ".0000"
+            }
+        },
+        {
+            "groupName": "Safe Machine Rate",
+            "format": "%",
+            "achievement": "N/A",
+            "actual": "0",
+            "target": "0",
+            "detail": {
+                "allmachines": "0",
+                "certifiedmachines": "0",
+                "noncertifiedmachines": "0"
+            }
+        },
+        {
+            "groupName": "Safety Facilitator Rate",
+            "format": "%",
+            "achievement": "N/A",
+            "actual": "0",
+            "target": "0",
+            "detail": {
+                "certifiedsafetyfacilitator": "0",
+                "totalemployee": ".0000"
+            }
+        }
+    ]
+}

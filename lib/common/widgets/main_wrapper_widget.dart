@@ -1,227 +1,301 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:kmk/common/bloc/bottom_nav_cubit.dart';
-import 'package:kmk/common/widgets/app_bar_widget.dart';
-import 'package:kmk/core/configs/assets/app_vectors.dart';
-import 'package:kmk/core/configs/theme/app_colors.dart';
-import 'package:kmk/features/dashboard/presentation/pages/dashboard_page.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/configs/assets/app_vectors.dart';
+import '../../core/configs/router/app_router.dart';
+import '../../core/configs/theme/app_colors.dart';
+import '../../core/presentation/blocs/network_info/network_info_cubit.dart';
+import '../../core/shared/shared_methods.dart';
+import '../../features/auth/presentation/bloc/auth_bloc.dart';
+import '../../features/dashboard/presentation/bloc/dashboard_bloc.dart';
 
 class MainWrapperWidget extends StatefulWidget {
-  const MainWrapperWidget({super.key});
+  const MainWrapperWidget({
+    super.key,
+    required this.child,
+  });
+
+  final Widget child;
 
   @override
   State<MainWrapperWidget> createState() => _MainWrapperWidgetState();
 }
 
 class _MainWrapperWidgetState extends State<MainWrapperWidget> {
-  final pageController = PageController();
-  final mainPages = [const DashboardPage()];
-
-  @override
-  void dispose() {
-    pageController.dispose();
-    super.dispose();
+  int _calculateSelectedIndex(BuildContext context) {
+    final location = GoRouterState.of(context).uri.toString();
+    if (location.startsWith('/dashboard')) return 0;
+    if (location.startsWith('/notification')) return 1;
+    if (location.startsWith('/profile')) return 2;
+    return 0;
   }
 
-  void onPageChanged(int index) {
-    context.read<BottomNavCubit>().changeSelectedIndex(index);
-  }
-
-  void onNavbarItemTapped(int index) {
-    context.read<BottomNavCubit>().changeSelectedIndex(index);
+  void _onItemTapped(BuildContext context, int index) {
+    switch (index) {
+      case 0:
+        context.goNamed(dashboardRoute);
+        break;
+      case 1:
+        context.goNamed(notificationRoute);
+        break;
+      case 2:
+        context.goNamed(profileRoute);
+        break;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const PreferredSize(
-        preferredSize: Size.fromHeight(140),
-        child: AppBarWidget(title: 'Dashboard'),
-      ),
-      bottomNavigationBar: buildNavBar(),
-      body: buildBody(),
-    );
-  }
+    final selectedIndex = _calculateSelectedIndex(context);
 
-  Container buildNavBar() {
-    return Container(
-      decoration: const BoxDecoration(
-        border: Border(
-          top: BorderSide(color: AppColors.greyBorderColor, width: 0.8),
+    return MultiBlocListener(
+      listeners: [
+        BlocListener<AuthBloc, AuthState>(
+          bloc: context.read<AuthBloc>(),
+          listenWhen: (previous, current) => current is TokenExpired,
+          listener: (context, state) {
+            if (state is TokenExpired) {
+              context.goNamed(loginRoute);
+            }
+          },
         ),
-      ),
-      child: BlocBuilder<BottomNavCubit, int>(
-        builder: (context, selectedIndex) {
-          return NavigationBar(
-            height: 87,
-            backgroundColor: Colors.white,
-            selectedIndex: selectedIndex,
-            onDestinationSelected: (index) => onNavbarItemTapped(index),
-            destinations: [
-              Stack(
-                children: [
-                  NavigationDestination(
-                    icon: SvgPicture.asset(AppVectors.dashboardIcon),
-                    label: 'Dashboard',
-                    selectedIcon: Container(
-                      decoration: BoxDecoration(
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.primaryPurple.withValues(
-                              alpha: 0.7,
-                            ),
-                            blurRadius: 30,
-                          ),
-                        ],
-                      ),
-                      child: SvgPicture.asset(AppVectors.selectedDashboardIcon),
-                    ),
-                  ),
-                  selectedIndex == 0
-                      ? Align(
-                          alignment: Alignment.topCenter,
-                          child: Container(
-                            width: 30,
-                            height: 5,
-                            decoration: const BoxDecoration(
-                              color: AppColors.focusedColor,
-                              borderRadius: BorderRadius.only(
-                                bottomLeft: Radius.circular(5),
-                                bottomRight: Radius.circular(5),
-                              ),
-                            ),
-                          ),
-                        )
-                      : const SizedBox(),
-                ],
+        BlocListener<NetworkInfoCubit, NetworkInfoState>(
+          bloc: context.read<NetworkInfoCubit>(),
+          listener: (context, state) {
+            if (state is HasInternetConnection) {
+              const message = 'Online now. Data synced.';
+              successFlushbar(message).show(context);
+            }
+
+            if (state is NoInternetConnection) {
+              const message =
+                  'No internet connection found. Data may be outdated.';
+              dangerFlushbar(message).show(context);
+            }
+          },
+        )
+      ],
+      child: BlocBuilder<DashboardBloc, DashboardState>(
+        buildWhen: (previous, current) => current is FetchDashboardSummaries,
+        builder: (context, state) {
+          return Stack(
+            children: [
+              Scaffold(
+                bottomNavigationBar: buildNavBar(context, selectedIndex),
+                body: widget.child,
               ),
-              Stack(
-                children: [
-                  NavigationDestination(
-                    icon: Badge.count(
-                      count: 2,
-                      backgroundColor: AppColors.badgeColor,
-                      textStyle: const TextStyle(
-                        fontFamily: 'Roboto',
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      offset: const Offset(12, -10),
-                      child: SvgPicture.asset(AppVectors.notificationIcon),
-                    ),
-                    label: 'Notification',
-                    selectedIcon: Container(
-                      decoration: BoxDecoration(
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.primaryPurple.withValues(
-                              alpha: 0.7,
-                            ),
-                            blurRadius: 30,
-                          ),
-                        ],
-                      ),
-                      child: Badge.count(
-                        count: 2,
-                        backgroundColor: AppColors.badgeColor,
-                        textStyle: const TextStyle(
-                          fontFamily: 'Roboto',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                        ),
-                        offset: const Offset(12, -10),
-                        child: SvgPicture.asset(
-                          AppVectors.selectedNotificationIcon,
-                        ),
-                      ),
-                    ),
-                  ),
-                  selectedIndex == 1
-                      ? Align(
-                          alignment: Alignment.topCenter,
-                          child: Container(
-                            width: 30,
-                            height: 5,
-                            decoration: const BoxDecoration(
-                              color: AppColors.focusedColor,
-                              borderRadius: BorderRadius.only(
-                                bottomLeft: Radius.circular(5),
-                                bottomRight: Radius.circular(5),
-                              ),
-                            ),
-                          ),
-                        )
-                      : const SizedBox(),
-                ],
-              ),
-              Stack(
-                children: [
-                  NavigationDestination(
-                    icon: SvgPicture.asset(AppVectors.profileIcon),
-                    label: 'Profile',
-                    selectedIcon: Container(
-                      decoration: BoxDecoration(
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.primaryPurple.withValues(
-                              alpha: 0.7,
-                            ),
-                            blurRadius: 30,
-                          ),
-                        ],
-                      ),
-                      child: SvgPicture.asset(AppVectors.selectedProfileIcon),
-                    ),
-                  ),
-                  selectedIndex == 2
-                      ? Align(
-                          alignment: Alignment.topCenter,
-                          child: Container(
-                            width: 30,
-                            height: 5,
-                            decoration: const BoxDecoration(
-                              color: AppColors.focusedColor,
-                              borderRadius: BorderRadius.only(
-                                bottomLeft: Radius.circular(5),
-                                bottomRight: Radius.circular(5),
-                              ),
-                            ),
-                          ),
-                        )
-                      : const SizedBox(),
-                ],
-              ),
+              if (state is FetchDashboardSummariesLoading)
+                Container(
+                  alignment: Alignment.center,
+                  color: AppColors.whiteGradientColor.withValues(alpha: 0.3),
+                  child: const CircularProgressIndicator(strokeWidth: 5),
+                ),
             ],
-            maintainBottomViewPadding: true,
-            labelTextStyle: WidgetStateProperty.resolveWith<TextStyle?>((
-              states,
-            ) {
-              if (states.contains(WidgetState.selected)) {
-                return const TextStyle(
-                  color: AppColors.focusedColor,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w400,
-                );
-              }
-              return const TextStyle(
-                color: AppColors.blackColor,
-                fontSize: 12,
-                fontWeight: FontWeight.w400,
-              );
-            }),
-            indicatorColor: Colors.transparent,
           );
         },
       ),
     );
   }
 
-  PageView buildBody() {
-    return PageView(
-      onPageChanged: (index) => onPageChanged(index),
-      controller: pageController,
-      children: mainPages,
+  Container buildNavBar(BuildContext context, int selectedIndex) {
+    return Container(
+      decoration: BoxDecoration(
+        border: Border(
+          top: BorderSide(color: context.colors.greyBorderColor, width: 0.8),
+        ),
+      ),
+      child: NavigationBar(
+        height: 87,
+        backgroundColor: context.colors.titleColor,
+        selectedIndex: selectedIndex,
+        onDestinationSelected: (index) => _onItemTapped(context, index),
+        destinations: [
+          // Label 'Dashboard'
+          Stack(
+            children: [
+              NavigationDestination(
+                icon: SvgPicture.asset(
+                  AppVectors.dashboardIcon,
+                  colorFilter: ColorFilter.mode(
+                    context.colors.navbarIconColor,
+                    BlendMode.srcIn,
+                  ),
+                ),
+                label: 'Dashboard',
+                selectedIcon: Container(
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.primaryPurple.withValues(alpha: 0.7),
+                        blurRadius: 30,
+                      ),
+                    ],
+                  ),
+                  child: SvgPicture.asset(
+                    AppVectors.selectedDashboardIcon,
+                    colorFilter: ColorFilter.mode(
+                      context.colors.focusedColor,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                ),
+              ),
+              selectedIndex == 0
+                  ? Align(
+                      alignment: Alignment.topCenter,
+                      child: Container(
+                        width: 30,
+                        height: 5,
+                        decoration: BoxDecoration(
+                          color: context.colors.focusedColor,
+                          borderRadius: const BorderRadius.only(
+                            bottomLeft: Radius.circular(5),
+                            bottomRight: Radius.circular(5),
+                          ),
+                        ),
+                      ),
+                    )
+                  : const SizedBox(),
+            ],
+          ),
+          // Label 'Notification'
+          Stack(
+            children: [
+              NavigationDestination(
+                icon: Badge.count(
+                  count: 2,
+                  backgroundColor: AppColors.badgeColor,
+                  textColor: Colors.white,
+                  textStyle: const TextStyle(
+                    fontFamily: 'Roboto',
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  offset: const Offset(12, -10),
+                  child: SvgPicture.asset(
+                    AppVectors.notificationIcon,
+                    colorFilter: ColorFilter.mode(
+                      context.colors.navbarIconColor,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                ),
+                label: 'Notification',
+                selectedIcon: Container(
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.primaryPurple.withValues(alpha: 0.7),
+                        blurRadius: 30,
+                      ),
+                    ],
+                  ),
+                  child: Badge.count(
+                    count: 2,
+                    backgroundColor: AppColors.badgeColor,
+                    textColor: Colors.white,
+                    textStyle: const TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    offset: const Offset(12, -10),
+                    child: SvgPicture.asset(
+                      AppVectors.selectedNotificationIcon,
+                      colorFilter: ColorFilter.mode(
+                        context.colors.focusedColor,
+                        BlendMode.srcIn,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              selectedIndex == 1
+                  ? Align(
+                      alignment: Alignment.topCenter,
+                      child: Container(
+                        width: 30,
+                        height: 5,
+                        decoration: BoxDecoration(
+                          color: context.colors.focusedColor,
+                          borderRadius: const BorderRadius.only(
+                            bottomLeft: Radius.circular(5),
+                            bottomRight: Radius.circular(5),
+                          ),
+                        ),
+                      ),
+                    )
+                  : const SizedBox(),
+            ],
+          ),
+          // Label Profile
+          Stack(
+            children: [
+              NavigationDestination(
+                icon: SvgPicture.asset(
+                  AppVectors.profileIcon,
+                  colorFilter: ColorFilter.mode(
+                    context.colors.navbarIconColor,
+                    BlendMode.srcIn,
+                  ),
+                ),
+                label: 'Profile',
+                selectedIcon: Container(
+                  decoration: BoxDecoration(
+                    boxShadow: [
+                      BoxShadow(
+                        color: AppColors.primaryPurple.withValues(alpha: 0.7),
+                        blurRadius: 30,
+                      ),
+                    ],
+                  ),
+                  child: SvgPicture.asset(
+                    AppVectors.selectedProfileIcon,
+                    colorFilter: ColorFilter.mode(
+                      context.colors.focusedColor,
+                      BlendMode.srcIn,
+                    ),
+                  ),
+                ),
+              ),
+              selectedIndex == 2
+                  ? Align(
+                      alignment: Alignment.topCenter,
+                      child: Container(
+                        width: 30,
+                        height: 5,
+                        decoration: BoxDecoration(
+                          color: context.colors.focusedColor,
+                          borderRadius: const BorderRadius.only(
+                            bottomLeft: Radius.circular(5),
+                            bottomRight: Radius.circular(5),
+                          ),
+                        ),
+                      ),
+                    )
+                  : const SizedBox(),
+            ],
+          ),
+        ],
+        maintainBottomViewPadding: true,
+        labelTextStyle: WidgetStateProperty.resolveWith<TextStyle?>((states) {
+          if (states.contains(WidgetState.selected)) {
+            return TextStyle(
+              color: context.colors.focusedColor,
+              fontSize: 12,
+              fontWeight: FontWeight.w400,
+            );
+          }
+          return TextStyle(
+            color: context.colors.navbarTitleColor,
+            fontSize: 12,
+            fontWeight: FontWeight.w400,
+          );
+        }),
+        indicatorColor: Colors.transparent,
+      ),
     );
   }
 }

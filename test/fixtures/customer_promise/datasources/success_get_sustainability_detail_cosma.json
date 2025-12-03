@@ -1,0 +1,254 @@
+{
+    "kind": "sustainability#category",
+    "error": false,
+    "message": "K1-Health & Safety Improvement-COSMA-",
+    "code": 200,
+    "data": [
+        {
+            "Leadership Engagement and Accountability": {
+                "bucketName": "Health & Safety Improvement",
+                "groupName": "COSMA",
+                "categoryName": "Leadership Engagement and Accountability",
+                "total": "10.0000",
+                "result": "6.0000",
+                "format": "%",
+                "totalyn": "Y",
+                "detail": [
+                    {
+                        "indexName": "Leadership acknowledgement of Hoshin Kanri process ",
+                        "target": "10.0000",
+                        "result": "6.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "60.00%"
+                    },
+                    {
+                        "indexName": "Leadership acknowledgement of multi-year safety strategy/priorities",
+                        "target": "10.0000",
+                        "result": "8.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "80.00%"
+                    },
+                    {
+                        "indexName": "Leadership engagement in safety issue identification & resolution",
+                        "target": "10.0000",
+                        "result": "8.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "80.00%"
+                    },
+                    {
+                        "indexName": "Leadership engagement in safety visibility & monitoring & compliance",
+                        "target": "10.0000",
+                        "result": "6.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "60.00%"
+                    },
+                    {
+                        "indexName": "Leadership safety awareness & execution",
+                        "target": "10.0000",
+                        "result": "7.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "70.00%"
+                    },
+                    {
+                        "indexName": "Leadership safety mission/vision recognition",
+                        "target": "10.0000",
+                        "result": "10.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "100.00%"
+                    },
+                    {
+                        "indexName": "Safety included in performance evaluation",
+                        "target": "10.0000",
+                        "result": "4.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "40.00%"
+                    }
+                ]
+            },
+            "Risk Assessment and Remediation": {
+                "bucketName": "Health & Safety Improvement",
+                "groupName": "COSMA",
+                "categoryName": "Risk Assessment and Remediation",
+                "total": "10.0000",
+                "result": "10.0000",
+                "format": "%",
+                "totalyn": "Y",
+                "detail": [
+                    {
+                        "indexName": "Business continuity/contengecy plans & periodic assessment",
+                        "target": "10.0000",
+                        "result": "10.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "100.00%"
+                    },
+                    {
+                        "indexName": "Change implementation & management following risk assessment",
+                        "target": "10.0000",
+                        "result": "7.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "70.00%"
+                    },
+                    {
+                        "indexName": "Hazards & unsafe behavior identification/mediation (by worker)",
+                        "target": "10.0000",
+                        "result": "8.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "80.00%"
+                    },
+                    {
+                        "indexName": "Industry trend analysis and benchmarking ",
+                        "target": "10.0000",
+                        "result": "5.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "50.00%"
+                    },
+                    {
+                        "indexName": "Machine risk assessment process",
+                        "target": "10.0000",
+                        "result": "7.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "70.00%"
+                    },
+                    {
+                        "indexName": "Remediation of risks: trend & improvement tracking",
+                        "target": "10.0000",
+                        "result": "7.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "70.00%"
+                    }
+                ]
+            },
+            "Safety Management System and Metrics": {
+                "bucketName": "Health & Safety Improvement",
+                "groupName": "COSMA",
+                "categoryName": "Safety Management System and Metrics",
+                "total": "10.0000",
+                "result": "6.0000",
+                "format": "%",
+                "totalyn": "Y",
+                "detail": [
+                    {
+                        "indexName": "Job hazard analysis completion",
+                        "target": "10.0000",
+                        "result": "6.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "60.00%"
+                    },
+                    {
+                        "indexName": "Safety compliance program: training, regulation",
+                        "target": "10.0000",
+                        "result": "7.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "70.00%"
+                    },
+                    {
+                        "indexName": "Safety is included in standard work",
+                        "target": "10.0000",
+                        "result": "6.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "60.00%"
+                    },
+                    {
+                        "indexName": "Safety metrics, KPI's, Data Management Systems",
+                        "target": "10.0000",
+                        "result": "6.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "60.00%"
+                    }
+                ]
+            },
+            "Skilled and Capable Workforce (HSE Organization)": {
+                "bucketName": "Health & Safety Improvement",
+                "groupName": "COSMA",
+                "categoryName": "Skilled and Capable Workforce (HSE Organization)",
+                "total": "10.0000",
+                "result": "5.0000",
+                "format": "%",
+                "totalyn": "Y",
+                "detail": [
+                    {
+                        "indexName": "Health & safety & engagement team excellence: contribution, competence, drive",
+                        "target": "10.0000",
+                        "result": "5.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "50.00%"
+                    },
+                    {
+                        "indexName": "Safety awareness activities (not training related) implementation & sponsorship",
+                        "target": "10.0000",
+                        "result": "7.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "70.00%"
+                    },
+                    {
+                        "indexName": "Safety Committee: establishment, supported, integrated",
+                        "target": "10.0000",
+                        "result": "6.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "60.00%"
+                    },
+                    {
+                        "indexName": "Safety Problem solving: activities, participation, escalation",
+                        "target": "10.0000",
+                        "result": "6.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "60.00%"
+                    },
+                    {
+                        "indexName": "Safety recognition/discipline: documented, policy implemented",
+                        "target": "10.0000",
+                        "result": "7.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "70.00%"
+                    }
+                ]
+            },
+            "Workforce Planning (HSE Organization)": {
+                "bucketName": "Health & Safety Improvement",
+                "groupName": "COSMA",
+                "categoryName": "Workforce Planning (HSE Organization)",
+                "total": "10.0000",
+                "result": "6.0000",
+                "format": "%",
+                "totalyn": "Y",
+                "detail": [
+                    {
+                        "indexName": "Culture of Safety staff deployment",
+                        "target": "10.0000",
+                        "result": "6.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "60.00%"
+                    },
+                    {
+                        "indexName": "Health & safety & engagement team member career development",
+                        "target": "10.0000",
+                        "result": "7.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "70.00%"
+                    },
+                    {
+                        "indexName": "Safety training & development plan: training & mentoring cirriculum/program",
+                        "target": "10.0000",
+                        "result": "6.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "60.00%"
+                    },
+                    {
+                        "indexName": "Succession planning for Health & safety & engagement organization",
+                        "target": "10.0000",
+                        "result": "6.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "60.00%"
+                    },
+                    {
+                        "indexName": "Topic of safety included in recruiting/hiring process & criteria",
+                        "target": "10.0000",
+                        "result": "6.0000",
+                        "resultperpair": "69.00",
+                        "achievement": "60.00%"
+                    }
+                ]
+            }
+        }
+    ]
+}
